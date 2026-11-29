@@ -55,7 +55,7 @@ slide({id:'ss',ch:2,title:'الفولاذ المقاوم للصدأ',tag:'اضغ
    <div class="panel" style="padding:10px 18px;gap:6px"><div style="font-size:22px;font-weight:800;color:var(--gold)">تركيب الفولاذ المقاوم للصدأ (الجدول ٢-٤)</div>${compBar([['Fe',74,CL.Fe],['Cr',18,CL.Cr],['Ni',8,CL.Ni]],['الحديد','الكروم','النيكل'])}</div>
    ${cardsHTML(items,'three')}
    <div class="panel compact" id="q" style="padding:10px 18px;gap:7px"><div style="font-size:21px;font-weight:800;line-height:1.35">لماذا يُفضَّل الفولاذ المقاوم للصدأ على الحديد النقي في أدوات المائدة؟</div>
-    ${optsHTML([{t:'لأنه لا يصدأ بسهولة وهو أقوى وأمتن'},{t:'لأنه أرخص من أي فلز آخر'},{t:'لأنه لا يحتوي على حديد'}])}<div class="fb" style="min-height:24px"></div></div>
+    ${optsHTML([{t:'لأنه لا يصدأ بسهولة وهو أقوى وأمتن'},{t:'لأنه أرخص من أي فلز آخر فيناسب أدوات المائدة'},{t:'لأنه لا يحتوي على حديد فلا يصدأ أبداً'}])}<div class="fb" style="min-height:24px"></div></div>
    <div class="gbar hide" id="gb" style="font-size:20px;padding:6px 14px">الكروم والنيكل يمنحان الفولاذ <b>مقاومة التآكل</b>، لذلك يصلح لأدوات المائدة ومصانع الكيماويات.</div></div>`;},
  init:function(el){
   var cards=false,q=false; function chk(){ if(cards&&q) unhide(el) }

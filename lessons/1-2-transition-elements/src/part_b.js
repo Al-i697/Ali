@@ -18,7 +18,7 @@ function ion(s,c){ return '<span class="num">'+s+'<sup>'+c+'</sup></span>' }
       <div style="display:flex;gap:16px;font-size:19px;font-weight:800;flex-wrap:wrap">${swatch('#3f78b0','المجموعة I: K وNa')}${swatch('#E4BC4B','عناصر انتقالية: Au وCu وFe وW')}</div></div>
      <div class="col" style="width:400px;flex:none;gap:12px;justify-content:center">
       <div class="panel compact" id="q" style="padding:12px 16px;gap:8px"><div style="font-size:22px;font-weight:800">ماذا تلاحظ في الجدولين؟</div>
-       ${optsHTML([{t:'الكثافة والانصهار أعلى بكثير في العناصر الانتقالية'},{t:'الصوديوم والبوتاسيوم أعلى انصهاراً'},{t:'لا فرق بين المجموعتين'}])}<div class="fb" style="min-height:26px"></div></div>
+       ${optsHTML([{t:'الكثافة والانصهار أعلى بكثير في العناصر الانتقالية'},{t:'الصوديوم والبوتاسيوم أعلى انصهاراً وأكبر كثافة'},{t:'لا فرق كبير بين المجموعتين في الكثافة والانصهار'}])}<div class="fb" style="min-height:26px"></div></div>
       <div class="gbar hide" id="gb" style="font-size:21px">العناصر الانتقالية <b>عالية الكثافة</b> و<b>مرتفعة الانصهار</b>، والتنغستن أعلاها انصهاراً: لذلك يُستخدم في فتائل المصابيح.</div></div></div>`;},
    init:function(el){
     $$('#tb button',el).forEach(function(b){b.addEventListener('click',function(){

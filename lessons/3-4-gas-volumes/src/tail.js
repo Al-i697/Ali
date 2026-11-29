@@ -4,7 +4,7 @@
    {type:'num',q:'احسب حجم H<sub>2</sub> الناتج من <span class="num">0.12 g</span> من Mg مع حمض فائض: <span class="num">Mg + 2HCl → MgCl<sub>2</sub> + H<sub>2</sub></span> <span class="num">(Mg = 24)</span>',unit:'mL',ans:120,tol:1.5,why:'0.12 ÷ 24 = 0.005 mol Mg = 0.005 mol H₂ ← × 24000 = 120 mL',hint:'n(Mg) ثم نسبة 1 : 1 ثم × 24000'},
    {q:'<span class="num">2NO + O<sub>2</sub> → 2NO<sub>2</sub></span>. خُلط <span class="num">40 mL</span> من NO مع <span class="num">30 mL</span> من O<sub>2</sub>. المادة المحددة:',opts:[{t:'NO',ok:true,why:'40 mL من NO تحتاج 20 mL فقط من O₂، فالأكسجين فائض والمحدد NO'},{t:'O<sub>2</sub>'},{t:'لا يوجد محدد'}]},
    {type:'num',q:'ما حجم NO<sub>2</sub> الناتج في السؤال السابق؟',unit:'mL',ans:40,tol:0.4,why:'NO هو المحدد: 40 mL من NO تعطي 40 mL من NO₂ (النسبة 1 : 1)',hint:'النسبة بين NO وNO₂ هي 2 : 2'},
-   {q:'القيمة <span class="num">24 L/mol</span> تُستخدم:',opts:[{t:'للغازات عند درجة حرارة الغرفة والضغط القياسي',ok:true,why:'صح: لا تصح للمواد الصلبة أو السائلة'},{t:'لكل المواد في أي ظروف'},{t:'للمحاليل فقط'}]}
+   {q:'القيمة <span class="num">24 L/mol</span> تُستخدم:',opts:[{t:'للغازات عند درجة حرارة الغرفة والضغط القياسي',ok:true,why:'صح: لا تصح للمواد الصلبة أو السائلة'},{t:'لكل المواد الصلبة والسائلة والغازية في أي ظروف'},{t:'للمحاليل المائية فقط عند درجة حرارة الغرفة'}]}
   ];
   slide({id:'final',ch:7,title:'تذكرة الخروج النهائية',tag:'تذكرة خروج',
    html:function(){return ticketHTML(items)},

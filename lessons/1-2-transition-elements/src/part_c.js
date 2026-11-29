@@ -11,7 +11,7 @@ slide({id:'cat',ch:3,title:'العوامل الحفّازة',tag:'حرّك ال�
     <div class="fb" id="rd" style="min-height:28px;text-align:center;font-size:21px">بدون حفّاز: طاقة التنشيط كبيرة والتفاعل بطيء.</div></div>
    <div class="col" style="width:380px;flex:none;gap:12px;justify-content:center">
     <div class="panel compact" id="q" style="padding:12px 16px;gap:8px"><div style="font-size:22px;font-weight:800">ما أثر الحفّاز في التفاعل؟</div>
-     ${optsHTML([{t:'يخفض طاقة التنشيط فيسرّع التفاعل'},{t:'يرفع طاقة التنشيط'},{t:'يغيّر ناتج التفاعل'}])}<div class="fb2" style="min-height:26px"></div></div>
+     ${optsHTML([{t:'يخفض طاقة التنشيط فيسرّع التفاعل'},{t:'يرفع طاقة التنشيط فيبطئ التفاعل كثيراً'},{t:'يغيّر ناتج التفاعل ويزيد كمية الناتج النهائي'}])}<div class="fb2" style="min-height:26px"></div></div>
     <div class="gbar hide" id="gb" style="font-size:21px">الحفّاز مادة <b>تسرّع</b> التفاعل ولا <b>تُستهلك</b> فيه: وكثير من العناصر الانتقالية ومركّباتها حفّازات.</div></div></div>`;},
  init:function(el){
   var moved=false, ans=false;

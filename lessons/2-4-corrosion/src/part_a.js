@@ -32,7 +32,7 @@ slide({id:'hook',ch:0,title:'لماذا تتلف بعض الفلزات؟',tag:'�
     <div class="gbar hide" id="gb" style="font-size:21px;padding:10px 18px">الحديد يتفاعل مع ما حوله فيتلف: نسمّي ذلك <b>تآكلاً</b>، وفي الحديد والفولاذ نسمّيه <b>صدأً</b>.</div></div>
    <div class="col" style="width:470px;flex:none;gap:12px;justify-content:center">
     <div class="panel compact" id="q" style="padding:14px 18px;gap:9px"><div style="font-size:23px;font-weight:800;line-height:1.35">ما سبب تحوّل الحديد إلى هذه المادة المتقشّرة برأيك؟</div>
-     ${optsHTML([{t:'يتفاعل الحديد مع مواد في محيطه فتتكوّن مادة جديدة'},{t:'يتبخّر الحديد مع مرور الزمن'},{t:'يذوب الحديد في الهواء الجاف'}])}<div class="fb" style="min-height:26px"></div></div></div></div>`;},
+     ${optsHTML([{t:'يتفاعل الحديد مع مواد في محيطه فتتكوّن مادة جديدة'},{t:'يتبخّر الحديد مع مرور الزمن فيتحول إلى غبار أحمر'},{t:'يذوب الحديد في الهواء الجاف فيتحول إلى طبقة متقشرة'}])}<div class="fb" style="min-height:26px"></div></div></div></div>`;},
  init:function(el){ bindMcq($('#q',el),[{t:'',ok:true,why:'صحيح: الحديد يتفاعل مع الأكسجين والماء فتتكوّن مادة جديدة هي الصدأ'},{t:'',why:'الحديد لا يتبخّر: هو يتغيّر كيميائياً فتتكوّن مادة جديدة'},{t:'',why:'الهواء الجاف وحده لا يصدّئ الحديد، وهو لا يذوب فيه'}],$('.fb',el),function(){unhide(el)}) },
  note:'<ul><li>عرضك (شريحة التمهيد): «هل تساءلت يوماً عن سبب تلف بعض المعادن كما في الصور المقابلة؟» (سيارة قديمة وجسر وأنبوب). لم أضع صورك لأنها ليست من الصور التي أرسلتها لي، ووضعتُ مكانها وصفاً ثم سؤالاً.</li><li>كتاب الطالب ص٤٥: «تنفق مبالغ طائلة من المال سنوياً سواء في استبدال هياكل حديدية وفولاذية تالفة أو في حمايتها من التلف». الخلفية صورة المنصة البحرية من صورك السابقة.</li></ul>'});
 
@@ -60,7 +60,7 @@ slide({id:'rust',ch:1,title:'ما الصدأ؟ وكيف يتكوّن؟',tag:'ا�
    ${cardsHTML(items,'three')}
    <div class="panel" style="padding:12px 18px;flex-direction:row;align-items:center;justify-content:center;gap:12px;direction:rtl"><span class="chip" style="font-size:25px;padding:6px 16px">${eqn('Fe')}</span><b style="font-size:30px">←</b><span class="chip" style="font-size:25px;padding:6px 16px">${eqn('Fe^2+')}</span><b style="font-size:30px">←</b><span class="chip" style="font-size:25px;padding:6px 16px">${eqn('Fe^3+')}</span><b style="font-size:30px">←</b><span class="chip" style="font-size:25px;padding:6px 16px;background:#8f3e1d">${eqn('Fe2O3.xH2O')}</span></div>
    <div class="panel compact" id="q" style="padding:12px 18px;gap:8px"><div style="font-size:22px;font-weight:800">ما الاسم الكيميائي للصدأ؟</div>
-    ${optsHTML([{t:'أكسيد الحديد (III) المائي'},{t:'كلوريد الحديد (II)'},{t:'هيدروكسيد الصوديوم'}])}<div class="fb" style="min-height:26px"></div></div>
+    ${optsHTML([{t:'أكسيد الحديد (III) المائي'},{t:'كلوريد الحديد (II) المائي'},{t:'هيدروكسيد الصوديوم المائي'}])}<div class="fb" style="min-height:26px"></div></div>
    <div class="gbar hide" id="gb" style="font-size:20px">الحديد <b>يتأكسد</b> بالأكسجين والماء، والناتج صدأ <span class="num">Fe₂O₃·xH₂O</span>.</div></div>`;},
  init:function(el){
   var cards=false,q=false; function chk(){ if(cards&&q) unhide(el) }
@@ -104,7 +104,7 @@ slide({id:'speed',ch:1,title:'ما الذي يسرّع الصدأ؟',tag:'اضغ
   return `<div class="col" style="flex:1;gap:14px;justify-content:center;min-height:0">
    ${cardsHTML(items,'three')}
    <div class="panel compact" id="q" style="padding:12px 18px;gap:8px"><div style="font-size:22px;font-weight:800">أيّ هذه المسامير الحديدية يصدأ أسرع؟</div>
-    ${optsHTML([{t:'مسمار في ماء البحر المالح'},{t:'مسمار في ماء مقطّر'},{t:'مسمار في هواء جاف'}])}<div class="fb" style="min-height:26px"></div></div>
+    ${optsHTML([{t:'مسمار في ماء البحر المالح'},{t:'مسمار في ماء مقطّر عذب'},{t:'مسمار في هواء جاف داخل علبة'}])}<div class="fb" style="min-height:26px"></div></div>
    <div class="gbar hide" id="gb" style="font-size:20px">الملح والحمض <b>يسرّعان</b> الصدأ؛ أما <b>سببه</b> فالأكسجين والماء.</div></div>`;},
  init:function(el){
   var cards=false,q=false; function chk(){ if(cards&&q) unhide(el) }

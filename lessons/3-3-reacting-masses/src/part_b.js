@@ -124,7 +124,7 @@ slide({id:'cuo',ch:3,title:'السؤال ٣-١١: أكسيد النحاس (II) �
    ${qline('C: عدد المولات ÷ المعامل (١)',[['c5','','=']])}
    <div class="fb" style="text-align:center;min-height:24px"></div></div>
   <div class="col" style="width:400px;flex:none;align-items:stretch;justify-content:flex-start;gap:8px">${balanceSVG('C','CuO')}
-   <div class="hide" id="pick"><div style="font-size:21px;font-weight:800;margin-bottom:4px">أي المادتين المحددة للتفاعل؟ اشرح السبب.</div>${optsHTML([{t:'CuO: 0.0327 أقل من 0.0625'},{t:'C: كتلته أصغر'},{t:'C: عدد مولاته أكبر'}])}<div class="fb2 fb" style="min-height:24px"></div></div>
+   <div class="hide" id="pick"><div style="font-size:21px;font-weight:800;margin-bottom:4px">أي المادتين المحددة للتفاعل؟ اشرح السبب.</div>${optsHTML([{t:'CuO: 0.0327 أقل من 0.0625'},{t:'C: كتلته أصغر من كتلة أكسيد النحاس'},{t:'C: عدد مولاته أكبر من مولات CuO'}])}<div class="fb2 fb" style="min-height:24px"></div></div>
    <div class="gbar hide" id="gb" style="font-size:21px;padding:8px 14px"><b>CuO</b> محددة (الأقل) و<b>C</b> فائضة (الأكثر)</div></div></div>`;},
  init:function(el){
   var fb=$('.fb',el), svg=$('.bal',el);
@@ -229,7 +229,7 @@ slide({id:'cls',ch:3,title:'الخلاصة: المادة المحددة والف
 /* 17 exit ticket 2 */
 (function(){
   var items=[
-   {q:'المادة المحددة للتفاعل هي:',opts:[{t:'المادة التي تنتهي أولاً وتحدد كمية الناتج',ok:true,why:'صح'},{t:'المادة التي يبقى منها فائض'},{t:'المادة الناتجة من التفاعل'}]},
+   {q:'المادة المحددة للتفاعل هي:',opts:[{t:'المادة التي تنتهي أولاً وتحدد كمية الناتج',ok:true,why:'صح'},{t:'المادة التي يبقى منها فائض بعد انتهاء التفاعل'},{t:'المادة الناتجة من التفاعل بعد انتهائه كله'}]},
    {q:'2Mg + O<sub>2</sub> → 2MgO. تفاعل 4.8 g من Mg مع 4.8 g من O<sub>2</sub> (Mg = 24, O = 32 للجزيء). المادة المحددة:',opts:[{t:'Mg',ok:true,why:'n(Mg) = 0.2 ÷ 2 = 0.1 ، n(O₂) = 0.15 ÷ 1 = 0.15 ← الأقل Mg'},{t:'O<sub>2</sub>'},{t:'لا يوجد محدد'}]},
    {q:'A + 2B → AB<sub>2</sub>. لديك 0.3 mol من A و0.5 mol من B. المادة المحددة:',opts:[{t:'A'},{t:'B',ok:true,why:'A: 0.3 ÷ 1 = 0.3 ، B: 0.5 ÷ 2 = 0.25 ← B هو الأقل'},{t:'كلاهما'}]},
    {type:'num',q:'في السؤال السابق، كم mol من A يبقى بعد التفاعل؟',unit:'mol',ans:0.05,tol:0.002,why:'B (0.5 mol) يتفاعل مع 0.25 mol من A ← 0.3 − 0.25 = 0.05 mol',hint:'B محددة: 0.25 mol من A تتفاعل'}

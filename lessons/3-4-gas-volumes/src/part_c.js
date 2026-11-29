@@ -39,7 +39,7 @@ slide({id:'shrink',ch:3,title:'لماذا ينقص الحجم الكلي؟',tag:
    <div class="panel" style="padding:10px 18px;gap:6px"><div style="font-size:20px;font-weight:800;color:var(--cyan)">الحجوم عند درجة حرارة الغرفة والضغط القياسي</div>
     ${barsHTML('sbars',[{lab:'قبل',parts:[[48,'cao','H₂ 48 L'],[24,'left','O₂ 24 L']]},{lab:'بعد',parts:[[48,'made','H₂O 48 L']]}],72)}</div></div>
   <div class="col" style="width:430px;flex:none;gap:10px;justify-content:center">
-   <div class="panel hide" id="s1" style="padding:12px 18px;gap:6px"><div style="font-size:22px;font-weight:800">١. ما المقصود بالحجم المولي للغاز؟</div>${optsHTML([{t:'كتلة 1 mol من الغاز'},{t:'حجم 1 mol من أي غاز: 24 L عند درجة حرارة الغرفة والضغط القياسي'},{t:'حجم 1 L من الغاز'}])}<div class="fb" style="min-height:24px"></div></div>
+   <div class="panel hide" id="s1" style="padding:12px 18px;gap:6px"><div style="font-size:22px;font-weight:800">١. ما المقصود بالحجم المولي للغاز؟</div>${optsHTML([{t:'كتلة 1 mol من أي غاز عند درجة حرارة الغرفة والضغط القياسي'},{t:'حجم 1 mol من أي غاز: 24 L عند درجة حرارة الغرفة والضغط القياسي'},{t:'حجم 1 L من أي غاز يقاس عند درجة حرارة الغرفة والضغط القياسي'}])}<div class="fb" style="min-height:24px"></div></div>
    <div class="panel hide" id="s2" style="padding:12px 18px;gap:6px"><div style="font-size:22px;font-weight:800">٢. لماذا نتج 48 L فقط من بخار الماء وليس 72 L؟</div>${optsHTML([{t:'لأن عدد مولات الغاز يتغير: 3 mol تعطي 2 mol'},{t:'لأن جزءاً من الأكسجين تسرّب'},{t:'لأن الحجم يجب أن يبقى ثابتاً، فالنتيجة خطأ'}])}<div class="fb" style="min-height:24px"></div></div>
    <div class="gbar hide" id="gb" style="font-size:20px">الحجم يتبع <b>عدد المولات</b> لا الحجم الأصلي: 2 + 1 = 3 mol تعطي 2 mol، أي 72 L تعطي 48 L.</div></div></div>`;},
  init:function(el){
@@ -99,7 +99,7 @@ slide({id:'challenge',ch:3,title:'التحدي: أي الغازين فائض؟',
   <div class="col" style="width:560px;flex:none;gap:10px;justify-content:flex-start">
    <div class="frm brk" style="padding:12px 20px;gap:8px"><div class="bigeq" style="font-size:34px;color:var(--gold);text-align:center">2NO(g) + O<sub>2</sub>(g) → 2NO<sub>2</sub>(g)</div>
     <p class="lead" style="margin:0;font-size:23px">خُلط كيميائياً <b class="num" style="color:var(--gold)">80 mL</b> من NO مع <b class="num" style="color:var(--gold)">30 mL</b> من O<sub>2</sub>. أي الغازين <b>فائض</b> في التفاعل؟</p>
-    ${optsHTML([{t:'أحادي أكسيد النيتروجين NO'},{t:'الأكسجين O₂'}])}<div class="fb" style="min-height:26px"></div></div>
+    ${optsHTML([{t:'أحادي أكسيد النيتروجين NO'},{t:'غاز الأكسجين O₂ (الغاز الآخر)'}])}<div class="fb" style="min-height:26px"></div></div>
    <div class="panel hide" id="qn" style="padding:10px 18px;gap:8px"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-size:23px;font-weight:700">أقصى حجم من NO<sub>2</sub> =</span>${nin('n1','mL')}</div>
     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-size:23px;font-weight:700">حجم الغاز الذي لم يتفاعل =</span>${nin('n2','mL')}</div><div class="fb fq" style="min-height:24px"></div></div></div>
   <div class="col" style="flex:1;min-width:0;gap:12px;justify-content:center">

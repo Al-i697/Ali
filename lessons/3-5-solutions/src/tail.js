@@ -4,7 +4,7 @@
    {type:'num',q:'ما التركيز المولي لمحلول فيه <span class="num">8 g</span> من NaOH في <span class="num">500 mL</span> من المحلول؟ (Mr = 40)',unit:'mol/L',ans:0.4,tol:0.006,why:'n = 8 ÷ 40 = 0.2 mol ← 0.2 ÷ 0.5 = 0.4 mol/L',hint:'n = m ÷ Mr ثم C = n ÷ V'},
    {q:'<span class="num">H<sub>2</sub>SO<sub>4</sub> + 2NaOH → Na<sub>2</sub>SO<sub>4</sub> + 2H<sub>2</sub>O</span>. لمعادلة <span class="num">0.01 mol</span> من الحمض نحتاج إلى:',opts:[{t:'0.02 mol من NaOH',ok:true,why:'النسبة 1 : 2 فنضرب في 2'},{t:'0.01 mol من NaOH'},{t:'0.005 mol من NaOH'}]},
    {type:'num',q:'عادلت <span class="num">20 mL</span> من HCl مجهول التركيز <span class="num">25 mL</span> من NaOH تركيزه <span class="num">0.1 mol/L</span>. ما تركيز HCl؟',unit:'mol/L',ans:0.125,tol:0.002,why:'n(NaOH) = 0.0025 = n(HCl) ← 0.0025 ÷ 0.020 = 0.125 mol/L',hint:'n(NaOH) ثم النسبة 1 : 1 ثم ÷ 0.020 L'},
-   {q:'نكرر المعايرة حتى نحصل على نتيجتين متقاربتين لأن ذلك:',opts:[{t:'يقلل الأخطاء ويسمح بأخذ المتوسط (فرق ≤ 0.1 mL)',ok:true,why:'تكرار القياس يزيد الثقة بالنتيجة'},{t:'يزيد تركيز الحمض'},{t:'يغيّر لون الكاشف'}]}
+   {q:'نكرر المعايرة حتى نحصل على نتيجتين متقاربتين لأن ذلك:',opts:[{t:'يقلل الأخطاء ويسمح بأخذ المتوسط (فرق ≤ 0.1 mL)',ok:true,why:'تكرار القياس يزيد الثقة بالنتيجة'},{t:'يزيد تركيز الحمض في كل مرة نكرر فيها المعايرة'},{t:'يغيّر لون الكاشف ويجعل نقطة النهاية أوضح'}]}
   ];
   slide({id:'final',ch:7,title:'تذكرة الخروج النهائية',tag:'تذكرة خروج',
    html:function(){return ticketHTML(items)},

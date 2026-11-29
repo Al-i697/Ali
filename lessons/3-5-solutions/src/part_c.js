@@ -70,7 +70,7 @@ slide({id:'ex36',ch:2,title:'تمرين ٣-٦: أكمل الجدول',tag:'أك�
    {type:'num',q:'كم mol من المذاب في <span class="num">250 mL</span> من محلول تركيزه <span class="num">0.4 mol/L</span>؟',unit:'mol',ans:0.1,tol:0.002,why:'V = 0.25 L ← n = 0.4 × 0.25 = 0.1 mol',hint:'n = C × V (الحجم باللتر)'},
    {type:'num',q:'ما التركيز المولي لمحلول فيه <span class="num">0.05 mol</span> في <span class="num">200 mL</span>؟',unit:'mol/L',ans:0.25,tol:0.003,why:'V = 0.2 L ← 0.05 ÷ 0.2 = 0.25 mol/L',hint:'C = n ÷ V'},
    {type:'num',q:'أُذيب <span class="num">4 g</span> من NaOH في ماء ليصبح الحجم <span class="num">500 mL</span>. ما التركيز المولي؟ (Mr = 40 g/mol)',unit:'mol/L',ans:0.2,tol:0.003,why:'n = 4 ÷ 40 = 0.1 mol ← 0.1 ÷ 0.5 = 0.2 mol/L',hint:'n = m ÷ Mr ثم C = n ÷ V'},
-   {q:'محلول NaOH تركيزه <span class="num">2 mol/L</span>. العبارة الصحيحة:',opts:[{t:'كل لتر منه يحتوي 2 mol (80 g) من NaOH',ok:true,why:'2 mol × 40 g/mol = 80 g في كل لتر'},{t:'كل لتر منه يحتوي 2 g'},{t:'كل 2 L منه تحتوي 1 mol'}]}
+   {q:'محلول NaOH تركيزه <span class="num">2 mol/L</span>. العبارة الصحيحة:',opts:[{t:'كل لتر منه يحتوي 2 mol (80 g) من NaOH',ok:true,why:'2 mol × 40 g/mol = 80 g في كل لتر'},{t:'كل لتر منه يحتوي 2 g من NaOH فقط'},{t:'كل 2 L منه تحتوي 1 mol من NaOH فقط'}]}
   ];
   slide({id:'tk2',ch:2,title:'تذكرة خروج (٢): التركيز المولي',tag:'تذكرة خروج',
    html:function(){return ticketHTML(items)},

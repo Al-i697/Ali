@@ -68,7 +68,7 @@ slide({id:'lay',ch:1,title:'تركيب السبيكة: ماذا يحدث للذ�
     <div class="panel" style="padding:8px 14px;gap:4px;align-items:stretch"><div style="font-size:23px;font-weight:800;color:var(--gold)">السبيكة</div>${atomsSVG(1)}<div style="font-size:18px;font-weight:600;line-height:1.4">ذرّات عنصر <b>مختلف الحجم</b> تُخلّ بانتظام الطبقات، فلا تنزلق بسهولة: السبيكة أصلد.</div></div></div>
    <div style="display:flex;gap:12px;justify-content:center"><button type="button" class="btn acc" id="push">طبّق قوة ▸</button><button type="button" class="btn" id="rst">أعد الذرّات</button></div>
    <div class="panel compact hide" id="q" style="padding:10px 18px;gap:7px"><div style="font-size:21px;font-weight:800">بعد تطبيق القوة: ماذا نتوقّع للسبيكة مقارنةً بالفلز النقي؟</div>
-    ${optsHTML([{t:'أصلد وأقل قابلية للطرق'},{t:'ألين وأسهل في الطرق'},{t:'لا يتغيّر شيء'}])}<div class="fb" style="min-height:24px"></div></div>
+    ${optsHTML([{t:'أصلد وأقل قابلية للطرق'},{t:'ألين وأسهل في الطرق والسحب'},{t:'لا يتغيّر شيء في سلوك الطبقات'}])}<div class="fb" style="min-height:24px"></div></div>
    <div class="gbar hide" id="gb" style="font-size:19px;padding:6px 14px">وجود ذرّات <b>مختلفة الحجم</b> يمنع انزلاق الطبقات: لذلك السبيكة أصلد وأمتن.</div></div>`;},
  init:function(el){
   var w=$('#atw',el), pushed=false;
@@ -109,7 +109,7 @@ slide({id:'why',ch:1,title:'لماذا السبيكة أصلد وأقل قابل
   return `<div class="col" style="flex:1;gap:12px;justify-content:center;min-height:0">
    ${cardsHTML(items,'four')}
    <div class="panel compact" id="q" style="padding:12px 18px;gap:8px"><div style="font-size:22px;font-weight:800;line-height:1.35">لماذا يُصنع الجسر من الفولاذ (سبيكة) لا من الحديد النقي؟</div>
-    ${optsHTML([{t:'لأن طبقات الفولاذ لا تنزلق بسهولة فيتحمّل الأوزان الثقيلة'},{t:'لأن الحديد النقي يتفاعل مع الفولاذ'},{t:'لأن الفولاذ مركّب كيميائي وليس مخلوطاً'}])}<div class="fb" style="min-height:26px"></div></div>
+    ${optsHTML([{t:'لأن طبقات الفولاذ لا تنزلق بسهولة فيتحمّل الأوزان الثقيلة'},{t:'لأن الحديد النقي يتفاعل مع الفولاذ فيتآكل الجسر بسرعة'},{t:'لأن الفولاذ مركّب كيميائي وليس مخلوطاً فهو أقوى من الفلزات'}])}<div class="fb" style="min-height:26px"></div></div>
    <div class="gbar hide" id="gb" style="font-size:20px">الليونة صفة مفيدة في التشكيل، لكنها غير مرغوبة حيث يجب أن يقاوم الفلز <b>ضغطاً مستمراً</b> ويحمل أوزاناً ثقيلة.</div></div>`;},
  init:function(el){
   var cards=false,q=false; function chk(){ if(cards&&q) unhide(el) }

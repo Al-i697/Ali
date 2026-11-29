@@ -84,7 +84,7 @@ slide({id:'goals',ch:0,bare:true,title:'أهداف الدرس',
      <div class="col" style="width:380px;flex:none;gap:12px;justify-content:center">
       <div class="panel" id="qh" style="padding:12px 16px"><div style="font-size:22px;font-weight:800;color:var(--gold)">اختبر العينات الأربع أولاً، ثم يظهر سؤال هنا.</div></div>
       <div class="panel compact hide" id="q" style="padding:12px 16px;gap:8px"><div style="font-size:23px;font-weight:800">ما الذي تشترك فيه العينات الأربع؟</div>
-       ${optsHTML([{t:'كلها لامعة صلبة، توصل الحرارة والكهرباء وتُطرق'},{t:'كلها هشة وتتحطم بالطرق'},{t:'كلها لا توصل الكهرباء'}])}<div class="fb2" style="min-height:26px"></div></div></div></div>`;},
+       ${optsHTML([{t:'كلها لامعة صلبة، توصل الحرارة والكهرباء وتُطرق'},{t:'كلها هشة وتتحطم بالطرق ولا تلمع على سطحها'},{t:'كلها لا توصل الكهرباء ولا تنقل الحرارة وليست لامعة'}])}<div class="fb2" style="min-height:26px"></div></div></div></div>`;},
    init:function(el){
     var tested=0, ans=false;
     function chk(){ if(ans&&tested===S.length) unhide(el) }
