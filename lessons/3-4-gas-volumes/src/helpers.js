@@ -106,8 +106,9 @@ function formulaTable(id,cols,formulas,massUnit){
 }
 function bindFormula(el,id,cols,formulas,done){
   var list=[], fb=$('.fb',el);
+  $$('#'+id+'fq .opt',el).forEach(function(b){ var f=formulas[+b.getAttribute('data-i')]; if(f&&f[1]) b.setAttribute('data-ok','1') });   /* for the printable teacher's copy (u4/worksheet.js) */
   cols.forEach(function(c,i){ if(c.mass==null) list.push({n:id+'m'+i,a:c.mass2,t:0.02,w:'✓ '+c.msg,h:c.hint}) });
-  cols.forEach(function(c,i){ var m=c.mass==null?c.mass2:c.mass; var n=m/AR[c.sym]; list.push({n:id+'n'+i,a:n,t:Math.max(n*0.012,0.0004),w:'✓ n = '+m+' ÷ '+AR[c.sym]+' = '+(+n.toPrecision(3))+' mol',h:'n = m ÷ M'}) });
+  cols.forEach(function(c,i){ var m=c.mass==null?c.mass2:c.mass; var n=m/AR[c.sym]; list.push({n:id+'n'+i,a:n,t:Math.max(n*0.012,0.0004),w:'✓ n = '+m+' ÷ '+AR[c.sym]+' = '+(+n.toPrecision(3))+' mol',h:'n = m ÷ Mr'}) });
   var ns=cols.map(function(c){var m=c.mass==null?c.mass2:c.mass; return m/AR[c.sym]}), mn=Math.min.apply(null,ns);
   cols.forEach(function(c,i){ var r=Math.round(ns[i]/mn*10)/10; list.push({n:id+'r'+i,a:r,t:0.12,w:'✓ '+(+ns[i].toPrecision(3))+' ÷ '+(+mn.toPrecision(3))+' ≈ '+Math.round(r),h:'اقسم عدد المولات على أقل عدد مولات'}) });
   bindSeq(el,list,fb,function(){

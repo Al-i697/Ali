@@ -12,7 +12,7 @@ function mrCardHTML(c,i,compact){
   }).join('');
   return '<div class="mrc" data-i="'+i+'"><h4><b class="eq">'+c.f+'</b><span>'+c.name+'</span></h4>'+
     (compact?'':'<div class="sm muted" style="font-size:18px">عدد الذرات في الصيغة × Ar</div>')+rows+
-    '<div class="tot">M<sub>r</sub> = '+ninHTML('m'+i,'','sm')+'</div><div class="fb" style="min-height:34px;font-size:25px;text-align:center"></div></div>';
+    '<div class="tot">Mr = '+ninHTML('m'+i,'','sm')+'</div><div class="fb" style="min-height:34px;font-size:25px;text-align:center"></div></div>';
 }
 function bindMrCard(card,c){
   var rows=$$('.mrr',card), got=0;
@@ -49,7 +49,7 @@ function bindMrCard(card,c){
 /* 18 exit ticket 2 */
 (function(){
   var items=[
-   {type:'num',q:'احسب M<sub>r</sub> لهيدروكسيد الكالسيوم Ca(OH)<sub>2</sub> (Ca = 40, O = 16, H = 1)',ans:74,tol:0.01,why:'٤٠ + ٢×(١٦+١) = ٧٤',hint:'القوس: ٢ × (O + H)'},
+   {type:'num',q:'احسب Mr لهيدروكسيد الكالسيوم Ca(OH)<sub>2</sub> (Ca = 40, O = 16, H = 1)',ans:74,tol:0.01,why:'٤٠ + ٢×(١٦+١) = ٧٤',hint:'القوس: ٢ × (O + H)'},
    {q:'كم ذرة أكسجين في الصيغة Mg(NO<sub>3</sub>)<sub>2</sub>؟',opts:[{t:'2'},{t:'3'},{t:'6',ok:true,why:'٣ × ٢ = ٦ (العدد ٢ يضاعف ما داخل القوس)'},{t:'8'}]},
    {q:'أي مادة نستخدم لها عادةً «كتلة الصيغة النسبية» (مركب أيوني)؟',opts:[{t:'H<sub>2</sub>O'},{t:'CO<sub>2</sub>'},{t:'NaCl',ok:true,why:'صح: وحدة صيغة، مو جزيء منفرد'}]}
   ];
@@ -153,7 +153,7 @@ function bindMrCard(card,c){
   slide({id:'q31',ch:4,title:'السؤال ٣-١: اكتب صيغة كل مخطط',tag:'اختر الصيغة',
    html:function(){return '<div class="col grow" style="gap:10px"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">'+D.map(function(d,i){
       var order=ORDER[i], opts=order.map(function(k){return d.opts[k]});
-      return '<div class="qd" data-i="'+i+'"><div class="id">'+d.id+'</div><svg viewBox="0 0 240 150">'+d.svg+'</svg><div class="sel">'+opts.map(function(o,j){return '<button type="button" data-j="'+j+'">'+o+'</button>'}).join('')+'</div></div>'}).join('')+
+      return '<div class="qd" data-i="'+i+'"><div class="id">'+d.id+'</div><svg viewBox="0 0 240 150">'+d.svg+'</svg><div class="sel">'+opts.map(function(o,j){return '<button type="button" data-j="'+j+'"'+(o.replace(/<\/?sub>/g,'')===d.ans.replace(/[₀-₉]/g,function(c){return '₀₁₂₃₄₅₆₇₈₉'.indexOf(c)})?' data-ok="1"':'')+'>'+o+'</button>'}).join('')+'</div></div>'}).join('')+
     '</div><div style="display:flex;gap:14px;align-items:center"><button class="btn acc sm" type="button" id="typ">ما نوع الجسيمات؟</button><div class="fb" style="flex:1;min-height:30px;font-size:21px"></div></div></div>';},
    init:function(el){
     var done=0;

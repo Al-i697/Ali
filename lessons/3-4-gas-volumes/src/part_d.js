@@ -4,12 +4,12 @@
 slide({id:'flow34',ch:4,title:'خريطة الحل: من المعطى إلى المطلوب',tag:'اختر المعطى والمطلوب',
  html:function(){return `<div style="display:flex;gap:20px;flex:1;align-items:stretch">
   <div class="col" style="flex:1;min-width:0;gap:4px;justify-content:center">
-   <div class="frow"><div class="rbx" id="fA">كتلة المادة (g) ÷ <span class="num">M<sub>r</sub></span></div><div class="rbx" id="fB">حجم الغاز (L) ÷ <span class="num">24</span></div><div class="rbx dim">حجم المحلول × التركيز <small>(الدرس ٣-٥)</small></div></div>
+   <div class="frow"><div class="rbx" id="fA">كتلة المادة (g) ÷ <span class="num">Mr</span></div><div class="rbx" id="fB">حجم الغاز (L) ÷ <span class="num">24</span></div><div class="rbx dim">حجم المحلول × التركيز <small>(الدرس ٣-٥)</small></div></div>
    <div class="fa">▼</div><div class="rbx wide" id="fN1">عدد مولات المادة المعطاة</div>
    <div class="fa">▼</div><div class="rbx wide red" id="fR">استخدم نسبة المولات من المعادلة الموزونة</div>
    <div class="fa">▼</div><div class="rbx wide" id="fN2">عدد مولات المادة المطلوبة</div>
    <div class="fa">▼</div>
-   <div class="frow"><div class="rbx" id="fD">الكتلة (g) = n × <span class="num">M<sub>r</sub></span></div><div class="rbx" id="fE">حجم الغاز (L) = n × <span class="num">24</span></div><div class="rbx dim">التركيز = n ÷ V <small>(الدرس ٣-٥)</small></div></div></div>
+   <div class="frow"><div class="rbx" id="fD">الكتلة (g) = n × <span class="num">Mr</span></div><div class="rbx" id="fE">حجم الغاز (L) = n × <span class="num">24</span></div><div class="rbx dim">التركيز = n ÷ V <small>(الدرس ٣-٥)</small></div></div></div>
   <div class="col" style="width:400px;flex:none;gap:10px;justify-content:center">
    <div class="panel" style="padding:12px 18px;gap:8px"><div style="font-size:22px;font-weight:800;color:var(--cyan)">المعطى في السؤال:</div><div class="chips" style="gap:10px"><button type="button" class="pill pk" data-g="m">كتلة (g)</button><button type="button" class="pill pk" data-g="v">حجم غاز</button></div>
     <div style="font-size:22px;font-weight:800;color:var(--cyan)">المطلوب:</div><div class="chips" style="gap:10px"><button type="button" class="pill pw" data-w="m">كتلة (g)</button><button type="button" class="pill pw" data-w="v">حجم غاز</button></div></div>
@@ -17,7 +17,7 @@ slide({id:'flow34',ch:4,title:'خريطة الحل: من المعطى إلى ا�
    <div class="gbar hide" id="gb" style="font-size:20px">دائماً نمرّ بـ<b>المولات</b>: المعطى ← n ← نسبة المعادلة ← n ← المطلوب.</div></div></div>`;},
  init:function(el){
   var g=null, w=null, seen={};
-  var EX={mm:['كتلة ← كتلة','مثال: كتلة Mg المحترقة ← كتلة MgO الناتجة (الدرس ٣-٣). تمرّ عبر الكتلة المولية مرتين.'],mv:['كتلة ← حجم غاز','مثال: 0.5 g من Na ← حجم H₂ (سؤال ٣-١٥). نقسم على M<sub>r</sub> ثم نضرب في 24000 mL.'],vm:['حجم غاز ← كتلة','مثال: 82 mL من H₂ ← كتلة Mg (تمرين ٣-٤). نقسم على 24000 ثم نضرب في M<sub>r</sub>.'],vv:['حجم غاز ← حجم غاز','مثال: 24 L من NO₂ ← حجم H₂ (سؤال ٤ ب). اختصار: نسبة الحجوم مباشرة، بدون مولات.']};
+  var EX={mm:['كتلة ← كتلة','مثال: كتلة Mg المحترقة ← كتلة MgO الناتجة (الدرس ٣-٣). تمرّ عبر الكتلة المولية مرتين.'],mv:['كتلة ← حجم غاز','مثال: 0.5 g من Na ← حجم H₂ (سؤال ٣-١٥). نقسم على Mr ثم نضرب في 24000 mL.'],vm:['حجم غاز ← كتلة','مثال: 82 mL من H₂ ← كتلة Mg (تمرين ٣-٤). نقسم على 24000 ثم نضرب في Mr.'],vv:['حجم غاز ← حجم غاز','مثال: 24 L من NO₂ ← حجم H₂ (سؤال ٤ ب). اختصار: نسبة الحجوم مباشرة، بدون مولات.']};
   function paint(){
    ['fA','fB','fD','fE','fN1','fR','fN2'].forEach(function(i){$('#'+i,el).classList.remove('on')});
    if(g&&w){
@@ -36,7 +36,7 @@ chainSlide({id:'q315',ch:4,title:'سؤال ٣-١٥: كتلة ← حجم غاز',
  eq:'2Na(s) + 2H<sub>2</sub>O(l) → 2NaOH(aq) + H<sub>2</sub>(g)',eqSize:30,
  data:'أُضيف <b class="num">0.5 g</b> من فلز الصوديوم إلى فائض من الماء. كم mL من غاز H<sub>2</sub> ينتج عند درجة حرارة الغرفة والضغط القياسي؟ <span class="num">(Na = 23)</span>',
  labels:['المعطى','n(Na)','n(H₂)','V(H₂)'],first:'m = 0.5 g',
- steps:[{n:'s1',q:'n(Na) = الكتلة ÷ M<sub>r</sub>',u:'mol',lab:'n =',a:0.5/23,t:0.0002,w:'✓ 0.5 ÷ 23 = 0.0217 mol',h:'اقسم 0.5 على 23',fill:'0.0217 mol'},
+ steps:[{n:'s1',q:'n(Na) = الكتلة ÷ Mr',u:'mol',lab:'n =',a:0.5/23,t:0.0002,w:'✓ 0.5 ÷ 23 = 0.0217 mol',h:'اقسم 0.5 على 23',fill:'0.0217 mol'},
         {n:'s2',q:'n(H<sub>2</sub>) من نسبة المعادلة (2 : 1)',u:'mol',lab:'n =',a:0.5/23/2,t:0.0001,w:'✓ 0.0217 ÷ 2 = 0.0109 mol',h:'2 mol من Na تعطي 1 mol من H₂',fill:'0.0109 mol'},
         {n:'s3',q:'V(H<sub>2</sub>) = n × 24000',u:'mL',lab:'V =',a:0.5/23/2*24000,t:4,w:'✓ 0.0109 × 24000 = 261 mL',h:'اضرب عدد المولات في 24000 mL/mol',fill:'261 mL'}],
  side:'<div class="defc gold" style="flex:none"><b>النسبة من المعادلة</b><span>2 mol من Na تعطي <b>1 mol</b> من H<sub>2</sub></span></div>',
@@ -70,7 +70,7 @@ slide({id:'mgno3',ch:4,title:'سؤال ٤ نهاية الوحدة: نترات ا
  init:function(el){
   var d1=false, d2=false;
   function chk(){ if(d1&&d2){var g=$('#gb',el); g.classList.remove('hide'); g.classList.add('up')} }
-  bindSeq(el,[{n:'g1',a:0.02,t:0.0002,w:'✓ M = 24 + 2×(14 + 48) = 148 ← 2.96 ÷ 148 = 0.02 mol',h:'M(Mg(NO₃)₂) = 24 + 2 × (14 + 3 × 16) = 148'},{n:'g2',a:960,t:8,w:'✓ n(NO₂) = 0.02 × 4 ÷ 2 = 0.04 mol ← × 24000 = 960 mL',h:'4 mol من NO₂ لكل 2 mol من النترات ثم × 24000'},{n:'g3',a:240,t:2,w:'✓ n(O₂) = 0.02 ÷ 2 = 0.01 mol ← × 24000 = 240 mL',h:'1 mol من O₂ لكل 2 mol من النترات ثم × 24000'}],$('.fa1',el),function(){d1=true; chk()});
+  bindSeq(el,[{n:'g1',a:0.02,t:0.0002,w:'✓ Mr = 24 + 2×(14 + 48) = 148 ← 2.96 ÷ 148 = 0.02 mol',h:'Mr(Mg(NO₃)₂) = 24 + 2 × (14 + 3 × 16) = 148'},{n:'g2',a:960,t:8,w:'✓ n(NO₂) = 0.02 × 4 ÷ 2 = 0.04 mol ← × 24000 = 960 mL',h:'4 mol من NO₂ لكل 2 mol من النترات ثم × 24000'},{n:'g3',a:240,t:2,w:'✓ n(O₂) = 0.02 ÷ 2 = 0.01 mol ← × 24000 = 240 mL',h:'1 mol من O₂ لكل 2 mol من النترات ثم × 24000'}],$('.fa1',el),function(){d1=true; chk()});
   bindSeq(el,[{n:'h1',a:48,t:0.5,w:'✓ النسبة 2 : 4 ← 24 × 2 = 48 L',h:'H₂ ضعف حجم NO₂ (4 : 2)'},{n:'h2',a:12,t:0.2,w:'✓ النسبة 2 : 1 ← 24 ÷ 2 = 12 L',h:'N₂ نصف حجم NO₂ (1 : 2)'}],$('.fa2',el),function(){d2=true; chk()});
  },
  note:'<ul><li>كتاب الطالب أسئلة نهاية الوحدة سؤال ٤ (ص٧٩) وإجابته في عرضك القديم: ٠٫٠٢ mol، ٩٦٠ mL (٠٫٩٦ L)، ٢٤٠ mL؛ و٤٨ L، ١٢ L.</li><li>الجزء (ب) غازات فقط، فنستخدم نسبة الحجوم مباشرة دون مولات.</li></ul>'});

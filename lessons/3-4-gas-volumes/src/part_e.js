@@ -149,7 +149,7 @@ slide({id:'ex34a',ch:5,title:'تمرين ٣-٤: معالجة البيانات',t
    <div class="gbar hide" id="gb" style="font-size:20px">نكرر التجربة <b>ثلاث مرات</b> ونأخذ <b>المتوسط</b> لتقليل أثر هذه الأخطاء، ثم نحسب بالمتوسط 82 mL.</div></div></div>`;},
  init:function(el){
   var R=[['صعوبة قص قطع من شريط Mg بأطوال متساوية تماماً',1,''],['سماكة الشريط وعرضه ليسا متساويين على طوله',1,''],['فقدان جزء من الغاز عند إسقاط الشريط في الدورق وإغلاق السدادة',1,''],['بقاء بعض الهواء داخل المخبار المقلوب قبل بدء التفاعل',1,''],['تغيّر الحجم المولي للغاز من تجربة لأخرى',0,'الظروف نفسها، فالحجم المولي واحد'],['نفاد الحمض قبل انتهاء التفاعل',0,'الحمض فائض في هذه التجربة']], left=4;
-  $('#rsl',el).innerHTML=R.map(function(r,i){return '<button type="button" class="opt rsb" data-i="'+i+'" style="font-size:20px;min-height:46px;justify-content:flex-start">'+r[0]+'</button>'}).join('');
+  $('#rsl',el).innerHTML=R.map(function(r,i){return '<button type="button" class="opt rsb" data-i="'+i+'"'+(r[1]?' data-ok="1"':'')+' style="font-size:20px;min-height:46px;justify-content:flex-start">'+r[0]+'</button>'}).join('');
   var fb=$('.fr',el);
   $$('.rsb',el).forEach(function(b){b.addEventListener('click',function(){
    var r=R[+b.getAttribute('data-i')]; if(b.classList.contains('ok-b')||b.classList.contains('bad-b')) return;
@@ -163,7 +163,7 @@ slide({id:'ex34a',ch:5,title:'تمرين ٣-٤: معالجة البيانات',t
 /* 25 exercise 3-4 (b, c): the mass of the strip and the mass of magnesium sulfate it would give */
 chainSlide({id:'ex34b',ch:5,title:'تمرين ٣-٤: كتلة الشريط وكتلة كبريتات Mg',
  eq:'Mg(s) + H<sub>2</sub>SO<sub>4</sub>(aq) → MgSO<sub>4</sub>(aq) + H<sub>2</sub>(g)',eqSize:30,
- data:'متوسط حجم <span class="num">H<sub>2</sub></span> الناتج من الشريط (<span class="num">5 cm</span>) = <b class="num">82 mL</b><br><span class="num">Mg = 24</span> ، <span class="num">M(MgSO<sub>4</sub>) = 24 + 32 + 4×16 = 120 g/mol</span>',
+ data:'متوسط حجم <span class="num">H<sub>2</sub></span> الناتج من الشريط (<span class="num">5 cm</span>) = <b class="num">82 mL</b><br><span class="num">Mg = 24</span> ، <span class="num">Mr(MgSO<sub>4</sub>) = 24 + 32 + 4×16 = 120 g/mol</span>',
  labels:['المعطى','n(H₂) = n(Mg)','m(Mg)','m(MgSO₄)'],first:'V = 82 mL',
  steps:[{n:'b1',q:'n(H<sub>2</sub>) = V ÷ 24000',u:'mol',lab:'n =',a:82/24000,t:0.00003,w:'✓ 82 ÷ 24000 = 0.00342 mol',h:'اقسم 82 على 24000',fill:'0.00342 mol'},
         {n:'b2',q:'m(Mg) = n × 24 (النسبة 1 : 1)',u:'g',lab:'m =',a:0.082,t:0.0012,w:'✓ 0.00342 × 24 = 0.082 g من Mg',h:'n(Mg) = n(H₂) ثم × 24',fill:'0.082 g'},

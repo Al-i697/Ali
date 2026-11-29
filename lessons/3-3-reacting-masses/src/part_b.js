@@ -128,7 +128,7 @@ slide({id:'cuo',ch:3,title:'السؤال ٣-١١: أكسيد النحاس (II) �
    <div class="gbar hide" id="gb" style="font-size:21px;padding:8px 14px"><b>CuO</b> محددة (الأقل) و<b>C</b> فائضة (الأكثر)</div></div></div>`;},
  init:function(el){
   var fb=$('.fb',el), svg=$('.bal',el);
-  bindSeq(el,[{n:'c1',a:0.0625,t:0.0008,w:'✓ 0.75 ÷ 12 = 0.0625 mol',h:'n = m ÷ M'},{n:'c2',a:79.5,t:0.8,w:'✓ 63.5 + 16 = 79.5 g/mol (وبـ Cu = 64 يصير 80)',h:'اجمع Ar للنحاس والأكسجين'},{n:'c3',a:5.2/79.5,t:0.0012,w:'✓ 5.2 ÷ 79.5 ≈ 0.0654 mol (0.065)',h:'n = 5.2 ÷ Mr'},{n:'c4',a:5.2/79.5/2,t:0.0007,w:'✓ 0.0654 ÷ 2 ≈ 0.0327',h:'اقسم عدد مولات CuO على معامله 2'},{n:'c5',a:0.0625,t:0.0008,w:'✓ 0.0625 ÷ 1 = 0.0625',h:'معامل C هو 1'}],fb,function(){
+  bindSeq(el,[{n:'c1',a:0.0625,t:0.0008,w:'✓ 0.75 ÷ 12 = 0.0625 mol',h:'n = m ÷ Mr'},{n:'c2',a:79.5,t:0.8,w:'✓ 63.5 + 16 = 79.5 g/mol (وبـ Cu = 64 يصير 80)',h:'اجمع Ar للنحاس والأكسجين'},{n:'c3',a:5.2/79.5,t:0.0012,w:'✓ 5.2 ÷ 79.5 ≈ 0.0654 mol (0.065)',h:'n = 5.2 ÷ Mr'},{n:'c4',a:5.2/79.5/2,t:0.0007,w:'✓ 0.0654 ÷ 2 ≈ 0.0327',h:'اقسم عدد مولات CuO على معامله 2'},{n:'c5',a:0.0625,t:0.0008,w:'✓ 0.0625 ÷ 1 = 0.0625',h:'معامل C هو 1'}],fb,function(){
     var p=$('#pick',el); p.classList.remove('hide'); p.classList.add('up');
   });
   bindMcq($('#pick',el),[{t:'',ok:true,why:'صح: الأقل 0.0327 فهو المحدد'},{t:'',why:'نقارن (المولات ÷ المعامل) لا الكتل'},{t:'',why:'الأكبر هو الفائض لا المحدد'}],$('.fb2',el),function(){ tiltBalance(svg,true); var g=$('#gb',el); g.classList.remove('hide'); g.classList.add('up') });
@@ -152,7 +152,7 @@ slide({id:'fe48',ch:3,title:'الحديد والكبريت',tag:'ورقة الع
    <div class="fb wfb" style="min-height:24px"></div></div></div></div>`;},
  init:function(el){
   var fb=$('.fb',el), wfb=$('.wfb',el), pk=$('#pick',el);
-  bindSeq(el,[{n:'f1',a:0.125,t:0.002,w:'✓ 7 ÷ 56 = 0.125 mol',h:'n = m ÷ M'},{n:'f2',a:10/32,t:0.004,w:'✓ 10 ÷ 32 = 0.3125 mol (0.312)',h:'n = 10 ÷ 32'}],fb,function(){ pk.classList.remove('hide'); pk.classList.add('up') });
+  bindSeq(el,[{n:'f1',a:0.125,t:0.002,w:'✓ 7 ÷ 56 = 0.125 mol',h:'n = m ÷ Mr'},{n:'f2',a:10/32,t:0.004,w:'✓ 10 ÷ 32 = 0.3125 mol (0.312)',h:'n = 10 ÷ 32'}],fb,function(){ pk.classList.remove('hide'); pk.classList.add('up') });
   bindMcq(pk,[{t:'',why:'الحديد 0.125 أقل من 0.3125 فهو المحدد'},{t:'',ok:true,why:'صح: 0.125 < 0.3125 فالكبريت فائض والحديد محدد'}],$('.fb2',el),function(){ say(fb,'الآن أسئلة الورقة ←','ok'); var i=$('.nin input',$('.nin[data-n="w1"]',el)); i.disabled=false; $('.nin[data-n="w1"]',el).classList.remove('lock') });
   bindSeq(el,[{n:'w1',a:32,t:0.3,w:'✓ 1 mol Fe يحتاج 1 mol S = 32 g',h:'56 g Fe = 1 mol ← 1 mol S'},{n:'w2',a:11,t:0.15,w:'✓ Fe كله (7 g) + 4 g S = 11 g',h:'0.125 mol من Fe تعطي 0.125 mol من FeS × 88'},{n:'w3',a:6,t:0.1,w:'✓ 10 − 4 = 6 g من الكبريت تبقى',h:'الكبريت المتفاعل 0.125 × 32 = 4 g'},{n:'w4',a:17.5,t:0.2,w:'✓ 10 ÷ 32 = 0.3125 mol Fe × 56 = 17.5 g',h:'n(S) × 56'}],wfb);
   var w1=$('.nin[data-n="w1"]',el); $('input',w1).disabled=true; w1.classList.add('lock');
@@ -172,7 +172,7 @@ slide({id:'ag',ch:3,title:'النحاس وأيونات الفضة',tag:'تحدٍ
    <div class="hide" id="pick"><div style="font-size:23px;font-weight:800;margin-bottom:4px">٢. ما المادة المحددة: النحاس أم أيونات الفضة؟</div>${optsHTML([{t:'النحاس لأن 0.1 أكبر من 0.05'},{t:'أيونات الفضة لأن 0.05 أقل من 0.1'},{t:'كلاهما لأن مولاتهما متساوية'}])}<div class="fb2 fb" style="min-height:24px"></div></div></div></div>`;},
  init:function(el){
   var fb=$('.fb',el);
-  bindSeq(el,[{n:'g1',a:0.1,t:0.002,w:'✓ 6.35 ÷ 63.5 = 0.1 mol',h:'n = m ÷ M'},{n:'g2',a:0.1,t:0.002,w:'✓ 0.1 ÷ 1 = 0.1',h:'معامل Cu هو 1'},{n:'g3',a:0.05,t:0.001,w:'✓ 0.1 ÷ 2 = 0.05',h:'اقسم 0.1 على معامل Ag⁺ وهو 2'}],fb,function(){ var p=$('#pick',el); p.classList.remove('hide'); p.classList.add('up') });
+  bindSeq(el,[{n:'g1',a:0.1,t:0.002,w:'✓ 6.35 ÷ 63.5 = 0.1 mol',h:'n = m ÷ Mr'},{n:'g2',a:0.1,t:0.002,w:'✓ 0.1 ÷ 1 = 0.1',h:'معامل Cu هو 1'},{n:'g3',a:0.05,t:0.001,w:'✓ 0.1 ÷ 2 = 0.05',h:'اقسم 0.1 على معامل Ag⁺ وهو 2'}],fb,function(){ var p=$('#pick',el); p.classList.remove('hide'); p.classList.add('up') });
   bindMcq($('#pick',el),[{t:'',why:'الأقل هو المحدد: 0.05 أقل من 0.1'},{t:'',ok:true,why:'صح: Ag⁺ المحددة (الأقل)، والنحاس هو الفائض'},{t:'',why:'بعد القسمة على المعامل لا يتساويان'}],$('.fb2',el),null);
  },
  note:'<ul><li>سؤال ص٧٨: «تمت إضافة ٦٫٣٥ g من فلز النحاس إلى محلول يحتوي على ٠٫١ mol من أيونات الفضة». الجزء ١: n(Cu) = ٠٫١ mol. الجزء ٢: المحددة Ag⁺ (٠٫١ ÷ ٢ = ٠٫٠٥ أقل من ٠٫١ ÷ ١).</li><li>عرضك (شريحة ١٢) يكتب النسبة Cu : 2Ag⁺ ثم يقارن ٠٫٠٥ بـ ٠٫١.</li></ul>'});

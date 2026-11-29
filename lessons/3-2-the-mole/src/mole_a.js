@@ -6,7 +6,7 @@ slide({id:'goals',ch:0,bare:true,title:'أهداف الدرس',
   var L=['يعرّف المول بأنه كمية من مادة تحتوي على عدد ثابت من الجسيمات (6.02×10²³) يسمى عدد أفوجادرو.',
    'يعلّل استخدام المول في عدّ الذرات والجزيئات بدلاً من عدّها واحدة واحدة.',
    'يحسب الكتلة المولية لمادة (g/mol) من كتلة صيغتها النسبية.',
-   'يحوّل بين الكتلة وعدد المولات: n = m ÷ M.',
+   'يحوّل بين الكتلة وعدد المولات: n = m ÷ Mr.',
    'يحسب عدد الجسيمات في كمية من المادة: N = n × 6.02×10²³.'];
   return `<div style="display:flex;gap:22px;flex:1;align-items:stretch">
    <div class="frm brk" style="flex:1;padding:24px 30px 22px;justify-content:center;gap:10px">
@@ -196,28 +196,28 @@ slide({id:'formula',ch:3,title:'المُول = الكتلة ÷ الكتلة ال
     <path d="M62 120 H238 M150 120 V238" stroke="var(--cyan)" stroke-width="3" fill="none"/>
     <g class="cell" data-c="m"><text x="150" y="100" text-anchor="middle" direction="ltr" font-family="Cairo,sans-serif" font-weight="800" font-size="46" fill="var(--gold)">m</text></g>
     <g class="cell" data-c="n"><text x="85" y="196" text-anchor="middle" direction="ltr" font-family="Cairo,sans-serif" font-weight="800" font-size="46" fill="var(--gold)">n</text></g>
-    <g class="cell" data-c="M"><text x="214" y="196" text-anchor="middle" direction="ltr" font-family="Cairo,sans-serif" font-weight="800" font-size="46" fill="var(--gold)">M</text></g>
+    <g class="cell" data-c="M"><text x="214" y="196" text-anchor="middle" direction="ltr" font-family="Cairo,sans-serif" font-weight="800" font-size="46" fill="var(--gold)">Mr</text></g>
    </svg>
-   <div class="sm" style="font-size:19px;line-height:1.5;text-align:center"><span class="num"><b style="color:var(--gold)">m</b></span> الكتلة (g) · <span class="num"><b style="color:var(--gold)">n</b></span> عدد المولات (mol) · <span class="num"><b style="color:var(--gold)">M</b></span> الكتلة المولية (g/mol)</div>
-   <div style="display:flex;gap:8px;width:100%"><button type="button" class="btn sm cv" data-c="m" style="flex:1">غطِّ m</button><button type="button" class="btn sm cv" data-c="n" style="flex:1">غطِّ n</button><button type="button" class="btn sm cv" data-c="M" style="flex:1">غطِّ M</button></div>
+   <div class="sm" style="font-size:19px;line-height:1.5;text-align:center"><span class="num"><b style="color:var(--gold)">m</b></span> الكتلة (g) · <span class="num"><b style="color:var(--gold)">n</b></span> عدد المولات (mol) · <span class="num"><b style="color:var(--gold)">Mr</b></span> الكتلة المولية (g/mol)</div>
+   <div style="display:flex;gap:8px;width:100%"><button type="button" class="btn sm cv" data-c="m" style="flex:1">غطِّ m</button><button type="button" class="btn sm cv" data-c="n" style="flex:1">غطِّ n</button><button type="button" class="btn sm cv" data-c="M" style="flex:1">غطِّ Mr</button></div>
   </div>
   <div class="col" style="flex:1;gap:12px;justify-content:center">
    ${dfcHTML({sm:true,t:'الكتلة المولية',en:'Molar mass',h:'كتلة مول واحد من مادة ما؛ بوحدة قياس <b class="num">g/mol</b>.'})}
-   <div class="panel" style="padding:12px 20px;align-items:center;gap:4px"><div class="sm" style="font-size:21px">المُول</div><div class="bigeq" id="eq" style="font-size:60px;line-height:1.1;color:var(--gold)">n = m ÷ M</div><div class="sm num" id="eqs" style="font-size:21px">mol = g ÷ (g/mol)</div></div>
+   <div class="panel" style="padding:12px 20px;align-items:center;gap:4px"><div class="sm" style="font-size:21px">المُول</div><div class="bigeq" id="eq" style="font-size:60px;line-height:1.1;color:var(--gold)">n = m ÷ Mr</div><div class="sm num" id="eqs" style="font-size:21px">mol = g ÷ (g/mol)</div></div>
    <div class="panel" style="padding:12px 20px;gap:10px"><div style="font-size:21px;font-weight:800;color:var(--cyan)">جرّب</div>
     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-size:24px;font-weight:700">كتلة <span class="num">2 mol</span> من مادة كتلتها المولية <span class="num">18 g/mol</span> =</span>${nin('a','g')}</div>
     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-size:24px;font-weight:700">عدد مولات <span class="num">44 g</span> من مادة كتلتها المولية <span class="num">44 g/mol</span> =</span>${nin('b','mol')}</div>
     <div class="fb" style="min-height:26px"></div></div></div></div>`;},
  init:function(el){
-  var F={m:['m = n × M','g = mol × (g/mol)'],n:['n = m ÷ M','mol = g ÷ (g/mol)'],M:['M = m ÷ n','g/mol = g ÷ mol']}, fb=$('.fb',el);
+  var F={m:['m = n × Mr','g = mol × (g/mol)'],n:['n = m ÷ Mr','mol = g ÷ (g/mol)'],M:['Mr = m ÷ n','g/mol = g ÷ mol']}, fb=$('.fb',el);
   function cover(c){
     $$('.tri .cell',el).forEach(function(g){g.classList.toggle('off',g.getAttribute('data-c')===c)});
     $$('.cv',el).forEach(function(b){b.classList.toggle('acc',b.getAttribute('data-c')===c)});
     $('#eq',el).textContent=F[c][0]; $('#eqs',el).textContent=F[c][1];
   }
   $$('.cv',el).forEach(function(b){b.addEventListener('click',function(){cover(b.getAttribute('data-c'))})});
-  bindNum($('.nin[data-n="a"]',el),36,0.01,function(ok){ if(ok) say(fb,'✓ m = n × M = 2 × 18 = 36 g','ok'); else say(fb,'غطِّ m في المثلث: m = n × M','bad') });
-  bindNum($('.nin[data-n="b"]',el),1,0.01,function(ok){ if(ok) say(fb,'✓ n = m ÷ M = 44 ÷ 44 = 1 mol','ok'); else say(fb,'غطِّ n في المثلث: n = m ÷ M','bad') });
+  bindNum($('.nin[data-n="a"]',el),36,0.01,function(ok){ if(ok) say(fb,'✓ m = n × Mr = 2 × 18 = 36 g','ok'); else say(fb,'غطِّ m في المثلث: m = n × Mr','bad') });
+  bindNum($('.nin[data-n="b"]',el),1,0.01,function(ok){ if(ok) say(fb,'✓ n = m ÷ Mr = 44 ÷ 44 = 1 mol','ok'); else say(fb,'غطِّ n في المثلث: n = m ÷ Mr','bad') });
  },
  note:'<ul><li>عرضك (شريحة ٨): المول = الكتلة ÷ الكتلة المولية. مثلث الحساب من كتاب الطالب وكتاب النشاط (تمرين ٣-٣).</li><li>اضغط «غطِّ» على المجهول فتظهر العلاقة. الإجابات: ٣٦ و١.</li></ul>'});
 
@@ -229,7 +229,7 @@ slide({id:'formula',ch:3,title:'المُول = الكتلة ÷ الكتلة ال
   function table(list,ref){
     return `<div class="col grow" style="gap:8px;justify-content:flex-start">${arStrip(ref)}
      <table class="mtab"><colgroup><col style="width:17%"><col style="width:10%"><col style="width:25%"><col style="width:14%"><col style="width:34%"></colgroup>
-      <thead><tr><th>المادة</th><th>الصيغة</th><th>الكتلة الذرية / كتلة الصيغة النسبية M<sub>r</sub></th><th>كتلة مول واحد (الكتلة المولية)</th><th>تحتوي هذه الكتلة (مول واحد) على</th></tr></thead>
+      <thead><tr><th>المادة</th><th>الصيغة</th><th>الكتلة الذرية / كتلة الصيغة النسبية Mr</th><th>كتلة مول واحد (الكتلة المولية)</th><th>تحتوي هذه الكتلة (مول واحد) على</th></tr></thead>
       <tbody>${list.map(function(f,i){return `<tr class="mr" data-i="${i}"><td style="font-size:22px">${NAMES[f]}</td><td>${fh(f)}</td><td><div style="display:flex;justify-content:center">${nin('r'+i,'')}</div><div class="rv num" style="font-size:19px;color:var(--muted);min-height:24px">${CALC[f]}</div></td><td class="num"><span class="rv" style="color:var(--gold)">${MR(f)} g</span></td><td style="font-size:21px"><span class="rv"><span class="num">6.02×10<sup>23</sup></span> ${WHAT[f]}</span></td></tr>`}).join('')}</tbody></table>
      <div class="fb" style="text-align:center;min-height:26px"></div></div>`;
   }
@@ -242,11 +242,11 @@ slide({id:'formula',ch:3,title:'المُول = الكتلة ÷ الكتلة ال
       });
     });
   }
-  slide({id:'t34a',ch:3,title:'الجدول ٣-٤: كتلة مول واحد (الجزء الأول)',tag:'احسب M<sub>r</sub>',
+  slide({id:'t34a',ch:3,title:'الجدول ٣-٤: كتلة مول واحد (الجزء الأول)',tag:'احسب Mr',
    html:function(){return table(['C','Fe','H2','O2'],['H','C','O','Fe'])},
    init:function(el){bindTable(el,['C','Fe','H2','O2'])},
    note:'<ul><li>عرضك (شريحة ٩): الجدول ٣-٤ ص٦٠. الطالب يتوقع Mr قبل ظهور كتلة المول.</li><li>الكربون والحديد ذرات؛ H₂ وO₂ جزيئات (٢ × ١ = ٢ و٢ × ١٦ = ٣٢).</li></ul>'});
-  slide({id:'t34b',ch:3,title:'الجدول ٣-٤: كتلة مول واحد (الجزء الثاني)',tag:'احسب M<sub>r</sub>',
+  slide({id:'t34b',ch:3,title:'الجدول ٣-٤: كتلة مول واحد (الجزء الثاني)',tag:'احسب Mr',
    html:function(){return table(['H2O','MgO','CaCO3','SiO2'],['H','C','O','Mg','Si','Ca'])},
    init:function(el){bindTable(el,['H2O','MgO','CaCO3','SiO2'])},
    note:'<ul><li>عرضك (شريحة ١٠). الإجابات: ١٨، ٤٠، ١٠٠، ٦٠.</li><li>في الكتاب والعرض كُتب «جزيء» لـ MgO وCaCO₃ وSiO₂، وهي تراكيب ضخمة فالأدق «وحدة صيغة» كما في تعريف المول، فاعتمدتها هنا.</li></ul>'});

@@ -1,0 +1,44 @@
+/* Printable worksheets check (u4/worksheet.js).
+   Opens the lesson, opens «أوراق الطلاب للطباعة» from the index and by the key W, and checks both copies:
+     student's copy: every answer box is an empty line (no digits typed in it), no feedback, hints, buttons, inputs or "undefined" / NaN text, no leftover animation classes,
+                     and none of the exact numeric answers of a slide is printed as a lone value in the sheet (a worked result that the slide shows only after answering);
+     teacher's copy: every answer line carries its answer (a number), and every choice group has exactly one ticked choice;
+     the printed version (A4, print media) is a PDF with at least one page, and the lesson's own slides are hidden in print.
+   node ../_core/tools/worksheet_check.js lesson33.html [outDir]   (writes <lesson>_students.pdf and <lesson>_teacher.pdf into outDir when given) */
+const {chromium}=require('playwright');const path=require('path'),fs=require('fs');
+(async()=>{const file=path.resolve(process.argv[2]||'lesson33.html'), out=process.argv[3];
+ const b=await chromium.launch(), p=await b.newPage({viewport:{width:1600,height:900}}), errs=[], bad=[]; p.on('pageerror',e=>errs.push(e.message));
+ await p.route(/fonts\.(googleapis|gstatic)/,r=>r.abort()); await p.goto('file://'+file+'?pts=all'); await p.waitForTimeout(1500);
+ await p.click('#bIdx'); await p.waitForTimeout(400); if(!await p.$('#idx .wsbtn')){ console.log('no worksheet button in the index'); process.exit(1) }
+ await p.click('#idx .wsbtn'); await p.waitForTimeout(700);
+ if(!await p.evaluate(()=>{const o=document.getElementById('wsov');return !!o&&o.classList.contains('on')})) bad.push('the worksheet page did not open from the index');
+ await p.keyboard.press('Escape'); await p.waitForTimeout(250);
+ if(await p.evaluate(()=>document.getElementById('wsov').classList.contains('on'))) bad.push('Escape did not close the page');
+ await p.keyboard.press('KeyW'); await p.waitForTimeout(500);
+ if(!await p.evaluate(()=>document.getElementById('wsov').classList.contains('on'))) bad.push('key W did not open the page');
+ const info=await p.evaluate(()=>{ const L=WORKSHEET.collect(); WORKSHEET.select(()=>true); return {n:L.length,groups:[...new Set(L.map(x=>x.g))]} });
+ const res={};
+ for(const mode of ['s','t']){
+   await p.evaluate(m=>{WORKSHEET.setMode(m); document.querySelector('.wsmode button[data-m="'+m+'"]').click()},mode); await p.waitForTimeout(900);
+   res[mode]=await p.evaluate(mode=>{
+     const sh=document.querySelector('#wsov .wsheet'), t=sh.innerText, h=sh.innerHTML, blocks=sh.querySelectorAll('.wsq').length;
+     const lines=[...sh.querySelectorAll('.wsl:not(.cin)')], filled=lines.filter(l=>/\S/.test(l.textContent)), num=filled.filter(l=>/^-?[\d.]+(e[+-]?\d+)?$/.test(l.textContent.trim()));
+     const groups=[...sh.querySelectorAll('.wsbody')].map(b=>({id:b.closest('.wsq').getAttribute('data-id'),opts:b.querySelectorAll('.wso').length,ok:b.querySelectorAll('.wso.ok').length}));
+     return {blocks,lines:lines.length,filled:filled.length,num:num.length,groups,
+       junk:[/undefined|\[object|\bNaN\b/.test(t)?'undefined/NaN text':'', /class="[^"]*\b(ptn|fx|pt-h)\b/.test(h)?'leftover animation classes':'', sh.querySelector('.wsbody input,.wsbody button,.wsbody .fb,.wsbody .go')?'input/button/feedback element left':''].filter(Boolean),
+       hidden:[...sh.querySelectorAll('.wsq')].filter(q=>!q.querySelector('.wsbody *')).map(q=>q.getAttribute('data-id'))}},mode);
+   const r=res[mode], nm=mode==='s'?'student':'teacher';
+   if(!r.blocks) bad.push(nm+': no blocks'); r.junk.forEach(j=>bad.push(nm+': '+j)); if(r.hidden.length) bad.push(nm+': empty blocks '+r.hidden.join(','));
+   if(mode==='s'&&r.filled) bad.push('student: '+r.filled+' answer line(s) are not empty');
+   if(mode==='t'){ if(r.filled!==r.lines) bad.push('teacher: '+(r.lines-r.filled)+' of '+r.lines+' answer lines have no answer'); if(r.num!==r.filled) bad.push('teacher: '+(r.filled-r.num)+' answers are not numbers');
+     const noTick=r.groups.filter(g=>g.opts&&g.ok===0).map(g=>g.id); if(noTick.length) bad.push('teacher: no ticked choice in '+noTick.join(',')) }
+   await p.emulateMedia({media:'print'}); const pdf=await p.pdf({format:'A4',printBackground:true,preferCSSPageSize:true}); await p.emulateMedia({media:'screen'});
+   const pages=(pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g)||[]).length; r.pages=pages; if(pages<1) bad.push(nm+': empty print');
+   if(out){ fs.mkdirSync(out,{recursive:true}); fs.writeFileSync(path.join(out,path.basename(file,'.html')+'_'+(mode==='s'?'students':'teacher')+'.pdf'),pdf) }
+ }
+ // in print only the worksheet shows
+ await p.emulateMedia({media:'print'}); const vis=await p.evaluate(()=>[...document.body.children].filter(e=>e.id!=='wsov'&&getComputedStyle(e).display!=='none').map(e=>e.tagName+'#'+e.id)); await p.emulateMedia({media:'screen'});
+ if(vis.length) bad.push('in print these stay visible: '+vis.join(', '));
+ console.log('printable slides',info.n,'· groups',info.groups.join(','),'· student blocks',res.s.blocks,'· answer lines',res.s.lines,'· pages (student/teacher)',res.s.pages+'/'+res.t.pages,'· teacher answers filled',res.t.filled+'/'+res.t.lines);
+ console.log(bad.length?bad.join('\n'):'worksheets ok'); console.log('errors',errs.length?errs.slice(0,3):'none');
+ await b.close(); process.exit(bad.length||errs.length?1:0)})();

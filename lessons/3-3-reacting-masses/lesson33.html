@@ -1560,6 +1560,85 @@ button.bot b{font-size:30px;font-family:var(--font-display);color:var(--gold)} b
 .sumbtn kbd{font:700 14px Cairo,sans-serif; padding:0 7px; border-radius:6px; border:1.5px solid currentColor; opacity:.8}
 .sumbtn:hover,.sumbtn:focus-visible{background:rgba(255,215,107,.25); outline:none}
 
+/* the printable worksheets (u4/worksheet.js): a preview on screen, A4 pages on paper */
+.wsov{position:fixed; inset:0; z-index:200; display:none; flex-direction:column; align-items:center; gap:12px; padding:12px 12px 22px; background:rgba(4,8,18,.92); overflow:auto; font-family:Tajawal,Cairo,sans-serif}
+.wsov.on{display:flex}
+.wsbar{width:min(794px,100%); display:flex; flex-direction:column; gap:9px; color:#fff}
+.wsrow{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.wsmode{display:inline-flex; border:2px solid #ffd76b; border-radius:21px; overflow:hidden}
+.wsmode button{height:40px; padding:0 18px; border:0; background:transparent; color:#fff; font:700 17px Cairo,Tajawal,sans-serif; cursor:pointer}
+.wsmode button.on{background:#ffd76b; color:#1b1400}
+.wscount{margin-inline-start:auto; font:600 15px Cairo,sans-serif; opacity:.85}
+.wsbar .wsprint,.wsbar .wsclose{height:40px; padding:0 22px; border-radius:21px; border:2px solid #ffd76b; background:transparent; color:#fff; font:700 17px Cairo,Tajawal,sans-serif; cursor:pointer}
+.wsbar .wsprint{background:#ffd76b; color:#1b1400}
+.wsgroups{gap:8px}
+.wsgb{height:36px; padding:0 14px; border-radius:18px; border:2px solid rgba(255,255,255,.35); background:transparent; color:#fff; font:700 15px Cairo,Tajawal,sans-serif; cursor:pointer}
+.wsgb i{font-style:normal; opacity:.7; margin-inline-start:4px}
+.wsgb.on{background:#2fb673; border-color:#2fb673; color:#04200f}
+.wsgb.part{border-color:#2fb673; background:rgba(47,182,115,.22)}
+.wsdet{font:600 15px Cairo,sans-serif}
+.wsdet summary{cursor:pointer; opacity:.85}
+.wsones{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:4px 14px; padding:8px 2px}
+.wsgrp{display:contents}
+.wsgrp>b{grid-column:1/-1; margin-top:6px; color:#ffd76b}
+.wsone{display:flex; gap:7px; align-items:flex-start; font-weight:500; cursor:pointer}
+.wsone input{margin-top:5px}
+
+/* the sheet: white, black on white, one column */
+.wsheet{width:min(794px,100%); background:#fff; color:#14202b; border-radius:6px; box-shadow:0 10px 40px rgba(0,0,0,.5); direction:rtl; text-align:right}
+.wsheet .wsbox{padding:26px 30px 24px}
+.wsheet header{padding-bottom:8px; margin-bottom:6px; border-bottom:3px solid #1b6a8a}
+.wsheet .wsh1{font:800 26px Cairo,sans-serif; color:#1b6a8a}
+.wsheet .wsh2{font:700 17px Cairo,sans-serif; color:#37464f}
+.wsheet .wsname{margin-top:8px; font:600 15px Cairo,sans-serif; color:#14202b}
+.wsheet .wsg{margin:16px 0 6px; padding:3px 12px; background:#e8f1f6; border-inline-start:6px solid #1b6a8a; font:800 19px Cairo,sans-serif; color:#14202b; break-after:avoid}
+.wsheet .wsq{margin:10px 0 14px}
+.wsheet .wsq>h3{display:flex; align-items:baseline; gap:12px; margin:0 0 6px; padding-bottom:3px; border-bottom:1.5px solid #9aa7b0; font:800 17px Cairo,sans-serif; color:#14202b; break-after:avoid}
+.wsheet .wspg{margin-inline-start:auto; font:600 13px Cairo,sans-serif; color:#4b5a64}
+.wsheet .wsnone{padding:40px 0; text-align:center; font:600 18px Cairo,sans-serif; color:#4b5a64}
+.wsheet .wshw{margin:0; padding-inline-start:24px; font-size:16px; line-height:1.7}
+/* the slide's own content, scaled to the page and stripped of the dark look */
+.wsheet .wsbody{zoom:.74; font-size:20px; line-height:1.5}
+.wsheet:not(.wsraw) .wsbody *{color:#14202b!important; background:none!important; box-shadow:none!important; text-shadow:none!important; animation:none!important; transition:none!important; transform:none!important; filter:none!important; backdrop-filter:none!important; text-align:inherit}
+.wsheet .wsq .slide{position:static!important; display:block!important; inset:auto!important; width:auto!important; height:auto!important; min-height:0!important; padding:0!important; margin:0!important; overflow:visible!important; opacity:1!important; visibility:visible!important; transform:none!important; pointer-events:auto!important; background:none!important}
+.wsheet .wsbody .body{position:static!important; inset:auto!important; width:auto!important; height:auto!important; max-height:none!important; overflow:visible!important}
+.wsheet .wsbody .col,.wsheet .wsbody .grow{max-height:none!important; overflow:visible!important}
+.wsheet .wsbody img,.wsheet .wsbody svg{max-width:100%}
+.wsheet .wsbody .panel,.wsheet .wsbody .pq,.wsheet .wsbody .frm,.wsheet .wsbody .dfc,.wsheet .wsbody .chip,.wsheet .wsbody .pill{border:1.5px solid #8a96a0!important; border-radius:10px}
+.wsheet .wsbody .pgrid{display:grid!important; grid-template-columns:1fr!important; gap:10px}
+.wsheet .wsbody .pq,.wsheet .wsbody .qr,.wsheet .wsbody .tq,.wsheet .wsbody .panel{break-inside:avoid}
+.wsheet .wsbody .tq{display:block!important; margin:0 0 12px}
+.wsheet .wsbody .qr{margin:8px 0}
+/* answer lines, choices */
+.wsheet .xcnt:empty,.wsheet .xv:empty{border-bottom:1.5px solid #14202b; min-height:1.4em}
+.wsheet .wsa{display:inline-flex; align-items:flex-end; gap:6px; vertical-align:bottom}
+.wsheet .wsl{display:inline-block; min-width:110px; min-height:1.5em; padding:0 6px; border-bottom:2px solid #14202b; text-align:center; font-weight:700}
+.wsheet .wsl.cin{min-width:48px}
+.wsheet .wsl.key{border-bottom-color:#0a6b2c}
+.wsheet .wsbody .wsl.key{color:#0a6b2c!important}
+.wsheet .wsu{font-weight:600; font-size:.9em}
+.wsheet .wso{display:flex; gap:10px; align-items:baseline; margin:4px 0; padding:3px 8px; border:1.5px solid #8a96a0; border-radius:8px}
+.wsheet .wso:before{content:"☐"; font-size:1.1em}
+.wsheet .wso.ok{border-color:#0a6b2c; font-weight:800}
+.wsheet .wso.ok:before{content:"☑"}
+.wsheet .wsbody .wso.ok,.wsheet .wsbody .wso.ok *{color:#0a6b2c!important}
+.wsheet .wsel{display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:6px}
+.wsheet .wsc:before{content:"☐ "}
+.wsheet .wsc.ok{font-weight:800}
+.wsheet .wsc.ok:before{content:"☑ "}
+.wsheet .wsbody .wsc.ok{color:#0a6b2c!important}
+@media (max-width:760px){ .wsheet .wsbox{padding:16px 14px} }
+@media print{
+  html.ws-open body>*:not(#wsov){display:none!important}
+  html.ws-open,html.ws-open body{background:#fff!important; height:auto!important; overflow:visible!important; position:static!important}
+  html.ws-open .wsov{position:static; display:block; padding:0; background:#fff; overflow:visible}
+  html.ws-open .wsov .wsbar{display:none}
+  html.ws-open .wsheet{width:100%; box-shadow:none; border-radius:0}
+  html.ws-open .wsheet .wsbox{padding:0}
+  .wsheet *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+}
+@page{size:A4; margin:10mm}
+
 /* ===== teacher tools (u4/tools.js): dock, drawing layer, laser pointer, timer, blank screen ===== */
 .view{position:relative}
 .tcv{position:absolute; left:0; top:0; width:1280px; height:720px; z-index:50; pointer-events:none; touch-action:none}
@@ -3942,6 +4021,70 @@ function remHTML(o){ return cardHTML('rem',o) }
   };
 })();
 
+/* Numeric answers that accept a sensible shortening (teacher's request, November 2026).
+   The engine's bindNum accepts a number only inside a margin written by hand for each question, and some margins are narrow:
+   0.022 was refused for 0.0217391 although it is the same number rounded to two figures, and 24,000 was read as 24.
+   This file replaces bindNum (build(..., numtol=True) in _core/tools/u4build.py) with a check that accepts a value when ANY of these holds:
+     1. it is inside the question's own margin (so nothing that was accepted before is refused now);
+     2. it is the exact answer rounded to 2 or more significant figures, without dropping a digit of the whole part (132 is not 130);
+     3. the exact answer is a long number (4+ significant digits) and the value is within 1 % of it (covers a rounded value carried into the next step).
+   Molar masses and relative masses stay exact: a box with the unit g/mol, or whose margin is tight and whose answer has at most one decimal (63.5, 132, 249.5),
+   keeps rule 1 only, so 64 is not accepted for 63.5.
+   The typed text is also read more kindly: a comma between groups of three digits is a thousands separator (24,000 or 24 000 -> 24000); both readings of "1,500" are tried (1.5 and 1500). */
+(function(){
+  function toNum(s){ var v=parseFloat(s); return isNaN(v)?null:v }
+  /* every number the typed text could mean (first = the engine's own reading) */
+  function readings(raw){
+    var s=String(raw==null?'':raw).replace(/[٠-٩]/g,function(d){return AD.indexOf(d)}).replace(/[ \s]/g,''), out=[];
+    if(!s) return out;
+    s=s.replace(/٫/g,'.').replace(/٬/g,',');
+    if(/[,،]/.test(s)){
+      var a=toNum(s.replace(/[,،]/g,'.')); if(a!==null) out.push(a);
+      if(/^\d{1,3}([,،]\d{3})+(\.\d+)?$/.test(s)){ var b=toNum(s.replace(/[,،]/g,'')); if(b!==null&&out.indexOf(b)<0) out.push(b) }
+    }else{ var c=toNum(s); if(c!==null) out.push(c) }
+    return out;
+  }
+  function sig(v){ /* significant digits of a number as it is written */
+    var t=Number(v).toPrecision(12).replace(/e.*$/,'').replace(/^-/,''); if(t.indexOf('.')>=0) t=t.replace(/0+$/,'');
+    t=t.replace('.','').replace(/^0+/,''); return t.length;
+  }
+  function decimals(v){ var t=String(+Number(v).toPrecision(12)); var i=t.indexOf('.'); return i<0?0:t.length-i-1 }
+  function same(x,y){ return Math.abs(x-y)<=Math.abs(y)*1e-9 }
+  function isExact(box,ans,tol){
+    var u=box.querySelector('.u'), unit=u?u.textContent.replace(/\s/g,''):'';
+    if(unit==='g/mol') return true;
+    var A=Math.abs(ans);
+    return A>=1&&tol/A<0.001&&decimals(ans)<=1;
+  }
+  function accept(v,ans,tol,exact){
+    if(Math.abs(v-ans)<=tol) return true;                       /* 1: the question's own margin */
+    if(exact||!isFinite(ans)||ans===0) return false;
+    var A=Math.abs(ans), whole=A>=1?Math.floor(Math.log10(A))+1:0;
+    for(var s=Math.max(2,whole); s<=8; s++) if(same(v,+Number(ans).toPrecision(s))) return true;   /* 2: any sensible rounding */
+    if(sig(ans)>=4&&Math.abs(v-ans)<=0.01*A) return true;      /* 3: a long number, rounded on the way */
+    return false;
+  }
+  bindNum=function(box,ans,tol,res){
+    var inp=$('input',box), go=$('.go',box), done=false, tries=0, exact=isExact(box,ans,tol);
+    function chk(){
+      if(done) return;
+      var rd=readings(inp.value);
+      if(!rd.length){inp.classList.add('shake'); later(function(){inp.classList.remove('shake')},340); return}
+      var v=rd[0], ok=false;
+      for(var i=0;i<rd.length;i++) if(accept(rd[i],ans,tol,exact)){ ok=true; v=rd[i]; break }
+      inp.classList.remove('ok-b','bad-b'); void inp.offsetWidth;
+      if(ok){done=true; inp.classList.add('ok-b'); inp.readOnly=true; go.classList.add('hide')}
+      else{tries++; inp.classList.add('bad-b','shake'); later(function(){inp.classList.remove('shake')},340)}
+      if(res) res(ok,v,tries);
+    }
+    go.addEventListener('click',chk);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault(); chk()}});
+    inp.addEventListener('input',function(){inp.classList.remove('bad-b')});
+    return {check:chk,reveal:function(){inp.value=String(ans); done=true; inp.classList.add('ok-b'); inp.readOnly=true; go.classList.add('hide')}};
+  };
+  window.NUMTOL={accept:accept,readings:readings,isExact:isExact};
+})();
+
 /* The student's one-page summary of the lesson, printable (teacher's request, November 2026).
    A «ملخص الطالب للطباعة» button in the lesson index (or the key S) opens the page; «طباعة» prints it on one A4 sheet.
    Nothing is written twice: the page is assembled from what the lesson already says —
@@ -4036,6 +4179,189 @@ function remHTML(o){ return cardHTML('rem',o) }
     });
   };
   window.SUMMARY={html:html,open:open,close:close,collect:collect};
+})();
+
+/* Printable worksheets for the students (teacher's request, November 2026).
+   A «أوراق الطلاب للطباعة» button in the lesson index (or the key W) opens a page where the teacher chooses what to print:
+   the activities, the exercises, the end-of-unit questions, the past-exam questions, the exit tickets and the homework of the lesson.
+   Nothing is written twice: each sheet is made from the slide itself — its question text and figures — with every answer box turned into an empty line (with its unit),
+   every choice into a tick box, and the feedback, hints, buttons and stickers removed.
+   «نسخة المعلم» prints the same sheets with the answers written in green: numbers come from the answer boxes (bindNum), the right choice from bindMcq,
+   and a choice button marked data-ok="1" (the past-exam cards) is ticked.
+   Slides that cannot be answered on paper (drag and drop, the virtual labs) are left out.
+   Shared by every lesson: build(..., worksheet=True) in _core/tools/u4build.py adds this file and u4/worksheet.css. */
+(function(){
+  var NUMS=new WeakMap(), MCQS=[];
+  /* remember each answer box's exact answer and each choice group's right choice, for the teacher's copy */
+  var _bn=bindNum; bindNum=function(box,ans){ try{ NUMS.set(box,ans) }catch(e){} return _bn.apply(this,arguments) };
+  var _bm=bindMcq; bindMcq=function(root,opts){ MCQS.push({root:root,opts:opts}); return _bm.apply(this,arguments) };
+
+  var GROUPS=[['act','الأنشطة'],['ask','التدريبات والتمارين'],['eou','أسئلة نهاية الوحدة'],['exam','أسئلة الامتحانات'],['exit','تذاكر الخروج'],['hw','الواجب']];
+  var MODE='s', SEL=null, LIST=null;   /* s = student's copy, t = teacher's copy */
+
+  function plain(h){ return String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim() }
+  function groupOf(s){
+    if(s.kind==='hw') return 'hw';
+    if(s.kind==='exam') return 'exam';
+    if(s.kind==='exit') return 'exit';
+    if(/نهاية الوحدة/.test(plain(s.title))) return 'eou';
+    if(s.kind==='act'||s.kind==='ask') return s.kind;
+    return null;
+  }
+  /* the slides that can be printed: a question or an activity with something to answer, no drag and drop, no virtual lab */
+  function collect(){
+    if(LIST) return LIST;
+    LIST=[];
+    SLIDES.forEach(function(s,i){
+      var g=groupOf(s); if(!g) return;
+      if(g!=='hw'){
+        var el=build(i);
+        if(!el.querySelector('input,.opts,.sel')) return;
+        if(el.querySelector('.mslot,.mchip')) return;
+        if(/^lab\d*$/.test(s.id)) return;
+        if(typeof WSNO!=='undefined'&&WSNO.indexOf(s.id)>=0) return;   /* slides a lesson lists in src/pages.js  var WSNO=[...]  because they can only be answered on screen */
+      }
+      LIST.push({i:i,id:s.id,g:g,title:plain(s.title)});
+    });
+    return LIST;
+  }
+  function fmtAns(a){ var n=+Number(a).toPrecision(6); return String(n) }
+
+  /* the slide's content as a sheet block */
+  function block(i,teacher){
+    var s=SLIDES[i], el=build(i), body=el.querySelector('.body')||el, c=body.cloneNode(true), k;
+    var oN=[].slice.call(body.querySelectorAll('.nin')), cN=[].slice.call(c.querySelectorAll('.nin'));
+    cN.forEach(function(n,j){
+      var u=n.querySelector('.u'), a=NUMS.get(oN[j]), sp=document.createElement('span');
+      if(a==null&&oN[j].getAttribute('data-a')!=null) a=+oN[j].getAttribute('data-a');   /* an answer known only later (it depends on the student's choice) is carried as data-a */
+      sp.className='wsa'; sp.innerHTML='<span class="wsl'+(teacher&&a!=null?' key':'')+'">'+(teacher&&a!=null?fmtAns(a):'')+'</span>'+(u?'<span class="wsu">'+u.innerHTML+'</span>':'');
+      n.parentNode.replaceChild(sp,n);
+    });
+    [].slice.call(c.querySelectorAll('input')).forEach(function(n){
+      var sp=document.createElement('span'); sp.className='wsl cin'; n.parentNode.replaceChild(sp,n);
+    });
+    /* choices: the buttons of a question, in the order shown (data-i is the original index when the lesson shuffles them) */
+    var oO=[].slice.call(body.querySelectorAll('.opt')), cO=[].slice.call(c.querySelectorAll('.opt'));
+    cO.forEach(function(b,j){
+      var d=document.createElement('div'), ok=false, o=oO[j], di=o&&+o.getAttribute('data-i');
+      var found=false;
+      for(k=MCQS.length-1;k>=0&&o;k--) if(MCQS[k].root.contains(o)&&MCQS[k].opts[di]){ ok=!!MCQS[k].opts[di].ok; found=true; break }
+      if(!found&&o) ok=o.getAttribute('data-ok')==='1';   /* a choice list built by the slide itself marks the right ones with data-ok */
+      d.className='wso'+(teacher&&ok?' ok':''); d.innerHTML=b.innerHTML; b.parentNode.replaceChild(d,b);
+    });
+    var oS=[].slice.call(body.querySelectorAll('.sel button')), cS=[].slice.call(c.querySelectorAll('.sel button'));
+    cS.forEach(function(b,j){
+      var d=document.createElement('span'), ok=oS[j]&&oS[j].getAttribute('data-ok')==='1';
+      d.className='wsc'+(teacher&&ok?' ok':''); d.innerHTML=b.innerHTML; b.parentNode.replaceChild(d,b);
+    });
+    [].slice.call(c.querySelectorAll('.sel')).forEach(function(e){ e.className='wsel' });
+    /* what a sheet does not need: feedback, hints, buttons, stickers, reading plates, answer reveals */
+    [].slice.call(c.querySelectorAll('.fb,.fbg,.go,button,.hint,.stk,.tkbar,.score,.kd,.ck,.up.sm.muted,.teams')).forEach(function(e){ e.parentNode&&e.parentNode.removeChild(e) });
+    if(!teacher) [].slice.call(c.querySelectorAll('.dfc.rem')).forEach(function(e){ e.parentNode&&e.parentNode.removeChild(e) });   /* the reminder cards check the working: not on the student's copy */
+    [].slice.call(c.querySelectorAll('.hide')).forEach(function(e){ if(e.querySelector('.wsa,.wsl,.wso,.wsc')) e.classList.remove('hide'); else e.parentNode&&e.parentNode.removeChild(e) });
+    [].slice.call(c.querySelectorAll('.pt-h,.ptn,.lock,.cur,.fx')).forEach(function(e){ e.classList.remove('pt-h','ptn','lock','cur','fx') });
+    var pg=(typeof BOOKPG!=='undefined'&&BOOKPG[s.id])?'<span class="wspg">'+plain(BOOKPG[s.id])+'</span>':'';
+    var d=document.createElement('section'); d.className='wsq'; d.setAttribute('data-id',s.id);
+    d.innerHTML='<h3><span>'+plain(s.title)+'</span>'+pg+'</h3><div class="wsbody"></div>';
+    /* the slide's own selectors (.slide[data-id=…] …, the palette tokens) must still match, so the content sits in a plain .slide shell */
+    var w=document.createElement('div'); w.className='slide'+(s.cls?' '+s.cls:''); w.setAttribute('data-id',s.id); w.setAttribute('data-pal',el.getAttribute('data-pal')||'emerald');
+    w.appendChild(c); d.querySelector('.wsbody').appendChild(w);
+    return d;
+  }
+  function pickedIds(){ return SEL }
+  function sheetHTML(){
+    var L=collect(), teacher=(MODE==='t'), box=document.createElement('div'), n=0;
+    box.className='wsbox';
+    var head=document.createElement('header');
+    head.innerHTML='<div class="wsh1">'+(teacher?'نسخة المعلم (بالإجابات)':'ورقة عمل')+'</div><div class="wsh2">'+(LESSON.brand||LESSON.short||'')+'</div>'+
+      (teacher?'':'<div class="wsname">الاسم: ................................................ الصف / الشعبة: ................ التاريخ: ................</div>');
+    box.appendChild(head);
+    GROUPS.forEach(function(G){
+      var items=L.filter(function(x){return x.g===G[0]&&SEL[x.id]});
+      if(!items.length) return;
+      var h=document.createElement('h2'); h.className='wsg'; h.textContent=G[1]; box.appendChild(h);
+      items.forEach(function(x){
+        if(x.g==='hw'){
+          var el=build(x.i), pl=el.querySelectorAll('.panel'), t=document.createElement('section'); t.className='wsq';
+          var li=[].slice.call(el.querySelectorAll('.stp')).map(function(p){ var sp=p.querySelectorAll('span'); return '<li>'+(sp[sp.length-1]||p).innerHTML+'</li>' }).join('');
+          t.innerHTML='<h3><span>'+x.title+'</span></h3><div class="wsbody"><ul class="wshw">'+li+'</ul></div>'; box.appendChild(t); n++; return;
+        }
+        box.appendChild(block(x.i,teacher)); n++;
+      });
+    });
+    if(!n){ var e=document.createElement('p'); e.className='wsnone'; e.textContent='اختر من الأعلى ما تريد طباعته.'; box.appendChild(e) }
+    return box;
+  }
+  /* a slide keeps some things hidden until the student answers (the worked calculation of a row, the next part of a question).
+     They must not print on the student's copy, so every element that is hidden by the slide's own state (invisible, fully transparent, or collapsed to nothing) is removed.
+     This runs while the sheet still shows the slide's own styles (class wsraw); the print look is applied afterwards. */
+  function prune(sh){
+    [].slice.call(sh.querySelectorAll('.wsbody *')).forEach(function(e){
+      if(!e.parentNode||e.closest('svg')&&e.tagName.toLowerCase()!=='svg') return;
+      var t=e.tagName; if(/^(BR|WBR|STYLE|SCRIPT|INPUT)$/.test(t)) return;
+      var cs=getComputedStyle(e); if(cs.display==='none'||cs.display==='contents') return;
+      var r=e.getBoundingClientRect();
+      if(cs.opacity==='0'||cs.visibility==='hidden'||((r.width===0||r.height===0)&&/\S/.test(e.textContent))) e.parentNode.removeChild(e);
+    });
+  }
+  function refresh(){
+    var ov=document.getElementById('wsov'); if(!ov) return;
+    var sh=ov.querySelector('.wsheet'); sh.innerHTML=''; sh.classList.add('wsraw'); sh.appendChild(sheetHTML()); prune(sh); sh.classList.remove('wsraw');
+    ov.querySelectorAll('.wsmode button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-m')===MODE) });
+    var cnt=Object.keys(SEL).filter(function(k){return SEL[k]}).length; ov.querySelector('.wscount').textContent=cnt+' من '+LIST.length+' شريحة';
+    GROUPS.forEach(function(G){
+      var ids=LIST.filter(function(x){return x.g===G[0]}), on=ids.filter(function(x){return SEL[x.id]}).length, b=ov.querySelector('.wsgb[data-g="'+G[0]+'"]');
+      if(b){ b.classList.toggle('on',on>0&&on===ids.length); b.classList.toggle('part',on>0&&on<ids.length) }
+    });
+    ov.querySelectorAll('.wsone input').forEach(function(i){ i.checked=!!SEL[i.getAttribute('data-id')] });
+  }
+  function open(){
+    var L=collect();
+    if(!SEL){ SEL={}; L.forEach(function(x){ SEL[x.id]=(x.g!=='hw') }) }
+    var ov=document.getElementById('wsov');
+    if(!ov){
+      ov=document.createElement('div'); ov.id='wsov'; ov.className='wsov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','أوراق الطلاب للطباعة');
+      var gb=GROUPS.filter(function(G){return L.some(function(x){return x.g===G[0]})}).map(function(G){
+        var n=L.filter(function(x){return x.g===G[0]}).length;
+        return '<button type="button" class="wsgb" data-g="'+G[0]+'">'+G[1]+' <i>'+n+'</i></button>';
+      }).join('');
+      var one=GROUPS.map(function(G){
+        var items=L.filter(function(x){return x.g===G[0]}); if(!items.length) return '';
+        return '<div class="wsgrp"><b>'+G[1]+'</b>'+items.map(function(x){ return '<label class="wsone"><input type="checkbox" data-id="'+x.id+'"><span>'+x.title+'</span></label>' }).join('')+'</div>';
+      }).join('');
+      ov.innerHTML='<div class="wsbar"><div class="wsrow"><div class="wsmode" role="group"><button type="button" data-m="s">نسخة الطالب</button><button type="button" data-m="t">نسخة المعلم (بالإجابات)</button></div>'+
+        '<span class="wscount"></span><button type="button" class="wsprint">طباعة</button><button type="button" class="wsclose">إغلاق</button></div>'+
+        '<div class="wsrow wsgroups">'+gb+'</div><details class="wsdet"><summary>اختيار شرائح بعينها</summary><div class="wsones">'+one+'</div></details></div><div class="wsheet"></div>';
+      document.body.appendChild(ov);
+      ov.querySelector('.wsclose').addEventListener('click',close);
+      ov.querySelector('.wsprint').addEventListener('click',function(){ try{ window.print() }catch(e){} });
+      ov.addEventListener('click',function(e){ if(e.target===ov) close() });
+      ov.querySelectorAll('.wsmode button').forEach(function(b){ b.addEventListener('click',function(){ MODE=b.getAttribute('data-m'); refresh() }) });
+      ov.querySelectorAll('.wsgb').forEach(function(b){ b.addEventListener('click',function(){
+        var g=b.getAttribute('data-g'), ids=LIST.filter(function(x){return x.g===g}), all=ids.every(function(x){return SEL[x.id]});
+        ids.forEach(function(x){ SEL[x.id]=!all }); refresh() }) });
+      ov.querySelectorAll('.wsone input').forEach(function(i){ i.addEventListener('change',function(){ SEL[i.getAttribute('data-id')]=i.checked; refresh() }) });
+    }
+    ov.classList.add('on'); document.documentElement.classList.add('ws-open'); refresh();
+  }
+  function close(){ var ov=document.getElementById('wsov'); if(ov) ov.classList.remove('on'); document.documentElement.classList.remove('ws-open') }
+  var _boot=boot;
+  boot=function(){
+    _boot.apply(this,arguments);
+    var sh=document.querySelector('#idx .sheet'), h3=sh&&sh.querySelector('h3');
+    if(h3){
+      var anchor=document.getElementById('bSum')||h3;
+      anchor.insertAdjacentHTML('afterend','<button class="sumbtn wsbtn" id="bWs" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>أوراق الطلاب للطباعة <kbd>W</kbd></button>');
+      document.getElementById('bWs').addEventListener('click',function(){ var i=document.getElementById('idx'); if(i) i.classList.remove('on'); open() });
+    }
+    document.addEventListener('keydown',function(e){
+      var t=e.target&&e.target.tagName; if(t==='INPUT'||t==='TEXTAREA') return;
+      if(e.ctrlKey||e.metaKey||e.altKey) return;
+      if(e.code==='KeyW'){ var ov=document.getElementById('wsov'); if(ov&&ov.classList.contains('on')) close(); else open() }
+      else if(e.key==='Escape') close();
+    });
+  };
+  window.WORKSHEET={open:open,close:close,collect:collect,block:block,sheet:sheetHTML,setMode:function(m){MODE=m},select:function(f){ SEL={}; collect().forEach(function(x){ SEL[x.id]=!!f(x) }) }};
 })();
 
 /* ---------- teacher tools in the player (teacher's request, November 2026): pen, highlighter, eraser, laser pointer, timer, blank screen.
@@ -4380,8 +4706,9 @@ function formulaTable(id,cols,formulas,massUnit){
 }
 function bindFormula(el,id,cols,formulas,done){
   var list=[], fb=$('.fb',el);
+  $$('#'+id+'fq .opt',el).forEach(function(b){ var f=formulas[+b.getAttribute('data-i')]; if(f&&f[1]) b.setAttribute('data-ok','1') });   /* for the printable teacher's copy (u4/worksheet.js) */
   cols.forEach(function(c,i){ if(c.mass==null) list.push({n:id+'m'+i,a:c.mass2,t:0.02,w:'✓ '+c.msg,h:c.hint}) });
-  cols.forEach(function(c,i){ var m=c.mass==null?c.mass2:c.mass; var n=m/AR[c.sym]; list.push({n:id+'n'+i,a:n,t:Math.max(n*0.012,0.0004),w:'✓ n = '+m+' ÷ '+AR[c.sym]+' = '+(+n.toPrecision(3))+' mol',h:'n = m ÷ M'}) });
+  cols.forEach(function(c,i){ var m=c.mass==null?c.mass2:c.mass; var n=m/AR[c.sym]; list.push({n:id+'n'+i,a:n,t:Math.max(n*0.012,0.0004),w:'✓ n = '+m+' ÷ '+AR[c.sym]+' = '+(+n.toPrecision(3))+' mol',h:'n = m ÷ Mr'}) });
   var ns=cols.map(function(c){var m=c.mass==null?c.mass2:c.mass; return m/AR[c.sym]}), mn=Math.min.apply(null,ns);
   cols.forEach(function(c,i){ var r=Math.round(ns[i]/mn*10)/10; list.push({n:id+'r'+i,a:r,t:0.12,w:'✓ '+(+ns[i].toPrecision(3))+' ÷ '+(+mn.toPrecision(3))+' ≈ '+Math.round(r),h:'اقسم عدد المولات على أقل عدد مولات'}) });
   bindSeq(el,list,fb,function(){
@@ -4500,7 +4827,7 @@ slide({id:'steps3',ch:2,title:'تحديد الصيغة الكيميائية با
   <div style="display:flex;flex-direction:column;gap:10px">${[1,2,3].map(function(n,i){return `<div style="display:flex;align-items:center;gap:12px"><div class="mk" style="width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:27px;flex:none">${ar(n)}</div><div class="mslot slot" data-k="${i}" style="flex:1;min-height:76px"><span class="ph" style="font-size:21px">اسحب الخطوة المناسبة إلى هنا</span></div></div>`}).join('')}</div>
   <div class="imp-tray" id="tray" style="display:flex;flex-direction:column;gap:8px"></div>
   <div class="fb" style="text-align:center;min-height:28px"></div>
-  <div class="gbar hide" id="gb">كتل العناصر ← <b>مولات</b> (÷ M) ← <b>أبسط نسبة</b> (÷ الأقل) ← الصيغة</div></div>`;},
+  <div class="gbar hide" id="gb">كتل العناصر ← <b>مولات</b> (÷ Mr) ← <b>أبسط نسبة</b> (÷ الأقل) ← الصيغة</div></div>`;},
  init:function(el){
   bindMatch(el,[[2,'جد أبسط نسبة أعداد صحيحة <span class="sm">(بالقسمة على أقل عدد مولات)</span>'],[0,'جد كتل العناصر التي تندمج <span class="sm">(تُعطى أو تُطلب من السؤال)</span>'],[1,'جد عدد مولات الذرات لكل عنصر يندمج <span class="sm">(بقسمة الكتلة على الكتلة المولية)</span>']],{css:'font-size:23px;padding:10px 18px',bad:'فكّر: ماذا نحتاج أولاً قبل أن نحسب المولات؟'});
  },
@@ -4566,7 +4893,7 @@ slide({id:'bacl',ch:2,title:'ماء التبلور: قيمة x في BaCl₂·xH�
 (function(){
   var items=[
    {q:'ما الخطوة الثانية في استنباط الصيغة من الكتل؟',opts:[{t:'القسمة على أقل عدد مولات'},{t:'تحويل كتلة كل عنصر إلى مولات (÷ الكتلة المولية)',ok:true,why:'صح: الخطوة ١ الكتل، ٢ المولات، ٣ النسبة'},{t:'كتابة الصيغة مباشرة'}]},
-   {type:'num',q:'احسب عدد مولات 3.2 g من ذرات الأكسجين O (O = 16)',unit:'mol',ans:0.2,tol:0.004,why:'3.2 ÷ 16 = 0.2 mol',hint:'n = m ÷ M'},
+   {type:'num',q:'احسب عدد مولات 3.2 g من ذرات الأكسجين O (O = 16)',unit:'mol',ans:0.2,tol:0.004,why:'3.2 ÷ 16 = 0.2 mol',hint:'n = m ÷ Mr'},
    {q:'2.7 g من Al مع 2.4 g من O (Al = 27, O = 16). الصيغة:',opts:[{t:'AlO'},{t:'Al<sub>2</sub>O<sub>3</sub>',ok:true,why:'Al: 0.1 mol ، O: 0.15 mol ← النسبة 1 : 1.5 = 2 : 3'},{t:'Al<sub>3</sub>O<sub>2</sub>'}]},
    {q:'إذا خرجت النسبة 1 : 1.5 فماذا نفعل؟',opts:[{t:'نقرّبها إلى 1 : 1'},{t:'نضربها في 2 لنحصل على أعداد صحيحة',ok:true,why:'1 : 1.5 ← 2 : 3'},{t:'نتجاهل الكسر'}]}
   ];
@@ -4706,7 +5033,7 @@ slide({id:'cuo',ch:3,title:'السؤال ٣-١١: أكسيد النحاس (II) �
    <div class="gbar hide" id="gb" style="font-size:21px;padding:8px 14px"><b>CuO</b> محددة (الأقل) و<b>C</b> فائضة (الأكثر)</div></div></div>`;},
  init:function(el){
   var fb=$('.fb',el), svg=$('.bal',el);
-  bindSeq(el,[{n:'c1',a:0.0625,t:0.0008,w:'✓ 0.75 ÷ 12 = 0.0625 mol',h:'n = m ÷ M'},{n:'c2',a:79.5,t:0.8,w:'✓ 63.5 + 16 = 79.5 g/mol (وبـ Cu = 64 يصير 80)',h:'اجمع Ar للنحاس والأكسجين'},{n:'c3',a:5.2/79.5,t:0.0012,w:'✓ 5.2 ÷ 79.5 ≈ 0.0654 mol (0.065)',h:'n = 5.2 ÷ Mr'},{n:'c4',a:5.2/79.5/2,t:0.0007,w:'✓ 0.0654 ÷ 2 ≈ 0.0327',h:'اقسم عدد مولات CuO على معامله 2'},{n:'c5',a:0.0625,t:0.0008,w:'✓ 0.0625 ÷ 1 = 0.0625',h:'معامل C هو 1'}],fb,function(){
+  bindSeq(el,[{n:'c1',a:0.0625,t:0.0008,w:'✓ 0.75 ÷ 12 = 0.0625 mol',h:'n = m ÷ Mr'},{n:'c2',a:79.5,t:0.8,w:'✓ 63.5 + 16 = 79.5 g/mol (وبـ Cu = 64 يصير 80)',h:'اجمع Ar للنحاس والأكسجين'},{n:'c3',a:5.2/79.5,t:0.0012,w:'✓ 5.2 ÷ 79.5 ≈ 0.0654 mol (0.065)',h:'n = 5.2 ÷ Mr'},{n:'c4',a:5.2/79.5/2,t:0.0007,w:'✓ 0.0654 ÷ 2 ≈ 0.0327',h:'اقسم عدد مولات CuO على معامله 2'},{n:'c5',a:0.0625,t:0.0008,w:'✓ 0.0625 ÷ 1 = 0.0625',h:'معامل C هو 1'}],fb,function(){
     var p=$('#pick',el); p.classList.remove('hide'); p.classList.add('up');
   });
   bindMcq($('#pick',el),[{t:'',ok:true,why:'صح: الأقل 0.0327 فهو المحدد'},{t:'',why:'نقارن (المولات ÷ المعامل) لا الكتل'},{t:'',why:'الأكبر هو الفائض لا المحدد'}],$('.fb2',el),function(){ tiltBalance(svg,true); var g=$('#gb',el); g.classList.remove('hide'); g.classList.add('up') });
@@ -4730,7 +5057,7 @@ slide({id:'fe48',ch:3,title:'الحديد والكبريت',tag:'ورقة الع
    <div class="fb wfb" style="min-height:24px"></div></div></div></div>`;},
  init:function(el){
   var fb=$('.fb',el), wfb=$('.wfb',el), pk=$('#pick',el);
-  bindSeq(el,[{n:'f1',a:0.125,t:0.002,w:'✓ 7 ÷ 56 = 0.125 mol',h:'n = m ÷ M'},{n:'f2',a:10/32,t:0.004,w:'✓ 10 ÷ 32 = 0.3125 mol (0.312)',h:'n = 10 ÷ 32'}],fb,function(){ pk.classList.remove('hide'); pk.classList.add('up') });
+  bindSeq(el,[{n:'f1',a:0.125,t:0.002,w:'✓ 7 ÷ 56 = 0.125 mol',h:'n = m ÷ Mr'},{n:'f2',a:10/32,t:0.004,w:'✓ 10 ÷ 32 = 0.3125 mol (0.312)',h:'n = 10 ÷ 32'}],fb,function(){ pk.classList.remove('hide'); pk.classList.add('up') });
   bindMcq(pk,[{t:'',why:'الحديد 0.125 أقل من 0.3125 فهو المحدد'},{t:'',ok:true,why:'صح: 0.125 < 0.3125 فالكبريت فائض والحديد محدد'}],$('.fb2',el),function(){ say(fb,'الآن أسئلة الورقة ←','ok'); var i=$('.nin input',$('.nin[data-n="w1"]',el)); i.disabled=false; $('.nin[data-n="w1"]',el).classList.remove('lock') });
   bindSeq(el,[{n:'w1',a:32,t:0.3,w:'✓ 1 mol Fe يحتاج 1 mol S = 32 g',h:'56 g Fe = 1 mol ← 1 mol S'},{n:'w2',a:11,t:0.15,w:'✓ Fe كله (7 g) + 4 g S = 11 g',h:'0.125 mol من Fe تعطي 0.125 mol من FeS × 88'},{n:'w3',a:6,t:0.1,w:'✓ 10 − 4 = 6 g من الكبريت تبقى',h:'الكبريت المتفاعل 0.125 × 32 = 4 g'},{n:'w4',a:17.5,t:0.2,w:'✓ 10 ÷ 32 = 0.3125 mol Fe × 56 = 17.5 g',h:'n(S) × 56'}],wfb);
   var w1=$('.nin[data-n="w1"]',el); $('input',w1).disabled=true; w1.classList.add('lock');
@@ -4750,7 +5077,7 @@ slide({id:'ag',ch:3,title:'النحاس وأيونات الفضة',tag:'تحدٍ
    <div class="hide" id="pick"><div style="font-size:23px;font-weight:800;margin-bottom:4px">٢. ما المادة المحددة: النحاس أم أيونات الفضة؟</div>${optsHTML([{t:'النحاس لأن 0.1 أكبر من 0.05'},{t:'أيونات الفضة لأن 0.05 أقل من 0.1'},{t:'كلاهما لأن مولاتهما متساوية'}])}<div class="fb2 fb" style="min-height:24px"></div></div></div></div>`;},
  init:function(el){
   var fb=$('.fb',el);
-  bindSeq(el,[{n:'g1',a:0.1,t:0.002,w:'✓ 6.35 ÷ 63.5 = 0.1 mol',h:'n = m ÷ M'},{n:'g2',a:0.1,t:0.002,w:'✓ 0.1 ÷ 1 = 0.1',h:'معامل Cu هو 1'},{n:'g3',a:0.05,t:0.001,w:'✓ 0.1 ÷ 2 = 0.05',h:'اقسم 0.1 على معامل Ag⁺ وهو 2'}],fb,function(){ var p=$('#pick',el); p.classList.remove('hide'); p.classList.add('up') });
+  bindSeq(el,[{n:'g1',a:0.1,t:0.002,w:'✓ 6.35 ÷ 63.5 = 0.1 mol',h:'n = m ÷ Mr'},{n:'g2',a:0.1,t:0.002,w:'✓ 0.1 ÷ 1 = 0.1',h:'معامل Cu هو 1'},{n:'g3',a:0.05,t:0.001,w:'✓ 0.1 ÷ 2 = 0.05',h:'اقسم 0.1 على معامل Ag⁺ وهو 2'}],fb,function(){ var p=$('#pick',el); p.classList.remove('hide'); p.classList.add('up') });
   bindMcq($('#pick',el),[{t:'',why:'الأقل هو المحدد: 0.05 أقل من 0.1'},{t:'',ok:true,why:'صح: Ag⁺ المحددة (الأقل)، والنحاس هو الفائض'},{t:'',why:'بعد القسمة على المعامل لا يتساويان'}],$('.fb2',el),null);
  },
  note:'<ul><li>سؤال ص٧٨: «تمت إضافة ٦٫٣٥ g من فلز النحاس إلى محلول يحتوي على ٠٫١ mol من أيونات الفضة». الجزء ١: n(Cu) = ٠٫١ mol. الجزء ٢: المحددة Ag⁺ (٠٫١ ÷ ٢ = ٠٫٠٥ أقل من ٠٫١ ÷ ١).</li><li>عرضك (شريحة ١٢) يكتب النسبة Cu : 2Ag⁺ ثم يقارن ٠٫٠٥ بـ ٠٫١.</li></ul>'});
@@ -4867,7 +5194,7 @@ slide({id:'prop',ch:4,title:'التناسب في الحسابات الكيميا
 /* 19 the method */
 slide({id:'method',ch:4,title:'كيف نحسب كتلة مادة من المعادلة؟',tag:'رتّب الخطوات',
  html:function(){return `<div class="col grow" style="gap:10px;justify-content:flex-start">
-  <div class="cchain" style="margin:0"><div class="ccell on"><span class="cl">كتلة A</span><b class="num cv">g</b></div><div class="carr"><small>÷ M(A)</small>⟵</div><div class="ccell on"><span class="cl">مولات A</span><b class="num cv">mol</b></div><div class="carr"><small>نسبة المعادلة</small>⟵</div><div class="ccell on"><span class="cl">مولات B</span><b class="num cv">mol</b></div><div class="carr"><small>× M(B)</small>⟵</div><div class="ccell on"><span class="cl">كتلة B</span><b class="num cv">g</b></div></div>
+  <div class="cchain" style="margin:0"><div class="ccell on"><span class="cl">كتلة A</span><b class="num cv">g</b></div><div class="carr"><small>÷ Mr(A)</small>⟵</div><div class="ccell on"><span class="cl">مولات A</span><b class="num cv">mol</b></div><div class="carr"><small>نسبة المعادلة</small>⟵</div><div class="ccell on"><span class="cl">مولات B</span><b class="num cv">mol</b></div><div class="carr"><small>× Mr(B)</small>⟵</div><div class="ccell on"><span class="cl">كتلة B</span><b class="num cv">g</b></div></div>
   <div style="display:flex;flex-direction:column;gap:6px">${[1,2,3,4].map(function(n,i){return `<div style="display:flex;align-items:center;gap:12px"><div class="mk" style="width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:22px;flex:none">${ar(n)}</div><div class="mslot slot" data-k="${i}" style="flex:1;min-height:46px"><span class="ph" style="font-size:20px">اسحب الخطوة المناسبة إلى هنا</span></div></div>`}).join('')}</div>
   <div class="imp-tray" id="tray" style="display:flex;flex-direction:column;gap:7px"></div>
   <div class="fb" style="text-align:center;min-height:26px"></div>
@@ -4888,7 +5215,7 @@ slide({id:'ex32',ch:4,title:'مثال ٣-٢: كتلة أكسيد الألومن�
   <div class="fb" style="text-align:center;min-height:26px"></div></div>`;},
  init:function(el){
   chainFill(el,'c32',0,'9.2 g');
-  bindSeq(el,[{n:'e1',a:9.2/27,t:0.004,w:'✓ 9.2 ÷ 27 = 0.34 mol',h:'n = m ÷ M',f:function(){chainFill(el,'c32',1,'0.34 mol')}},{n:'e2',a:0.17,t:0.003,w:'✓ 0.34 × 2 ÷ 4 = 0.17 mol',h:'اضرب في 2 واقسم على 4',f:function(){chainFill(el,'c32',2,'0.17 mol')}},{n:'e3',a:102,t:0.8,w:'✓ 2 × 27 + 3 × 16 = 102 g/mol',h:'(2 × 27) + (3 × 16)'},{n:'e4',a:17.36,t:0.14,w:'✓ 0.17 × 102 = 17.3 g',h:'m = n × M',f:function(){chainFill(el,'c32',3,'17.3 g')}}],$('.fb',el));
+  bindSeq(el,[{n:'e1',a:9.2/27,t:0.004,w:'✓ 9.2 ÷ 27 = 0.34 mol',h:'n = m ÷ Mr',f:function(){chainFill(el,'c32',1,'0.34 mol')}},{n:'e2',a:0.17,t:0.003,w:'✓ 0.34 × 2 ÷ 4 = 0.17 mol',h:'اضرب في 2 واقسم على 4',f:function(){chainFill(el,'c32',2,'0.17 mol')}},{n:'e3',a:102,t:0.8,w:'✓ 2 × 27 + 3 × 16 = 102 g/mol',h:'(2 × 27) + (3 × 16)'},{n:'e4',a:17.36,t:0.14,w:'✓ 0.17 × 102 = 17.3 g',h:'m = n × Mr',f:function(){chainFill(el,'c32',3,'17.3 g')}}],$('.fb',el));
  },
  note:'<ul><li>مثال ٣-٢ في كتاب الطالب (ص٦٣): ٠٫٣٤ mol Al ← ٠٫١٧ mol Al₂O₃ ← ١٧٫٣ g.</li><li>بالحساب الدقيق تخرج ١٧٫٣٨ g؛ نقبل ١٧٫٣ إلى ١٧٫٥.</li></ul>'});
 
@@ -4903,7 +5230,7 @@ slide({id:'ex33',ch:4,title:'مثال ٣-٣: كتلة أكسيد الحديد (I
   <div class="fb" style="text-align:center;min-height:26px"></div></div>`;},
  init:function(el){
   chainFill(el,'c33',0,'500 g');
-  bindSeq(el,[{n:'x1',a:500,t:1,w:'✓ 1 kg = 1000 g ← 0.5 kg = 500 g',h:'اضرب في 1000'},{n:'x2',a:500/56,t:0.1,w:'✓ 500 ÷ 56 = 8.93 mol',h:'n = m ÷ M',f:function(){chainFill(el,'c33',1,'8.93 mol')}},{n:'x3',a:4.465,t:0.06,w:'✓ 8.93 ÷ 2 = 4.47 mol',h:'اقسم على 2 (نسبة 1 : 2)',f:function(){chainFill(el,'c33',2,'4.47 mol')}},{n:'x4',a:715,t:5,w:'✓ 4.47 × 160 = 715 g',h:'M(Fe₂O₃) = 160 ثم m = n × M',f:function(){chainFill(el,'c33',3,'715 g')}},{n:'x5',a:0.715,t:0.006,w:'✓ 715 g = 0.715 kg',h:'اقسم على 1000'}],$('.fb',el));
+  bindSeq(el,[{n:'x1',a:500,t:1,w:'✓ 1 kg = 1000 g ← 0.5 kg = 500 g',h:'اضرب في 1000'},{n:'x2',a:500/56,t:0.1,w:'✓ 500 ÷ 56 = 8.93 mol',h:'n = m ÷ Mr',f:function(){chainFill(el,'c33',1,'8.93 mol')}},{n:'x3',a:4.465,t:0.06,w:'✓ 8.93 ÷ 2 = 4.47 mol',h:'اقسم على 2 (نسبة 1 : 2)',f:function(){chainFill(el,'c33',2,'4.47 mol')}},{n:'x4',a:715,t:5,w:'✓ 4.47 × 160 = 715 g',h:'Mr(Fe₂O₃) = 160 ثم m = n × Mr',f:function(){chainFill(el,'c33',3,'715 g')}},{n:'x5',a:0.715,t:0.006,w:'✓ 715 g = 0.715 kg',h:'اقسم على 1000'}],$('.fb',el));
  },
  note:'<ul><li>مثال ٣-٣ (ص٦٤): تحويل الوحدات أولاً (١ kg = ١٠٠٠ g)، ثم n(Fe) = ٨٫٩٣ mol، n(Fe₂O₃) = ٤٫٤٧ mol، الكتلة ٧١٥ g أي ٠٫٧١٥ kg.</li></ul>'});
 
@@ -4919,7 +5246,7 @@ slide({id:'q38',ch:4,title:'السؤال ٣-٨: كتلة أكسيد الألوم
   ${qline('هـ. كتلة Al<sub>2</sub>O<sub>3</sub> الناتجة',[['q6','g','m =']])}
   <div class="fb" style="text-align:center;min-height:26px"></div></div>`;},
  init:function(el){
-  bindSeq(el,[{n:'q1',a:2/27,t:0.001,w:'✓ 2.0 ÷ 27 = 0.0741 mol',h:'n = m ÷ M'},{n:'q2',a:2,t:0.01,w:'✓ 2',h:'اكتب المعاملين كما في المعادلة: 2 و 4'},{n:'q3',a:4,t:0.01,w:'✓ النسبة 2 : 4',h:'معامل Al هو 4'},{n:'q4',a:2/27/2,t:0.0006,w:'✓ 0.0741 × 2 ÷ 4 = 0.0370 mol',h:'اضرب في 2 واقسم على 4'},{n:'q5',a:102,t:0.8,w:'✓ 102 g/mol',h:'(2 × 27) + (3 × 16)'},{n:'q6',a:3.78,t:0.05,w:'✓ 0.0370 × 102 = 3.78 g',h:'m = n × M'}],$('.fb',el));
+  bindSeq(el,[{n:'q1',a:2/27,t:0.001,w:'✓ 2.0 ÷ 27 = 0.0741 mol',h:'n = m ÷ Mr'},{n:'q2',a:2,t:0.01,w:'✓ 2',h:'اكتب المعاملين كما في المعادلة: 2 و 4'},{n:'q3',a:4,t:0.01,w:'✓ النسبة 2 : 4',h:'معامل Al هو 4'},{n:'q4',a:2/27/2,t:0.0006,w:'✓ 0.0741 × 2 ÷ 4 = 0.0370 mol',h:'اضرب في 2 واقسم على 4'},{n:'q5',a:102,t:0.8,w:'✓ 102 g/mol',h:'(2 × 27) + (3 × 16)'},{n:'q6',a:3.78,t:0.05,w:'✓ 0.0370 × 102 = 3.78 g',h:'m = n × Mr'}],$('.fb',el));
  },
  note:'<ul><li>الإجابات: ٠٫٠٧٤١ mol، ٢ : ٤، ٠٫٠٣٧٠ mol، ١٠٢ g/mol، ٣٫٧٨ g.</li><li>اكتب النسبة كما في المعادلة (٢ : ٤) حتى لو اختُصرت إلى ١ : ٢.</li></ul>'});
 
@@ -4931,7 +5258,7 @@ slide({id:'q39',ch:4,title:'السؤالان ٣-٩ و٣-١٠',tag:'أجب',
   <div class="col" style="flex:1;min-width:0;gap:8px;justify-content:center"><div class="frm brk" style="padding:10px 16px;gap:4px"><div style="font-size:20px;font-weight:800;color:var(--cyan)">٣-١٠ (Ca = 40, O = 16, H = 1, N = 14, Cl = 35.5)</div><p class="lead" style="margin:0;font-size:22px">احسب كتلة NH<sub>4</sub>Cl اللازمة للتفاعل مع <b class="num">12 g</b> من Ca(OH)<sub>2</sub>.</p><div class="bigeq" style="font-size:22px;color:var(--gold)">Ca(OH)<sub>2</sub> + 2NH<sub>4</sub>Cl → CaCl<sub>2</sub> + 2H<sub>2</sub>O + 2NH<sub>3</sub></div></div>
    ${qline('n(Ca(OH)<sub>2</sub>)',[['b1','mol','n =']])}${qline('n(NH<sub>4</sub>Cl) اللازمة',[['b2','mol','n =']])}${qline('كتلة NH<sub>4</sub>Cl',[['b3','g','m =']])}<div class="fb fb2x" style="min-height:24px;text-align:center"></div></div></div>`;},
  init:function(el){
-  bindSeq(el,[{n:'a1',a:2e6/56,t:400,w:'✓ 2×10⁶ ÷ 56 ≈ 35714 mol',h:'2 طن = 2 000 000 g ثم ÷ 56'},{n:'a2',a:2e6/56/2,t:200,w:'✓ 35714 ÷ 2 ≈ 17857 mol',h:'النسبة Fe₂O₃ : Fe = 1 : 2'},{n:'a3',a:2.857,t:0.03,w:'✓ 17857 × 160 ≈ 2.86×10⁶ g = 2.86 طن',h:'M(Fe₂O₃) = 160 ثم حوّل إلى طن'}],$('.fa',el));
+  bindSeq(el,[{n:'a1',a:2e6/56,t:400,w:'✓ 2×10⁶ ÷ 56 ≈ 35714 mol',h:'2 طن = 2 000 000 g ثم ÷ 56'},{n:'a2',a:2e6/56/2,t:200,w:'✓ 35714 ÷ 2 ≈ 17857 mol',h:'النسبة Fe₂O₃ : Fe = 1 : 2'},{n:'a3',a:2.857,t:0.03,w:'✓ 17857 × 160 ≈ 2.86×10⁶ g = 2.86 طن',h:'Mr(Fe₂O₃) = 160 ثم حوّل إلى طن'}],$('.fa',el));
   bindSeq(el,[{n:'b1',a:12/74,t:0.002,w:'✓ Mr = 74 ← 12 ÷ 74 = 0.162 mol',h:'Mr(Ca(OH)₂) = 40 + 2 × 17 = 74'},{n:'b2',a:12/74*2,t:0.004,w:'✓ 0.162 × 2 = 0.324 mol',h:'النسبة 1 : 2'},{n:'b3',a:17.35,t:0.2,w:'✓ 0.324 × 53.5 = 17.35 g',h:'Mr(NH₄Cl) = 14 + 4 + 35.5 = 53.5'}],$('.fb2x',el));
  },
  note:'<ul><li>٣-٩: ٢٫٨٦ طن Fe₂O₃. ٣-١٠: ١٧٫٣٥ g (في عرضك ١٧٫٣٣ من تقريب الخطوات؛ نقبل الاثنين).</li><li>في ٣-٩ المعطى بالأطنان: نحوّله إلى g (٢ طن = ٢٬٠٠٠٬٠٠٠ g) ثم نرجع إلى الأطنان.</li></ul>'});
@@ -4946,8 +5273,8 @@ slide({id:'eou3',ch:4,title:'سؤال نهاية الوحدة ٣ (أ) و(ب)',ta
   <div class="col" style="flex:1;min-width:0;gap:8px;justify-content:flex-start"><div class="frm brk" style="padding:10px 16px;gap:4px"><div style="font-size:20px;font-weight:800;color:var(--cyan)">٣ (ب)</div><div class="bigeq" style="font-size:21px;color:var(--gold)">2NaHCO<sub>3</sub> → Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O + CO<sub>2</sub></div><p class="lead" style="margin:0;font-size:21px">تفكّك <b class="num">4.2 g</b> من NaHCO<sub>3</sub>. كم مولاً تفكّك؟ وما كتلة Na<sub>2</sub>CO<sub>3</sub> الناتجة؟</p></div>
    ${qline('n(NaHCO<sub>3</sub>) في 4.2 g',[['f1','mol','n =']])}${qline('n(Na<sub>2</sub>CO<sub>3</sub>) (نسبة 2 : 1)',[['f2','mol','n =']])}${qline('كتلة Na<sub>2</sub>CO<sub>3</sub>',[['f3','g','m =']])}<div class="fb fe2" style="min-height:24px;text-align:center"></div></div></div></div>`;},
  init:function(el){
-  bindSeq(el,[{n:'e1',a:3,t:0.03,w:'✓ M(CaO) = 56 ← 168 ÷ 56 = 3 mol',h:'M(CaO) = 40 + 16 = 56 ثم n = m ÷ M'},{n:'e2',a:54,t:0.6,w:'✓ النسبة 1 : 1 فهي 3 mol ماء ← 3 × 18 = 54 g',h:'عدد مولات الماء = عدد مولات CaO ثم × 18'}],$('.fe1',el));
-  bindSeq(el,[{n:'f1',a:0.05,t:0.001,w:'✓ M(NaHCO₃) = 84 ← 4.2 ÷ 84 = 0.05 mol',h:'M = 23 + 1 + 12 + 3 × 16 = 84'},{n:'f2',a:0.025,t:0.0005,w:'✓ كل 2 mol تعطي 1 mol ← 0.05 ÷ 2 = 0.025 mol',h:'قسّم على 2'},{n:'f3',a:2.65,t:0.04,w:'✓ 0.025 × 106 = 2.65 g',h:'M(Na₂CO₃) = 2 × 23 + 12 + 3 × 16 = 106'}],$('.fe2',el));
+  bindSeq(el,[{n:'e1',a:3,t:0.03,w:'✓ Mr(CaO) = 56 ← 168 ÷ 56 = 3 mol',h:'Mr(CaO) = 40 + 16 = 56 ثم n = m ÷ Mr'},{n:'e2',a:54,t:0.6,w:'✓ النسبة 1 : 1 فهي 3 mol ماء ← 3 × 18 = 54 g',h:'عدد مولات الماء = عدد مولات CaO ثم × 18'}],$('.fe1',el));
+  bindSeq(el,[{n:'f1',a:0.05,t:0.001,w:'✓ Mr(NaHCO₃) = 84 ← 4.2 ÷ 84 = 0.05 mol',h:'Mr = 23 + 1 + 12 + 3 × 16 = 84'},{n:'f2',a:0.025,t:0.0005,w:'✓ كل 2 mol تعطي 1 mol ← 0.05 ÷ 2 = 0.025 mol',h:'قسّم على 2'},{n:'f3',a:2.65,t:0.04,w:'✓ 0.025 × 106 = 2.65 g',h:'Mr(Na₂CO₃) = 2 × 23 + 12 + 3 × 16 = 106'}],$('.fe2',el));
  },
  note:'<ul><li>كتاب الطالب ص٧٨، أسئلة نهاية الوحدة، السؤال ٣ (أ) و(ب). إجابات دليل المعلم (ص٧٥–٧٦): (أ) ٣ mol ثم ٥٤ g ماء؛ (ب) ٠٫٠٥ mol ثم ٠٫٠٢٥ mol ثم ٢٫٦٥ g.</li><li>الجزء (ج) (النحاس وأيونات الفضة) في الشريحة «كتاب الطالب ص٧٨» ضمن المادة المحددة.</li><li>مفيدة كمراجعة لطريقة الثلاث خطوات: n من الكتلة ← نسبة المعادلة ← الكتلة المطلوبة. لا يعطي السؤال Ar لـ Na وC في (ب)، فنستخدم قيم الشريط أعلى الشريحة.</li></ul>'});
 
@@ -4962,8 +5289,8 @@ slide({id:'solv',ch:4,title:'عملية سولفاي (الكتل)',tag:'ورقة
     ${qline('n(Na<sub>2</sub>CO<sub>3</sub>) (نسبة 2 : 1)',[['t1','mol','n =']])}${qline('كتلة Na<sub>2</sub>CO<sub>3</sub>',[['t2','g','m =']])}<div class="fb fb2x" style="min-height:24px;text-align:center"></div>
     <div class="sm" style="font-size:20px;color:var(--ink);opacity:.92;text-align:center">أجزاء الحجم (أ.٢ و ب.٢) نكملها في الدرس ٣-٤</div></div></div></div>`;},
  init:function(el){
-  bindSeq(el,[{n:'s1',a:84,t:0.7,w:'✓ 23 + 1 + 12 + 3 × 16 = 84 g/mol',h:'اجمع Ar لكل الذرات'},{n:'s2',a:90,t:0.8,w:'✓ 7560 ÷ 84 = 90 mol',h:'n = m ÷ M'},{n:'s3',a:5265,t:45,w:'✓ 90 × 58.5 = 5265 g',h:'M(NaCl) = 58.5'}],$('.fa',el));
-  bindSeq(el,[{n:'t1',a:45,t:0.4,w:'✓ 90 ÷ 2 = 45 mol',h:'كل 2 mol NaHCO₃ تعطي 1 mol Na₂CO₃'},{n:'t2',a:4770,t:40,w:'✓ 45 × 106 = 4770 g',h:'M(Na₂CO₃) = 106'}],$('.fb2x',el));
+  bindSeq(el,[{n:'s1',a:84,t:0.7,w:'✓ 23 + 1 + 12 + 3 × 16 = 84 g/mol',h:'اجمع Ar لكل الذرات'},{n:'s2',a:90,t:0.8,w:'✓ 7560 ÷ 84 = 90 mol',h:'n = m ÷ Mr'},{n:'s3',a:5265,t:45,w:'✓ 90 × 58.5 = 5265 g',h:'Mr(NaCl) = 58.5'}],$('.fa',el));
+  bindSeq(el,[{n:'t1',a:45,t:0.4,w:'✓ 90 ÷ 2 = 45 mol',h:'كل 2 mol NaHCO₃ تعطي 1 mol Na₂CO₃'},{n:'t2',a:4770,t:40,w:'✓ 45 × 106 = 4770 g',h:'Mr(Na₂CO₃) = 106'}],$('.fb2x',el));
  },
  note:'<ul><li>كتاب النشاط ص٤٨ سؤال ٢: أ.١ ٥٢٦٥ g NaCl، وب.١ ٤٧٧٠ g Na₂CO₃. الجزءان أ.٢ و ب.٢ يطلبان حجم غاز (نضيفهما في ٣-٤ بعد الحجم المولي).</li></ul>'});
 
@@ -5046,7 +5373,7 @@ slide({id:'labcalc',ch:5,title:'حسابات النشاط: نسبة المولا
    <div class="panel hide" id="q2" style="padding:12px 18px;gap:6px"><div style="font-size:22px;font-weight:800">لماذا خرجت n(CO₂) أقل قليلاً من n(Na₂CO₃)؟</div>${optsHTML([{t:'ذوبان جزء من CO₂ وأخطاء القياس'},{t:'زيادة كتلة المجموعة بالحمض'},{t:'عطل في الميزان'}])}<div class="fb fq2" style="min-height:24px"></div></div>
    <div class="gbar hide" id="gb" style="font-size:21px">كل <b>1 mol</b> من الكربونات يعطي <b>1 mol</b> من CO<sub>2</sub>: نسبة التكافؤ في المعادلة</div></div></div>`;},
  init:function(el){
-  bindSeq(el,[{n:'l1',a:0.65,t:0.01,w:'✓ 126.40 − 125.75 = 0.65 g',h:'m₁ − m₂'},{n:'l2',a:1.65/106,t:0.0003,w:'✓ 1.65 ÷ 106 = 0.0156 mol',h:'M(Na₂CO₃) = 106'},{n:'l3',a:0.65/44,t:0.0003,w:'✓ 0.65 ÷ 44 = 0.0148 mol',h:'M(CO₂) = 44'}],$('.fb',el),function(){ var q=$('#q1',el); q.classList.remove('hide'); q.classList.add('up') });
+  bindSeq(el,[{n:'l1',a:0.65,t:0.01,w:'✓ 126.40 − 125.75 = 0.65 g',h:'m₁ − m₂'},{n:'l2',a:1.65/106,t:0.0003,w:'✓ 1.65 ÷ 106 = 0.0156 mol',h:'Mr(Na₂CO₃) = 106'},{n:'l3',a:0.65/44,t:0.0003,w:'✓ 0.65 ÷ 44 = 0.0148 mol',h:'Mr(CO₂) = 44'}],$('.fb',el),function(){ var q=$('#q1',el); q.classList.remove('hide'); q.classList.add('up') });
   bindMcq($('#q1',el),[{t:'',ok:true,why:'صح: 0.0156 : 0.0148 ≈ 1 : 1'},{t:'',why:'القيمتان متقاربتان جداً'},{t:'',why:'القيمتان متقاربتان جداً'}],$('.fq1',el),function(){ $('#q1 .opts',el).classList.add('hide'); var q=$('#q2',el); q.classList.remove('hide'); q.classList.add('up') });
   bindMcq($('#q2',el),[{t:'',ok:true,why:'صح: جزء من CO₂ يذوب في المحلول، مع أخطاء القياس'},{t:'',why:'الحمض داخل الدورق من البداية ولم يضف كتلة جديدة'},{t:'',why:'الميزان لا يتعطل، والفرق صغير يفسره ذوبان الغاز'}],$('.fq2',el),function(){ $('#q2 .opts',el).classList.add('hide'); var g=$('#gb',el); g.classList.remove('hide'); g.classList.add('up') });
  },
@@ -5091,7 +5418,7 @@ slide({id:'race',ch:6,title:'سباق الفصل: الصيغة والمحددة 
   function cardHTML(c,i){
     var body='';
     if(c.nums) body+=c.nums.map(function(n,j){return '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="eq" style="font-size:21px">'+n.lab+'</span>'+ninHTML('p'+i+'_'+j,'','sm')+'</div>'}).join('');
-    if(c.opts) body+='<div class="sel">'+c.opts.map(function(o,j){return '<button type="button" data-j="'+j+'" style="min-height:42px;font-size:20px;padding:0 12px">'+o[0]+'</button>'}).join('')+'</div>';
+    if(c.opts) body+='<div class="sel">'+c.opts.map(function(o,j){return '<button type="button" data-j="'+j+'"'+(o[1]?' data-ok="1"':'')+' style="min-height:42px;font-size:20px;padding:0 12px">'+o[0]+'</button>'}).join('')+'</div>';
     return '<div class="pq" data-i="'+i+'"><div class="pqh"><span class="yr">'+c.yr+'</span>'+(c.mk?'<span class="mk">['+ar(c.mk)+']</span>':'')+'</div><p class="pqt">'+c.q+'</p>'+body+'<div class="fb"></div></div>';
   }
   function bindCards(el,P){
@@ -5145,7 +5472,7 @@ slide({id:'hw',ch:8,title:'ماذا تعلّمنا؟ والواجب',
   var hw=['كتاب الطالب ص<bdi dir="ltr">64–65</bdi>: الأسئلة ٣-٨ إلى ٣-١١','كتاب النشاط ص<bdi dir="ltr">48–49</bdi>: ورقة العمل ٣-٣','كتاب النشاط ص<bdi dir="ltr">39</bdi>: تمرين ٣-٣ (ب وج)','كتاب النشاط ص<bdi dir="ltr">50–51</bdi>: ورقة العمل ٣-٤ (اختياري)','كتاب الطالب ص<bdi dir="ltr">78</bdi>: نهاية الوحدة، السؤال ٣'];
   return `<div class="col grow" style="gap:14px;flex-direction:row">
    <div class="panel dark" style="flex:1;padding:20px 26px"><h3 style="margin:0 0 10px;font-family:var(--font-display);font-size:30px;color:var(--accent)">خلاصة الدرس</h3>
-    <ul style="margin:0;padding-inline-start:26px;font-size:24px;line-height:1.55"><li>الصيغة من الكتل: كتلة ← مولات (÷ M) ← أبسط نسبة (÷ الأقل)</li><li>الكتلة من المعادلة: كتلة ← مولات ← نسبة المعادلة ← كتلة</li><li>المادة المحددة: الأقل في <b class="num">n ÷ المعامل</b>، تنتهي أولاً وتحدد الناتج</li><li>المادة الفائضة: يبقى منها جزء بعد التفاعل</li><li>نشاط ٣-٢: <b class="num">n(Na<sub>2</sub>CO<sub>3</sub>) : n(CO<sub>2</sub>) = 1 : 1</b></li></ul></div>
+    <ul style="margin:0;padding-inline-start:26px;font-size:24px;line-height:1.55"><li>الصيغة من الكتل: كتلة ← مولات (÷ Mr) ← أبسط نسبة (÷ الأقل)</li><li>الكتلة من المعادلة: كتلة ← مولات ← نسبة المعادلة ← كتلة</li><li>المادة المحددة: الأقل في <b class="num">n ÷ المعامل</b>، تنتهي أولاً وتحدد الناتج</li><li>المادة الفائضة: يبقى منها جزء بعد التفاعل</li><li>نشاط ٣-٢: <b class="num">n(Na<sub>2</sub>CO<sub>3</sub>) : n(CO<sub>2</sub>) = 1 : 1</b></li></ul></div>
    <div class="col" style="width:430px;flex:none;gap:12px"><div class="panel" style="padding:12px 18px"><h3 style="margin:0 0 6px;font-family:var(--font-display);font-size:26px">الواجب</h3><div class="steps" style="gap:6px">${hw.map(function(h,i){return `<button type="button" class="stp" style="padding:5px 12px;font-size:18px"><span class="sn">${ar(i+1)}</span><span>${h}</span></button>`}).join('')}</div></div>
     <div class="panel" style="padding:8px 16px"><div class="sm" style="font-size:19px;color:var(--cyan);font-weight:800">الدرس التالي</div><p style="margin:0;font-size:20px;line-height:1.35">٣-٤ حسابات تتضمن حجوم الغازات (الحجم المولي ومختبر النشاط ٣-٣)</p></div></div></div>`;},
  init:function(el){ $$('.stp',el).forEach(function(b,i){b.addEventListener('click',function(){var on=b.classList.toggle('final'); $('.sn',b).textContent=on?'✓':ar(i+1)})}) },

@@ -1,7 +1,7 @@
 /* 23 final ticket */
 (function(){
   var items=[
-   {type:'num',q:'احسب M<sub>r</sub> لهيدروكسيد الماغنيسيوم Mg(OH)<sub>2</sub> (Mg = 24, O = 16, H = 1)',ans:58,tol:0.01,why:'٢٤ + ٢×(١٦+١) = ٥٨',hint:'القوس يضاعف O وH'},
+   {type:'num',q:'احسب Mr لهيدروكسيد الماغنيسيوم Mg(OH)<sub>2</sub> (Mg = 24, O = 16, H = 1)',ans:58,tol:0.01,why:'٢٤ + ٢×(١٦+١) = ٥٨',hint:'القوس يضاعف O وH'},
    {q:'نموذج جزيء فيه كرة كربون واحدة و٤ كرات هيدروجين. صيغته:',opts:[{t:'C<sub>4</sub>H'},{t:'CH<sub>4</sub>',ok:true,why:'صح: ذرة C مقابل ٤ ذرات H'},{t:'CH'}]},
    {q:'مخطط لمركب أيوني فيه ٦ أيونات Na⁺ و٦ أيونات Cl⁻. الصيغة البسيطة:',opts:[{t:'Na<sub>6</sub>Cl<sub>6</sub>'},{t:'NaCl',ok:true,why:'٦ : ٦ تتبسّط إلى ١ : ١'},{t:'NaCl<sub>6</sub>'}]},
    {q:'في تجربة حرق الماغنيسيوم، الخط البياني المستقيم الذي يمر بنقطة الأصل يدل على:',opts:[{t:'نسبة كتلة الأكسجين إلى كتلة الماغنيسيوم ثابتة فالصيغة ثابتة',ok:true,why:'صح'},{t:'أن الأكسجين لم يتفاعل'},{t:'أن الكتلة تقل بعد الحرق'}]}
@@ -17,7 +17,7 @@ slide({id:'hw',ch:7,title:'ماذا تعلّمنا؟ والواجب',
  html:function(){
   var hw=['كتاب النشاط ص<bdi dir="ltr">36–37</bdi>: تمرين ٣-١ وتمرين ٣-٢','كتاب الطالب ص<bdi dir="ltr">58</bdi>: الأسئلة ٣-١ إلى ٣-٤','كتاب الطالب ص<bdi dir="ltr">78</bdi>: نهاية الوحدة، السؤال ١','كتاب النشاط ص<bdi dir="ltr">46</bdi>: ورقة العمل ٣-١ (النسب الكيميائية)'];
   return '<div class="col grow" style="gap:14px">'+
-   '<div class="panel dark" style="padding:22px 28px"><h3 style="margin:0 0 10px;font-family:var(--font-display);font-size:30px;color:var(--accent)">خلاصة الدرس</h3><ul style="margin:0;padding-inline-start:26px;font-size:26px;line-height:1.55"><li>نقارن كتل الذرات بذرة <b>C-12 = 12 و.ك.ذ</b> فنحصل على Ar.</li><li>لمعظم العناصر نظائر، فـ Ar <b>متوسط</b> وقد لا تكون عدداً صحيحاً (Cl = 35.5).</li><li><b>كتلة الصيغة النسبية M<sub>r</sub></b> = حاصل جمع A<sub>r</sub> لكل الذرات في الصيغة.</li><li>عند الحساب: <b>انتبه للأقواس والنقطة</b> (ماء التبلور).</li><li>الصيغة من نموذج أو مخطط: <b>نعدّ ثم نبسّط النسبة</b>.</li></ul></div></div>'+
+   '<div class="panel dark" style="padding:22px 28px"><h3 style="margin:0 0 10px;font-family:var(--font-display);font-size:30px;color:var(--accent)">خلاصة الدرس</h3><ul style="margin:0;padding-inline-start:26px;font-size:26px;line-height:1.55"><li>نقارن كتل الذرات بذرة <b>C-12 = 12 و.ك.ذ</b> فنحصل على Ar.</li><li>لمعظم العناصر نظائر، فـ Ar <b>متوسط</b> وقد لا تكون عدداً صحيحاً (Cl = 35.5).</li><li><b>كتلة الصيغة النسبية Mr</b> = حاصل جمع A<sub>r</sub> لكل الذرات في الصيغة.</li><li>عند الحساب: <b>انتبه للأقواس والنقطة</b> (ماء التبلور).</li><li>الصيغة من نموذج أو مخطط: <b>نعدّ ثم نبسّط النسبة</b>.</li></ul></div></div>'+
    '<div class="col" style="width:430px;flex:none;gap:12px"><div class="panel" style="padding:20px 24px"><h3 style="margin:0 0 10px;font-family:var(--font-display);font-size:28px">الواجب</h3><div class="steps" style="gap:10px">'+hw.map(function(h,i){return '<button type="button" class="stp" style="border:0;text-align:start;font:inherit;font-size:21px;padding:10px 14px;gap:12px;background:var(--surface);cursor:pointer"><span class="sn" style="width:36px;height:36px;font-size:20px">'+ar(i+1)+'</span><span>'+h+'</span></button>'}).join('')+'</div></div></div>';
  },
  init:function(el){ $$('.stp',el).forEach(function(b){b.addEventListener('click',function(){var on=b.classList.toggle('final'); $('.sn',b).textContent=on?'✓':ar($$('.stp',el).indexOf(b)+1); if(on) b.style.background=''; else b.style.background='var(--surface)'})}) },
