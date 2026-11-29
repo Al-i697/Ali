@@ -6,7 +6,7 @@
      - the right choice is the longest (even by a letter) in more than 50% of the questions (guessing at random gives 25-33%),
      - the right choice is 10% or more longer than every wrong one in more than 35% of the questions, or 25% or more longer in more than 12%,
      - one place (first, second ...) holds the right choice in more than 60% of the questions (10 or more questions with three or more choices).
-   node ../_core/tools/mcq_check.js lesson33.html [--list]        (--list prints the worst questions: slide id, question, each choice with its length)
+   node ../_core/tools/mcq_check.js lesson33.html [--list] [--short]   (--list prints the questions whose right choice is much longer, --short those whose longest wrong choice is much longer than the right one)
    The lesson file is read as it is; a copy with a tiny export (window.__H) is served to the page, the file itself is not changed. */
 const {chromium}=require('playwright');const path=require('path'),fs=require('fs');
 const LIM={longest:0.50,margin:0.35,much:0.12,place:0.60,minText:6,minPlace:10,minLen:14,marginK:1.1,muchK:1.25};
@@ -66,6 +66,10 @@ const LIM={longest:0.50,margin:0.35,much:0.12,place:0.60,minText:6,minPlace:10,m
   if(unknown) warn.push(unknown+' group(s) of choices could not be read (no answer flag): not judged');
   if(list){
     rows.filter(r=>r.margin).sort((a,c)=>c.lo/c.mw-a.lo/a.mw).slice(0,80).forEach(r=>{ console.log('\n['+r.g.slide+'] '+r.g.q+'   (right '+r.lo+' / longest wrong '+r.mw+')'); r.g.opts.forEach(o=>console.log('   '+(o.ok?'✓':'✗')+' '+len(o.t)+'  '+o.t)) });
+  }
+  if(T>=10&&S/T<0.18) warn.push('the right choice is the longest in only '+pct(S/T)+' of the questions: the longest choice now gives the wrong answer away (aim near 25-35%)');
+  if(args.includes('--short')){
+    rows.filter(r=>r.mw>=1.15*r.lo).sort((a,c)=>c.mw/c.lo-a.mw/a.lo).slice(0,80).forEach(r=>{ console.log('\n['+r.g.slide+'] '+r.g.q+'   (right '+r.lo+' / longest wrong '+r.mw+')'); r.g.opts.forEach(o=>console.log('   '+(o.ok?'✓':'✗')+' '+len(o.t)+'  '+o.t)) });
   }
   warn.forEach(w=>console.log('warning:',w)); console.log(bad.length?bad.map(x=>'FAIL: '+x).join('\n'):'mcq fairness ok'); console.log('errors',errs.length?errs.slice(0,3):'none');
   await b.close(); process.exit(bad.length||errs.length?1:0);

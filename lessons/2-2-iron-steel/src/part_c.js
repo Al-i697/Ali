@@ -105,7 +105,7 @@ slide({id:'steels',ch:3,title:'أنواع الفولاذ: ماذا نضيف ول
   return `<div class="col" style="flex:1;gap:12px;justify-content:center;min-height:0">
    ${cardsHTML(items,'three')}
    <div class="panel compact" id="q" style="padding:12px 18px;gap:8px"><div style="font-size:22px;font-weight:800">لماذا يُضاف الكروم إلى بعض أنواع الفولاذ؟</div>
-    ${optsHTML([{t:'ليصبح الفولاذ أكثر مقاومة للصدأ'},{t:'ليصبح الفولاذ أخف وزناً'},{t:'ليتحوّل الفولاذ إلى حديد صبّ'}])}<div class="fb" style="min-height:26px"></div></div>
+    ${optsHTML([{t:'ليصبح الفولاذ أكثر مقاومة للصدأ'},{t:'ليصبح الفولاذ أخف وزناً وأقل كلفة'},{t:'ليتحوّل الفولاذ إلى حديد صبّ'}])}<div class="fb" style="min-height:26px"></div></div>
    <div class="gbar hide" id="gb" style="font-size:20px">بتغيير <b>المواد المضافة</b> نتحكم في خصائص الفولاذ: الصلابة، والمقاومة للصدأ، والمتانة.</div></div>`;},
  init:function(el){
   var cards=false,q=false; function chk(){ if(cards&&q) unhide(el) }
@@ -126,7 +126,7 @@ slide({id:'journey',ch:3,title:'رحلة التنقية: من الخام اله�
    <div class="panel" style="padding:10px 18px;gap:6px"><div style="font-size:20px;font-weight:800;color:var(--gold)">مستوى الشوائب والكربون</div>
     <div style="display:flex;align-items:center;gap:8px;direction:rtl"><span style="font-size:18px;font-weight:700">أعلى</span><i style="flex:1;height:14px;border-radius:7px;background:linear-gradient(270deg,#e24b3a,#e8c23b,#4cbf6a,#3e8fe0)"></i><span style="font-size:18px;font-weight:700">أقل</span></div></div>
    <div class="panel compact" id="q" style="padding:12px 18px;gap:8px"><div style="font-size:22px;font-weight:800">أيّ مرحلة تحوّل الحديد الصبّ الهشّ إلى فولاذ؟</div>
-    ${optsHTML([{t:'نفخ الأكسجين في المحوّل (عملية الأكسجين الأساسية)'},{t:'تسخين الحجر الجيري في الفرن العالي'},{t:'إضافة خام جديد إلى الحمولة'}])}<div class="fb" style="min-height:26px"></div></div>
+    ${optsHTML([{t:'نفخ الأكسجين في المحوّل (عملية الأكسجين الأساسية)'},{t:'تسخين الحجر الجيري مع الكوك في الفرن العالي'},{t:'إضافة خام جديد إلى الحمولة في أعلى الفرن العالي'}])}<div class="fb" style="min-height:26px"></div></div>
    <div class="gbar hide" id="gb" style="font-size:20px">الرحلة: خام ← <b>اختزال</b> في الفرن العالي ← <b>أكسدة الشوائب</b> في المحوّل ← <b>سبائك</b> بخصائص مضبوطة.</div></div>`;},
  init:function(el){
   var cards=false,q=false; function chk(){ if(cards&&q) unhide(el) }

@@ -124,9 +124,9 @@ slide({id:'act14c',ch:4,title:'نشاط ١-٤: الاستنتاج والأسئل
     <div id="tray" class="tray" style="display:flex;gap:10px;justify-content:center"></div><div class="fb" style="min-height:24px;text-align:center"></div></div>
    <div id="qs" class="hide" style="display:flex;gap:14px;align-items:stretch">
     <div class="panel compact" id="q1" style="flex:1;padding:10px 14px;gap:6px"><div style="font-size:19px;font-weight:800">س١(ج): الكروم أنشط من النحاس وأقل نشاطاً من الماغنيسيوم. ماذا يحدث عند إضافته إلى كبريتات النحاس (II)؟</div>
-     ${optsHTML([{t:'يزيح النحاس: كبريتات الكروم (III) + نحاس'},{t:'لا يحدث تفاعل'},{t:'يتكوّن ماغنيسيوم'}])}<div class="fb3" style="min-height:22px"></div></div>
+     ${optsHTML([{t:'يزيح النحاس: كبريتات الكروم (III) + نحاس'},{t:'لا يحدث تفاعل لأن الكروم أقل نشاطاً من النحاس'},{t:'يتكوّن ماغنيسيوم لأن الكروم يزيح أيوناته'}])}<div class="fb3" style="min-height:22px"></div></div>
     <div class="panel compact" id="q2" style="flex:1;padding:10px 14px;gap:6px"><div style="font-size:19px;font-weight:800">س٢: كيف نقارن نشاط الكروم بنشاط الحديد والخارصين؟</div>
-     ${optsHTML([{t:'نضيف مسحوق الكروم إلى كبريتات الحديد (II) وكبريتات الخارصين ونلاحظ التفاعل'},{t:'نضيف الكروم إلى الماء فقط'},{t:'نقارن لون المساحيق'}])}<div class="fb4" style="min-height:22px"></div></div></div>
+     ${optsHTML([{t:'نضيف الكروم إلى كبريتات الحديد (II) وكبريتات الخارصين ونلاحظ'},{t:'نضيف الكروم إلى الماء فقط ونقارن سرعة تصاعد الفقاعات حوله'},{t:'نقارن لون مساحيق الفلزات الثلاثة ونلاحظ أيها أكثر لمعاناً وبريقاً'}])}<div class="fb4" style="min-height:22px"></div></div></div>
    <div class="gbar hide" id="gb" style="font-size:20px">الأقل ← الأكثر: <b class="num">Cu &lt; Fe &lt; Zn &lt; Mg</b>. الفلز الأنشط يزيح الآخر من محلول ملحه.</div></div>`;},
  init:function(el){
   var a=false, b=false;
@@ -167,7 +167,7 @@ slide({id:'zncu',ch:4,title:'ماذا حدث بين الخارصين والنح�
    <div class="col" style="width:420px;flex:none;gap:9px;justify-content:center">
     <div class="panel" style="padding:10px 14px;gap:5px"><div style="font-size:19px;font-weight:800;color:var(--cyan)">كبريتات النحاس (II) + خارصين ← نحاس + كبريتات الخارصين</div><div class="bigeq" style="font-size:24px;direction:ltr;text-align:center">${eqn('Zn(s) + CuSO4(aq) → ZnSO4(aq) + Cu(s)')}</div><div class="bigeq" style="font-size:25px;direction:ltr;text-align:center;color:var(--gold)">${eqn('Zn(s) + Cu^2+(aq) → Zn^2+(aq) + Cu(s)')}</div></div>
     <div class="panel compact hide" id="q" style="padding:10px 14px;gap:7px"><div style="font-size:21px;font-weight:800">لماذا يزيح الخارصين النحاس؟</div>
-     ${optsHTML([{t:'لأنه أنشط: أقدر على تكوين أيون موجب'},{t:'لأنه أثقل من النحاس'},{t:'لأنه يذوب في الماء'}])}<div class="fb" style="min-height:26px"></div></div></div></div>`;},
+     ${optsHTML([{t:'لأنه أنشط: أقدر على تكوين أيون موجب بسهولة أكبر'},{t:'لأنه أثقل من النحاس فيغوص ويحلّ محلّه'},{t:'لأنه يذوب في الماء أكثر من النحاس فيحلّ محلّه'}])}<div class="fb" style="min-height:26px"></div></div></div></div>`;},
  init:function(el){
   var st=0, T=['الخارصين ذرة متعادلة، وفي المحلول أيون النحاس Cu²⁺ (لون المحلول أزرق).','تفقد ذرة الخارصين إلكترونين وتصبح أيوناً موجباً Zn²⁺.','ينتقل الإلكترونان إلى أيون النحاس Cu²⁺.','يكتسب Cu²⁺ إلكترونين فيصير ذرة نحاس تترسّب على الخارصين (راسب بنيّ محمرّ)، ويتلاشى اللون الأزرق.'];
   var svg=$('#xf',el);
@@ -182,7 +182,7 @@ slide({id:'zncu',ch:4,title:'ماذا حدث بين الخارصين والنح�
 /* 21 ionic equations: atoms and charges (student book p.30; worksheet 1-4) */
 (function(){
   var items=[
-   {q:'في تفاعل <span class="num">Zn + CuSO<sub>4</sub></span> لا يظهر أيون الكبريتات في المعادلة الأيونية. لماذا؟',opts:[{t:'لأنه يظهر في الطرفين دون تغيّر (أيون متفرّج)',ok:true,why:'الكبريتات SO₄²⁻ موجودة قبل التفاعل وبعده كما هي'},{t:'لأنه يتحوّل إلى غاز',why:'لا يتكوّن غاز في هذا التفاعل'},{t:'لأنه يترسّب',why:'الراسب هو النحاس'}]},
+   {q:'في تفاعل <span class="num">Zn + CuSO<sub>4</sub></span> لا يظهر أيون الكبريتات في المعادلة الأيونية. لماذا؟',opts:[{t:'لأنه يظهر في الطرفين دون تغيّر (أيون متفرّج) فيُحذف',ok:true,why:'الكبريتات SO₄²⁻ موجودة قبل التفاعل وبعده كما هي'},{t:'لأنه يتحوّل إلى غاز يتصاعد من المحلول أثناء التفاعل',why:'لا يتكوّن غاز في هذا التفاعل'},{t:'لأنه يترسّب فيخرج من المحلول ولا يشارك في التفاعل',why:'الراسب هو النحاس'}]},
    {q:'اختر المعادلة الأيونية الصحيحة لتفاعل <b>Cu</b> مع نترات الفضة <span class="num">AgNO<sub>3</sub></span>:',opts:[{t:eqn('Cu(s) + 2Ag^+(aq) → Cu^2+(aq) + 2Ag(s)'),ok:true,why:'الشحنة +٢ في الطرفين، والذرات متساوية'},{t:eqn('Cu(s) + Ag^+(aq) → Cu^2+(aq) + Ag(s)'),why:'الشحنة +١ على اليسار و+٢ على اليمين: غير متساوية'},{t:eqn('Cu(s) + 2Ag^+(aq) → Cu^+(aq) + 2Ag(s)'),why:'أيون النحاس هنا Cu²⁺ (كبريتات النحاس II)، والشحنات غير متساوية'}]},
    {q:'اختر المعادلة الأيونية الصحيحة لتفاعل <b>Al</b> مع <span class="num">Cu<sup>2+</sup></span> (ورقة العمل ١-٤):',opts:[{t:eqn('2Al(s) + 3Cu^2+(aq) → 2Al^3+(aq) + 3Cu(s)'),ok:true,why:'الشحنة الكلية +٦ في الطرفين: ٢×٣ = ٣×٢'},{t:eqn('Al(s) + Cu^2+(aq) → Al^3+(aq) + Cu(s)'),why:'الشحنة +٢ على اليسار و+٣ على اليمين'},{t:eqn('2Al(s) + 3Cu^2+(aq) → 2Al^2+(aq) + 3Cu(s)'),why:'أيون الألومنيوم Al³⁺ لا Al²⁺'}]},
    {q:'<b>س٣ (الكتاب ص٣١):</b> أيّ هذه المعادلات الأيونية تمثّل تفاعل الماغنيسيوم مع كبريتات الحديد (II)؟',opts:[{t:eqn('Mg(s) + Fe^2+(aq) → Mg^2+(aq) + Fe(s)'),ok:true,why:'الماغنيسيوم أنشط من الحديد فيزيحه'},{t:eqn('Fe(s) + Mg^2+(aq) → Fe^2+(aq) + Mg(s)'),why:'هذا عكس التفاعل: الحديد لا يزيح الماغنيسيوم'},{t:eqn('Mg(s) + Fe^2+(aq) → Mg^+(aq) + Fe(s)'),why:'أيون الماغنيسيوم Mg²⁺ لا Mg⁺'}]}
