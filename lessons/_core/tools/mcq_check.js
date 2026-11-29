@@ -44,9 +44,9 @@ const LIM={longest:0.50,margin:0.35,much:0.12,place:0.60,minText:6,minPlace:10,m
     });
     return out;
   });
-  const len=t=>t.replace(/\s/g,'').length, rows=[], bad=[], warn=[]; let unknown=0, pos={}, np=0;
+  const len=t=>t.replace(/\s/g,'').length, rows=[], bad=[], warn=[], unk=[]; let unknown=0, pos={}, np=0;
   groups.forEach(g=>{
-    if(g.opts.some(o=>o.ok===null)){ unknown++; return }
+    if(g.opts.some(o=>o.ok===null)){ unknown++; unk.push(g.slide); return }
     if(g.opts.filter(o=>o.ok).length!==1) return;
     if(g.opts.length>=3){ const i=g.opts.findIndex(o=>o.ok); pos[i]=(pos[i]||0)+1; np++ }
     const L=g.opts.map(o=>len(o.t)); if(Math.max(...L)<LIM.minLen) return;
@@ -63,7 +63,7 @@ const LIM={longest:0.50,margin:0.35,much:0.12,place:0.60,minText:6,minPlace:10,m
     if(MM/T>LIM.much) bad.push('the right choice is 25%+ longer than all wrong ones in '+pct(MM/T)+' of the questions (limit '+pct(LIM.much)+')');
   }
   if(np>=LIM.minPlace&&maxPos/np>LIM.place) bad.push('one place holds the right choice in '+pct(maxPos/np)+' of the questions (limit '+pct(LIM.place)+')');
-  if(unknown) warn.push(unknown+' group(s) of choices could not be read (no answer flag): not judged');
+  if(unknown) warn.push(unknown+' group(s) of choices could not be read (no answer flag): not judged ('+[...new Set(unk)].join(', ')+')');
   if(list){
     rows.filter(r=>r.margin).sort((a,c)=>c.lo/c.mw-a.lo/a.mw).slice(0,80).forEach(r=>{ console.log('\n['+r.g.slide+'] '+r.g.q+'   (right '+r.lo+' / longest wrong '+r.mw+')'); r.g.opts.forEach(o=>console.log('   '+(o.ok?'✓':'✗')+' '+len(o.t)+'  '+o.t)) });
   }

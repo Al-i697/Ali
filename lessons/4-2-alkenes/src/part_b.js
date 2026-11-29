@@ -48,7 +48,7 @@ slide({id:'plotE',ch:2,title:'التمثيل البياني لدرجات الغ�
     <div class="gbar hide" id="gb" style="font-size:21px">كلما ازداد عدد ذرات الكربون في السلسلة ارتفعت درجة الغليان، لأن الجزيئات تصير أكبر.</div></div>
    <div class="col" style="width:420px;flex:none;gap:10px;justify-content:center">
     <div class="panel" id="qp" style="padding:14px 18px;gap:8px"><div style="font-size:23px;font-weight:800">ماذا تلاحظ على درجات الغليان؟</div>
-     ${optsHTML([{t:'ترتفع تدريجياً بزيادة عدد ذرات الكربون'},{t:'تنخفض بزيادة عدد ذرات الكربون'},{t:'تبقى ثابتة'}])}<div class="fb" style="min-height:24px"></div></div></div></div>`;},
+     ${optsHTML([{t:'ترتفع تدريجياً بزيادة عدد ذرات الكربون'},{t:'تنخفض تدريجياً بزيادة عدد ذرات الكربون'},{t:'تبقى ثابتة مهما زاد عدد ذرات الكربون'}])}<div class="fb" style="min-height:24px"></div></div></div></div>`;},
  init:function(el){
   var k=0, pts=ENE.map(function(a){return [a.n,a.bp]}), ready=false, ok=false;
   function draw(){ $('#pl',el).innerHTML=plotSVG(pts.slice(0,k),{w:520,h:330,xmin:0,xmax:7,ymin:-150,ymax:100,xl:'عدد ذرات الكربون',yl:'درجة الغليان (°C)',yt:5,xt:7}) }
