@@ -3809,11 +3809,16 @@ function ch2(n,o){ o=o||{}; var u=[],d=[],i; for(i=0;i<n;i++){u.push('H');d.push
   R('p_plain_d', {dust:0,  seed:5});
 })();
 
-/* Unit-1 lessons: the right answer must not always be the first choice.
-   Every group of choices (.opts) is shuffled when its slide is built, the same way every time (seeded by the slide id and the group's place),
-   and the letters (أ ب ج د هـ) are renumbered. The answers are bound by data-i, so only the order on screen changes. */
+/* The right answer must not always be the first choice (and not in the same place in every question).
+   Every group of choices (.opts) is shuffled when its slide is built, the same way every time (seeded by the slide id),
+   and the letters (أ ب ج د هـ) are renumbered. The answers are bound by data-i, so only the order on screen changes.
+   The seed is mixed (FNV-1a hash of the id, then mulberry32): the old generator gave nearly the same first draw for slide ids that look alike
+   (tk1, tk2, final ...), so many questions of a lesson came out in the same order and the right answer stayed first (nov 2026). */
 function shuffleOpts(el,id){
-  var R=rnd(id.split('').reduce(function(a,c){return (a*31+c.charCodeAt(0))%2147483000},7)+1), L='أبجدهـ';
+  var h=2166136261, k, s, L='أبجدهـ';
+  for(k=0;k<id.length;k++){ h^=id.charCodeAt(k); h=Math.imul(h,16777619) }
+  s=h>>>0;
+  function R(){ var t; s=(s+0x6D2B79F5)>>>0; t=Math.imul(s^(s>>>15),s|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296 }
   $$('.opts',el).forEach(function(box){
     var kids=Array.prototype.slice.call(box.children), i, j, t;
     if(kids.length<2) return;
@@ -5096,7 +5101,7 @@ slide({id:'shrink',ch:3,title:'لماذا ينقص الحجم الكلي؟',tag:
    <div class="panel" style="padding:10px 18px;gap:6px"><div style="font-size:20px;font-weight:800;color:var(--cyan)">الحجوم عند درجة حرارة الغرفة والضغط القياسي</div>
     ${barsHTML('sbars',[{lab:'قبل',parts:[[48,'cao','H₂ 48 L'],[24,'left','O₂ 24 L']]},{lab:'بعد',parts:[[48,'made','H₂O 48 L']]}],72)}</div></div>
   <div class="col" style="width:430px;flex:none;gap:10px;justify-content:center">
-   <div class="panel hide" id="s1" style="padding:12px 18px;gap:6px"><div style="font-size:22px;font-weight:800">١. ما المقصود بالحجم المولي للغاز؟</div>${optsHTML([{t:'كتلة 1 mol من الغاز'},{t:'حجم 1 mol من أي غاز: 24 L عند درجة حرارة الغرفة والضغط القياسي'},{t:'حجم 1 L من الغاز'}])}<div class="fb" style="min-height:24px"></div></div>
+   <div class="panel hide" id="s1" style="padding:12px 18px;gap:6px"><div style="font-size:22px;font-weight:800">١. ما المقصود بالحجم المولي للغاز؟</div>${optsHTML([{t:'كتلة 1 mol من أي غاز عند درجة حرارة الغرفة والضغط القياسي'},{t:'حجم 1 mol من أي غاز: 24 L عند درجة حرارة الغرفة والضغط القياسي'},{t:'حجم 1 L من أي غاز يقاس عند درجة حرارة الغرفة والضغط القياسي'}])}<div class="fb" style="min-height:24px"></div></div>
    <div class="panel hide" id="s2" style="padding:12px 18px;gap:6px"><div style="font-size:22px;font-weight:800">٢. لماذا نتج 48 L فقط من بخار الماء وليس 72 L؟</div>${optsHTML([{t:'لأن عدد مولات الغاز يتغير: 3 mol تعطي 2 mol'},{t:'لأن جزءاً من الأكسجين تسرّب'},{t:'لأن الحجم يجب أن يبقى ثابتاً، فالنتيجة خطأ'}])}<div class="fb" style="min-height:24px"></div></div>
    <div class="gbar hide" id="gb" style="font-size:20px">الحجم يتبع <b>عدد المولات</b> لا الحجم الأصلي: 2 + 1 = 3 mol تعطي 2 mol، أي 72 L تعطي 48 L.</div></div></div>`;},
  init:function(el){
@@ -5156,7 +5161,7 @@ slide({id:'challenge',ch:3,title:'التحدي: أي الغازين فائض؟',
   <div class="col" style="width:560px;flex:none;gap:10px;justify-content:flex-start">
    <div class="frm brk" style="padding:12px 20px;gap:8px"><div class="bigeq" style="font-size:34px;color:var(--gold);text-align:center">2NO(g) + O<sub>2</sub>(g) → 2NO<sub>2</sub>(g)</div>
     <p class="lead" style="margin:0;font-size:23px">خُلط كيميائياً <b class="num" style="color:var(--gold)">80 mL</b> من NO مع <b class="num" style="color:var(--gold)">30 mL</b> من O<sub>2</sub>. أي الغازين <b>فائض</b> في التفاعل؟</p>
-    ${optsHTML([{t:'أحادي أكسيد النيتروجين NO'},{t:'الأكسجين O₂'}])}<div class="fb" style="min-height:26px"></div></div>
+    ${optsHTML([{t:'أحادي أكسيد النيتروجين NO'},{t:'غاز الأكسجين O₂ (الغاز الآخر)'}])}<div class="fb" style="min-height:26px"></div></div>
    <div class="panel hide" id="qn" style="padding:10px 18px;gap:8px"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-size:23px;font-weight:700">أقصى حجم من NO<sub>2</sub> =</span>${nin('n1','mL')}</div>
     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-size:23px;font-weight:700">حجم الغاز الذي لم يتفاعل =</span>${nin('n2','mL')}</div><div class="fb fq" style="min-height:24px"></div></div></div>
   <div class="col" style="flex:1;min-width:0;gap:12px;justify-content:center">
@@ -5375,9 +5380,9 @@ slide({id:'lab',ch:5,title:'المختبر الافتراضي: طول الشري
 /* 23 the questions of the activity (teacher's guide answers) */
 (function(){
   var items=[
-   {q:'لماذا نغلق السدادة بسرعة؟ وما الطريقة البديلة لجمع الغاز وقياس حجمه؟',opts:[{t:'لئلا يضيع جزء من الغاز (وبعضه قد يذوب في الماء). البديل: محقنة غاز',ok:true,why:'صح: نمنع فقدان الغاز، والبديل محقنة غاز'},{t:'لئلا يتبخر الحمض. البديل: مخبار أصغر'},{t:'لتبريد الدورق. البديل: ميزان'}]},
-   {q:'ماذا يعني أن شريط الماغنيسيوم تفاعل كلياً؟',opts:[{t:'أن حمض الكبريتيك مادة فائضة',ok:true,why:'صح: Mg هو المحدد والحمض فائض'},{t:'أن الحمض نفد'},{t:'أن الشريط ذاب في الماء'}]},
-   {q:'كيف نستدل على التناسب بين كمية Mg وحجم H<sub>2</sub> الناتج؟',opts:[{t:'المواد تتفاعل وتنتج بنسب ثابتة، فيتناسب الحجم مع الكمية إذا كان الحمض فائضاً',ok:true,why:'صح: النسبة 1 : 1 بين Mg وH₂'},{t:'الحجم ثابت مهما تغيرت كتلة Mg'},{t:'الحجم يتناسب مع كتلة الحمض'}]},
+   {q:'لماذا نغلق السدادة بسرعة؟ وما الطريقة البديلة لجمع الغاز وقياس حجمه؟',opts:[{t:'لئلا يضيع جزء من الغاز (وبعضه قد يذوب في الماء). البديل: محقنة غاز',ok:true,why:'صح: نمنع فقدان الغاز، والبديل محقنة غاز'},{t:'لئلا يتبخر الحمض ويتغير تركيزه أثناء التجربة. البديل: مخبار أصغر حجماً'},{t:'لتبريد الدورق حتى لا يسخن الحمض كثيراً. البديل: ميزان حساس'}]},
+   {q:'ماذا يعني أن شريط الماغنيسيوم تفاعل كلياً؟',opts:[{t:'أن حمض الكبريتيك مادة فائضة',ok:true,why:'صح: Mg هو المحدد والحمض فائض'},{t:'أن الحمض نفد كله قبل الشريط'},{t:'أن الشريط ذاب في الماء المضاف'}]},
+   {q:'كيف نستدل على التناسب بين كمية Mg وحجم H<sub>2</sub> الناتج؟',opts:[{t:'المواد تتفاعل بنسب ثابتة، فيتناسب الحجم مع الكمية إذا كان الحمض فائضاً',ok:true,why:'صح: النسبة 1 : 1 بين Mg وH₂'},{t:'الحجم ثابت مهما تغيرت كتلة Mg لأن الحمض هو الذي يحدد الناتج'},{t:'الحجم يتناسب مع كتلة الحمض المضاف دائماً حتى لو كان Mg فائضاً'}]},
    {type:'num',q:'جُمع <span class="num">41 mL</span> من H<sub>2</sub>. كم عدد مولات الهيدروجين؟ (n = الحجم بالـ mL ÷ 24000)',unit:'mol',ans:41/24000,tol:0.00003,why:'41 ÷ 24000 = 0.0017 mol',hint:'n = V(mL) ÷ 24000'},
    {type:'num',q:'ما كتلة Mg التي تفاعلت في السؤال السابق؟ (n(Mg) = n(H<sub>2</sub>) ، Mg = 24)',unit:'g',ans:0.041,tol:0.0006,why:'0.0017 × 24 = 0.041 g (أي 0.001 g لكل mL)',hint:'الكتلة = n × 24'}
   ];
@@ -5464,10 +5469,10 @@ slide({id:'race',ch:6,title:'سباق الفصل: حجوم وكتل وغازات
    {yr:'2022/2023 · الدور الأول (مسائي)',mk:4,q:'<span class="num">Zn + 2HCl → ZnCl<sub>2</sub> + H<sub>2</sub></span>. كان حجم H<sub>2</sub> الناتج في نهاية التجربة <span class="num">750 mL</span>. احسب كتلة الخارصين المستخدمة <span class="num">(Zn = 65)</span>.',nums:[{lab:'m =',ans:2.03,tol:0.03,why:'n(H₂) = 750 ÷ 24000 = 0.03125 mol = n(Zn) ← × 65 = 2.03 g'}]},
    {yr:'2022/2023 · الدور الثاني',mk:1,q:'قراءات حجم H<sub>2</sub> في ثلاث تجارب (شريط Mg طوله 10 cm مع حمض فائض): <span class="num">497</span> و<span class="num">503</span> و<span class="num">500</span> mL. احسب المتوسط.',nums:[{lab:'V =',ans:500,tol:0.5,why:'(497 + 503 + 500) ÷ 3 = 500 mL'}]},
    {yr:'2022/2023 · الدور الثاني',mk:4,q:'احسب كتلة شريط الماغنيسيوم المستخدم بالغرام إذا كان متوسط حجم H<sub>2</sub> <span class="num">500 mL</span> <span class="num">(Mg = 24)</span>.',nums:[{lab:'m =',ans:0.5,tol:0.01,why:'n(H₂) = 500 ÷ 24000 = 0.0208 mol = n(Mg) ← × 24 = 0.5 g'}]},
-   {yr:'2022/2023 · الدور الثاني',mk:1,q:'وضّح أهمية عدم وجود فقاعات هواء في المخبار المقلوب قبل بدء التجربة.',opts:[['حتى لا يُحسب الهواء ضمن حجم الغاز',1],['حتى يتفاعل الشريط أسرع',0],['حتى لا يسخن الحمض',0]],why:'وجود الهواء يزيد من حجم الغاز المقيس'}
+   {yr:'2022/2023 · الدور الثاني',mk:1,q:'وضّح أهمية عدم وجود فقاعات هواء في المخبار المقلوب قبل بدء التجربة.',opts:[['حتى لا يُحسب الهواء ضمن حجم الغاز',1],['حتى يتفاعل الشريط أسرع مع الحمض',0],['حتى لا يسخن الحمض أثناء التفاعل',0]],why:'وجود الهواء يزيد من حجم الغاز المقيس'}
   ];
   var P2=[
-   {yr:'على نمط الامتحان',mk:1,q:'الحجمان المتساويان من غازين مختلفين، عند درجة الحرارة والضغط نفسيهما، يحتويان على:',opts:[['العدد نفسه من الجزيئات',1],['الكتلة نفسها',0],['العدد نفسه من الذرات',0]],why:'قانون أفوجادرو'},
+   {yr:'على نمط الامتحان',mk:1,q:'الحجمان المتساويان من غازين مختلفين، عند درجة الحرارة والضغط نفسيهما، يحتويان على:',opts:[['العدد نفسه من الجزيئات',1],['الكتلة نفسها لكل منهما',0],['العدد نفسه من الذرات',0]],why:'قانون أفوجادرو'},
    {yr:'على نمط الامتحان',mk:1,q:'احسب حجم <span class="num">0.25 mol</span> من غاز الأمونيا NH<sub>3</sub> عند درجة حرارة الغرفة والضغط القياسي بوحدة L.',nums:[{lab:'V =',ans:6,tol:0.1,why:'0.25 × 24 = 6 L'}]},
    {yr:'على نمط الامتحان',mk:1,q:'كم مولاً من غاز CO<sub>2</sub> في <span class="num">2.4 L</span> منه عند درجة حرارة الغرفة والضغط القياسي؟',nums:[{lab:'n =',ans:0.1,tol:0.001,why:'2.4 ÷ 24 = 0.1 mol'}]},
    {yr:'على نمط الامتحان',mk:2,q:'<span class="num">N<sub>2</sub> + 3H<sub>2</sub> → 2NH<sub>3</sub></span>. تفاعل <span class="num">10 mL</span> من N<sub>2</sub> مع كمية كافية من H<sub>2</sub>. احسب حجم H<sub>2</sub> المتفاعل وحجم NH<sub>3</sub> الناتج (mL).',nums:[{lab:'H₂ =',ans:30,tol:0.3,why:'10 × 3 = 30 mL'},{lab:'NH₃ =',ans:20,tol:0.2,why:'10 × 2 = 20 mL'}]},
@@ -5518,7 +5523,7 @@ slide({id:'race',ch:6,title:'سباق الفصل: حجوم وكتل وغازات
    {type:'num',q:'احسب حجم H<sub>2</sub> الناتج من <span class="num">0.12 g</span> من Mg مع حمض فائض: <span class="num">Mg + 2HCl → MgCl<sub>2</sub> + H<sub>2</sub></span> <span class="num">(Mg = 24)</span>',unit:'mL',ans:120,tol:1.5,why:'0.12 ÷ 24 = 0.005 mol Mg = 0.005 mol H₂ ← × 24000 = 120 mL',hint:'n(Mg) ثم نسبة 1 : 1 ثم × 24000'},
    {q:'<span class="num">2NO + O<sub>2</sub> → 2NO<sub>2</sub></span>. خُلط <span class="num">40 mL</span> من NO مع <span class="num">30 mL</span> من O<sub>2</sub>. المادة المحددة:',opts:[{t:'NO',ok:true,why:'40 mL من NO تحتاج 20 mL فقط من O₂، فالأكسجين فائض والمحدد NO'},{t:'O<sub>2</sub>'},{t:'لا يوجد محدد'}]},
    {type:'num',q:'ما حجم NO<sub>2</sub> الناتج في السؤال السابق؟',unit:'mL',ans:40,tol:0.4,why:'NO هو المحدد: 40 mL من NO تعطي 40 mL من NO₂ (النسبة 1 : 1)',hint:'النسبة بين NO وNO₂ هي 2 : 2'},
-   {q:'القيمة <span class="num">24 L/mol</span> تُستخدم:',opts:[{t:'للغازات عند درجة حرارة الغرفة والضغط القياسي',ok:true,why:'صح: لا تصح للمواد الصلبة أو السائلة'},{t:'لكل المواد في أي ظروف'},{t:'للمحاليل فقط'}]}
+   {q:'القيمة <span class="num">24 L/mol</span> تُستخدم:',opts:[{t:'للغازات عند درجة حرارة الغرفة والضغط القياسي',ok:true,why:'صح: لا تصح للمواد الصلبة أو السائلة'},{t:'لكل المواد الصلبة والسائلة والغازية في أي ظروف'},{t:'للمحاليل المائية فقط عند درجة حرارة الغرفة'}]}
   ];
   slide({id:'final',ch:7,title:'تذكرة الخروج النهائية',tag:'تذكرة خروج',
    html:function(){return ticketHTML(items)},

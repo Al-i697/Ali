@@ -3662,11 +3662,16 @@ function ch2(n,o){ o=o||{}; var u=[],d=[],i; for(i=0;i<n;i++){u.push('H');d.push
   R('p_plain_d', {dust:0,  seed:5});
 })();
 
-/* Unit-1 lessons: the right answer must not always be the first choice.
-   Every group of choices (.opts) is shuffled when its slide is built, the same way every time (seeded by the slide id and the group's place),
-   and the letters (أ ب ج د هـ) are renumbered. The answers are bound by data-i, so only the order on screen changes. */
+/* The right answer must not always be the first choice (and not in the same place in every question).
+   Every group of choices (.opts) is shuffled when its slide is built, the same way every time (seeded by the slide id),
+   and the letters (أ ب ج د هـ) are renumbered. The answers are bound by data-i, so only the order on screen changes.
+   The seed is mixed (FNV-1a hash of the id, then mulberry32): the old generator gave nearly the same first draw for slide ids that look alike
+   (tk1, tk2, final ...), so many questions of a lesson came out in the same order and the right answer stayed first (nov 2026). */
 function shuffleOpts(el,id){
-  var R=rnd(id.split('').reduce(function(a,c){return (a*31+c.charCodeAt(0))%2147483000},7)+1), L='أبجدهـ';
+  var h=2166136261, k, s, L='أبجدهـ';
+  for(k=0;k<id.length;k++){ h^=id.charCodeAt(k); h=Math.imul(h,16777619) }
+  s=h>>>0;
+  function R(){ var t; s=(s+0x6D2B79F5)>>>0; t=Math.imul(s^(s>>>15),s|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296 }
   $$('.opts',el).forEach(function(box){
     var kids=Array.prototype.slice.call(box.children), i, j, t;
     if(kids.length<2) return;
@@ -4905,8 +4910,8 @@ slide({id:'cl',ch:2,title:'تطبيق عملي: متوسط الكتلة النس
 (function(){
   var items=[
    {q:'الذرة المستخدمة مقياساً للكتل الذرية النسبية هي:',opts:[{t:'هيدروجين-1'},{t:'كربون-12',ok:true,why:'صح: ١٢ ذ.ك.ذ بالتعريف'},{t:'أكسجين-16'}]},
-   {q:'لماذا لا تكون معظم الكتل الذرية النسبية أعداداً صحيحة؟',opts:[{t:'لأن الذرات تتغير في التفاعل'},{t:'لأن لمعظم العناصر نظائر فنأخذ متوسط كتلها',ok:true,why:'صح: متوسط كتل النظائر حسب نسبتها'},{t:'لأن النيوترونات عديمة الكتلة'}]},
-   {q:'لماذا نستخدم الكتلة النسبية بدل كتلة الذرة بالجرام؟',opts:[{t:'لأن الجرام وحدة غير صحيحة'},{t:'لأن كتلة الذرة بالجرام صغيرة جداً ويصعب قياسها',ok:true,why:'صح'},{t:'لأن الذرات كلها لها الكتلة نفسها'}]},
+   {q:'لماذا لا تكون معظم الكتل الذرية النسبية أعداداً صحيحة؟',opts:[{t:'لأن الذرات تتغير كتلتها أثناء التفاعل الكيميائي'},{t:'لأن لمعظم العناصر نظائر فنأخذ متوسط كتلها',ok:true,why:'صح: متوسط كتل النظائر حسب نسبتها'},{t:'لأن النيوترونات عديمة الكتلة فلا تُحسب مع البروتونات'}]},
+   {q:'لماذا نستخدم الكتلة النسبية بدل كتلة الذرة بالجرام؟',opts:[{t:'لأن الجرام وحدة غير صحيحة في قياس كتل الذرات'},{t:'لأن كتلة الذرة بالجرام صغيرة جداً ويصعب قياسها',ok:true,why:'صح'},{t:'لأن الذرات كلها لها الكتلة نفسها فلا فرق بينها'}]},
    {type:'num',q:'عنصر له نظيران: ٨٠٪ منهما كتلته ١٠ و٢٠٪ كتلته ١١. ما كتلته الذرية النسبية؟',ans:10.2,tol:0.02,why:'(١٠×٨٠ + ١١×٢٠) ÷ ١٠٠ = ١٠٫٢',hint:'خذ المتوسط حسب النسب'}
   ];
   slide({id:'tk1',ch:2,title:'تذكرة خروج ١: الكتلة الذرية النسبية',tag:'تذكرة خروج',
@@ -5595,7 +5600,7 @@ slide({id:'ex31a',ch:4,title:'تمرين ٣-١ (أ): العلاقات النسب
    {type:'num',q:'احسب Mr لهيدروكسيد الماغنيسيوم Mg(OH)<sub>2</sub> (Mg = 24, O = 16, H = 1)',ans:58,tol:0.01,why:'٢٤ + ٢×(١٦+١) = ٥٨',hint:'القوس يضاعف O وH'},
    {q:'نموذج جزيء فيه كرة كربون واحدة و٤ كرات هيدروجين. صيغته:',opts:[{t:'C<sub>4</sub>H'},{t:'CH<sub>4</sub>',ok:true,why:'صح: ذرة C مقابل ٤ ذرات H'},{t:'CH'}]},
    {q:'مخطط لمركب أيوني فيه ٦ أيونات Na⁺ و٦ أيونات Cl⁻. الصيغة البسيطة:',opts:[{t:'Na<sub>6</sub>Cl<sub>6</sub>'},{t:'NaCl',ok:true,why:'٦ : ٦ تتبسّط إلى ١ : ١'},{t:'NaCl<sub>6</sub>'}]},
-   {q:'في تجربة حرق الماغنيسيوم، الخط البياني المستقيم الذي يمر بنقطة الأصل يدل على:',opts:[{t:'نسبة كتلة الأكسجين إلى كتلة الماغنيسيوم ثابتة فالصيغة ثابتة',ok:true,why:'صح'},{t:'أن الأكسجين لم يتفاعل'},{t:'أن الكتلة تقل بعد الحرق'}]}
+   {q:'في تجربة حرق الماغنيسيوم، الخط البياني المستقيم الذي يمر بنقطة الأصل يدل على:',opts:[{t:'أن نسبة كتلة الأكسجين إلى الماغنيسيوم ثابتة فالصيغة ثابتة',ok:true,why:'صح'},{t:'أن الأكسجين لم يتفاعل مع الماغنيسيوم كله أثناء التسخين الشديد'},{t:'أن كتلة المادة تقل بعد الحرق لأن جزءاً منها يتبخر ويضيع'}]}
   ];
   slide({id:'final',ch:7,title:'تذكرة الخروج النهائية',tag:'تذكرة خروج',
    html:function(){return ticketHTML(items)},
