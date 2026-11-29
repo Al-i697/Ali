@@ -1562,6 +1562,85 @@ button.bot b{font-size:30px;font-family:var(--font-display);color:var(--gold)} b
 .sumbtn kbd{font:700 14px Cairo,sans-serif; padding:0 7px; border-radius:6px; border:1.5px solid currentColor; opacity:.8}
 .sumbtn:hover,.sumbtn:focus-visible{background:rgba(255,215,107,.25); outline:none}
 
+/* the printable worksheets (u4/worksheet.js): a preview on screen, A4 pages on paper */
+.wsov{position:fixed; inset:0; z-index:200; display:none; flex-direction:column; align-items:center; gap:12px; padding:12px 12px 22px; background:rgba(4,8,18,.92); overflow:auto; font-family:Tajawal,Cairo,sans-serif}
+.wsov.on{display:flex}
+.wsbar{width:min(794px,100%); display:flex; flex-direction:column; gap:9px; color:#fff}
+.wsrow{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.wsmode{display:inline-flex; border:2px solid #ffd76b; border-radius:21px; overflow:hidden}
+.wsmode button{height:40px; padding:0 18px; border:0; background:transparent; color:#fff; font:700 17px Cairo,Tajawal,sans-serif; cursor:pointer}
+.wsmode button.on{background:#ffd76b; color:#1b1400}
+.wscount{margin-inline-start:auto; font:600 15px Cairo,sans-serif; opacity:.85}
+.wsbar .wsprint,.wsbar .wsclose{height:40px; padding:0 22px; border-radius:21px; border:2px solid #ffd76b; background:transparent; color:#fff; font:700 17px Cairo,Tajawal,sans-serif; cursor:pointer}
+.wsbar .wsprint{background:#ffd76b; color:#1b1400}
+.wsgroups{gap:8px}
+.wsgb{height:36px; padding:0 14px; border-radius:18px; border:2px solid rgba(255,255,255,.35); background:transparent; color:#fff; font:700 15px Cairo,Tajawal,sans-serif; cursor:pointer}
+.wsgb i{font-style:normal; opacity:.7; margin-inline-start:4px}
+.wsgb.on{background:#2fb673; border-color:#2fb673; color:#04200f}
+.wsgb.part{border-color:#2fb673; background:rgba(47,182,115,.22)}
+.wsdet{font:600 15px Cairo,sans-serif}
+.wsdet summary{cursor:pointer; opacity:.85}
+.wsones{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:4px 14px; padding:8px 2px}
+.wsgrp{display:contents}
+.wsgrp>b{grid-column:1/-1; margin-top:6px; color:#ffd76b}
+.wsone{display:flex; gap:7px; align-items:flex-start; font-weight:500; cursor:pointer}
+.wsone input{margin-top:5px}
+
+/* the sheet: white, black on white, one column */
+.wsheet{width:min(794px,100%); background:#fff; color:#14202b; border-radius:6px; box-shadow:0 10px 40px rgba(0,0,0,.5); direction:rtl; text-align:right}
+.wsheet .wsbox{padding:26px 30px 24px}
+.wsheet header{padding-bottom:8px; margin-bottom:6px; border-bottom:3px solid #1b6a8a}
+.wsheet .wsh1{font:800 26px Cairo,sans-serif; color:#1b6a8a}
+.wsheet .wsh2{font:700 17px Cairo,sans-serif; color:#37464f}
+.wsheet .wsname{margin-top:8px; font:600 15px Cairo,sans-serif; color:#14202b}
+.wsheet .wsg{margin:16px 0 6px; padding:3px 12px; background:#e8f1f6; border-inline-start:6px solid #1b6a8a; font:800 19px Cairo,sans-serif; color:#14202b; break-after:avoid}
+.wsheet .wsq{margin:10px 0 14px}
+.wsheet .wsq>h3{display:flex; align-items:baseline; gap:12px; margin:0 0 6px; padding-bottom:3px; border-bottom:1.5px solid #9aa7b0; font:800 17px Cairo,sans-serif; color:#14202b; break-after:avoid}
+.wsheet .wspg{margin-inline-start:auto; font:600 13px Cairo,sans-serif; color:#4b5a64}
+.wsheet .wsnone{padding:40px 0; text-align:center; font:600 18px Cairo,sans-serif; color:#4b5a64}
+.wsheet .wshw{margin:0; padding-inline-start:24px; font-size:16px; line-height:1.7}
+/* the slide's own content, scaled to the page and stripped of the dark look */
+.wsheet .wsbody{zoom:.74; font-size:20px; line-height:1.5}
+.wsheet:not(.wsraw) .wsbody *{color:#14202b!important; background:none!important; box-shadow:none!important; text-shadow:none!important; animation:none!important; transition:none!important; transform:none!important; filter:none!important; backdrop-filter:none!important; text-align:inherit}
+.wsheet .wsq .slide{position:static!important; display:block!important; inset:auto!important; width:auto!important; height:auto!important; min-height:0!important; padding:0!important; margin:0!important; overflow:visible!important; opacity:1!important; visibility:visible!important; transform:none!important; pointer-events:auto!important; background:none!important}
+.wsheet .wsbody .body{position:static!important; inset:auto!important; width:auto!important; height:auto!important; max-height:none!important; overflow:visible!important}
+.wsheet .wsbody .col,.wsheet .wsbody .grow{max-height:none!important; overflow:visible!important}
+.wsheet .wsbody img,.wsheet .wsbody svg{max-width:100%}
+.wsheet .wsbody .panel,.wsheet .wsbody .pq,.wsheet .wsbody .frm,.wsheet .wsbody .dfc,.wsheet .wsbody .chip,.wsheet .wsbody .pill{border:1.5px solid #8a96a0!important; border-radius:10px}
+.wsheet .wsbody .pgrid{display:grid!important; grid-template-columns:1fr!important; gap:10px}
+.wsheet .wsbody .pq,.wsheet .wsbody .qr,.wsheet .wsbody .tq,.wsheet .wsbody .panel{break-inside:avoid}
+.wsheet .wsbody .tq{display:block!important; margin:0 0 12px}
+.wsheet .wsbody .qr{margin:8px 0}
+/* answer lines, choices */
+.wsheet .xcnt:empty,.wsheet .xv:empty{border-bottom:1.5px solid #14202b; min-height:1.4em}
+.wsheet .wsa{display:inline-flex; align-items:flex-end; gap:6px; vertical-align:bottom}
+.wsheet .wsl{display:inline-block; min-width:110px; min-height:1.5em; padding:0 6px; border-bottom:2px solid #14202b; text-align:center; font-weight:700}
+.wsheet .wsl.cin{min-width:48px}
+.wsheet .wsl.key{border-bottom-color:#0a6b2c}
+.wsheet .wsbody .wsl.key{color:#0a6b2c!important}
+.wsheet .wsu{font-weight:600; font-size:.9em}
+.wsheet .wso{display:flex; gap:10px; align-items:baseline; margin:4px 0; padding:3px 8px; border:1.5px solid #8a96a0; border-radius:8px}
+.wsheet .wso:before{content:"☐"; font-size:1.1em}
+.wsheet .wso.ok{border-color:#0a6b2c; font-weight:800}
+.wsheet .wso.ok:before{content:"☑"}
+.wsheet .wsbody .wso.ok,.wsheet .wsbody .wso.ok *{color:#0a6b2c!important}
+.wsheet .wsel{display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:6px}
+.wsheet .wsc:before{content:"☐ "}
+.wsheet .wsc.ok{font-weight:800}
+.wsheet .wsc.ok:before{content:"☑ "}
+.wsheet .wsbody .wsc.ok{color:#0a6b2c!important}
+@media (max-width:760px){ .wsheet .wsbox{padding:16px 14px} }
+@media print{
+  html.ws-open body>*:not(#wsov){display:none!important}
+  html.ws-open,html.ws-open body{background:#fff!important; height:auto!important; overflow:visible!important; position:static!important}
+  html.ws-open .wsov{position:static; display:block; padding:0; background:#fff; overflow:visible}
+  html.ws-open .wsov .wsbar{display:none}
+  html.ws-open .wsheet{width:100%; box-shadow:none; border-radius:0}
+  html.ws-open .wsheet .wsbox{padding:0}
+  .wsheet *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+}
+@page{size:A4; margin:10mm}
+
 /* ===== teacher tools (u4/tools.js): dock, drawing layer, laser pointer, timer, blank screen ===== */
 .view{position:relative}
 .tcv{position:absolute; left:0; top:0; width:1280px; height:720px; z-index:50; pointer-events:none; touch-action:none}
@@ -3999,6 +4078,70 @@ function remHTML(o){ return cardHTML('rem',o) }
   };
 })();
 
+/* Numeric answers that accept a sensible shortening (teacher's request, November 2026).
+   The engine's bindNum accepts a number only inside a margin written by hand for each question, and some margins are narrow:
+   0.022 was refused for 0.0217391 although it is the same number rounded to two figures, and 24,000 was read as 24.
+   This file replaces bindNum (build(..., numtol=True) in _core/tools/u4build.py) with a check that accepts a value when ANY of these holds:
+     1. it is inside the question's own margin (so nothing that was accepted before is refused now);
+     2. it is the exact answer rounded to 2 or more significant figures, without dropping a digit of the whole part (132 is not 130);
+     3. the exact answer is a long number (4+ significant digits) and the value is within 1 % of it (covers a rounded value carried into the next step).
+   Molar masses and relative masses stay exact: a box with the unit g/mol, or whose margin is tight and whose answer has at most one decimal (63.5, 132, 249.5),
+   keeps rule 1 only, so 64 is not accepted for 63.5.
+   The typed text is also read more kindly: a comma between groups of three digits is a thousands separator (24,000 or 24 000 -> 24000); both readings of "1,500" are tried (1.5 and 1500). */
+(function(){
+  function toNum(s){ var v=parseFloat(s); return isNaN(v)?null:v }
+  /* every number the typed text could mean (first = the engine's own reading) */
+  function readings(raw){
+    var s=String(raw==null?'':raw).replace(/[٠-٩]/g,function(d){return AD.indexOf(d)}).replace(/[ \s]/g,''), out=[];
+    if(!s) return out;
+    s=s.replace(/٫/g,'.').replace(/٬/g,',');
+    if(/[,،]/.test(s)){
+      var a=toNum(s.replace(/[,،]/g,'.')); if(a!==null) out.push(a);
+      if(/^\d{1,3}([,،]\d{3})+(\.\d+)?$/.test(s)){ var b=toNum(s.replace(/[,،]/g,'')); if(b!==null&&out.indexOf(b)<0) out.push(b) }
+    }else{ var c=toNum(s); if(c!==null) out.push(c) }
+    return out;
+  }
+  function sig(v){ /* significant digits of a number as it is written */
+    var t=Number(v).toPrecision(12).replace(/e.*$/,'').replace(/^-/,''); if(t.indexOf('.')>=0) t=t.replace(/0+$/,'');
+    t=t.replace('.','').replace(/^0+/,''); return t.length;
+  }
+  function decimals(v){ var t=String(+Number(v).toPrecision(12)); var i=t.indexOf('.'); return i<0?0:t.length-i-1 }
+  function same(x,y){ return Math.abs(x-y)<=Math.abs(y)*1e-9 }
+  function isExact(box,ans,tol){
+    var u=box.querySelector('.u'), unit=u?u.textContent.replace(/\s/g,''):'';
+    if(unit==='g/mol') return true;
+    var A=Math.abs(ans);
+    return A>=1&&tol/A<0.001&&decimals(ans)<=1;
+  }
+  function accept(v,ans,tol,exact){
+    if(Math.abs(v-ans)<=tol) return true;                       /* 1: the question's own margin */
+    if(exact||!isFinite(ans)||ans===0) return false;
+    var A=Math.abs(ans), whole=A>=1?Math.floor(Math.log10(A))+1:0;
+    for(var s=Math.max(2,whole); s<=8; s++) if(same(v,+Number(ans).toPrecision(s))) return true;   /* 2: any sensible rounding */
+    if(sig(ans)>=4&&Math.abs(v-ans)<=0.01*A) return true;      /* 3: a long number, rounded on the way */
+    return false;
+  }
+  bindNum=function(box,ans,tol,res){
+    var inp=$('input',box), go=$('.go',box), done=false, tries=0, exact=isExact(box,ans,tol);
+    function chk(){
+      if(done) return;
+      var rd=readings(inp.value);
+      if(!rd.length){inp.classList.add('shake'); later(function(){inp.classList.remove('shake')},340); return}
+      var v=rd[0], ok=false;
+      for(var i=0;i<rd.length;i++) if(accept(rd[i],ans,tol,exact)){ ok=true; v=rd[i]; break }
+      inp.classList.remove('ok-b','bad-b'); void inp.offsetWidth;
+      if(ok){done=true; inp.classList.add('ok-b'); inp.readOnly=true; go.classList.add('hide')}
+      else{tries++; inp.classList.add('bad-b','shake'); later(function(){inp.classList.remove('shake')},340)}
+      if(res) res(ok,v,tries);
+    }
+    go.addEventListener('click',chk);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault(); chk()}});
+    inp.addEventListener('input',function(){inp.classList.remove('bad-b')});
+    return {check:chk,reveal:function(){inp.value=String(ans); done=true; inp.classList.add('ok-b'); inp.readOnly=true; go.classList.add('hide')}};
+  };
+  window.NUMTOL={accept:accept,readings:readings,isExact:isExact};
+})();
+
 /* The student's one-page summary of the lesson, printable (teacher's request, November 2026).
    A «ملخص الطالب للطباعة» button in the lesson index (or the key S) opens the page; «طباعة» prints it on one A4 sheet.
    Nothing is written twice: the page is assembled from what the lesson already says —
@@ -4093,6 +4236,189 @@ function remHTML(o){ return cardHTML('rem',o) }
     });
   };
   window.SUMMARY={html:html,open:open,close:close,collect:collect};
+})();
+
+/* Printable worksheets for the students (teacher's request, November 2026).
+   A «أوراق الطلاب للطباعة» button in the lesson index (or the key W) opens a page where the teacher chooses what to print:
+   the activities, the exercises, the end-of-unit questions, the past-exam questions, the exit tickets and the homework of the lesson.
+   Nothing is written twice: each sheet is made from the slide itself — its question text and figures — with every answer box turned into an empty line (with its unit),
+   every choice into a tick box, and the feedback, hints, buttons and stickers removed.
+   «نسخة المعلم» prints the same sheets with the answers written in green: numbers come from the answer boxes (bindNum), the right choice from bindMcq,
+   and a choice button marked data-ok="1" (the past-exam cards) is ticked.
+   Slides that cannot be answered on paper (drag and drop, the virtual labs) are left out.
+   Shared by every lesson: build(..., worksheet=True) in _core/tools/u4build.py adds this file and u4/worksheet.css. */
+(function(){
+  var NUMS=new WeakMap(), MCQS=[];
+  /* remember each answer box's exact answer and each choice group's right choice, for the teacher's copy */
+  var _bn=bindNum; bindNum=function(box,ans){ try{ NUMS.set(box,ans) }catch(e){} return _bn.apply(this,arguments) };
+  var _bm=bindMcq; bindMcq=function(root,opts){ MCQS.push({root:root,opts:opts}); return _bm.apply(this,arguments) };
+
+  var GROUPS=[['act','الأنشطة'],['ask','التدريبات والتمارين'],['eou','أسئلة نهاية الوحدة'],['exam','أسئلة الامتحانات'],['exit','تذاكر الخروج'],['hw','الواجب']];
+  var MODE='s', SEL=null, LIST=null;   /* s = student's copy, t = teacher's copy */
+
+  function plain(h){ return String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim() }
+  function groupOf(s){
+    if(s.kind==='hw') return 'hw';
+    if(s.kind==='exam') return 'exam';
+    if(s.kind==='exit') return 'exit';
+    if(/نهاية الوحدة/.test(plain(s.title))) return 'eou';
+    if(s.kind==='act'||s.kind==='ask') return s.kind;
+    return null;
+  }
+  /* the slides that can be printed: a question or an activity with something to answer, no drag and drop, no virtual lab */
+  function collect(){
+    if(LIST) return LIST;
+    LIST=[];
+    SLIDES.forEach(function(s,i){
+      var g=groupOf(s); if(!g) return;
+      if(g!=='hw'){
+        var el=build(i);
+        if(!el.querySelector('input,.opts,.sel')) return;
+        if(el.querySelector('.mslot,.mchip')) return;
+        if(/^lab\d*$/.test(s.id)) return;
+        if(typeof WSNO!=='undefined'&&WSNO.indexOf(s.id)>=0) return;   /* slides a lesson lists in src/pages.js  var WSNO=[...]  because they can only be answered on screen */
+      }
+      LIST.push({i:i,id:s.id,g:g,title:plain(s.title)});
+    });
+    return LIST;
+  }
+  function fmtAns(a){ var n=+Number(a).toPrecision(6); return String(n) }
+
+  /* the slide's content as a sheet block */
+  function block(i,teacher){
+    var s=SLIDES[i], el=build(i), body=el.querySelector('.body')||el, c=body.cloneNode(true), k;
+    var oN=[].slice.call(body.querySelectorAll('.nin')), cN=[].slice.call(c.querySelectorAll('.nin'));
+    cN.forEach(function(n,j){
+      var u=n.querySelector('.u'), a=NUMS.get(oN[j]), sp=document.createElement('span');
+      if(a==null&&oN[j].getAttribute('data-a')!=null) a=+oN[j].getAttribute('data-a');   /* an answer known only later (it depends on the student's choice) is carried as data-a */
+      sp.className='wsa'; sp.innerHTML='<span class="wsl'+(teacher&&a!=null?' key':'')+'">'+(teacher&&a!=null?fmtAns(a):'')+'</span>'+(u?'<span class="wsu">'+u.innerHTML+'</span>':'');
+      n.parentNode.replaceChild(sp,n);
+    });
+    [].slice.call(c.querySelectorAll('input')).forEach(function(n){
+      var sp=document.createElement('span'); sp.className='wsl cin'; n.parentNode.replaceChild(sp,n);
+    });
+    /* choices: the buttons of a question, in the order shown (data-i is the original index when the lesson shuffles them) */
+    var oO=[].slice.call(body.querySelectorAll('.opt')), cO=[].slice.call(c.querySelectorAll('.opt'));
+    cO.forEach(function(b,j){
+      var d=document.createElement('div'), ok=false, o=oO[j], di=o&&+o.getAttribute('data-i');
+      var found=false;
+      for(k=MCQS.length-1;k>=0&&o;k--) if(MCQS[k].root.contains(o)&&MCQS[k].opts[di]){ ok=!!MCQS[k].opts[di].ok; found=true; break }
+      if(!found&&o) ok=o.getAttribute('data-ok')==='1';   /* a choice list built by the slide itself marks the right ones with data-ok */
+      d.className='wso'+(teacher&&ok?' ok':''); d.innerHTML=b.innerHTML; b.parentNode.replaceChild(d,b);
+    });
+    var oS=[].slice.call(body.querySelectorAll('.sel button')), cS=[].slice.call(c.querySelectorAll('.sel button'));
+    cS.forEach(function(b,j){
+      var d=document.createElement('span'), ok=oS[j]&&oS[j].getAttribute('data-ok')==='1';
+      d.className='wsc'+(teacher&&ok?' ok':''); d.innerHTML=b.innerHTML; b.parentNode.replaceChild(d,b);
+    });
+    [].slice.call(c.querySelectorAll('.sel')).forEach(function(e){ e.className='wsel' });
+    /* what a sheet does not need: feedback, hints, buttons, stickers, reading plates, answer reveals */
+    [].slice.call(c.querySelectorAll('.fb,.fbg,.go,button,.hint,.stk,.tkbar,.score,.kd,.ck,.up.sm.muted,.teams')).forEach(function(e){ e.parentNode&&e.parentNode.removeChild(e) });
+    if(!teacher) [].slice.call(c.querySelectorAll('.dfc.rem')).forEach(function(e){ e.parentNode&&e.parentNode.removeChild(e) });   /* the reminder cards check the working: not on the student's copy */
+    [].slice.call(c.querySelectorAll('.hide')).forEach(function(e){ if(e.querySelector('.wsa,.wsl,.wso,.wsc')) e.classList.remove('hide'); else e.parentNode&&e.parentNode.removeChild(e) });
+    [].slice.call(c.querySelectorAll('.pt-h,.ptn,.lock,.cur,.fx')).forEach(function(e){ e.classList.remove('pt-h','ptn','lock','cur','fx') });
+    var pg=(typeof BOOKPG!=='undefined'&&BOOKPG[s.id])?'<span class="wspg">'+plain(BOOKPG[s.id])+'</span>':'';
+    var d=document.createElement('section'); d.className='wsq'; d.setAttribute('data-id',s.id);
+    d.innerHTML='<h3><span>'+plain(s.title)+'</span>'+pg+'</h3><div class="wsbody"></div>';
+    /* the slide's own selectors (.slide[data-id=…] …, the palette tokens) must still match, so the content sits in a plain .slide shell */
+    var w=document.createElement('div'); w.className='slide'+(s.cls?' '+s.cls:''); w.setAttribute('data-id',s.id); w.setAttribute('data-pal',el.getAttribute('data-pal')||'emerald');
+    w.appendChild(c); d.querySelector('.wsbody').appendChild(w);
+    return d;
+  }
+  function pickedIds(){ return SEL }
+  function sheetHTML(){
+    var L=collect(), teacher=(MODE==='t'), box=document.createElement('div'), n=0;
+    box.className='wsbox';
+    var head=document.createElement('header');
+    head.innerHTML='<div class="wsh1">'+(teacher?'نسخة المعلم (بالإجابات)':'ورقة عمل')+'</div><div class="wsh2">'+(LESSON.brand||LESSON.short||'')+'</div>'+
+      (teacher?'':'<div class="wsname">الاسم: ................................................ الصف / الشعبة: ................ التاريخ: ................</div>');
+    box.appendChild(head);
+    GROUPS.forEach(function(G){
+      var items=L.filter(function(x){return x.g===G[0]&&SEL[x.id]});
+      if(!items.length) return;
+      var h=document.createElement('h2'); h.className='wsg'; h.textContent=G[1]; box.appendChild(h);
+      items.forEach(function(x){
+        if(x.g==='hw'){
+          var el=build(x.i), pl=el.querySelectorAll('.panel'), t=document.createElement('section'); t.className='wsq';
+          var li=[].slice.call(el.querySelectorAll('.stp')).map(function(p){ var sp=p.querySelectorAll('span'); return '<li>'+(sp[sp.length-1]||p).innerHTML+'</li>' }).join('');
+          t.innerHTML='<h3><span>'+x.title+'</span></h3><div class="wsbody"><ul class="wshw">'+li+'</ul></div>'; box.appendChild(t); n++; return;
+        }
+        box.appendChild(block(x.i,teacher)); n++;
+      });
+    });
+    if(!n){ var e=document.createElement('p'); e.className='wsnone'; e.textContent='اختر من الأعلى ما تريد طباعته.'; box.appendChild(e) }
+    return box;
+  }
+  /* a slide keeps some things hidden until the student answers (the worked calculation of a row, the next part of a question).
+     They must not print on the student's copy, so every element that is hidden by the slide's own state (invisible, fully transparent, or collapsed to nothing) is removed.
+     This runs while the sheet still shows the slide's own styles (class wsraw); the print look is applied afterwards. */
+  function prune(sh){
+    [].slice.call(sh.querySelectorAll('.wsbody *')).forEach(function(e){
+      if(!e.parentNode||e.closest('svg')&&e.tagName.toLowerCase()!=='svg') return;
+      var t=e.tagName; if(/^(BR|WBR|STYLE|SCRIPT|INPUT)$/.test(t)) return;
+      var cs=getComputedStyle(e); if(cs.display==='none'||cs.display==='contents') return;
+      var r=e.getBoundingClientRect();
+      if(cs.opacity==='0'||cs.visibility==='hidden'||((r.width===0||r.height===0)&&/\S/.test(e.textContent))) e.parentNode.removeChild(e);
+    });
+  }
+  function refresh(){
+    var ov=document.getElementById('wsov'); if(!ov) return;
+    var sh=ov.querySelector('.wsheet'); sh.innerHTML=''; sh.classList.add('wsraw'); sh.appendChild(sheetHTML()); prune(sh); sh.classList.remove('wsraw');
+    ov.querySelectorAll('.wsmode button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-m')===MODE) });
+    var cnt=Object.keys(SEL).filter(function(k){return SEL[k]}).length; ov.querySelector('.wscount').textContent=cnt+' من '+LIST.length+' شريحة';
+    GROUPS.forEach(function(G){
+      var ids=LIST.filter(function(x){return x.g===G[0]}), on=ids.filter(function(x){return SEL[x.id]}).length, b=ov.querySelector('.wsgb[data-g="'+G[0]+'"]');
+      if(b){ b.classList.toggle('on',on>0&&on===ids.length); b.classList.toggle('part',on>0&&on<ids.length) }
+    });
+    ov.querySelectorAll('.wsone input').forEach(function(i){ i.checked=!!SEL[i.getAttribute('data-id')] });
+  }
+  function open(){
+    var L=collect();
+    if(!SEL){ SEL={}; L.forEach(function(x){ SEL[x.id]=(x.g!=='hw') }) }
+    var ov=document.getElementById('wsov');
+    if(!ov){
+      ov=document.createElement('div'); ov.id='wsov'; ov.className='wsov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','أوراق الطلاب للطباعة');
+      var gb=GROUPS.filter(function(G){return L.some(function(x){return x.g===G[0]})}).map(function(G){
+        var n=L.filter(function(x){return x.g===G[0]}).length;
+        return '<button type="button" class="wsgb" data-g="'+G[0]+'">'+G[1]+' <i>'+n+'</i></button>';
+      }).join('');
+      var one=GROUPS.map(function(G){
+        var items=L.filter(function(x){return x.g===G[0]}); if(!items.length) return '';
+        return '<div class="wsgrp"><b>'+G[1]+'</b>'+items.map(function(x){ return '<label class="wsone"><input type="checkbox" data-id="'+x.id+'"><span>'+x.title+'</span></label>' }).join('')+'</div>';
+      }).join('');
+      ov.innerHTML='<div class="wsbar"><div class="wsrow"><div class="wsmode" role="group"><button type="button" data-m="s">نسخة الطالب</button><button type="button" data-m="t">نسخة المعلم (بالإجابات)</button></div>'+
+        '<span class="wscount"></span><button type="button" class="wsprint">طباعة</button><button type="button" class="wsclose">إغلاق</button></div>'+
+        '<div class="wsrow wsgroups">'+gb+'</div><details class="wsdet"><summary>اختيار شرائح بعينها</summary><div class="wsones">'+one+'</div></details></div><div class="wsheet"></div>';
+      document.body.appendChild(ov);
+      ov.querySelector('.wsclose').addEventListener('click',close);
+      ov.querySelector('.wsprint').addEventListener('click',function(){ try{ window.print() }catch(e){} });
+      ov.addEventListener('click',function(e){ if(e.target===ov) close() });
+      ov.querySelectorAll('.wsmode button').forEach(function(b){ b.addEventListener('click',function(){ MODE=b.getAttribute('data-m'); refresh() }) });
+      ov.querySelectorAll('.wsgb').forEach(function(b){ b.addEventListener('click',function(){
+        var g=b.getAttribute('data-g'), ids=LIST.filter(function(x){return x.g===g}), all=ids.every(function(x){return SEL[x.id]});
+        ids.forEach(function(x){ SEL[x.id]=!all }); refresh() }) });
+      ov.querySelectorAll('.wsone input').forEach(function(i){ i.addEventListener('change',function(){ SEL[i.getAttribute('data-id')]=i.checked; refresh() }) });
+    }
+    ov.classList.add('on'); document.documentElement.classList.add('ws-open'); refresh();
+  }
+  function close(){ var ov=document.getElementById('wsov'); if(ov) ov.classList.remove('on'); document.documentElement.classList.remove('ws-open') }
+  var _boot=boot;
+  boot=function(){
+    _boot.apply(this,arguments);
+    var sh=document.querySelector('#idx .sheet'), h3=sh&&sh.querySelector('h3');
+    if(h3){
+      var anchor=document.getElementById('bSum')||h3;
+      anchor.insertAdjacentHTML('afterend','<button class="sumbtn wsbtn" id="bWs" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>أوراق الطلاب للطباعة <kbd>W</kbd></button>');
+      document.getElementById('bWs').addEventListener('click',function(){ var i=document.getElementById('idx'); if(i) i.classList.remove('on'); open() });
+    }
+    document.addEventListener('keydown',function(e){
+      var t=e.target&&e.target.tagName; if(t==='INPUT'||t==='TEXTAREA') return;
+      if(e.ctrlKey||e.metaKey||e.altKey) return;
+      if(e.code==='KeyW'){ var ov=document.getElementById('wsov'); if(ov&&ov.classList.contains('on')) close(); else open() }
+      else if(e.key==='Escape') close();
+    });
+  };
+  window.WORKSHEET={open:open,close:close,collect:collect,block:block,sheet:sheetHTML,setMode:function(m){MODE=m},select:function(f){ SEL={}; collect().forEach(function(x){ SEL[x.id]=!!f(x) }) }};
 })();
 
 /* ---------- teacher tools in the player (teacher's request, November 2026): pen, highlighter, eraser, laser pointer, timer, blank screen.
@@ -4438,8 +4764,9 @@ function formulaTable(id,cols,formulas,massUnit){
 }
 function bindFormula(el,id,cols,formulas,done){
   var list=[], fb=$('.fb',el);
+  $$('#'+id+'fq .opt',el).forEach(function(b){ var f=formulas[+b.getAttribute('data-i')]; if(f&&f[1]) b.setAttribute('data-ok','1') });   /* for the printable teacher's copy (u4/worksheet.js) */
   cols.forEach(function(c,i){ if(c.mass==null) list.push({n:id+'m'+i,a:c.mass2,t:0.02,w:'✓ '+c.msg,h:c.hint}) });
-  cols.forEach(function(c,i){ var m=c.mass==null?c.mass2:c.mass; var n=m/AR[c.sym]; list.push({n:id+'n'+i,a:n,t:Math.max(n*0.012,0.0004),w:'✓ n = '+m+' ÷ '+AR[c.sym]+' = '+(+n.toPrecision(3))+' mol',h:'n = m ÷ M'}) });
+  cols.forEach(function(c,i){ var m=c.mass==null?c.mass2:c.mass; var n=m/AR[c.sym]; list.push({n:id+'n'+i,a:n,t:Math.max(n*0.012,0.0004),w:'✓ n = '+m+' ÷ '+AR[c.sym]+' = '+(+n.toPrecision(3))+' mol',h:'n = m ÷ Mr'}) });
   var ns=cols.map(function(c){var m=c.mass==null?c.mass2:c.mass; return m/AR[c.sym]}), mn=Math.min.apply(null,ns);
   cols.forEach(function(c,i){ var r=Math.round(ns[i]/mn*10)/10; list.push({n:id+'r'+i,a:r,t:0.12,w:'✓ '+(+ns[i].toPrecision(3))+' ÷ '+(+mn.toPrecision(3))+' ≈ '+Math.round(r),h:'اقسم عدد المولات على أقل عدد مولات'}) });
   bindSeq(el,list,fb,function(){
@@ -4670,7 +4997,7 @@ slide({id:'cm',ch:2,title:'التركيز المولي: المثلث',tag:'اض�
    <div class="sm" style="font-size:20px;text-align:center">n عدد المولات ، C التركيز المولي ، V الحجم باللتر</div></div>
   <div class="col" style="flex:1;min-width:0;gap:10px;justify-content:center">
    ${lawHTML({sm:true,cls:'lawbox',t:'القانون',body:'<div class="bigeq" id="tf" style="font-size:44px;color:var(--gold);text-align:center">؟</div><div class="sm" id="tfd" style="font-size:21px;text-align:center"> </div>'})}
-   ${remHTML({sm:true,t:'وقبل ذلك من الدرس ٣-٢',eq:'n = m ÷ M<sub>r</sub>'})}
+   ${remHTML({sm:true,t:'وقبل ذلك من الدرس ٣-٢',eq:'n = m ÷ Mr'})}
    <div class="panel hide" id="mq" style="padding:10px 18px;gap:5px"><div style="font-size:21px;font-weight:800">محلول من NaOH تركيزه <span class="num">1 mol/L</span>. كم غراماً من NaOH في كل لتر؟ (Na = 23 ، O = 16 ، H = 1)</div>${optsHTML([{t:'1 g'},{t:'40 g'},{t:'23 g'}]).replace('class="opts"','class="opts" style="flex-direction:row;gap:8px"')}<div class="fb" style="min-height:22px"></div></div>
    <div class="gbar hide" id="gb" style="font-size:20px">التركيز المولي هو <b>عدد المولات في كل لتر</b>: 1 mol/L من NaOH = 40 g/L.</div></div></div>`;},
  init:function(el){
@@ -4680,7 +5007,7 @@ slide({id:'cm',ch:2,title:'التركيز المولي: المثلث',tag:'اض�
    $('#tf',el).innerHTML=T[k][0]; $('#tfd',el).textContent=T[k][1]; seen[k]=1;
    if(Object.keys(seen).length===3){var b=$('#mq',el); b.classList.remove('hide'); b.classList.add('up')}
   })});
-  bindMcq($('#mq',el),[{t:'',why:'1 mol من NaOH كتلتها ليست 1 g'},{t:'',ok:true,why:'صح: M = 23 + 16 + 1 = 40 g/mol'},{t:'',why:'23 هي كتلة mol من Na فقط'}],$('#mq .fb',el),function(){$('#mq .opts',el).classList.add('hide'); var g=$('#gb',el); g.classList.remove('hide'); g.classList.add('up')});
+  bindMcq($('#mq',el),[{t:'',why:'1 mol من NaOH كتلتها ليست 1 g'},{t:'',ok:true,why:'صح: Mr = 23 + 16 + 1 = 40 g/mol'},{t:'',why:'23 هي كتلة mol من Na فقط'}],$('#mq .fb',el),function(){$('#mq .opts',el).classList.add('hide'); var g=$('#gb',el); g.classList.remove('hide'); g.classList.add('up')});
  },
  note:'<ul><li>كتاب الطالب ص٧٠: التركيز المولي (mol/L) = عدد المولات (mol) ÷ الحجم (L). يُفضَّل في حسابات التفاعل التعامل مع عدد المولات في المحلول بدلاً من الكتلة.</li><li>المثلث هو شكل الدائرتين في عرض NotebookLM (شريحة ٦): M = n ÷ V و n = M × V و n = m ÷ Mr.</li><li>الفرق بين التركيزين: تركيز الكتلة بالجرام لكل لتر g/L، والمولي بالمول لكل لتر mol/L (الكتلة المولية تربط بينهما).</li></ul>'});
 
@@ -4688,7 +5015,7 @@ slide({id:'cm',ch:2,title:'التركيز المولي: المثلث',tag:'اض�
 chainSlide({id:'ex38',ch:2,title:'مثال ٣-٨: التركيز المولي من الكتلة',
  eq:'C = n ÷ V',eqSize:46,data:'احسب التركيز المولي (mol/L) لمحلول من NaOH يحتوي على <b class="num">100 g</b> من NaOH في حجم نهائي <b class="num">2500 mL</b>.<br><span class="num">Na = 23 ، O = 16 ، H = 1</span>',
  labels:['المعطى','V بالـ L','n (mol)','C (mol/L)'],first:'m = 100 g<br>V = 2500 mL',
- steps:[{n:'e1',q:'حوّل الحجم إلى L',u:'L',lab:'V =',a:2.5,t:0.03,w:'✓ 2500 ÷ 1000 = 2.5 L',h:'mL ÷ 1000 = L',fill:'2.5 L'},{n:'e2',q:'n = m ÷ M<sub>r</sub>',u:'mol',lab:'n =',a:2.5,t:0.03,w:'✓ M = 40 ← 100 ÷ 40 = 2.5 mol',h:'M(NaOH) = 23 + 16 + 1 = 40',fill:'2.5 mol'},{n:'e3',q:'C = n ÷ V',u:'mol/L',lab:'C =',a:1,t:0.01,w:'✓ 2.5 ÷ 2.5 = 1 mol/L',h:'اقسم عدد المولات على الحجم باللتر',fill:'1 mol/L'}],
+ steps:[{n:'e1',q:'حوّل الحجم إلى L',u:'L',lab:'V =',a:2.5,t:0.03,w:'✓ 2500 ÷ 1000 = 2.5 L',h:'mL ÷ 1000 = L',fill:'2.5 L'},{n:'e2',q:'n = m ÷ Mr',u:'mol',lab:'n =',a:2.5,t:0.03,w:'✓ Mr = 40 ← 100 ÷ 40 = 2.5 mol',h:'Mr(NaOH) = 23 + 16 + 1 = 40',fill:'2.5 mol'},{n:'e3',q:'C = n ÷ V',u:'mol/L',lab:'C =',a:1,t:0.01,w:'✓ 2.5 ÷ 2.5 = 1 mol/L',h:'اقسم عدد المولات على الحجم باللتر',fill:'1 mol/L'}],
  side:'<div class="col" style="align-items:center">'+triSVG('2.5 mol','C = ؟','2.5 L',{w:290})+'</div>',
  gbar:'التركيز <b>1 mol/L</b>. ولو سألنا عن تركيز الكتلة: 100 ÷ 2.5 = 40 g/L.',
  note:'<ul><li>مثال ٣-٨ في كتاب الطالب (ص٧١): V = 2.5 L، n = 100 ÷ 40 = 2.5 mol، C = 1 mol/L. المثال ١٩ في كراسة الأمثلة.</li><li>ملاحظة: الأمثلة مطروحة بطريقة المثلث، ويمكن دمج الخطوات.</li></ul>'});
@@ -4705,9 +5032,9 @@ chainSlide({id:'ncv',ch:2,title:'عدد المولات من التركيز وا�
 /* 11 question 3-17 */
 rowsSlide({id:'q317',ch:2,title:'سؤال ٣-١٧: احسب التركيز المولي',
  intro:'احسب التركيز المولي (mol/L) لكل من المحاليل الآتية. <span class="num">Na = 23 ، O = 16 ، H = 1 ، Cl = 35.5 ، N = 14</span>',
- rows:[{n:'a',q:'أ. 1 mol من NaOH في 500 mL من المحلول',u:'mol/L',lab:'C =',a:2,t:0.02,w:'✓ 500 mL = 0.5 L ← 1 ÷ 0.5 = 2 mol/L',h:'حوّل 500 mL إلى L'},{n:'b',q:'ب. 0.2 mol من NaCl في 1000 mL من المحلول',u:'mol/L',lab:'C =',a:0.2,t:0.002,w:'✓ 1000 mL = 1 L ← 0.2 ÷ 1 = 0.2 mol/L',h:'حوّل 1000 mL إلى L'},{n:'c',q:'ج. 0.1 mol من NaNO<sub>3</sub> في 100 mL من المحلول',u:'mol/L',lab:'C =',a:1,t:0.01,w:'✓ 100 mL = 0.1 L ← 0.1 ÷ 0.1 = 1 mol/L',h:'حوّل 100 mL إلى L'},{n:'d',q:'د. 0.8 g من NaOH الصلب في محلول حجمه النهائي 1 L',u:'mol/L',lab:'C =',a:0.02,t:0.0003,w:'✓ n = 0.8 ÷ 40 = 0.02 mol ← 0.02 ÷ 1 = 0.02 mol/L',h:'n = m ÷ M ثم C = n ÷ V'}],
+ rows:[{n:'a',q:'أ. 1 mol من NaOH في 500 mL من المحلول',u:'mol/L',lab:'C =',a:2,t:0.02,w:'✓ 500 mL = 0.5 L ← 1 ÷ 0.5 = 2 mol/L',h:'حوّل 500 mL إلى L'},{n:'b',q:'ب. 0.2 mol من NaCl في 1000 mL من المحلول',u:'mol/L',lab:'C =',a:0.2,t:0.002,w:'✓ 1000 mL = 1 L ← 0.2 ÷ 1 = 0.2 mol/L',h:'حوّل 1000 mL إلى L'},{n:'c',q:'ج. 0.1 mol من NaNO<sub>3</sub> في 100 mL من المحلول',u:'mol/L',lab:'C =',a:1,t:0.01,w:'✓ 100 mL = 0.1 L ← 0.1 ÷ 0.1 = 1 mol/L',h:'حوّل 100 mL إلى L'},{n:'d',q:'د. 0.8 g من NaOH الصلب في محلول حجمه النهائي 1 L',u:'mol/L',lab:'C =',a:0.02,t:0.0003,w:'✓ n = 0.8 ÷ 40 = 0.02 mol ← 0.02 ÷ 1 = 0.02 mol/L',h:'n = m ÷ Mr ثم C = n ÷ V'}],
  side:'<div class="col" style="align-items:center">'+triSVG('n (mol)','C = ؟','V (L)',{w:270})+'</div>',
- gbar:'في (د) نبدأ بتحويل الكتلة إلى مولات: <b>n = m ÷ M<sub>r</sub></b> ثم نقسم على الحجم.',
+ gbar:'في (د) نبدأ بتحويل الكتلة إلى مولات: <b>n = m ÷ Mr</b> ثم نقسم على الحجم.',
  note:'<ul><li>كتاب الطالب سؤال ٣-١٧ (ص٧٦). الإجابات: ٢ و٠٫٢ و١ و٠٫٠٢ mol/L.</li><li><b>تصحيح:</b> في عرض NotebookLM (شريحة ٧) الجزء (د) مكتوب «0.8 g في 100 mL» فتصبح إجابته 0.2 mol/L، لكن الكتاب يقول إن الحجم النهائي <b>1 L</b> والإجابة <b>0.02 mol/L</b> فاعتمدت الكتاب. (إذا كانت طبعتكم تقول 100 mL فالإجابة 0.2.)</li></ul>'});
 
 /* 12 exercise 3-6: the six rows */
@@ -4731,7 +5058,7 @@ slide({id:'ex36',ch:2,title:'تمرين ٣-٦: أكمل الجدول',tag:'أك�
   var items=[
    {type:'num',q:'كم mol من المذاب في <span class="num">250 mL</span> من محلول تركيزه <span class="num">0.4 mol/L</span>؟',unit:'mol',ans:0.1,tol:0.002,why:'V = 0.25 L ← n = 0.4 × 0.25 = 0.1 mol',hint:'n = C × V (الحجم باللتر)'},
    {type:'num',q:'ما التركيز المولي لمحلول فيه <span class="num">0.05 mol</span> في <span class="num">200 mL</span>؟',unit:'mol/L',ans:0.25,tol:0.003,why:'V = 0.2 L ← 0.05 ÷ 0.2 = 0.25 mol/L',hint:'C = n ÷ V'},
-   {type:'num',q:'أُذيب <span class="num">4 g</span> من NaOH في ماء ليصبح الحجم <span class="num">500 mL</span>. ما التركيز المولي؟ (M = 40 g/mol)',unit:'mol/L',ans:0.2,tol:0.003,why:'n = 4 ÷ 40 = 0.1 mol ← 0.1 ÷ 0.5 = 0.2 mol/L',hint:'n = m ÷ M ثم C = n ÷ V'},
+   {type:'num',q:'أُذيب <span class="num">4 g</span> من NaOH في ماء ليصبح الحجم <span class="num">500 mL</span>. ما التركيز المولي؟ (Mr = 40 g/mol)',unit:'mol/L',ans:0.2,tol:0.003,why:'n = 4 ÷ 40 = 0.1 mol ← 0.1 ÷ 0.5 = 0.2 mol/L',hint:'n = m ÷ Mr ثم C = n ÷ V'},
    {q:'محلول NaOH تركيزه <span class="num">2 mol/L</span>. العبارة الصحيحة:',opts:[{t:'كل لتر منه يحتوي 2 mol (80 g) من NaOH',ok:true,why:'2 mol × 40 g/mol = 80 g في كل لتر'},{t:'كل لتر منه يحتوي 2 g'},{t:'كل 2 L منه تحتوي 1 mol'}]}
   ];
   slide({id:'tk2',ch:2,title:'تذكرة خروج (٢): التركيز المولي',tag:'تذكرة خروج',
@@ -4993,8 +5320,8 @@ chainSlide({id:'q319',ch:4,title:'سؤال ٣-١٩: حجم الحمض',
 chainSlide({id:'q320',ch:4,title:'سؤال ٣-٢٠: مادة صلبة مع الحمض',
  eq:'CaCO<sub>3</sub>(s) + 2HCl(aq) → CaCl<sub>2</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)',eqSize:26,data:'أذاب طالب <b class="num">10.0 g</b> من كربونات الكالسيوم في <b class="num">250 mL</b> من حمض HCl. احسب تركيز الحمض المستخدم في التفاعل. <span class="num">C = 12 ، O = 16 ، Ca = 40</span>',
  labels:['المعطى','n(CaCO₃)','n(HCl)','C(HCl)'],first:'m = 10.0 g<br>V = 250 mL',
- steps:[{n:'e1',q:'n(CaCO<sub>3</sub>) = m ÷ M<sub>r</sub>',u:'mol',lab:'n =',a:0.1,t:0.002,w:'✓ M = 100 ← 10.0 ÷ 100 = 0.1 mol',h:'M(CaCO₃) = 40 + 12 + 3 × 16 = 100',fill:'0.1 mol'},{n:'e2',q:'n(HCl) من النسبة 1 : 2',u:'mol',lab:'n =',a:0.2,t:0.003,w:'✓ 0.1 × 2 = 0.2 mol',h:'1 mol من CaCO₃ تتفاعل مع 2 mol من HCl',fill:'0.2 mol'},{n:'e3',q:'C(HCl) = n ÷ V',u:'mol/L',lab:'C =',a:0.8,t:0.01,w:'✓ 0.2 ÷ 0.25 = 0.8 mol/L',h:'اقسم على 0.25 L',fill:'0.8 mol/L'}],
- side:'<div class="defc gold" style="flex:none"><b>معطى صلب</b><span>نبدأ من الكتلة (n = m ÷ M<sub>r</sub>) بدل C × V، وبقية الخطوات نفسها.</span></div>',
+ steps:[{n:'e1',q:'n(CaCO<sub>3</sub>) = m ÷ Mr',u:'mol',lab:'n =',a:0.1,t:0.002,w:'✓ Mr = 100 ← 10.0 ÷ 100 = 0.1 mol',h:'Mr(CaCO₃) = 40 + 12 + 3 × 16 = 100',fill:'0.1 mol'},{n:'e2',q:'n(HCl) من النسبة 1 : 2',u:'mol',lab:'n =',a:0.2,t:0.003,w:'✓ 0.1 × 2 = 0.2 mol',h:'1 mol من CaCO₃ تتفاعل مع 2 mol من HCl',fill:'0.2 mol'},{n:'e3',q:'C(HCl) = n ÷ V',u:'mol/L',lab:'C =',a:0.8,t:0.01,w:'✓ 0.2 ÷ 0.25 = 0.8 mol/L',h:'اقسم على 0.25 L',fill:'0.8 mol/L'}],
+ side:'<div class="defc gold" style="flex:none"><b>معطى صلب</b><span>نبدأ من الكتلة (n = m ÷ Mr) بدل C × V، وبقية الخطوات نفسها.</span></div>',
  gbar:'<b>0.8 mol/L</b>. الطريقة نفسها وإن اختلف نوع المعطى.',
  note:'<ul><li>كتاب الطالب سؤال ٣-٢٠ (ص٧٦). هذا هو مثال الخطوات الثلاث في عرض NotebookLM (شريحة ٩): n = 0.1 mol، n(HCl) = 0.2 mol، C = 0.8 mol/L.</li><li>الفرق عن المعايرة السابقة: المعطى مادة صلبة (كتلة) لا محلول.</li></ul>'});
 
@@ -5012,24 +5339,24 @@ slide({id:'ws35',ch:5,title:'ورقة العمل ٣-٥: تراكيز ومعاي�
    <div class="fb" style="text-align:center;min-height:24px"></div>
    <div class="gbar hide" id="gb" style="font-size:20px">الخطوات نفسها: مولات المعلوم ← نسبة المعادلة (1 : 1) ← تركيز أو حجم المجهول.</div></div>`;},
  init:function(el){
-  bindAll(el,[{n:'w1',a:1.5,t:0.015,w:'✓ n = 60 ÷ 40 = 1.5 mol ← 1.5 ÷ 1 = 1.5 mol/L',h:'n = m ÷ M ثم C = n ÷ V'},{n:'w2',a:40,t:0.4,w:'✓ 20 ÷ 0.5 = 40 g/L',h:'C = m ÷ V (الحجم باللتر)'},{n:'w3',a:1,t:0.01,w:'✓ n = 0.5 mol ← 0.5 ÷ 0.5 = 1 mol/L',h:'n = 20 ÷ 40 = 0.5 ثم ÷ 0.5 L'},{n:'w4',a:0.01,t:0.0002,w:'✓ 0.50 × 0.020 = 0.01 mol',h:'n = C × V (20 mL = 0.020 L)'},{n:'w5',a:0.4,t:0.006,w:'✓ n(NaOH) = 0.01 (1 : 1) ← 0.01 ÷ 0.025 = 0.4 mol/L',h:'نسبة 1 : 1 ثم ÷ 0.025 L'},{n:'w6',a:0.0015,t:0.00002,w:'✓ 0.10 × 0.0150 = 0.0015 mol',h:'n = C × V (15.0 mL = 0.0150 L)'},{n:'w7',a:0.15,t:0.002,w:'✓ 0.0015 ÷ 0.0100 = 0.15 mol/L',h:'نسبة 1 : 1 ثم ÷ 0.0100 L'}],$('.fb',el),function(){var g=$('#gb',el); g.classList.remove('hide'); g.classList.add('up')});
+  bindAll(el,[{n:'w1',a:1.5,t:0.015,w:'✓ n = 60 ÷ 40 = 1.5 mol ← 1.5 ÷ 1 = 1.5 mol/L',h:'n = m ÷ Mr ثم C = n ÷ V'},{n:'w2',a:40,t:0.4,w:'✓ 20 ÷ 0.5 = 40 g/L',h:'C = m ÷ V (الحجم باللتر)'},{n:'w3',a:1,t:0.01,w:'✓ n = 0.5 mol ← 0.5 ÷ 0.5 = 1 mol/L',h:'n = 20 ÷ 40 = 0.5 ثم ÷ 0.5 L'},{n:'w4',a:0.01,t:0.0002,w:'✓ 0.50 × 0.020 = 0.01 mol',h:'n = C × V (20 mL = 0.020 L)'},{n:'w5',a:0.4,t:0.006,w:'✓ n(NaOH) = 0.01 (1 : 1) ← 0.01 ÷ 0.025 = 0.4 mol/L',h:'نسبة 1 : 1 ثم ÷ 0.025 L'},{n:'w6',a:0.0015,t:0.00002,w:'✓ 0.10 × 0.0150 = 0.0015 mol',h:'n = C × V (15.0 mL = 0.0150 L)'},{n:'w7',a:0.15,t:0.002,w:'✓ 0.0015 ÷ 0.0100 = 0.15 mol/L',h:'نسبة 1 : 1 ثم ÷ 0.0100 L'}],$('.fb',el),function(){var g=$('#gb',el); g.classList.remove('hide'); g.classList.add('up')});
  },
  note:'<ul><li>كتاب النشاط ورقة العمل ٣-٥ (ص٥٢): ١ أ) 1.5 mol/L. ١ ب) 40 g/L و1.0 mol/L. ٢) 0.4 mol/L. ٣) المعادلة NaOH + HCl → NaCl + H₂O، وعدد مولات HCl = 0.0015 mol. وجزء ١ ج (الخارصين وحجم الهيدروجين) حللناه في الدرس ٣-٤.</li><li>في سؤال ٣ عرض NotebookLM يعرض الجزأين (أ) و(ب) فقط؛ أضفت إليه حساب تركيز NaOH (0.15 mol/L) تتميماً للخطوات.</li></ul>'});
 
 /* 26 exercise 3-6 b: citric acid */
 chainSlide({id:'citric',ch:5,title:'تمرين ٣-٦ (ب): كتلة المول من المعايرة',
  eq:'H<sub>3</sub>A + 3NaOH → Na<sub>3</sub>A + 3H<sub>2</sub>O',eqSize:30,data:'أُذيبت <b class="num">0.48 g</b> من حمض الستريك في 50 mL ماء ومعايرتها بـ NaOH تركيزه <b class="num">0.50 mol/L</b>: القراءة الابتدائية <b class="num">1.10 mL</b> والنهائية <b class="num">16.10 mL</b>. كل 1 mol من الحمض يتفاعل مع <b class="num">3 mol</b> من NaOH.',
- labels:['المعطى','V(NaOH)','n(NaOH)','n(الحمض)','M<sub>r</sub>'],first:'m = 0.48 g',
- steps:[{n:'e1',q:'حجم NaOH = النهائية − الابتدائية',u:'mL',lab:'P =',a:15,t:0.1,w:'✓ 16.10 − 1.10 = 15.00 mL',h:'اطرح القراءتين',fill:'15.00 mL'},{n:'e2',q:'n(NaOH) = C × V',u:'mol',lab:'Q =',a:0.0075,t:0.0001,w:'✓ 0.50 × 0.01500 = 0.0075 mol',h:'حوّل 15.00 mL إلى L',fill:'0.0075 mol'},{n:'e3',q:'n(الحمض) = Q ÷ 3',u:'mol',lab:'R =',a:0.0025,t:0.00004,w:'✓ 0.0075 ÷ 3 = 0.0025 mol',h:'3 mol من NaOH لكل 1 mol من الحمض',fill:'0.0025 mol'},{n:'e4',q:'M<sub>r</sub> = الكتلة ÷ R',u:'g/mol',lab:'M =',a:192,t:2,w:'✓ 0.48 ÷ 0.0025 = 192 g/mol',h:'M = m ÷ n',fill:'192 g/mol'}],
+ labels:['المعطى','V(NaOH)','n(NaOH)','n(الحمض)','Mr'],first:'m = 0.48 g',
+ steps:[{n:'e1',q:'حجم NaOH = النهائية − الابتدائية',u:'mL',lab:'P =',a:15,t:0.1,w:'✓ 16.10 − 1.10 = 15.00 mL',h:'اطرح القراءتين',fill:'15.00 mL'},{n:'e2',q:'n(NaOH) = C × V',u:'mol',lab:'Q =',a:0.0075,t:0.0001,w:'✓ 0.50 × 0.01500 = 0.0075 mol',h:'حوّل 15.00 mL إلى L',fill:'0.0075 mol'},{n:'e3',q:'n(الحمض) = Q ÷ 3',u:'mol',lab:'R =',a:0.0025,t:0.00004,w:'✓ 0.0075 ÷ 3 = 0.0025 mol',h:'3 mol من NaOH لكل 1 mol من الحمض',fill:'0.0025 mol'},{n:'e4',q:'Mr = الكتلة ÷ R',u:'g/mol',lab:'Mr =',a:192,t:2,w:'✓ 0.48 ÷ 0.0025 = 192 g/mol',h:'Mr = m ÷ n',fill:'192 g/mol'}],
  side:'<div class="defc blue" style="flex:none"><b>تحقق من الصيغة</b><span>الصيغة C<sub>6</sub>H<sub>8</sub>O<sub>7</sub>: <span class="num">6×12 + 8×1 + 7×16 = 192</span> ✓ نفس النتيجة.</span></div>',
  gbar:'المعايرة تعطي <b>الكتلة المولية</b> فنتحقق من صيغة المادة: 192 g/mol.',
  sideW:360,
- note:'<ul><li>كتاب النشاط تمرين ٣-٦ (ب) (ص٤٥): حمض الستريك عضوي صلب أبيض يذوب بسهولة، الخطوات: 0.48 g في 50 mL ماء، كاشف ثيمول فثالين، معايرة بـ NaOH (0.5 mol/L): 1.10 و16.10 mL، فـ P = 15.00 mL، Q = 0.0075 mol، R = 0.0025 mol، M = 192 g/mol وهي تساوي كتلة C₆H₈O₇.</li><li>العلاقة المهمة: 1 mol من الحمض (3 مجموعات COOH) مع 3 mol من NaOH.</li></ul>'});
+ note:'<ul><li>كتاب النشاط تمرين ٣-٦ (ب) (ص٤٥): حمض الستريك عضوي صلب أبيض يذوب بسهولة، الخطوات: 0.48 g في 50 mL ماء، كاشف ثيمول فثالين، معايرة بـ NaOH (0.5 mol/L): 1.10 و16.10 mL، فـ P = 15.00 mL، Q = 0.0075 mol، R = 0.0025 mol، Mr = 192 g/mol وهي تساوي كتلة C₆H₈O₇.</li><li>العلاقة المهمة: 1 mol من الحمض (3 مجموعات COOH) مع 3 mol من NaOH.</li></ul>'});
 
 /* 27 worksheet 3-5 question 4: the water of crystallisation of sodium carbonate */
 rowsSlide({id:'na2co3',ch:5,title:'ورقة العمل ٣-٥ (٤): ماء التبلور بالمعايرة',
  intro:'أُذيب <b class="num">2.5 g</b> من Na<sub>2</sub>CO<sub>3</sub>·xH<sub>2</sub>O في الماء، ووُجد بالمعايرة أن <b class="num">17.5 mL</b> من HCl تركيزه <b class="num">1.0 mol/L</b> تفاعلت معه بالضبط: <span class="num">Na<sub>2</sub>CO<sub>3</sub> + 2HCl → 2NaCl + H<sub>2</sub>O + CO<sub>2</sub></span> <span class="num">(Na = 23 ، C = 12 ، O = 16 ، H = 1)</span>',
- rows:[{n:'a',q:'١. n(HCl) = C × V',u:'mol',lab:'n =',a:0.0175,t:0.0003,w:'✓ 1.0 × 0.0175 = 0.0175 mol',h:'حوّل 17.5 mL إلى L'},{n:'b',q:'٢. n(Na<sub>2</sub>CO<sub>3</sub>) (النسبة 1 : 2)',u:'mol',lab:'n =',a:0.00875,t:0.00015,w:'✓ 0.0175 ÷ 2 = 0.00875 mol',h:'1 mol من Na₂CO₃ لكل 2 mol من HCl'},{n:'c',q:'٣. كتلة Na<sub>2</sub>CO<sub>3</sub> في العينة',u:'g',lab:'m =',a:0.9275,t:0.012,w:'✓ 0.00875 × 106 = 0.9275 g',h:'M(Na₂CO₃) = 106'},{n:'d',q:'٤. كتلة الماء في العينة',u:'g',lab:'m =',a:1.5725,t:0.02,w:'✓ 2.5 − 0.9275 = 1.5725 g',h:'اطرح كتلة Na₂CO₃ من 2.5 g'},{n:'e',q:'٥. عدد مولات الماء',u:'mol',lab:'n =',a:0.08736,t:0.0012,w:'✓ 1.5725 ÷ 18 = 0.0874 mol',h:'M(H₂O) = 18'},{n:'f',q:'٦. قيمة x = n(H₂O) ÷ n(Na₂CO₃)',u:'',lab:'x =',a:10,t:0.3,w:'✓ 0.0874 ÷ 0.00875 ≈ 10 ← Na₂CO₃·10H₂O',h:'اقسم عدد مولات الماء على عدد مولات الكربونات'}],
+ rows:[{n:'a',q:'١. n(HCl) = C × V',u:'mol',lab:'n =',a:0.0175,t:0.0003,w:'✓ 1.0 × 0.0175 = 0.0175 mol',h:'حوّل 17.5 mL إلى L'},{n:'b',q:'٢. n(Na<sub>2</sub>CO<sub>3</sub>) (النسبة 1 : 2)',u:'mol',lab:'n =',a:0.00875,t:0.00015,w:'✓ 0.0175 ÷ 2 = 0.00875 mol',h:'1 mol من Na₂CO₃ لكل 2 mol من HCl'},{n:'c',q:'٣. كتلة Na<sub>2</sub>CO<sub>3</sub> في العينة',u:'g',lab:'m =',a:0.9275,t:0.012,w:'✓ 0.00875 × 106 = 0.9275 g',h:'Mr(Na₂CO₃) = 106'},{n:'d',q:'٤. كتلة الماء في العينة',u:'g',lab:'m =',a:1.5725,t:0.02,w:'✓ 2.5 − 0.9275 = 1.5725 g',h:'اطرح كتلة Na₂CO₃ من 2.5 g'},{n:'e',q:'٥. عدد مولات الماء',u:'mol',lab:'n =',a:0.08736,t:0.0012,w:'✓ 1.5725 ÷ 18 = 0.0874 mol',h:'Mr(H₂O) = 18'},{n:'f',q:'٦. قيمة x = n(H₂O) ÷ n(Na₂CO₃)',u:'',lab:'x =',a:10,t:0.3,w:'✓ 0.0874 ÷ 0.00875 ≈ 10 ← Na₂CO₃·10H₂O',h:'اقسم عدد مولات الماء على عدد مولات الكربونات'}],
  side:'<div class="defc gold" style="flex:none"><b>الفكرة</b><span>نفس طريقة ٣-٣ في استنباط الصيغة: مولات الماء ÷ مولات الملح = <b>x</b>، لكن مولات الملح هنا جاءت من <b>المعايرة</b>.</span></div>',
  gbar:'الصيغة <b>Na<sub>2</sub>CO<sub>3</sub>·10H<sub>2</sub>O</b> (x = 10).',
  note:'<ul><li>كتاب النشاط ورقة العمل ٣-٥ سؤال ٤ (ص٥٣) وإجابته في عرض NotebookLM (شريحة ١٣): n(HCl) = 0.0175، n(Na₂CO₃) = 0.00875، الكتلة 0.9275 g، كتلة الماء 1.5725 g، n(H₂O) = 0.08736، x ≈ 10.</li><li>دليل المعلم: ورقة العمل ٣-٥ الأسئلة ٢ و٣ و٤ واجب للموضوع ٣-٥.</li></ul>'});
@@ -5059,6 +5386,7 @@ slide({id:'wsburette',ch:5,title:'ورقة العمل ٣-٦: قراءات الس
   var fb=$('.fb',el), sel=[];
   bindAll(el,[{n:'v1',a:26.5,t:0.06,w:'✓ 26.5 mL',h:'النهائية − الابتدائية'},{n:'v2',a:25.7,t:0.06,w:'✓ 25.7 mL',h:'النهائية − الابتدائية'},{n:'v3',a:25.6,t:0.06,w:'✓ 25.6 mL',h:'النهائية − الابتدائية'}],fb,function(){var p=$('#pk',el); p.classList.remove('hide'); p.classList.add('up')});
   var V={1:26.5,2:25.7,3:25.6};
+  $('#pm .nin',el).setAttribute('data-a','25.65');   /* the printable teacher's copy (u4/worksheet.js) */
   $$('.pn',el).forEach(function(b){b.addEventListener('click',function(){
    var i=+b.getAttribute('data-i'); if($('#pm',el)&&!$('#pm',el).classList.contains('hide')) return;
    if(sel.indexOf(i)>=0){sel.splice(sel.indexOf(i),1)} else sel.push(i);
@@ -5080,28 +5408,28 @@ slide({id:'wsorg',ch:5,title:'ورقة العمل ٣-٦: صيغة حمض عضو�
          ['d','٧. n(NaOH) الأصلية في 50 mL (1 mol/L)','mol','n =',0.05,0.001,'✓ 1 × 0.050 = 0.05 mol','n = C × V'],
          ['e','٨. n(NaOH) التي تفاعلت مع الحمض A','mol','n =',0.02435,0.0004,'✓ 0.05 − 0.02565 = 0.02435 mol','الأصلية − الباقية'],
          ['f','٩. n(A) (1 mol من A تتفاعل مع 2 mol NaOH)','mol','n =',0.012175,0.0002,'✓ 0.02435 ÷ 2 = 0.012175 mol','اقسم على 2'],
-         ['g','١٠. M<sub>r</sub>(A) = الكتلة ÷ n','g/mol','M =',124,1.5,'✓ 1.51 ÷ 0.012175 ≈ 124 g/mol','الكتلة 1.51 g'],
-         ['h','١١. x في C<sub>x</sub>H<sub>2x</sub>(COOH)<sub>2</sub> (عدد صحيح)','','x =',2,0.1,'✓ 14x + 90 = 124 ← x ≈ 2.4 ← 2: C₂H₄(COOH)₂','14x + 90 = M']];
+         ['g','١٠. Mr(A) = الكتلة ÷ n','g/mol','Mr =',124,1.5,'✓ 1.51 ÷ 0.012175 ≈ 124 g/mol','الكتلة 1.51 g'],
+         ['h','١١. x في C<sub>x</sub>H<sub>2x</sub>(COOH)<sub>2</sub> (عدد صحيح)','','x =',2,0.1,'✓ 14x + 90 = 124 ← x ≈ 2.4 ← 2: C₂H₄(COOH)₂','14x + 90 = Mr']];
   return `<div class="col grow" style="gap:6px;justify-content:center">
    <div class="frm brk" style="padding:8px 16px;gap:2px"><p class="lead" style="margin:0;font-size:19px;line-height:1.5">الحمض العضوي A (له مجموعتا COOH): كتلته <b class="num">10.27 − 8.76 = 1.51 g</b>. أُضيف إليه <b class="num">50 mL</b> من NaOH (1 mol/L) ونُقل إلى <b class="num">250 mL</b> (المحلول B). عُويرت <b class="num">25 mL</b> من B بـ HCl (0.1 mol/L) فكان المتوسط <b class="num">25.65 mL</b> (كاشف ثيمول فثالين). <span class="num">C = 12 ، O = 16 ، H = 1</span></p></div>
    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px">${R.map(function(r){return qline(r[1],[[r[0],r[2],r[3]]])}).join('')}</div>
    <div class="fb" style="text-align:center;min-height:24px"></div>
    <div class="gbar hide" id="gb" style="font-size:19px">الحمض A: <b>C<sub>2</sub>H<sub>4</sub>(COOH)<sub>2</sub></b> (حمض السكسينيك). المعايرة أعطت كتلته المولية ثم صيغته.</div></div>`;},
  init:function(el){
-  bindSeq(el,[['a',0.002565,0.00004,'n = C × V'],['b',0.002565,0.00004,'HCl : NaOH = 1 : 1'],['c',0.02565,0.0004,'250 ÷ 25 = 10'],['d',0.05,0.001,'n = C × V'],['e',0.02435,0.0004,'الأصلية − الباقية'],['f',0.012175,0.0002,'اقسم على 2'],['g',124,1.5,'الكتلة 1.51 g'],['h',2,0.1,'14x + 90 = M']].map(function(r,i){var W=['✓ 0.1 × 0.02565 = 0.002565 mol','✓ النسبة 1 : 1 فالعدد نفسه','✓ × 10 = 0.02565 mol','✓ 1 × 0.050 = 0.05 mol','✓ 0.05 − 0.02565 = 0.02435 mol','✓ 0.02435 ÷ 2 = 0.012175 mol','✓ 1.51 ÷ 0.012175 ≈ 124 g/mol','✓ 14x + 90 = 124 ← x ≈ 2.4 ← 2: C₂H₄(COOH)₂'];return {n:r[0],a:r[1],t:r[2],w:W[i],h:r[3]}}),$('.fb',el),function(){var g=$('#gb',el); g.classList.remove('hide'); g.classList.add('up')});
+  bindSeq(el,[['a',0.002565,0.00004,'n = C × V'],['b',0.002565,0.00004,'HCl : NaOH = 1 : 1'],['c',0.02565,0.0004,'250 ÷ 25 = 10'],['d',0.05,0.001,'n = C × V'],['e',0.02435,0.0004,'الأصلية − الباقية'],['f',0.012175,0.0002,'اقسم على 2'],['g',124,1.5,'الكتلة 1.51 g'],['h',2,0.1,'14x + 90 = Mr']].map(function(r,i){var W=['✓ 0.1 × 0.02565 = 0.002565 mol','✓ النسبة 1 : 1 فالعدد نفسه','✓ × 10 = 0.02565 mol','✓ 1 × 0.050 = 0.05 mol','✓ 0.05 − 0.02565 = 0.02435 mol','✓ 0.02435 ÷ 2 = 0.012175 mol','✓ 1.51 ÷ 0.012175 ≈ 124 g/mol','✓ 14x + 90 = 124 ← x ≈ 2.4 ← 2: C₂H₄(COOH)₂'];return {n:r[0],a:r[1],t:r[2],w:W[i],h:r[3]}}),$('.fb',el),function(){var g=$('#gb',el); g.classList.remove('hide'); g.classList.add('up')});
  },
- note:'<ul><li>كتاب النشاط ورقة العمل ٣-٦ (ص٥٤–٥٦): كتلة الحمض = 10.27 − 8.76 = 1.51 g؛ 50 mL من NaOH (1 mol/L) أُضيفت للعينة ثم نُقلت إلى دورق حجمي 250 mL (المحلول B)؛ ماصة 25 mL؛ الكاشف ثيمول فثالين (عديم اللون في الحمضي، أزرق في القلوي): قبل إضافة الحمض أزرق، وعند نقطة التكافؤ عديم اللون.</li><li>الخطوات ٧ إلى ١٢ في الورقة: n(NaOH) في 250 mL، n الأصلية = 0.05 mol، الفرق = المتفاعل مع A، n(A) = ½ ذلك، M = 1.51 ÷ n ≈ 124، الصيغة C<sub>x</sub>H<sub>2x</sub>(COOH)<sub>2</sub> ← x ≈ 2.4 فيُقرَّب إلى 2 (الفرق عن 118 g/mol يعود إلى الأخطاء التجريبية).</li><li>أسئلة الورقة الأولى: ٢) الأداة لقياس 25 mL بدقة: الماصة. ٣) لون المحلول: أ) أزرق، ب) عديم اللون.</li></ul>'});
+ note:'<ul><li>كتاب النشاط ورقة العمل ٣-٦ (ص٥٤–٥٦): كتلة الحمض = 10.27 − 8.76 = 1.51 g؛ 50 mL من NaOH (1 mol/L) أُضيفت للعينة ثم نُقلت إلى دورق حجمي 250 mL (المحلول B)؛ ماصة 25 mL؛ الكاشف ثيمول فثالين (عديم اللون في الحمضي، أزرق في القلوي): قبل إضافة الحمض أزرق، وعند نقطة التكافؤ عديم اللون.</li><li>الخطوات ٧ إلى ١٢ في الورقة: n(NaOH) في 250 mL، n الأصلية = 0.05 mol، الفرق = المتفاعل مع A، n(A) = ½ ذلك، Mr = 1.51 ÷ n ≈ 124، الصيغة C<sub>x</sub>H<sub>2x</sub>(COOH)<sub>2</sub> ← x ≈ 2.4 فيُقرَّب إلى 2 (الفرق عن 118 g/mol يعود إلى الأخطاء التجريبية).</li><li>أسئلة الورقة الأولى: ٢) الأداة لقياس 25 mL بدقة: الماصة. ٣) لون المحلول: أ) أزرق، ب) عديم اللون.</li></ul>'});
 
 /* 30 the route map (book figure 3-8): mass, gas volume or solution to mass, gas volume or concentration */
 slide({id:'map',ch:6,title:'الخريطة الكبرى: كل حسابات الوحدة',tag:'اختر المعطى والمطلوب',
  html:function(){return `<div style="display:flex;gap:18px;flex:1;align-items:stretch">
   <div class="col" style="flex:1;min-width:0;gap:4px;justify-content:center">
-   <div class="frow"><div class="rbx" id="mA">كتلة المادة (g) ÷ <span class="num">M<sub>r</sub></span></div><div class="rbx" id="mB">حجم الغاز (L) ÷ <span class="num">24</span></div><div class="rbx" id="mC">التركيز (mol/L) × الحجم (L)</div></div>
+   <div class="frow"><div class="rbx" id="mA">كتلة المادة (g) ÷ <span class="num">Mr</span></div><div class="rbx" id="mB">حجم الغاز (L) ÷ <span class="num">24</span></div><div class="rbx" id="mC">التركيز (mol/L) × الحجم (L)</div></div>
    <div class="fa">▼</div><div class="rbx wide" id="mN1">عدد مولات المادة المعطاة</div>
    <div class="fa">▼</div><div class="rbx wide red" id="mR">استخدم نسبة المولات من المعادلة الموزونة</div>
    <div class="fa">▼</div><div class="rbx wide" id="mN2">عدد مولات المادة المطلوبة</div>
    <div class="fa">▼</div>
-   <div class="frow"><div class="rbx" id="mD">الكتلة (g) = n × <span class="num">M<sub>r</sub></span></div><div class="rbx" id="mE">حجم الغاز (L) = n × <span class="num">24</span></div><div class="rbx" id="mF">التركيز = n ÷ V (L)</div></div></div>
+   <div class="frow"><div class="rbx" id="mD">الكتلة (g) = n × <span class="num">Mr</span></div><div class="rbx" id="mE">حجم الغاز (L) = n × <span class="num">24</span></div><div class="rbx" id="mF">التركيز = n ÷ V (L)</div></div></div>
   <div class="col" style="width:400px;flex:none;gap:9px;justify-content:center">
    <div class="panel" style="padding:10px 16px;gap:7px"><div style="font-size:21px;font-weight:800;color:var(--cyan)">المعطى:</div><div class="chips" style="gap:8px"><button type="button" class="pill pk" data-g="m" style="font-size:20px">كتلة</button><button type="button" class="pill pk" data-g="v" style="font-size:20px">غاز</button><button type="button" class="pill pk" data-g="c" style="font-size:20px">محلول</button></div>
     <div style="font-size:21px;font-weight:800;color:var(--cyan)">المطلوب:</div><div class="chips" style="gap:8px"><button type="button" class="pill pw" data-w="m" style="font-size:20px">كتلة</button><button type="button" class="pill pw" data-w="v" style="font-size:20px">غاز</button><button type="button" class="pill pw" data-w="c" style="font-size:20px">محلول</button></div></div>
@@ -5109,7 +5437,7 @@ slide({id:'map',ch:6,title:'الخريطة الكبرى: كل حسابات ال�
    <div class="gbar hide" id="gb" style="font-size:19px">تسع حالات والطريقة واحدة: <b>معطى ← مولات ← نسبة ← مولات ← مطلوب</b>.</div></div></div>`;},
  init:function(el){
   var g=null, w=null, seen={};
-  var EX={mm:['كتلة ← كتلة','كتلة Mg المحترقة ← كتلة MgO (الدرس ٣-٣).'],mv:['كتلة ← غاز','0.5 g من Na ← حجم H₂ (سؤال ٣-١٥).'],mc:['كتلة ← تركيز محلول','10 g من CaCO₃ ← تركيز HCl (سؤال ٣-٢٠).'],vm:['غاز ← كتلة','82 mL من H₂ ← كتلة Mg (تمرين ٣-٤).'],vv:['غاز ← غاز','NO₂ ← H₂ (سؤال ٤ ب): نسبة الحجوم مباشرة.'],vc:['غاز ← تركيز','حجم من HCl الغازي يُذاب في الماء ← تركيز الحمض: V ÷ 24 ثم ÷ حجم المحلول.'],cm:['محلول ← كتلة','حجم وتركيز HCl ← كتلة CaCO₃ المتفاعلة: n = C × V ثم × M.'],cv:['محلول ← غاز','محلول HCl مع Zn ← حجم H₂: n = C × V ثم × 24.'],cc:['محلول ← محلول','المعايرة: حجم وتركيز محلول ← تركيز محلول آخر (مثالا ٣-٩ و٣-١٠).']};
+  var EX={mm:['كتلة ← كتلة','كتلة Mg المحترقة ← كتلة MgO (الدرس ٣-٣).'],mv:['كتلة ← غاز','0.5 g من Na ← حجم H₂ (سؤال ٣-١٥).'],mc:['كتلة ← تركيز محلول','10 g من CaCO₃ ← تركيز HCl (سؤال ٣-٢٠).'],vm:['غاز ← كتلة','82 mL من H₂ ← كتلة Mg (تمرين ٣-٤).'],vv:['غاز ← غاز','NO₂ ← H₂ (سؤال ٤ ب): نسبة الحجوم مباشرة.'],vc:['غاز ← تركيز','حجم من HCl الغازي يُذاب في الماء ← تركيز الحمض: V ÷ 24 ثم ÷ حجم المحلول.'],cm:['محلول ← كتلة','حجم وتركيز HCl ← كتلة CaCO₃ المتفاعلة: n = C × V ثم × Mr.'],cv:['محلول ← غاز','محلول HCl مع Zn ← حجم H₂: n = C × V ثم × 24.'],cc:['محلول ← محلول','المعايرة: حجم وتركيز محلول ← تركيز محلول آخر (مثالا ٣-٩ و٣-١٠).']};
   function paint(){
    ['mA','mB','mC','mD','mE','mF','mN1','mR','mN2'].forEach(function(i){$('#'+i,el).classList.remove('on')});
    if(g&&w){
@@ -5121,7 +5449,7 @@ slide({id:'map',ch:6,title:'الخريطة الكبرى: كل حسابات ال�
   $$('.pk',el).forEach(function(b){b.addEventListener('click',function(){g=b.getAttribute('data-g'); $$('.pk',el).forEach(function(x){x.classList.toggle('on',x===b)}); paint()})});
   $$('.pw',el).forEach(function(b){b.addEventListener('click',function(){w=b.getAttribute('data-w'); $$('.pw',el).forEach(function(x){x.classList.toggle('on',x===b)}); paint()})});
  },
- note:'<ul><li>كتاب الطالب الشكل ٣-٨ (ص٧٦) وملخص الوحدة: ثلاث طرق للحصول على عدد المولات (كتلة ÷ M للمواد الصلبة والسائلة، حجم ÷ 24 للغازات فقط، تركيز × حجم للمحلول)، ثم نسبة المعادلة، ثم ثلاث طرق للمطلوب (n × M، n × 24، n ÷ V).</li><li>الشكل نفسه ظهر في الدرس ٣-٤ بدون المحلول. جرّبوا الحالات التسع، وكل واحدة منها سؤال حللناه في الوحدة.</li></ul>'});
+ note:'<ul><li>كتاب الطالب الشكل ٣-٨ (ص٧٦) وملخص الوحدة: ثلاث طرق للحصول على عدد المولات (كتلة ÷ Mr للمواد الصلبة والسائلة، حجم ÷ 24 للغازات فقط، تركيز × حجم للمحلول)، ثم نسبة المعادلة، ثم ثلاث طرق للمطلوب (n × Mr، n × 24، n ÷ V).</li><li>الشكل نفسه ظهر في الدرس ٣-٤ بدون المحلول. جرّبوا الحالات التسع، وكل واحدة منها سؤال حللناه في الوحدة.</li></ul>'});
 
 /* 31 end-of-unit question 5 */
 slide({id:'q5',ch:6,title:'سؤال ٥ نهاية الوحدة',tag:'أجب',
@@ -5138,7 +5466,7 @@ slide({id:'q5',ch:6,title:'سؤال ٥ نهاية الوحدة',tag:'أجب',
  init:function(el){
   var d1=false, d2=false, d3=0;
   function chk(){ if(d1&&d2&&d3===2){var g=$('#gb',el); g.classList.remove('hide'); g.classList.add('up')} }
-  bindSeq(el,[{n:'p1',a:8,t:0.1,w:'✓ 2 ÷ 0.25 = 8 g/L',h:'C = m ÷ V (V = 0.25 L)'},{n:'p2',a:0.2,t:0.003,w:'✓ n = 2 ÷ 40 = 0.05 mol ← 0.05 ÷ 0.25 = 0.2 mol/L',h:'n = m ÷ M ثم C = n ÷ V'}],$('.fa1',el),function(){d1=true; chk()});
+  bindSeq(el,[{n:'p1',a:8,t:0.1,w:'✓ 2 ÷ 0.25 = 8 g/L',h:'C = m ÷ V (V = 0.25 L)'},{n:'p2',a:0.2,t:0.003,w:'✓ n = 2 ÷ 40 = 0.05 mol ← 0.05 ÷ 0.25 = 0.2 mol/L',h:'n = m ÷ Mr ثم C = n ÷ V'}],$('.fa1',el),function(){d1=true; chk()});
   bindSeq(el,[{n:'p3',a:0.00236,t:0.00003,w:'✓ 0.1 × 0.0236 = 0.00236 mol',h:'حوّل 23.6 mL إلى L'},{n:'p4',a:0.00472,t:0.00007,w:'✓ × 2 = 0.00472 mol',h:'1 mol من الحمض تعادل 2 mol من KOH'},{n:'p5',a:0.1888,t:0.003,w:'✓ 0.00472 ÷ 0.025 = 0.189 mol/L',h:'اقسم على 0.025 L'}],$('.fa2',el),function(){d2=true; chk()});
   ['x1','x2'].forEach(function(id){
    var box=$('#'+id,el);
@@ -5173,15 +5501,15 @@ slide({id:'race',ch:6,title:'سباق الفصل: محاليل ومعايرة',t
 (function(){
   var P1=[
    {yr:'2025/2026 · الدور الأول (سؤال ٢٢ ب)',mk:4,q:'<span class="num">KOH + HCl → KCl + H<sub>2</sub>O</span>. عُويرت عينة HCl مجهولة التركيز بـ <span class="num">20 mL</span> من KOH تركيزه <span class="num">0.05 mol/L</span>. احسب تركيز HCl إذا كان حجمه المستخدم <span class="num">0.025 L</span>.',nums:[{lab:'n(KOH) =',ans:0.001,tol:0.00002,why:'0.05 × 0.020 = 0.001 mol = n(HCl) (النسبة 1 : 1)'},{lab:'C(HCl) =',ans:0.04,tol:0.0006,why:'0.001 ÷ 0.025 = 0.04 mol/L'}]},
-   {yr:'2022/2023 · الدور الأول (مسائي، سؤال ١٢)',mk:3,q:'تمت إذابة <span class="num">21 g</span> من KOH في <span class="num">500 mL</span> من الماء (K = 39 ، O = 16 ، H = 1). احسب عدد المولات ثم التركيز المولي.',nums:[{lab:'n =',ans:0.375,tol:0.004,why:'M = 56 ← 21 ÷ 56 = 0.375 mol'},{lab:'C =',ans:0.75,tol:0.01,why:'0.375 ÷ 0.5 = 0.75 mol/L'}]},
-   {yr:'2022/2023 · الدور الثاني (سؤال ١٤ ب)',mk:2,q:'أُذيب <span class="num">4 g</span> من NaOH في الماء ليصبح حجم المحلول <span class="num">500 mL</span>. أوجد التركيز المولي (M<sub>r</sub> = 40 g/mol).',nums:[{lab:'C =',ans:0.2,tol:0.003,why:'n = 4 ÷ 40 = 0.1 mol ← 0.1 ÷ 0.5 = 0.2 mol/L'}]},
+   {yr:'2022/2023 · الدور الأول (مسائي، سؤال ١٢)',mk:3,q:'تمت إذابة <span class="num">21 g</span> من KOH في <span class="num">500 mL</span> من الماء (K = 39 ، O = 16 ، H = 1). احسب عدد المولات ثم التركيز المولي.',nums:[{lab:'n =',ans:0.375,tol:0.004,why:'Mr = 56 ← 21 ÷ 56 = 0.375 mol'},{lab:'C =',ans:0.75,tol:0.01,why:'0.375 ÷ 0.5 = 0.75 mol/L'}]},
+   {yr:'2022/2023 · الدور الثاني (سؤال ١٤ ب)',mk:2,q:'أُذيب <span class="num">4 g</span> من NaOH في الماء ليصبح حجم المحلول <span class="num">500 mL</span>. أوجد التركيز المولي (Mr = 40 g/mol).',nums:[{lab:'C =',ans:0.2,tol:0.003,why:'n = 4 ÷ 40 = 0.1 mol ← 0.1 ÷ 0.5 = 0.2 mol/L'}]},
    {yr:'2022/2023 · الدور الأول (صباحي، سؤال ١٣)',mk:1,q:'إذا تمت إذابة <span class="num">0.3 mol</span> من NaCl في <span class="num">100 mL</span> من الماء فكم سيبلغ تركيزه المولي بوحدة mol/L؟',opts:[['0.03',0],['0.003',0],['3.0',1],['0.3',0]],why:'0.3 ÷ 0.1 L = 3.0 mol/L'},
    {yr:'2022/2023 · الدور الأول (صباحي، سؤال ١٤ أ)',mk:1,q:'عرّف المقصود بالمحلول القياسي.',opts:[['مخلوط متجانس من مذاب ومذيب تركيزه معروف بدقة',1],['محلول مجهول التركيز نريد معايرته',0],['ماء مقطر نقي',0]],why:'المحلول القياسي تركيزه معروف بدقة'},
    {yr:'2023/2024 · الدور الأول (سؤال ٢٤)',mk:2,q:'حجوم HCl المستخدمة في ثلاث معايرات لنفس المادة: <span class="num">25.2</span> و<span class="num">24.2</span> و<span class="num">24.5</span> mL. ما أفضل نتيجتين؟',opts:[['الأولى والثانية',0],['الثانية والثالثة',1],['الأولى والثالثة',0]],why:'24.2 و24.5 هما الأقرب من بعضهما'}
   ];
   var P2=[
    {yr:'على نمط الامتحان',mk:1,q:'أُذيب <span class="num">5 g</span> من ملح الطعام في الماء ليصبح الحجم <span class="num">500 mL</span>. احسب تركيز الكتلة.',nums:[{lab:'C =',ans:10,tol:0.1,why:'5 ÷ 0.5 = 10 g/L'}]},
-   {yr:'على نمط الامتحان',mk:2,q:'كم غراماً من NaOH تلزم لتحضير <span class="num">250 mL</span> من محلول تركيزه <span class="num">0.2 mol/L</span>؟ (M<sub>r</sub> = 40)',nums:[{lab:'m =',ans:2,tol:0.03,why:'n = 0.2 × 0.25 = 0.05 mol ← × 40 = 2 g'}]},
+   {yr:'على نمط الامتحان',mk:2,q:'كم غراماً من NaOH تلزم لتحضير <span class="num">250 mL</span> من محلول تركيزه <span class="num">0.2 mol/L</span>؟ (Mr = 40)',nums:[{lab:'m =',ans:2,tol:0.03,why:'n = 0.2 × 0.25 = 0.05 mol ← × 40 = 2 g'}]},
    {yr:'على نمط الامتحان',mk:3,q:'<span class="num">NaOH + HCl → NaCl + H<sub>2</sub>O</span>. تعادل <span class="num">25 mL</span> من NaOH مع <span class="num">20 mL</span> من HCl تركيزه <span class="num">0.1 mol/L</span>. احسب تركيز NaOH.',nums:[{lab:'C =',ans:0.08,tol:0.001,why:'n(HCl) = 0.002 = n(NaOH) ← 0.002 ÷ 0.025 = 0.08 mol/L'}]},
    {yr:'على نمط الامتحان',mk:1,q:'الأداتان اللتان تقيسان الحجم بدقة في المعايرة:',opts:[['الماصة والسحاحة',1],['الكأس والمخبار',0],['القمع والقارورة',0]],why:'الماصة لقياس حجم القاعدة والسحاحة لإضافة الحمض'},
    {yr:'على نمط الامتحان',mk:3,q:'<span class="num">H<sub>2</sub>SO<sub>4</sub> + 2KOH → K<sub>2</sub>SO<sub>4</sub> + 2H<sub>2</sub>O</span>. تعادل <span class="num">10 mL</span> من H<sub>2</sub>SO<sub>4</sub> (0.1 mol/L) مع KOH تركيزه <span class="num">0.05 mol/L</span>. احسب حجم KOH.',nums:[{lab:'V =',ans:40,tol:0.5,why:'n(H₂SO₄) = 0.001 ← n(KOH) = 0.002 ← 0.002 ÷ 0.05 = 0.04 L = 40 mL'}]},
@@ -5190,7 +5518,7 @@ slide({id:'race',ch:6,title:'سباق الفصل: محاليل ومعايرة',t
   function cardHTML(c,i){
     var body='';
     if(c.nums) body+=c.nums.map(function(n,j){return '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="eq" style="font-size:21px">'+n.lab+'</span>'+ninHTML('p'+i+'_'+j,'','sm')+'</div>'}).join('');
-    if(c.opts) body+='<div class="sel">'+c.opts.map(function(o,j){return '<button type="button" data-j="'+j+'" style="min-height:42px;font-size:20px;padding:0 12px">'+o[0]+'</button>'}).join('')+'</div>';
+    if(c.opts) body+='<div class="sel">'+c.opts.map(function(o,j){return '<button type="button" data-j="'+j+'"'+(o[1]?' data-ok="1"':'')+' style="min-height:42px;font-size:20px;padding:0 12px">'+o[0]+'</button>'}).join('')+'</div>';
     return '<div class="pq" data-i="'+i+'"><div class="pqh"><span class="yr">'+c.yr+'</span>'+(c.mk?'<span class="mk">['+ar(c.mk)+']</span>':'')+'</div><p class="pqt">'+c.q+'</p>'+body+'<div class="fb"></div></div>';
   }
   function bindCards(el,P){
@@ -5228,7 +5556,7 @@ slide({id:'race',ch:6,title:'سباق الفصل: محاليل ومعايرة',t
 /* ---------- final ticket, summary and homework, then start ---------- */
 (function(){
   var items=[
-   {type:'num',q:'ما التركيز المولي لمحلول فيه <span class="num">8 g</span> من NaOH في <span class="num">500 mL</span> من المحلول؟ (M<sub>r</sub> = 40)',unit:'mol/L',ans:0.4,tol:0.006,why:'n = 8 ÷ 40 = 0.2 mol ← 0.2 ÷ 0.5 = 0.4 mol/L',hint:'n = m ÷ M ثم C = n ÷ V'},
+   {type:'num',q:'ما التركيز المولي لمحلول فيه <span class="num">8 g</span> من NaOH في <span class="num">500 mL</span> من المحلول؟ (Mr = 40)',unit:'mol/L',ans:0.4,tol:0.006,why:'n = 8 ÷ 40 = 0.2 mol ← 0.2 ÷ 0.5 = 0.4 mol/L',hint:'n = m ÷ Mr ثم C = n ÷ V'},
    {q:'<span class="num">H<sub>2</sub>SO<sub>4</sub> + 2NaOH → Na<sub>2</sub>SO<sub>4</sub> + 2H<sub>2</sub>O</span>. لمعادلة <span class="num">0.01 mol</span> من الحمض نحتاج إلى:',opts:[{t:'0.02 mol من NaOH',ok:true,why:'النسبة 1 : 2 فنضرب في 2'},{t:'0.01 mol من NaOH'},{t:'0.005 mol من NaOH'}]},
    {type:'num',q:'عادلت <span class="num">20 mL</span> من HCl مجهول التركيز <span class="num">25 mL</span> من NaOH تركيزه <span class="num">0.1 mol/L</span>. ما تركيز HCl؟',unit:'mol/L',ans:0.125,tol:0.002,why:'n(NaOH) = 0.0025 = n(HCl) ← 0.0025 ÷ 0.020 = 0.125 mol/L',hint:'n(NaOH) ثم النسبة 1 : 1 ثم ÷ 0.020 L'},
    {q:'نكرر المعايرة حتى نحصل على نتيجتين متقاربتين لأن ذلك:',opts:[{t:'يقلل الأخطاء ويسمح بأخذ المتوسط (فرق ≤ 0.1 mL)',ok:true,why:'تكرار القياس يزيد الثقة بالنتيجة'},{t:'يزيد تركيز الحمض'},{t:'يغيّر لون الكاشف'}]}
