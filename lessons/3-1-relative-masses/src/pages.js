@@ -16,3 +16,5 @@ var BOOKPG_OWN=['pc'];
 var KINDS={npk:'intro', imp:'intro', shop:'intro', q32:'ask', isoH:'ask', mr2:'ask', mr3:'ask', models:'ask', lattice:'ask', mr:'learn', table:'learn', cl:'learn', calc:'learn', calc2:'learn', parts:'learn', lab:'act'};
 /* slides whose content is small for the stage: enlarged with CSS zoom by the factor that still fits everything that appears later (made by _core/tools/fill_tune.js, applied by _core/u4/fill.js) */
 var FILL={calc2:1.16};
+/* slides that cannot be answered on paper (the balls are counted by clicking them): left out of the printable worksheets (_core/u4/worksheet.js) */
+var WSNO=['models'];

@@ -135,7 +135,7 @@ function flowBlock(c,i,mode){
     var right=mode==='count'?'<span class="res"></span>':'<input class="cin pw" inputmode="decimal" autocomplete="off" aria-label="الناتج" style="margin-inline-start:auto;width:88px">';
     return '<div class="fr" data-j="'+j+'">'+left+'<span class="arv">×</span><b>'+p[0]+'</b>'+tag+'<span class="arv num">('+AR_T[p[0]]+')</span><span class="arv">=</span>'+right+'</div>';
   }).join('');
-  return '<div class="fblk" data-i="'+i+'"><div class="fsum gbox"><span class="mf" style="font-size:25px">M<sub>r</sub> =</span>'+ninHTML('m'+i,'','sm')+'<div class="fb" style="min-height:0;font-size:21px;line-height:1.25"></div></div><span class="arw">◀</span><div class="frows">'+rows+'</div><span class="arw">◀</span>'+
+  return '<div class="fblk" data-i="'+i+'"><div class="fsum gbox"><span class="mf" style="font-size:25px">Mr =</span>'+ninHTML('m'+i,'','sm')+'<div class="fb" style="min-height:0;font-size:21px;line-height:1.25"></div></div><span class="arw">◀</span><div class="frows">'+rows+'</div><span class="arw">◀</span>'+
     '<div class="fcmp frm brk"><div class="ff">'+c.f+'</div><small>'+c.name+'</small>'+(c.note?'<small style="color:var(--cyan)">'+c.note+'</small>':'')+'</div></div>';
 }
 function bindFlow(el,C,mode){
@@ -155,9 +155,9 @@ function bindFlow(el,C,mode){
 (function(){
   var C=[{f:'H<sub>2</sub>',name:'هيدروجين',parts:[['H',2]],mr:2,sum:'٢ × ١ = ٢'},{f:'H<sub>2</sub>O',name:'ماء',parts:[['H',2],['O',1]],mr:18,sum:'٢ + ١٦ = ١٨'},{f:'NaCl',name:'كلوريد الصوديوم',parts:[['Na',1],['Cl',1]],mr:58.5,sum:'٢٣ + ٣٥٫٥ = ٥٨٫٥'}];
   slide({id:'mr',ch:3,title:'كتلة الصيغة النسبية Mr: ورشة حساب',tag:'ورشة حساب',
-   html:function(){return '<div class="col grow" style="gap:12px;justify-content:flex-start">'+dfcHTML({sm:true,t:'كتلة الصيغة النسبية',en:'Relative formula mass (<span class="ar">M<sub>r</sub></span>)',h:'حاصل جمع الكتل الذرّية النسبية للعناصر الموجودة في الصيغة الكيميائية للمادة. وللجُزيء تُسمّى «الكتلة الجُزيئية النسبية»، ولها الرمز نفسه <b class="num">M<sub>r</sub></b>.'})+howHTML('طريقة الحساب',['اعدّ الذرات','اضرب في <span class="num">A<sub>r</sub></span>','اجمع النواتج'])+'<div style="display:flex;gap:14px;flex:1">'+C.map(function(c,i){return mrCardHTML(c,i,true)}).join('')+'</div></div>'+arSide(['H','O','Na','Cl','C','N','Mg','Ca']);},
+   html:function(){return '<div class="col grow" style="gap:12px;justify-content:flex-start">'+dfcHTML({sm:true,t:'كتلة الصيغة النسبية',en:'Relative formula mass (<span class="ar">Mr</span>)',h:'حاصل جمع الكتل الذرّية النسبية للعناصر الموجودة في الصيغة الكيميائية للمادة. وللجُزيء تُسمّى «الكتلة الجُزيئية النسبية»، ولها الرمز نفسه <b class="num">Mr</b>.'})+howHTML('طريقة الحساب',['اعدّ الذرات','اضرب في <span class="num">A<sub>r</sub></span>','اجمع النواتج'])+'<div style="display:flex;gap:14px;flex:1">'+C.map(function(c,i){return mrCardHTML(c,i,true)}).join('')+'</div></div>'+arSide(['H','O','Na','Cl','C','N','Mg','Ca']);},
    init:function(el){ $$('.mrc',el).forEach(function(c,i){bindMrCard(c,C[i])}) },
-   note:'<ul><li>عرضك (شريحة ١١، الشريط الذهبي): H₂ ، H₂O ، NaCl. الطالب يكتب عدد كل ذرة ثم المجموع.</li><li>الجزيء → «الكتلة الجزيئية النسبية»، والمركب الأيوني (NaCl) → «كتلة الصيغة النسبية»، وكلاهما M<sub>r</sub>.</li></ul>'});
+   note:'<ul><li>عرضك (شريحة ١١، الشريط الذهبي): H₂ ، H₂O ، NaCl. الطالب يكتب عدد كل ذرة ثم المجموع.</li><li>الجزيء → «الكتلة الجزيئية النسبية»، والمركب الأيوني (NaCl) → «كتلة الصيغة النسبية»، وكلاهما Mr.</li></ul>'});
 })();
 /* 17 simple molecules: CO2 and CaCO3 (deck slide 12) */
 (function(){
@@ -213,7 +213,7 @@ function bindFlow(el,C,mode){
      '.slide[data-id=ex31b] .xr.done>div{box-shadow:inset 0 0 0 2px rgba(120,220,150,.45)}'+
      '.slide[data-id=ex31b] .ars{display:flex;gap:8px;justify-content:center;direction:ltr;margin-bottom:2px}.slide[data-id=ex31b] .ars span{background:var(--field);color:var(--field-ink);border-radius:10px;padding:0 12px;font-size:18px}.slide[data-id=ex31b] .ars b{font-family:var(--font-display);margin-inline-start:6px}</style>'+
      '<div class="col grow" style="gap:4px;justify-content:flex-start"><div class="ars">'+['H','C','N','O','Mg','Ca'].map(function(s){return '<span>'+s+'<b>'+AR_T[s]+'</b></span>'}).join('')+'</div>'+
-     '<div class="xg"><div class="xh">المادة والصيغة</div><div class="xh">عدد الذرات أو الأيونات في الصيغة</div><div class="xh">الحساب</div><div class="xh" style="text-align:center">M<sub>r</sub></div>'+
+     '<div class="xg"><div class="xh">المادة والصيغة</div><div class="xh">عدد الذرات أو الأيونات في الصيغة</div><div class="xh">الحساب</div><div class="xh" style="text-align:center">Mr</div>'+
      R.map(function(r,i){
        return '<div class="xr'+(r.ex?' done':'')+'" data-i="'+i+'"><div><span class="xn">'+r.name+'</span><span class="xf">'+r.f+'</span></div>'+
         '<div class="xcnt">'+(r.ex?cntHTML(r.cnt):'<button class="rv" type="button">اعدّ أولاً ثم اضغط للتحقق</button>')+'</div>'+

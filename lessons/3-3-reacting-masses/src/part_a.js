@@ -108,7 +108,7 @@ slide({id:'steps3',ch:2,title:'تحديد الصيغة الكيميائية با
   <div style="display:flex;flex-direction:column;gap:10px">${[1,2,3].map(function(n,i){return `<div style="display:flex;align-items:center;gap:12px"><div class="mk" style="width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:27px;flex:none">${ar(n)}</div><div class="mslot slot" data-k="${i}" style="flex:1;min-height:76px"><span class="ph" style="font-size:21px">اسحب الخطوة المناسبة إلى هنا</span></div></div>`}).join('')}</div>
   <div class="imp-tray" id="tray" style="display:flex;flex-direction:column;gap:8px"></div>
   <div class="fb" style="text-align:center;min-height:28px"></div>
-  <div class="gbar hide" id="gb">كتل العناصر ← <b>مولات</b> (÷ M) ← <b>أبسط نسبة</b> (÷ الأقل) ← الصيغة</div></div>`;},
+  <div class="gbar hide" id="gb">كتل العناصر ← <b>مولات</b> (÷ Mr) ← <b>أبسط نسبة</b> (÷ الأقل) ← الصيغة</div></div>`;},
  init:function(el){
   bindMatch(el,[[2,'جد أبسط نسبة أعداد صحيحة <span class="sm">(بالقسمة على أقل عدد مولات)</span>'],[0,'جد كتل العناصر التي تندمج <span class="sm">(تُعطى أو تُطلب من السؤال)</span>'],[1,'جد عدد مولات الذرات لكل عنصر يندمج <span class="sm">(بقسمة الكتلة على الكتلة المولية)</span>']],{css:'font-size:23px;padding:10px 18px',bad:'فكّر: ماذا نحتاج أولاً قبل أن نحسب المولات؟'});
  },
@@ -174,7 +174,7 @@ slide({id:'bacl',ch:2,title:'ماء التبلور: قيمة x في BaCl₂·xH�
 (function(){
   var items=[
    {q:'ما الخطوة الثانية في استنباط الصيغة من الكتل؟',opts:[{t:'القسمة على أقل عدد مولات'},{t:'تحويل كتلة كل عنصر إلى مولات (÷ الكتلة المولية)',ok:true,why:'صح: الخطوة ١ الكتل، ٢ المولات، ٣ النسبة'},{t:'كتابة الصيغة مباشرة'}]},
-   {type:'num',q:'احسب عدد مولات 3.2 g من ذرات الأكسجين O (O = 16)',unit:'mol',ans:0.2,tol:0.004,why:'3.2 ÷ 16 = 0.2 mol',hint:'n = m ÷ M'},
+   {type:'num',q:'احسب عدد مولات 3.2 g من ذرات الأكسجين O (O = 16)',unit:'mol',ans:0.2,tol:0.004,why:'3.2 ÷ 16 = 0.2 mol',hint:'n = m ÷ Mr'},
    {q:'2.7 g من Al مع 2.4 g من O (Al = 27, O = 16). الصيغة:',opts:[{t:'AlO'},{t:'Al<sub>2</sub>O<sub>3</sub>',ok:true,why:'Al: 0.1 mol ، O: 0.15 mol ← النسبة 1 : 1.5 = 2 : 3'},{t:'Al<sub>3</sub>O<sub>2</sub>'}]},
    {q:'إذا خرجت النسبة 1 : 1.5 فماذا نفعل؟',opts:[{t:'نقرّبها إلى 1 : 1'},{t:'نضربها في 2 لنحصل على أعداد صحيحة',ok:true,why:'1 : 1.5 ← 2 : 3'},{t:'نتجاهل الكسر'}]}
   ];

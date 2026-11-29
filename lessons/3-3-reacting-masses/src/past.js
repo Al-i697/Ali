@@ -19,7 +19,7 @@
   function cardHTML(c,i){
     var body='';
     if(c.nums) body+=c.nums.map(function(n,j){return '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="eq" style="font-size:21px">'+n.lab+'</span>'+ninHTML('p'+i+'_'+j,'','sm')+'</div>'}).join('');
-    if(c.opts) body+='<div class="sel">'+c.opts.map(function(o,j){return '<button type="button" data-j="'+j+'" style="min-height:42px;font-size:20px;padding:0 12px">'+o[0]+'</button>'}).join('')+'</div>';
+    if(c.opts) body+='<div class="sel">'+c.opts.map(function(o,j){return '<button type="button" data-j="'+j+'"'+(o[1]?' data-ok="1"':'')+' style="min-height:42px;font-size:20px;padding:0 12px">'+o[0]+'</button>'}).join('')+'</div>';
     return '<div class="pq" data-i="'+i+'"><div class="pqh"><span class="yr">'+c.yr+'</span>'+(c.mk?'<span class="mk">['+ar(c.mk)+']</span>':'')+'</div><p class="pqt">'+c.q+'</p>'+body+'<div class="fb"></div></div>';
   }
   function bindCards(el,P){

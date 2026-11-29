@@ -47,7 +47,7 @@ slide({id:'prop',ch:4,title:'التناسب في الحسابات الكيميا
 /* 19 the method */
 slide({id:'method',ch:4,title:'كيف نحسب كتلة مادة من المعادلة؟',tag:'رتّب الخطوات',
  html:function(){return `<div class="col grow" style="gap:10px;justify-content:flex-start">
-  <div class="cchain" style="margin:0"><div class="ccell on"><span class="cl">كتلة A</span><b class="num cv">g</b></div><div class="carr"><small>÷ M(A)</small>⟵</div><div class="ccell on"><span class="cl">مولات A</span><b class="num cv">mol</b></div><div class="carr"><small>نسبة المعادلة</small>⟵</div><div class="ccell on"><span class="cl">مولات B</span><b class="num cv">mol</b></div><div class="carr"><small>× M(B)</small>⟵</div><div class="ccell on"><span class="cl">كتلة B</span><b class="num cv">g</b></div></div>
+  <div class="cchain" style="margin:0"><div class="ccell on"><span class="cl">كتلة A</span><b class="num cv">g</b></div><div class="carr"><small>÷ Mr(A)</small>⟵</div><div class="ccell on"><span class="cl">مولات A</span><b class="num cv">mol</b></div><div class="carr"><small>نسبة المعادلة</small>⟵</div><div class="ccell on"><span class="cl">مولات B</span><b class="num cv">mol</b></div><div class="carr"><small>× Mr(B)</small>⟵</div><div class="ccell on"><span class="cl">كتلة B</span><b class="num cv">g</b></div></div>
   <div style="display:flex;flex-direction:column;gap:6px">${[1,2,3,4].map(function(n,i){return `<div style="display:flex;align-items:center;gap:12px"><div class="mk" style="width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:22px;flex:none">${ar(n)}</div><div class="mslot slot" data-k="${i}" style="flex:1;min-height:46px"><span class="ph" style="font-size:20px">اسحب الخطوة المناسبة إلى هنا</span></div></div>`}).join('')}</div>
   <div class="imp-tray" id="tray" style="display:flex;flex-direction:column;gap:7px"></div>
   <div class="fb" style="text-align:center;min-height:26px"></div>
@@ -68,7 +68,7 @@ slide({id:'ex32',ch:4,title:'مثال ٣-٢: كتلة أكسيد الألومن�
   <div class="fb" style="text-align:center;min-height:26px"></div></div>`;},
  init:function(el){
   chainFill(el,'c32',0,'9.2 g');
-  bindSeq(el,[{n:'e1',a:9.2/27,t:0.004,w:'✓ 9.2 ÷ 27 = 0.34 mol',h:'n = m ÷ M',f:function(){chainFill(el,'c32',1,'0.34 mol')}},{n:'e2',a:0.17,t:0.003,w:'✓ 0.34 × 2 ÷ 4 = 0.17 mol',h:'اضرب في 2 واقسم على 4',f:function(){chainFill(el,'c32',2,'0.17 mol')}},{n:'e3',a:102,t:0.8,w:'✓ 2 × 27 + 3 × 16 = 102 g/mol',h:'(2 × 27) + (3 × 16)'},{n:'e4',a:17.36,t:0.14,w:'✓ 0.17 × 102 = 17.3 g',h:'m = n × M',f:function(){chainFill(el,'c32',3,'17.3 g')}}],$('.fb',el));
+  bindSeq(el,[{n:'e1',a:9.2/27,t:0.004,w:'✓ 9.2 ÷ 27 = 0.34 mol',h:'n = m ÷ Mr',f:function(){chainFill(el,'c32',1,'0.34 mol')}},{n:'e2',a:0.17,t:0.003,w:'✓ 0.34 × 2 ÷ 4 = 0.17 mol',h:'اضرب في 2 واقسم على 4',f:function(){chainFill(el,'c32',2,'0.17 mol')}},{n:'e3',a:102,t:0.8,w:'✓ 2 × 27 + 3 × 16 = 102 g/mol',h:'(2 × 27) + (3 × 16)'},{n:'e4',a:17.36,t:0.14,w:'✓ 0.17 × 102 = 17.3 g',h:'m = n × Mr',f:function(){chainFill(el,'c32',3,'17.3 g')}}],$('.fb',el));
  },
  note:'<ul><li>مثال ٣-٢ في كتاب الطالب (ص٦٣): ٠٫٣٤ mol Al ← ٠٫١٧ mol Al₂O₃ ← ١٧٫٣ g.</li><li>بالحساب الدقيق تخرج ١٧٫٣٨ g؛ نقبل ١٧٫٣ إلى ١٧٫٥.</li></ul>'});
 
@@ -83,7 +83,7 @@ slide({id:'ex33',ch:4,title:'مثال ٣-٣: كتلة أكسيد الحديد (I
   <div class="fb" style="text-align:center;min-height:26px"></div></div>`;},
  init:function(el){
   chainFill(el,'c33',0,'500 g');
-  bindSeq(el,[{n:'x1',a:500,t:1,w:'✓ 1 kg = 1000 g ← 0.5 kg = 500 g',h:'اضرب في 1000'},{n:'x2',a:500/56,t:0.1,w:'✓ 500 ÷ 56 = 8.93 mol',h:'n = m ÷ M',f:function(){chainFill(el,'c33',1,'8.93 mol')}},{n:'x3',a:4.465,t:0.06,w:'✓ 8.93 ÷ 2 = 4.47 mol',h:'اقسم على 2 (نسبة 1 : 2)',f:function(){chainFill(el,'c33',2,'4.47 mol')}},{n:'x4',a:715,t:5,w:'✓ 4.47 × 160 = 715 g',h:'M(Fe₂O₃) = 160 ثم m = n × M',f:function(){chainFill(el,'c33',3,'715 g')}},{n:'x5',a:0.715,t:0.006,w:'✓ 715 g = 0.715 kg',h:'اقسم على 1000'}],$('.fb',el));
+  bindSeq(el,[{n:'x1',a:500,t:1,w:'✓ 1 kg = 1000 g ← 0.5 kg = 500 g',h:'اضرب في 1000'},{n:'x2',a:500/56,t:0.1,w:'✓ 500 ÷ 56 = 8.93 mol',h:'n = m ÷ Mr',f:function(){chainFill(el,'c33',1,'8.93 mol')}},{n:'x3',a:4.465,t:0.06,w:'✓ 8.93 ÷ 2 = 4.47 mol',h:'اقسم على 2 (نسبة 1 : 2)',f:function(){chainFill(el,'c33',2,'4.47 mol')}},{n:'x4',a:715,t:5,w:'✓ 4.47 × 160 = 715 g',h:'Mr(Fe₂O₃) = 160 ثم m = n × Mr',f:function(){chainFill(el,'c33',3,'715 g')}},{n:'x5',a:0.715,t:0.006,w:'✓ 715 g = 0.715 kg',h:'اقسم على 1000'}],$('.fb',el));
  },
  note:'<ul><li>مثال ٣-٣ (ص٦٤): تحويل الوحدات أولاً (١ kg = ١٠٠٠ g)، ثم n(Fe) = ٨٫٩٣ mol، n(Fe₂O₃) = ٤٫٤٧ mol، الكتلة ٧١٥ g أي ٠٫٧١٥ kg.</li></ul>'});
 
@@ -99,7 +99,7 @@ slide({id:'q38',ch:4,title:'السؤال ٣-٨: كتلة أكسيد الألوم
   ${qline('هـ. كتلة Al<sub>2</sub>O<sub>3</sub> الناتجة',[['q6','g','m =']])}
   <div class="fb" style="text-align:center;min-height:26px"></div></div>`;},
  init:function(el){
-  bindSeq(el,[{n:'q1',a:2/27,t:0.001,w:'✓ 2.0 ÷ 27 = 0.0741 mol',h:'n = m ÷ M'},{n:'q2',a:2,t:0.01,w:'✓ 2',h:'اكتب المعاملين كما في المعادلة: 2 و 4'},{n:'q3',a:4,t:0.01,w:'✓ النسبة 2 : 4',h:'معامل Al هو 4'},{n:'q4',a:2/27/2,t:0.0006,w:'✓ 0.0741 × 2 ÷ 4 = 0.0370 mol',h:'اضرب في 2 واقسم على 4'},{n:'q5',a:102,t:0.8,w:'✓ 102 g/mol',h:'(2 × 27) + (3 × 16)'},{n:'q6',a:3.78,t:0.05,w:'✓ 0.0370 × 102 = 3.78 g',h:'m = n × M'}],$('.fb',el));
+  bindSeq(el,[{n:'q1',a:2/27,t:0.001,w:'✓ 2.0 ÷ 27 = 0.0741 mol',h:'n = m ÷ Mr'},{n:'q2',a:2,t:0.01,w:'✓ 2',h:'اكتب المعاملين كما في المعادلة: 2 و 4'},{n:'q3',a:4,t:0.01,w:'✓ النسبة 2 : 4',h:'معامل Al هو 4'},{n:'q4',a:2/27/2,t:0.0006,w:'✓ 0.0741 × 2 ÷ 4 = 0.0370 mol',h:'اضرب في 2 واقسم على 4'},{n:'q5',a:102,t:0.8,w:'✓ 102 g/mol',h:'(2 × 27) + (3 × 16)'},{n:'q6',a:3.78,t:0.05,w:'✓ 0.0370 × 102 = 3.78 g',h:'m = n × Mr'}],$('.fb',el));
  },
  note:'<ul><li>الإجابات: ٠٫٠٧٤١ mol، ٢ : ٤، ٠٫٠٣٧٠ mol، ١٠٢ g/mol، ٣٫٧٨ g.</li><li>اكتب النسبة كما في المعادلة (٢ : ٤) حتى لو اختُصرت إلى ١ : ٢.</li></ul>'});
 
@@ -111,7 +111,7 @@ slide({id:'q39',ch:4,title:'السؤالان ٣-٩ و٣-١٠',tag:'أجب',
   <div class="col" style="flex:1;min-width:0;gap:8px;justify-content:center"><div class="frm brk" style="padding:10px 16px;gap:4px"><div style="font-size:20px;font-weight:800;color:var(--cyan)">٣-١٠ (Ca = 40, O = 16, H = 1, N = 14, Cl = 35.5)</div><p class="lead" style="margin:0;font-size:22px">احسب كتلة NH<sub>4</sub>Cl اللازمة للتفاعل مع <b class="num">12 g</b> من Ca(OH)<sub>2</sub>.</p><div class="bigeq" style="font-size:22px;color:var(--gold)">Ca(OH)<sub>2</sub> + 2NH<sub>4</sub>Cl → CaCl<sub>2</sub> + 2H<sub>2</sub>O + 2NH<sub>3</sub></div></div>
    ${qline('n(Ca(OH)<sub>2</sub>)',[['b1','mol','n =']])}${qline('n(NH<sub>4</sub>Cl) اللازمة',[['b2','mol','n =']])}${qline('كتلة NH<sub>4</sub>Cl',[['b3','g','m =']])}<div class="fb fb2x" style="min-height:24px;text-align:center"></div></div></div>`;},
  init:function(el){
-  bindSeq(el,[{n:'a1',a:2e6/56,t:400,w:'✓ 2×10⁶ ÷ 56 ≈ 35714 mol',h:'2 طن = 2 000 000 g ثم ÷ 56'},{n:'a2',a:2e6/56/2,t:200,w:'✓ 35714 ÷ 2 ≈ 17857 mol',h:'النسبة Fe₂O₃ : Fe = 1 : 2'},{n:'a3',a:2.857,t:0.03,w:'✓ 17857 × 160 ≈ 2.86×10⁶ g = 2.86 طن',h:'M(Fe₂O₃) = 160 ثم حوّل إلى طن'}],$('.fa',el));
+  bindSeq(el,[{n:'a1',a:2e6/56,t:400,w:'✓ 2×10⁶ ÷ 56 ≈ 35714 mol',h:'2 طن = 2 000 000 g ثم ÷ 56'},{n:'a2',a:2e6/56/2,t:200,w:'✓ 35714 ÷ 2 ≈ 17857 mol',h:'النسبة Fe₂O₃ : Fe = 1 : 2'},{n:'a3',a:2.857,t:0.03,w:'✓ 17857 × 160 ≈ 2.86×10⁶ g = 2.86 طن',h:'Mr(Fe₂O₃) = 160 ثم حوّل إلى طن'}],$('.fa',el));
   bindSeq(el,[{n:'b1',a:12/74,t:0.002,w:'✓ Mr = 74 ← 12 ÷ 74 = 0.162 mol',h:'Mr(Ca(OH)₂) = 40 + 2 × 17 = 74'},{n:'b2',a:12/74*2,t:0.004,w:'✓ 0.162 × 2 = 0.324 mol',h:'النسبة 1 : 2'},{n:'b3',a:17.35,t:0.2,w:'✓ 0.324 × 53.5 = 17.35 g',h:'Mr(NH₄Cl) = 14 + 4 + 35.5 = 53.5'}],$('.fb2x',el));
  },
  note:'<ul><li>٣-٩: ٢٫٨٦ طن Fe₂O₃. ٣-١٠: ١٧٫٣٥ g (في عرضك ١٧٫٣٣ من تقريب الخطوات؛ نقبل الاثنين).</li><li>في ٣-٩ المعطى بالأطنان: نحوّله إلى g (٢ طن = ٢٬٠٠٠٬٠٠٠ g) ثم نرجع إلى الأطنان.</li></ul>'});
@@ -126,8 +126,8 @@ slide({id:'eou3',ch:4,title:'سؤال نهاية الوحدة ٣ (أ) و(ب)',ta
   <div class="col" style="flex:1;min-width:0;gap:8px;justify-content:flex-start"><div class="frm brk" style="padding:10px 16px;gap:4px"><div style="font-size:20px;font-weight:800;color:var(--cyan)">٣ (ب)</div><div class="bigeq" style="font-size:21px;color:var(--gold)">2NaHCO<sub>3</sub> → Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O + CO<sub>2</sub></div><p class="lead" style="margin:0;font-size:21px">تفكّك <b class="num">4.2 g</b> من NaHCO<sub>3</sub>. كم مولاً تفكّك؟ وما كتلة Na<sub>2</sub>CO<sub>3</sub> الناتجة؟</p></div>
    ${qline('n(NaHCO<sub>3</sub>) في 4.2 g',[['f1','mol','n =']])}${qline('n(Na<sub>2</sub>CO<sub>3</sub>) (نسبة 2 : 1)',[['f2','mol','n =']])}${qline('كتلة Na<sub>2</sub>CO<sub>3</sub>',[['f3','g','m =']])}<div class="fb fe2" style="min-height:24px;text-align:center"></div></div></div></div>`;},
  init:function(el){
-  bindSeq(el,[{n:'e1',a:3,t:0.03,w:'✓ M(CaO) = 56 ← 168 ÷ 56 = 3 mol',h:'M(CaO) = 40 + 16 = 56 ثم n = m ÷ M'},{n:'e2',a:54,t:0.6,w:'✓ النسبة 1 : 1 فهي 3 mol ماء ← 3 × 18 = 54 g',h:'عدد مولات الماء = عدد مولات CaO ثم × 18'}],$('.fe1',el));
-  bindSeq(el,[{n:'f1',a:0.05,t:0.001,w:'✓ M(NaHCO₃) = 84 ← 4.2 ÷ 84 = 0.05 mol',h:'M = 23 + 1 + 12 + 3 × 16 = 84'},{n:'f2',a:0.025,t:0.0005,w:'✓ كل 2 mol تعطي 1 mol ← 0.05 ÷ 2 = 0.025 mol',h:'قسّم على 2'},{n:'f3',a:2.65,t:0.04,w:'✓ 0.025 × 106 = 2.65 g',h:'M(Na₂CO₃) = 2 × 23 + 12 + 3 × 16 = 106'}],$('.fe2',el));
+  bindSeq(el,[{n:'e1',a:3,t:0.03,w:'✓ Mr(CaO) = 56 ← 168 ÷ 56 = 3 mol',h:'Mr(CaO) = 40 + 16 = 56 ثم n = m ÷ Mr'},{n:'e2',a:54,t:0.6,w:'✓ النسبة 1 : 1 فهي 3 mol ماء ← 3 × 18 = 54 g',h:'عدد مولات الماء = عدد مولات CaO ثم × 18'}],$('.fe1',el));
+  bindSeq(el,[{n:'f1',a:0.05,t:0.001,w:'✓ Mr(NaHCO₃) = 84 ← 4.2 ÷ 84 = 0.05 mol',h:'Mr = 23 + 1 + 12 + 3 × 16 = 84'},{n:'f2',a:0.025,t:0.0005,w:'✓ كل 2 mol تعطي 1 mol ← 0.05 ÷ 2 = 0.025 mol',h:'قسّم على 2'},{n:'f3',a:2.65,t:0.04,w:'✓ 0.025 × 106 = 2.65 g',h:'Mr(Na₂CO₃) = 2 × 23 + 12 + 3 × 16 = 106'}],$('.fe2',el));
  },
  note:'<ul><li>كتاب الطالب ص٧٨، أسئلة نهاية الوحدة، السؤال ٣ (أ) و(ب). إجابات دليل المعلم (ص٧٥–٧٦): (أ) ٣ mol ثم ٥٤ g ماء؛ (ب) ٠٫٠٥ mol ثم ٠٫٠٢٥ mol ثم ٢٫٦٥ g.</li><li>الجزء (ج) (النحاس وأيونات الفضة) في الشريحة «كتاب الطالب ص٧٨» ضمن المادة المحددة.</li><li>مفيدة كمراجعة لطريقة الثلاث خطوات: n من الكتلة ← نسبة المعادلة ← الكتلة المطلوبة. لا يعطي السؤال Ar لـ Na وC في (ب)، فنستخدم قيم الشريط أعلى الشريحة.</li></ul>'});
 
@@ -142,7 +142,7 @@ slide({id:'solv',ch:4,title:'عملية سولفاي (الكتل)',tag:'ورقة
     ${qline('n(Na<sub>2</sub>CO<sub>3</sub>) (نسبة 2 : 1)',[['t1','mol','n =']])}${qline('كتلة Na<sub>2</sub>CO<sub>3</sub>',[['t2','g','m =']])}<div class="fb fb2x" style="min-height:24px;text-align:center"></div>
     <div class="sm" style="font-size:20px;color:var(--ink);opacity:.92;text-align:center">أجزاء الحجم (أ.٢ و ب.٢) نكملها في الدرس ٣-٤</div></div></div></div>`;},
  init:function(el){
-  bindSeq(el,[{n:'s1',a:84,t:0.7,w:'✓ 23 + 1 + 12 + 3 × 16 = 84 g/mol',h:'اجمع Ar لكل الذرات'},{n:'s2',a:90,t:0.8,w:'✓ 7560 ÷ 84 = 90 mol',h:'n = m ÷ M'},{n:'s3',a:5265,t:45,w:'✓ 90 × 58.5 = 5265 g',h:'M(NaCl) = 58.5'}],$('.fa',el));
-  bindSeq(el,[{n:'t1',a:45,t:0.4,w:'✓ 90 ÷ 2 = 45 mol',h:'كل 2 mol NaHCO₃ تعطي 1 mol Na₂CO₃'},{n:'t2',a:4770,t:40,w:'✓ 45 × 106 = 4770 g',h:'M(Na₂CO₃) = 106'}],$('.fb2x',el));
+  bindSeq(el,[{n:'s1',a:84,t:0.7,w:'✓ 23 + 1 + 12 + 3 × 16 = 84 g/mol',h:'اجمع Ar لكل الذرات'},{n:'s2',a:90,t:0.8,w:'✓ 7560 ÷ 84 = 90 mol',h:'n = m ÷ Mr'},{n:'s3',a:5265,t:45,w:'✓ 90 × 58.5 = 5265 g',h:'Mr(NaCl) = 58.5'}],$('.fa',el));
+  bindSeq(el,[{n:'t1',a:45,t:0.4,w:'✓ 90 ÷ 2 = 45 mol',h:'كل 2 mol NaHCO₃ تعطي 1 mol Na₂CO₃'},{n:'t2',a:4770,t:40,w:'✓ 45 × 106 = 4770 g',h:'Mr(Na₂CO₃) = 106'}],$('.fb2x',el));
  },
  note:'<ul><li>كتاب النشاط ص٤٨ سؤال ٢: أ.١ ٥٢٦٥ g NaCl، وب.١ ٤٧٧٠ g Na₂CO₃. الجزءان أ.٢ و ب.٢ يطلبان حجم غاز (نضيفهما في ٣-٤ بعد الحجم المولي).</li></ul>'});

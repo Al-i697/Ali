@@ -43,7 +43,7 @@ slide({id:'avog',ch:1,title:'قانون أفوجادرو والحجم المول
     <div class="fb" style="text-align:center;min-height:26px"></div>
     <div class="sm" style="font-size:19px;text-align:center;color:var(--muted)">الجدول ٣-٥ في كتاب الطالب. الكتل الذرية: <span class="num">C = 12 ، O = 16 ، H = 1</span></div></div></div>`;},
  init:function(el){
-  bindSeq(el,[{n:'av1',a:44,t:0.5,w:'✓ 12 + 2×16 = 44 g/mol',h:'M(CO₂) = 12 + 2 × 16'},{n:'av2',a:30,t:0.5,w:'✓ 2×12 + 6×1 = 30 g/mol',h:'M(C₂H₆) = 2 × 12 + 6 × 1'}],$('.fb',el),function(){var g=$('#gb',el); g.classList.remove('hide'); g.classList.add('up')});
+  bindSeq(el,[{n:'av1',a:44,t:0.5,w:'✓ 12 + 2×16 = 44 g/mol',h:'Mr(CO₂) = 12 + 2 × 16'},{n:'av2',a:30,t:0.5,w:'✓ 2×12 + 6×1 = 30 g/mol',h:'Mr(C₂H₆) = 2 × 12 + 6 × 1'}],$('.fb',el),function(){var g=$('#gb',el); g.classList.remove('hide'); g.classList.add('up')});
  },
  note:'<ul><li>كتاب الطالب ص٦٥: قانون أفوجادرو، والحجم المولي ٢٤ L/mol عند درجة حرارة الغرفة والضغط القياسي، وجدول ٣-٥ (H₂ ٢، O₂ ٣٢، CO₂ ٤٤، C₂H₆ ٣٠ g/mol).</li><li>عرضك القديم (شريحة ٥) فيه الجدول نفسه وقانون أفوجادرو.</li><li>نقاط للنقاش: هل يعني الحجم المولي الواحد أن الجزيئات بالحجم نفسه؟ لا، فالمسافات بينها كبيرة.</li></ul>'});
 

@@ -1560,6 +1560,85 @@ button.bot b{font-size:30px;font-family:var(--font-display);color:var(--gold)} b
 .sumbtn kbd{font:700 14px Cairo,sans-serif; padding:0 7px; border-radius:6px; border:1.5px solid currentColor; opacity:.8}
 .sumbtn:hover,.sumbtn:focus-visible{background:rgba(255,215,107,.25); outline:none}
 
+/* the printable worksheets (u4/worksheet.js): a preview on screen, A4 pages on paper */
+.wsov{position:fixed; inset:0; z-index:200; display:none; flex-direction:column; align-items:center; gap:12px; padding:12px 12px 22px; background:rgba(4,8,18,.92); overflow:auto; font-family:Tajawal,Cairo,sans-serif}
+.wsov.on{display:flex}
+.wsbar{width:min(794px,100%); display:flex; flex-direction:column; gap:9px; color:#fff}
+.wsrow{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.wsmode{display:inline-flex; border:2px solid #ffd76b; border-radius:21px; overflow:hidden}
+.wsmode button{height:40px; padding:0 18px; border:0; background:transparent; color:#fff; font:700 17px Cairo,Tajawal,sans-serif; cursor:pointer}
+.wsmode button.on{background:#ffd76b; color:#1b1400}
+.wscount{margin-inline-start:auto; font:600 15px Cairo,sans-serif; opacity:.85}
+.wsbar .wsprint,.wsbar .wsclose{height:40px; padding:0 22px; border-radius:21px; border:2px solid #ffd76b; background:transparent; color:#fff; font:700 17px Cairo,Tajawal,sans-serif; cursor:pointer}
+.wsbar .wsprint{background:#ffd76b; color:#1b1400}
+.wsgroups{gap:8px}
+.wsgb{height:36px; padding:0 14px; border-radius:18px; border:2px solid rgba(255,255,255,.35); background:transparent; color:#fff; font:700 15px Cairo,Tajawal,sans-serif; cursor:pointer}
+.wsgb i{font-style:normal; opacity:.7; margin-inline-start:4px}
+.wsgb.on{background:#2fb673; border-color:#2fb673; color:#04200f}
+.wsgb.part{border-color:#2fb673; background:rgba(47,182,115,.22)}
+.wsdet{font:600 15px Cairo,sans-serif}
+.wsdet summary{cursor:pointer; opacity:.85}
+.wsones{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:4px 14px; padding:8px 2px}
+.wsgrp{display:contents}
+.wsgrp>b{grid-column:1/-1; margin-top:6px; color:#ffd76b}
+.wsone{display:flex; gap:7px; align-items:flex-start; font-weight:500; cursor:pointer}
+.wsone input{margin-top:5px}
+
+/* the sheet: white, black on white, one column */
+.wsheet{width:min(794px,100%); background:#fff; color:#14202b; border-radius:6px; box-shadow:0 10px 40px rgba(0,0,0,.5); direction:rtl; text-align:right}
+.wsheet .wsbox{padding:26px 30px 24px}
+.wsheet header{padding-bottom:8px; margin-bottom:6px; border-bottom:3px solid #1b6a8a}
+.wsheet .wsh1{font:800 26px Cairo,sans-serif; color:#1b6a8a}
+.wsheet .wsh2{font:700 17px Cairo,sans-serif; color:#37464f}
+.wsheet .wsname{margin-top:8px; font:600 15px Cairo,sans-serif; color:#14202b}
+.wsheet .wsg{margin:16px 0 6px; padding:3px 12px; background:#e8f1f6; border-inline-start:6px solid #1b6a8a; font:800 19px Cairo,sans-serif; color:#14202b; break-after:avoid}
+.wsheet .wsq{margin:10px 0 14px}
+.wsheet .wsq>h3{display:flex; align-items:baseline; gap:12px; margin:0 0 6px; padding-bottom:3px; border-bottom:1.5px solid #9aa7b0; font:800 17px Cairo,sans-serif; color:#14202b; break-after:avoid}
+.wsheet .wspg{margin-inline-start:auto; font:600 13px Cairo,sans-serif; color:#4b5a64}
+.wsheet .wsnone{padding:40px 0; text-align:center; font:600 18px Cairo,sans-serif; color:#4b5a64}
+.wsheet .wshw{margin:0; padding-inline-start:24px; font-size:16px; line-height:1.7}
+/* the slide's own content, scaled to the page and stripped of the dark look */
+.wsheet .wsbody{zoom:.74; font-size:20px; line-height:1.5}
+.wsheet:not(.wsraw) .wsbody *{color:#14202b!important; background:none!important; box-shadow:none!important; text-shadow:none!important; animation:none!important; transition:none!important; transform:none!important; filter:none!important; backdrop-filter:none!important; text-align:inherit}
+.wsheet .wsq .slide{position:static!important; display:block!important; inset:auto!important; width:auto!important; height:auto!important; min-height:0!important; padding:0!important; margin:0!important; overflow:visible!important; opacity:1!important; visibility:visible!important; transform:none!important; pointer-events:auto!important; background:none!important}
+.wsheet .wsbody .body{position:static!important; inset:auto!important; width:auto!important; height:auto!important; max-height:none!important; overflow:visible!important}
+.wsheet .wsbody .col,.wsheet .wsbody .grow{max-height:none!important; overflow:visible!important}
+.wsheet .wsbody img,.wsheet .wsbody svg{max-width:100%}
+.wsheet .wsbody .panel,.wsheet .wsbody .pq,.wsheet .wsbody .frm,.wsheet .wsbody .dfc,.wsheet .wsbody .chip,.wsheet .wsbody .pill{border:1.5px solid #8a96a0!important; border-radius:10px}
+.wsheet .wsbody .pgrid{display:grid!important; grid-template-columns:1fr!important; gap:10px}
+.wsheet .wsbody .pq,.wsheet .wsbody .qr,.wsheet .wsbody .tq,.wsheet .wsbody .panel{break-inside:avoid}
+.wsheet .wsbody .tq{display:block!important; margin:0 0 12px}
+.wsheet .wsbody .qr{margin:8px 0}
+/* answer lines, choices */
+.wsheet .xcnt:empty,.wsheet .xv:empty{border-bottom:1.5px solid #14202b; min-height:1.4em}
+.wsheet .wsa{display:inline-flex; align-items:flex-end; gap:6px; vertical-align:bottom}
+.wsheet .wsl{display:inline-block; min-width:110px; min-height:1.5em; padding:0 6px; border-bottom:2px solid #14202b; text-align:center; font-weight:700}
+.wsheet .wsl.cin{min-width:48px}
+.wsheet .wsl.key{border-bottom-color:#0a6b2c}
+.wsheet .wsbody .wsl.key{color:#0a6b2c!important}
+.wsheet .wsu{font-weight:600; font-size:.9em}
+.wsheet .wso{display:flex; gap:10px; align-items:baseline; margin:4px 0; padding:3px 8px; border:1.5px solid #8a96a0; border-radius:8px}
+.wsheet .wso:before{content:"☐"; font-size:1.1em}
+.wsheet .wso.ok{border-color:#0a6b2c; font-weight:800}
+.wsheet .wso.ok:before{content:"☑"}
+.wsheet .wsbody .wso.ok,.wsheet .wsbody .wso.ok *{color:#0a6b2c!important}
+.wsheet .wsel{display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:6px}
+.wsheet .wsc:before{content:"☐ "}
+.wsheet .wsc.ok{font-weight:800}
+.wsheet .wsc.ok:before{content:"☑ "}
+.wsheet .wsbody .wsc.ok{color:#0a6b2c!important}
+@media (max-width:760px){ .wsheet .wsbox{padding:16px 14px} }
+@media print{
+  html.ws-open body>*:not(#wsov){display:none!important}
+  html.ws-open,html.ws-open body{background:#fff!important; height:auto!important; overflow:visible!important; position:static!important}
+  html.ws-open .wsov{position:static; display:block; padding:0; background:#fff; overflow:visible}
+  html.ws-open .wsov .wsbar{display:none}
+  html.ws-open .wsheet{width:100%; box-shadow:none; border-radius:0}
+  html.ws-open .wsheet .wsbox{padding:0}
+  .wsheet *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+}
+@page{size:A4; margin:10mm}
+
 /* ===== teacher tools (u4/tools.js): dock, drawing layer, laser pointer, timer, blank screen ===== */
 .view{position:relative}
 .tcv{position:absolute; left:0; top:0; width:1280px; height:720px; z-index:50; pointer-events:none; touch-action:none}
@@ -3994,6 +4073,70 @@ function remHTML(o){ return cardHTML('rem',o) }
   };
 })();
 
+/* Numeric answers that accept a sensible shortening (teacher's request, November 2026).
+   The engine's bindNum accepts a number only inside a margin written by hand for each question, and some margins are narrow:
+   0.022 was refused for 0.0217391 although it is the same number rounded to two figures, and 24,000 was read as 24.
+   This file replaces bindNum (build(..., numtol=True) in _core/tools/u4build.py) with a check that accepts a value when ANY of these holds:
+     1. it is inside the question's own margin (so nothing that was accepted before is refused now);
+     2. it is the exact answer rounded to 2 or more significant figures, without dropping a digit of the whole part (132 is not 130);
+     3. the exact answer is a long number (4+ significant digits) and the value is within 1 % of it (covers a rounded value carried into the next step).
+   Molar masses and relative masses stay exact: a box with the unit g/mol, or whose margin is tight and whose answer has at most one decimal (63.5, 132, 249.5),
+   keeps rule 1 only, so 64 is not accepted for 63.5.
+   The typed text is also read more kindly: a comma between groups of three digits is a thousands separator (24,000 or 24 000 -> 24000); both readings of "1,500" are tried (1.5 and 1500). */
+(function(){
+  function toNum(s){ var v=parseFloat(s); return isNaN(v)?null:v }
+  /* every number the typed text could mean (first = the engine's own reading) */
+  function readings(raw){
+    var s=String(raw==null?'':raw).replace(/[٠-٩]/g,function(d){return AD.indexOf(d)}).replace(/[ \s]/g,''), out=[];
+    if(!s) return out;
+    s=s.replace(/٫/g,'.').replace(/٬/g,',');
+    if(/[,،]/.test(s)){
+      var a=toNum(s.replace(/[,،]/g,'.')); if(a!==null) out.push(a);
+      if(/^\d{1,3}([,،]\d{3})+(\.\d+)?$/.test(s)){ var b=toNum(s.replace(/[,،]/g,'')); if(b!==null&&out.indexOf(b)<0) out.push(b) }
+    }else{ var c=toNum(s); if(c!==null) out.push(c) }
+    return out;
+  }
+  function sig(v){ /* significant digits of a number as it is written */
+    var t=Number(v).toPrecision(12).replace(/e.*$/,'').replace(/^-/,''); if(t.indexOf('.')>=0) t=t.replace(/0+$/,'');
+    t=t.replace('.','').replace(/^0+/,''); return t.length;
+  }
+  function decimals(v){ var t=String(+Number(v).toPrecision(12)); var i=t.indexOf('.'); return i<0?0:t.length-i-1 }
+  function same(x,y){ return Math.abs(x-y)<=Math.abs(y)*1e-9 }
+  function isExact(box,ans,tol){
+    var u=box.querySelector('.u'), unit=u?u.textContent.replace(/\s/g,''):'';
+    if(unit==='g/mol') return true;
+    var A=Math.abs(ans);
+    return A>=1&&tol/A<0.001&&decimals(ans)<=1;
+  }
+  function accept(v,ans,tol,exact){
+    if(Math.abs(v-ans)<=tol) return true;                       /* 1: the question's own margin */
+    if(exact||!isFinite(ans)||ans===0) return false;
+    var A=Math.abs(ans), whole=A>=1?Math.floor(Math.log10(A))+1:0;
+    for(var s=Math.max(2,whole); s<=8; s++) if(same(v,+Number(ans).toPrecision(s))) return true;   /* 2: any sensible rounding */
+    if(sig(ans)>=4&&Math.abs(v-ans)<=0.01*A) return true;      /* 3: a long number, rounded on the way */
+    return false;
+  }
+  bindNum=function(box,ans,tol,res){
+    var inp=$('input',box), go=$('.go',box), done=false, tries=0, exact=isExact(box,ans,tol);
+    function chk(){
+      if(done) return;
+      var rd=readings(inp.value);
+      if(!rd.length){inp.classList.add('shake'); later(function(){inp.classList.remove('shake')},340); return}
+      var v=rd[0], ok=false;
+      for(var i=0;i<rd.length;i++) if(accept(rd[i],ans,tol,exact)){ ok=true; v=rd[i]; break }
+      inp.classList.remove('ok-b','bad-b'); void inp.offsetWidth;
+      if(ok){done=true; inp.classList.add('ok-b'); inp.readOnly=true; go.classList.add('hide')}
+      else{tries++; inp.classList.add('bad-b','shake'); later(function(){inp.classList.remove('shake')},340)}
+      if(res) res(ok,v,tries);
+    }
+    go.addEventListener('click',chk);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault(); chk()}});
+    inp.addEventListener('input',function(){inp.classList.remove('bad-b')});
+    return {check:chk,reveal:function(){inp.value=String(ans); done=true; inp.classList.add('ok-b'); inp.readOnly=true; go.classList.add('hide')}};
+  };
+  window.NUMTOL={accept:accept,readings:readings,isExact:isExact};
+})();
+
 /* The student's one-page summary of the lesson, printable (teacher's request, November 2026).
    A «ملخص الطالب للطباعة» button in the lesson index (or the key S) opens the page; «طباعة» prints it on one A4 sheet.
    Nothing is written twice: the page is assembled from what the lesson already says —
@@ -4088,6 +4231,189 @@ function remHTML(o){ return cardHTML('rem',o) }
     });
   };
   window.SUMMARY={html:html,open:open,close:close,collect:collect};
+})();
+
+/* Printable worksheets for the students (teacher's request, November 2026).
+   A «أوراق الطلاب للطباعة» button in the lesson index (or the key W) opens a page where the teacher chooses what to print:
+   the activities, the exercises, the end-of-unit questions, the past-exam questions, the exit tickets and the homework of the lesson.
+   Nothing is written twice: each sheet is made from the slide itself — its question text and figures — with every answer box turned into an empty line (with its unit),
+   every choice into a tick box, and the feedback, hints, buttons and stickers removed.
+   «نسخة المعلم» prints the same sheets with the answers written in green: numbers come from the answer boxes (bindNum), the right choice from bindMcq,
+   and a choice button marked data-ok="1" (the past-exam cards) is ticked.
+   Slides that cannot be answered on paper (drag and drop, the virtual labs) are left out.
+   Shared by every lesson: build(..., worksheet=True) in _core/tools/u4build.py adds this file and u4/worksheet.css. */
+(function(){
+  var NUMS=new WeakMap(), MCQS=[];
+  /* remember each answer box's exact answer and each choice group's right choice, for the teacher's copy */
+  var _bn=bindNum; bindNum=function(box,ans){ try{ NUMS.set(box,ans) }catch(e){} return _bn.apply(this,arguments) };
+  var _bm=bindMcq; bindMcq=function(root,opts){ MCQS.push({root:root,opts:opts}); return _bm.apply(this,arguments) };
+
+  var GROUPS=[['act','الأنشطة'],['ask','التدريبات والتمارين'],['eou','أسئلة نهاية الوحدة'],['exam','أسئلة الامتحانات'],['exit','تذاكر الخروج'],['hw','الواجب']];
+  var MODE='s', SEL=null, LIST=null;   /* s = student's copy, t = teacher's copy */
+
+  function plain(h){ return String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim() }
+  function groupOf(s){
+    if(s.kind==='hw') return 'hw';
+    if(s.kind==='exam') return 'exam';
+    if(s.kind==='exit') return 'exit';
+    if(/نهاية الوحدة/.test(plain(s.title))) return 'eou';
+    if(s.kind==='act'||s.kind==='ask') return s.kind;
+    return null;
+  }
+  /* the slides that can be printed: a question or an activity with something to answer, no drag and drop, no virtual lab */
+  function collect(){
+    if(LIST) return LIST;
+    LIST=[];
+    SLIDES.forEach(function(s,i){
+      var g=groupOf(s); if(!g) return;
+      if(g!=='hw'){
+        var el=build(i);
+        if(!el.querySelector('input,.opts,.sel')) return;
+        if(el.querySelector('.mslot,.mchip')) return;
+        if(/^lab\d*$/.test(s.id)) return;
+        if(typeof WSNO!=='undefined'&&WSNO.indexOf(s.id)>=0) return;   /* slides a lesson lists in src/pages.js  var WSNO=[...]  because they can only be answered on screen */
+      }
+      LIST.push({i:i,id:s.id,g:g,title:plain(s.title)});
+    });
+    return LIST;
+  }
+  function fmtAns(a){ var n=+Number(a).toPrecision(6); return String(n) }
+
+  /* the slide's content as a sheet block */
+  function block(i,teacher){
+    var s=SLIDES[i], el=build(i), body=el.querySelector('.body')||el, c=body.cloneNode(true), k;
+    var oN=[].slice.call(body.querySelectorAll('.nin')), cN=[].slice.call(c.querySelectorAll('.nin'));
+    cN.forEach(function(n,j){
+      var u=n.querySelector('.u'), a=NUMS.get(oN[j]), sp=document.createElement('span');
+      if(a==null&&oN[j].getAttribute('data-a')!=null) a=+oN[j].getAttribute('data-a');   /* an answer known only later (it depends on the student's choice) is carried as data-a */
+      sp.className='wsa'; sp.innerHTML='<span class="wsl'+(teacher&&a!=null?' key':'')+'">'+(teacher&&a!=null?fmtAns(a):'')+'</span>'+(u?'<span class="wsu">'+u.innerHTML+'</span>':'');
+      n.parentNode.replaceChild(sp,n);
+    });
+    [].slice.call(c.querySelectorAll('input')).forEach(function(n){
+      var sp=document.createElement('span'); sp.className='wsl cin'; n.parentNode.replaceChild(sp,n);
+    });
+    /* choices: the buttons of a question, in the order shown (data-i is the original index when the lesson shuffles them) */
+    var oO=[].slice.call(body.querySelectorAll('.opt')), cO=[].slice.call(c.querySelectorAll('.opt'));
+    cO.forEach(function(b,j){
+      var d=document.createElement('div'), ok=false, o=oO[j], di=o&&+o.getAttribute('data-i');
+      var found=false;
+      for(k=MCQS.length-1;k>=0&&o;k--) if(MCQS[k].root.contains(o)&&MCQS[k].opts[di]){ ok=!!MCQS[k].opts[di].ok; found=true; break }
+      if(!found&&o) ok=o.getAttribute('data-ok')==='1';   /* a choice list built by the slide itself marks the right ones with data-ok */
+      d.className='wso'+(teacher&&ok?' ok':''); d.innerHTML=b.innerHTML; b.parentNode.replaceChild(d,b);
+    });
+    var oS=[].slice.call(body.querySelectorAll('.sel button')), cS=[].slice.call(c.querySelectorAll('.sel button'));
+    cS.forEach(function(b,j){
+      var d=document.createElement('span'), ok=oS[j]&&oS[j].getAttribute('data-ok')==='1';
+      d.className='wsc'+(teacher&&ok?' ok':''); d.innerHTML=b.innerHTML; b.parentNode.replaceChild(d,b);
+    });
+    [].slice.call(c.querySelectorAll('.sel')).forEach(function(e){ e.className='wsel' });
+    /* what a sheet does not need: feedback, hints, buttons, stickers, reading plates, answer reveals */
+    [].slice.call(c.querySelectorAll('.fb,.fbg,.go,button,.hint,.stk,.tkbar,.score,.kd,.ck,.up.sm.muted,.teams')).forEach(function(e){ e.parentNode&&e.parentNode.removeChild(e) });
+    if(!teacher) [].slice.call(c.querySelectorAll('.dfc.rem')).forEach(function(e){ e.parentNode&&e.parentNode.removeChild(e) });   /* the reminder cards check the working: not on the student's copy */
+    [].slice.call(c.querySelectorAll('.hide')).forEach(function(e){ if(e.querySelector('.wsa,.wsl,.wso,.wsc')) e.classList.remove('hide'); else e.parentNode&&e.parentNode.removeChild(e) });
+    [].slice.call(c.querySelectorAll('.pt-h,.ptn,.lock,.cur,.fx')).forEach(function(e){ e.classList.remove('pt-h','ptn','lock','cur','fx') });
+    var pg=(typeof BOOKPG!=='undefined'&&BOOKPG[s.id])?'<span class="wspg">'+plain(BOOKPG[s.id])+'</span>':'';
+    var d=document.createElement('section'); d.className='wsq'; d.setAttribute('data-id',s.id);
+    d.innerHTML='<h3><span>'+plain(s.title)+'</span>'+pg+'</h3><div class="wsbody"></div>';
+    /* the slide's own selectors (.slide[data-id=…] …, the palette tokens) must still match, so the content sits in a plain .slide shell */
+    var w=document.createElement('div'); w.className='slide'+(s.cls?' '+s.cls:''); w.setAttribute('data-id',s.id); w.setAttribute('data-pal',el.getAttribute('data-pal')||'emerald');
+    w.appendChild(c); d.querySelector('.wsbody').appendChild(w);
+    return d;
+  }
+  function pickedIds(){ return SEL }
+  function sheetHTML(){
+    var L=collect(), teacher=(MODE==='t'), box=document.createElement('div'), n=0;
+    box.className='wsbox';
+    var head=document.createElement('header');
+    head.innerHTML='<div class="wsh1">'+(teacher?'نسخة المعلم (بالإجابات)':'ورقة عمل')+'</div><div class="wsh2">'+(LESSON.brand||LESSON.short||'')+'</div>'+
+      (teacher?'':'<div class="wsname">الاسم: ................................................ الصف / الشعبة: ................ التاريخ: ................</div>');
+    box.appendChild(head);
+    GROUPS.forEach(function(G){
+      var items=L.filter(function(x){return x.g===G[0]&&SEL[x.id]});
+      if(!items.length) return;
+      var h=document.createElement('h2'); h.className='wsg'; h.textContent=G[1]; box.appendChild(h);
+      items.forEach(function(x){
+        if(x.g==='hw'){
+          var el=build(x.i), pl=el.querySelectorAll('.panel'), t=document.createElement('section'); t.className='wsq';
+          var li=[].slice.call(el.querySelectorAll('.stp')).map(function(p){ var sp=p.querySelectorAll('span'); return '<li>'+(sp[sp.length-1]||p).innerHTML+'</li>' }).join('');
+          t.innerHTML='<h3><span>'+x.title+'</span></h3><div class="wsbody"><ul class="wshw">'+li+'</ul></div>'; box.appendChild(t); n++; return;
+        }
+        box.appendChild(block(x.i,teacher)); n++;
+      });
+    });
+    if(!n){ var e=document.createElement('p'); e.className='wsnone'; e.textContent='اختر من الأعلى ما تريد طباعته.'; box.appendChild(e) }
+    return box;
+  }
+  /* a slide keeps some things hidden until the student answers (the worked calculation of a row, the next part of a question).
+     They must not print on the student's copy, so every element that is hidden by the slide's own state (invisible, fully transparent, or collapsed to nothing) is removed.
+     This runs while the sheet still shows the slide's own styles (class wsraw); the print look is applied afterwards. */
+  function prune(sh){
+    [].slice.call(sh.querySelectorAll('.wsbody *')).forEach(function(e){
+      if(!e.parentNode||e.closest('svg')&&e.tagName.toLowerCase()!=='svg') return;
+      var t=e.tagName; if(/^(BR|WBR|STYLE|SCRIPT|INPUT)$/.test(t)) return;
+      var cs=getComputedStyle(e); if(cs.display==='none'||cs.display==='contents') return;
+      var r=e.getBoundingClientRect();
+      if(cs.opacity==='0'||cs.visibility==='hidden'||((r.width===0||r.height===0)&&/\S/.test(e.textContent))) e.parentNode.removeChild(e);
+    });
+  }
+  function refresh(){
+    var ov=document.getElementById('wsov'); if(!ov) return;
+    var sh=ov.querySelector('.wsheet'); sh.innerHTML=''; sh.classList.add('wsraw'); sh.appendChild(sheetHTML()); prune(sh); sh.classList.remove('wsraw');
+    ov.querySelectorAll('.wsmode button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-m')===MODE) });
+    var cnt=Object.keys(SEL).filter(function(k){return SEL[k]}).length; ov.querySelector('.wscount').textContent=cnt+' من '+LIST.length+' شريحة';
+    GROUPS.forEach(function(G){
+      var ids=LIST.filter(function(x){return x.g===G[0]}), on=ids.filter(function(x){return SEL[x.id]}).length, b=ov.querySelector('.wsgb[data-g="'+G[0]+'"]');
+      if(b){ b.classList.toggle('on',on>0&&on===ids.length); b.classList.toggle('part',on>0&&on<ids.length) }
+    });
+    ov.querySelectorAll('.wsone input').forEach(function(i){ i.checked=!!SEL[i.getAttribute('data-id')] });
+  }
+  function open(){
+    var L=collect();
+    if(!SEL){ SEL={}; L.forEach(function(x){ SEL[x.id]=(x.g!=='hw') }) }
+    var ov=document.getElementById('wsov');
+    if(!ov){
+      ov=document.createElement('div'); ov.id='wsov'; ov.className='wsov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','أوراق الطلاب للطباعة');
+      var gb=GROUPS.filter(function(G){return L.some(function(x){return x.g===G[0]})}).map(function(G){
+        var n=L.filter(function(x){return x.g===G[0]}).length;
+        return '<button type="button" class="wsgb" data-g="'+G[0]+'">'+G[1]+' <i>'+n+'</i></button>';
+      }).join('');
+      var one=GROUPS.map(function(G){
+        var items=L.filter(function(x){return x.g===G[0]}); if(!items.length) return '';
+        return '<div class="wsgrp"><b>'+G[1]+'</b>'+items.map(function(x){ return '<label class="wsone"><input type="checkbox" data-id="'+x.id+'"><span>'+x.title+'</span></label>' }).join('')+'</div>';
+      }).join('');
+      ov.innerHTML='<div class="wsbar"><div class="wsrow"><div class="wsmode" role="group"><button type="button" data-m="s">نسخة الطالب</button><button type="button" data-m="t">نسخة المعلم (بالإجابات)</button></div>'+
+        '<span class="wscount"></span><button type="button" class="wsprint">طباعة</button><button type="button" class="wsclose">إغلاق</button></div>'+
+        '<div class="wsrow wsgroups">'+gb+'</div><details class="wsdet"><summary>اختيار شرائح بعينها</summary><div class="wsones">'+one+'</div></details></div><div class="wsheet"></div>';
+      document.body.appendChild(ov);
+      ov.querySelector('.wsclose').addEventListener('click',close);
+      ov.querySelector('.wsprint').addEventListener('click',function(){ try{ window.print() }catch(e){} });
+      ov.addEventListener('click',function(e){ if(e.target===ov) close() });
+      ov.querySelectorAll('.wsmode button').forEach(function(b){ b.addEventListener('click',function(){ MODE=b.getAttribute('data-m'); refresh() }) });
+      ov.querySelectorAll('.wsgb').forEach(function(b){ b.addEventListener('click',function(){
+        var g=b.getAttribute('data-g'), ids=LIST.filter(function(x){return x.g===g}), all=ids.every(function(x){return SEL[x.id]});
+        ids.forEach(function(x){ SEL[x.id]=!all }); refresh() }) });
+      ov.querySelectorAll('.wsone input').forEach(function(i){ i.addEventListener('change',function(){ SEL[i.getAttribute('data-id')]=i.checked; refresh() }) });
+    }
+    ov.classList.add('on'); document.documentElement.classList.add('ws-open'); refresh();
+  }
+  function close(){ var ov=document.getElementById('wsov'); if(ov) ov.classList.remove('on'); document.documentElement.classList.remove('ws-open') }
+  var _boot=boot;
+  boot=function(){
+    _boot.apply(this,arguments);
+    var sh=document.querySelector('#idx .sheet'), h3=sh&&sh.querySelector('h3');
+    if(h3){
+      var anchor=document.getElementById('bSum')||h3;
+      anchor.insertAdjacentHTML('afterend','<button class="sumbtn wsbtn" id="bWs" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>أوراق الطلاب للطباعة <kbd>W</kbd></button>');
+      document.getElementById('bWs').addEventListener('click',function(){ var i=document.getElementById('idx'); if(i) i.classList.remove('on'); open() });
+    }
+    document.addEventListener('keydown',function(e){
+      var t=e.target&&e.target.tagName; if(t==='INPUT'||t==='TEXTAREA') return;
+      if(e.ctrlKey||e.metaKey||e.altKey) return;
+      if(e.code==='KeyW'){ var ov=document.getElementById('wsov'); if(ov&&ov.classList.contains('on')) close(); else open() }
+      else if(e.key==='Escape') close();
+    });
+  };
+  window.WORKSHEET={open:open,close:close,collect:collect,block:block,sheet:sheetHTML,setMode:function(m){MODE=m},select:function(f){ SEL={}; collect().forEach(function(x){ SEL[x.id]=!!f(x) }) }};
 })();
 
 /* ---------- teacher tools in the player (teacher's request, November 2026): pen, highlighter, eraser, laser pointer, timer, blank screen.
@@ -4431,8 +4757,9 @@ function formulaTable(id,cols,formulas,massUnit){
 }
 function bindFormula(el,id,cols,formulas,done){
   var list=[], fb=$('.fb',el);
+  $$('#'+id+'fq .opt',el).forEach(function(b){ var f=formulas[+b.getAttribute('data-i')]; if(f&&f[1]) b.setAttribute('data-ok','1') });   /* for the printable teacher's copy (u4/worksheet.js) */
   cols.forEach(function(c,i){ if(c.mass==null) list.push({n:id+'m'+i,a:c.mass2,t:0.02,w:'✓ '+c.msg,h:c.hint}) });
-  cols.forEach(function(c,i){ var m=c.mass==null?c.mass2:c.mass; var n=m/AR[c.sym]; list.push({n:id+'n'+i,a:n,t:Math.max(n*0.012,0.0004),w:'✓ n = '+m+' ÷ '+AR[c.sym]+' = '+(+n.toPrecision(3))+' mol',h:'n = m ÷ M'}) });
+  cols.forEach(function(c,i){ var m=c.mass==null?c.mass2:c.mass; var n=m/AR[c.sym]; list.push({n:id+'n'+i,a:n,t:Math.max(n*0.012,0.0004),w:'✓ n = '+m+' ÷ '+AR[c.sym]+' = '+(+n.toPrecision(3))+' mol',h:'n = m ÷ Mr'}) });
   var ns=cols.map(function(c){var m=c.mass==null?c.mass2:c.mass; return m/AR[c.sym]}), mn=Math.min.apply(null,ns);
   cols.forEach(function(c,i){ var r=Math.round(ns[i]/mn*10)/10; list.push({n:id+'r'+i,a:r,t:0.12,w:'✓ '+(+ns[i].toPrecision(3))+' ÷ '+(+mn.toPrecision(3))+' ≈ '+Math.round(r),h:'اقسم عدد المولات على أقل عدد مولات'}) });
   bindSeq(el,list,fb,function(){
@@ -4631,7 +4958,7 @@ slide({id:'avog',ch:1,title:'قانون أفوجادرو والحجم المول
     <div class="fb" style="text-align:center;min-height:26px"></div>
     <div class="sm" style="font-size:19px;text-align:center;color:var(--muted)">الجدول ٣-٥ في كتاب الطالب. الكتل الذرية: <span class="num">C = 12 ، O = 16 ، H = 1</span></div></div></div>`;},
  init:function(el){
-  bindSeq(el,[{n:'av1',a:44,t:0.5,w:'✓ 12 + 2×16 = 44 g/mol',h:'M(CO₂) = 12 + 2 × 16'},{n:'av2',a:30,t:0.5,w:'✓ 2×12 + 6×1 = 30 g/mol',h:'M(C₂H₆) = 2 × 12 + 6 × 1'}],$('.fb',el),function(){var g=$('#gb',el); g.classList.remove('hide'); g.classList.add('up')});
+  bindSeq(el,[{n:'av1',a:44,t:0.5,w:'✓ 12 + 2×16 = 44 g/mol',h:'Mr(CO₂) = 12 + 2 × 16'},{n:'av2',a:30,t:0.5,w:'✓ 2×12 + 6×1 = 30 g/mol',h:'Mr(C₂H₆) = 2 × 12 + 6 × 1'}],$('.fb',el),function(){var g=$('#gb',el); g.classList.remove('hide'); g.classList.add('up')});
  },
  note:'<ul><li>كتاب الطالب ص٦٥: قانون أفوجادرو، والحجم المولي ٢٤ L/mol عند درجة حرارة الغرفة والضغط القياسي، وجدول ٣-٥ (H₂ ٢، O₂ ٣٢، CO₂ ٤٤، C₂H₆ ٣٠ g/mol).</li><li>عرضك القديم (شريحة ٥) فيه الجدول نفسه وقانون أفوجادرو.</li><li>نقاط للنقاش: هل يعني الحجم المولي الواحد أن الجزيئات بالحجم نفسه؟ لا، فالمسافات بينها كبيرة.</li></ul>'});
 
@@ -4852,12 +5179,12 @@ slide({id:'challenge',ch:3,title:'التحدي: أي الغازين فائض؟',
 slide({id:'flow34',ch:4,title:'خريطة الحل: من المعطى إلى المطلوب',tag:'اختر المعطى والمطلوب',
  html:function(){return `<div style="display:flex;gap:20px;flex:1;align-items:stretch">
   <div class="col" style="flex:1;min-width:0;gap:4px;justify-content:center">
-   <div class="frow"><div class="rbx" id="fA">كتلة المادة (g) ÷ <span class="num">M<sub>r</sub></span></div><div class="rbx" id="fB">حجم الغاز (L) ÷ <span class="num">24</span></div><div class="rbx dim">حجم المحلول × التركيز <small>(الدرس ٣-٥)</small></div></div>
+   <div class="frow"><div class="rbx" id="fA">كتلة المادة (g) ÷ <span class="num">Mr</span></div><div class="rbx" id="fB">حجم الغاز (L) ÷ <span class="num">24</span></div><div class="rbx dim">حجم المحلول × التركيز <small>(الدرس ٣-٥)</small></div></div>
    <div class="fa">▼</div><div class="rbx wide" id="fN1">عدد مولات المادة المعطاة</div>
    <div class="fa">▼</div><div class="rbx wide red" id="fR">استخدم نسبة المولات من المعادلة الموزونة</div>
    <div class="fa">▼</div><div class="rbx wide" id="fN2">عدد مولات المادة المطلوبة</div>
    <div class="fa">▼</div>
-   <div class="frow"><div class="rbx" id="fD">الكتلة (g) = n × <span class="num">M<sub>r</sub></span></div><div class="rbx" id="fE">حجم الغاز (L) = n × <span class="num">24</span></div><div class="rbx dim">التركيز = n ÷ V <small>(الدرس ٣-٥)</small></div></div></div>
+   <div class="frow"><div class="rbx" id="fD">الكتلة (g) = n × <span class="num">Mr</span></div><div class="rbx" id="fE">حجم الغاز (L) = n × <span class="num">24</span></div><div class="rbx dim">التركيز = n ÷ V <small>(الدرس ٣-٥)</small></div></div></div>
   <div class="col" style="width:400px;flex:none;gap:10px;justify-content:center">
    <div class="panel" style="padding:12px 18px;gap:8px"><div style="font-size:22px;font-weight:800;color:var(--cyan)">المعطى في السؤال:</div><div class="chips" style="gap:10px"><button type="button" class="pill pk" data-g="m">كتلة (g)</button><button type="button" class="pill pk" data-g="v">حجم غاز</button></div>
     <div style="font-size:22px;font-weight:800;color:var(--cyan)">المطلوب:</div><div class="chips" style="gap:10px"><button type="button" class="pill pw" data-w="m">كتلة (g)</button><button type="button" class="pill pw" data-w="v">حجم غاز</button></div></div>
@@ -4865,7 +5192,7 @@ slide({id:'flow34',ch:4,title:'خريطة الحل: من المعطى إلى ا�
    <div class="gbar hide" id="gb" style="font-size:20px">دائماً نمرّ بـ<b>المولات</b>: المعطى ← n ← نسبة المعادلة ← n ← المطلوب.</div></div></div>`;},
  init:function(el){
   var g=null, w=null, seen={};
-  var EX={mm:['كتلة ← كتلة','مثال: كتلة Mg المحترقة ← كتلة MgO الناتجة (الدرس ٣-٣). تمرّ عبر الكتلة المولية مرتين.'],mv:['كتلة ← حجم غاز','مثال: 0.5 g من Na ← حجم H₂ (سؤال ٣-١٥). نقسم على M<sub>r</sub> ثم نضرب في 24000 mL.'],vm:['حجم غاز ← كتلة','مثال: 82 mL من H₂ ← كتلة Mg (تمرين ٣-٤). نقسم على 24000 ثم نضرب في M<sub>r</sub>.'],vv:['حجم غاز ← حجم غاز','مثال: 24 L من NO₂ ← حجم H₂ (سؤال ٤ ب). اختصار: نسبة الحجوم مباشرة، بدون مولات.']};
+  var EX={mm:['كتلة ← كتلة','مثال: كتلة Mg المحترقة ← كتلة MgO الناتجة (الدرس ٣-٣). تمرّ عبر الكتلة المولية مرتين.'],mv:['كتلة ← حجم غاز','مثال: 0.5 g من Na ← حجم H₂ (سؤال ٣-١٥). نقسم على Mr ثم نضرب في 24000 mL.'],vm:['حجم غاز ← كتلة','مثال: 82 mL من H₂ ← كتلة Mg (تمرين ٣-٤). نقسم على 24000 ثم نضرب في Mr.'],vv:['حجم غاز ← حجم غاز','مثال: 24 L من NO₂ ← حجم H₂ (سؤال ٤ ب). اختصار: نسبة الحجوم مباشرة، بدون مولات.']};
   function paint(){
    ['fA','fB','fD','fE','fN1','fR','fN2'].forEach(function(i){$('#'+i,el).classList.remove('on')});
    if(g&&w){
@@ -4884,7 +5211,7 @@ chainSlide({id:'q315',ch:4,title:'سؤال ٣-١٥: كتلة ← حجم غاز',
  eq:'2Na(s) + 2H<sub>2</sub>O(l) → 2NaOH(aq) + H<sub>2</sub>(g)',eqSize:30,
  data:'أُضيف <b class="num">0.5 g</b> من فلز الصوديوم إلى فائض من الماء. كم mL من غاز H<sub>2</sub> ينتج عند درجة حرارة الغرفة والضغط القياسي؟ <span class="num">(Na = 23)</span>',
  labels:['المعطى','n(Na)','n(H₂)','V(H₂)'],first:'m = 0.5 g',
- steps:[{n:'s1',q:'n(Na) = الكتلة ÷ M<sub>r</sub>',u:'mol',lab:'n =',a:0.5/23,t:0.0002,w:'✓ 0.5 ÷ 23 = 0.0217 mol',h:'اقسم 0.5 على 23',fill:'0.0217 mol'},
+ steps:[{n:'s1',q:'n(Na) = الكتلة ÷ Mr',u:'mol',lab:'n =',a:0.5/23,t:0.0002,w:'✓ 0.5 ÷ 23 = 0.0217 mol',h:'اقسم 0.5 على 23',fill:'0.0217 mol'},
         {n:'s2',q:'n(H<sub>2</sub>) من نسبة المعادلة (2 : 1)',u:'mol',lab:'n =',a:0.5/23/2,t:0.0001,w:'✓ 0.0217 ÷ 2 = 0.0109 mol',h:'2 mol من Na تعطي 1 mol من H₂',fill:'0.0109 mol'},
         {n:'s3',q:'V(H<sub>2</sub>) = n × 24000',u:'mL',lab:'V =',a:0.5/23/2*24000,t:4,w:'✓ 0.0109 × 24000 = 261 mL',h:'اضرب عدد المولات في 24000 mL/mol',fill:'261 mL'}],
  side:'<div class="defc gold" style="flex:none"><b>النسبة من المعادلة</b><span>2 mol من Na تعطي <b>1 mol</b> من H<sub>2</sub></span></div>',
@@ -4918,7 +5245,7 @@ slide({id:'mgno3',ch:4,title:'سؤال ٤ نهاية الوحدة: نترات ا
  init:function(el){
   var d1=false, d2=false;
   function chk(){ if(d1&&d2){var g=$('#gb',el); g.classList.remove('hide'); g.classList.add('up')} }
-  bindSeq(el,[{n:'g1',a:0.02,t:0.0002,w:'✓ M = 24 + 2×(14 + 48) = 148 ← 2.96 ÷ 148 = 0.02 mol',h:'M(Mg(NO₃)₂) = 24 + 2 × (14 + 3 × 16) = 148'},{n:'g2',a:960,t:8,w:'✓ n(NO₂) = 0.02 × 4 ÷ 2 = 0.04 mol ← × 24000 = 960 mL',h:'4 mol من NO₂ لكل 2 mol من النترات ثم × 24000'},{n:'g3',a:240,t:2,w:'✓ n(O₂) = 0.02 ÷ 2 = 0.01 mol ← × 24000 = 240 mL',h:'1 mol من O₂ لكل 2 mol من النترات ثم × 24000'}],$('.fa1',el),function(){d1=true; chk()});
+  bindSeq(el,[{n:'g1',a:0.02,t:0.0002,w:'✓ Mr = 24 + 2×(14 + 48) = 148 ← 2.96 ÷ 148 = 0.02 mol',h:'Mr(Mg(NO₃)₂) = 24 + 2 × (14 + 3 × 16) = 148'},{n:'g2',a:960,t:8,w:'✓ n(NO₂) = 0.02 × 4 ÷ 2 = 0.04 mol ← × 24000 = 960 mL',h:'4 mol من NO₂ لكل 2 mol من النترات ثم × 24000'},{n:'g3',a:240,t:2,w:'✓ n(O₂) = 0.02 ÷ 2 = 0.01 mol ← × 24000 = 240 mL',h:'1 mol من O₂ لكل 2 mol من النترات ثم × 24000'}],$('.fa1',el),function(){d1=true; chk()});
   bindSeq(el,[{n:'h1',a:48,t:0.5,w:'✓ النسبة 2 : 4 ← 24 × 2 = 48 L',h:'H₂ ضعف حجم NO₂ (4 : 2)'},{n:'h2',a:12,t:0.2,w:'✓ النسبة 2 : 1 ← 24 ÷ 2 = 12 L',h:'N₂ نصف حجم NO₂ (1 : 2)'}],$('.fa2',el),function(){d2=true; chk()});
  },
  note:'<ul><li>كتاب الطالب أسئلة نهاية الوحدة سؤال ٤ (ص٧٩) وإجابته في عرضك القديم: ٠٫٠٢ mol، ٩٦٠ mL (٠٫٩٦ L)، ٢٤٠ mL؛ و٤٨ L، ١٢ L.</li><li>الجزء (ب) غازات فقط، فنستخدم نسبة الحجوم مباشرة دون مولات.</li></ul>'});
@@ -5074,7 +5401,7 @@ slide({id:'ex34a',ch:5,title:'تمرين ٣-٤: معالجة البيانات',t
    <div class="gbar hide" id="gb" style="font-size:20px">نكرر التجربة <b>ثلاث مرات</b> ونأخذ <b>المتوسط</b> لتقليل أثر هذه الأخطاء، ثم نحسب بالمتوسط 82 mL.</div></div></div>`;},
  init:function(el){
   var R=[['صعوبة قص قطع من شريط Mg بأطوال متساوية تماماً',1,''],['سماكة الشريط وعرضه ليسا متساويين على طوله',1,''],['فقدان جزء من الغاز عند إسقاط الشريط في الدورق وإغلاق السدادة',1,''],['بقاء بعض الهواء داخل المخبار المقلوب قبل بدء التفاعل',1,''],['تغيّر الحجم المولي للغاز من تجربة لأخرى',0,'الظروف نفسها، فالحجم المولي واحد'],['نفاد الحمض قبل انتهاء التفاعل',0,'الحمض فائض في هذه التجربة']], left=4;
-  $('#rsl',el).innerHTML=R.map(function(r,i){return '<button type="button" class="opt rsb" data-i="'+i+'" style="font-size:20px;min-height:46px;justify-content:flex-start">'+r[0]+'</button>'}).join('');
+  $('#rsl',el).innerHTML=R.map(function(r,i){return '<button type="button" class="opt rsb" data-i="'+i+'"'+(r[1]?' data-ok="1"':'')+' style="font-size:20px;min-height:46px;justify-content:flex-start">'+r[0]+'</button>'}).join('');
   var fb=$('.fr',el);
   $$('.rsb',el).forEach(function(b){b.addEventListener('click',function(){
    var r=R[+b.getAttribute('data-i')]; if(b.classList.contains('ok-b')||b.classList.contains('bad-b')) return;
@@ -5088,7 +5415,7 @@ slide({id:'ex34a',ch:5,title:'تمرين ٣-٤: معالجة البيانات',t
 /* 25 exercise 3-4 (b, c): the mass of the strip and the mass of magnesium sulfate it would give */
 chainSlide({id:'ex34b',ch:5,title:'تمرين ٣-٤: كتلة الشريط وكتلة كبريتات Mg',
  eq:'Mg(s) + H<sub>2</sub>SO<sub>4</sub>(aq) → MgSO<sub>4</sub>(aq) + H<sub>2</sub>(g)',eqSize:30,
- data:'متوسط حجم <span class="num">H<sub>2</sub></span> الناتج من الشريط (<span class="num">5 cm</span>) = <b class="num">82 mL</b><br><span class="num">Mg = 24</span> ، <span class="num">M(MgSO<sub>4</sub>) = 24 + 32 + 4×16 = 120 g/mol</span>',
+ data:'متوسط حجم <span class="num">H<sub>2</sub></span> الناتج من الشريط (<span class="num">5 cm</span>) = <b class="num">82 mL</b><br><span class="num">Mg = 24</span> ، <span class="num">Mr(MgSO<sub>4</sub>) = 24 + 32 + 4×16 = 120 g/mol</span>',
  labels:['المعطى','n(H₂) = n(Mg)','m(Mg)','m(MgSO₄)'],first:'V = 82 mL',
  steps:[{n:'b1',q:'n(H<sub>2</sub>) = V ÷ 24000',u:'mol',lab:'n =',a:82/24000,t:0.00003,w:'✓ 82 ÷ 24000 = 0.00342 mol',h:'اقسم 82 على 24000',fill:'0.00342 mol'},
         {n:'b2',q:'m(Mg) = n × 24 (النسبة 1 : 1)',u:'g',lab:'m =',a:0.082,t:0.0012,w:'✓ 0.00342 × 24 = 0.082 g من Mg',h:'n(Mg) = n(H₂) ثم × 24',fill:'0.082 g'},
@@ -5151,7 +5478,7 @@ slide({id:'race',ch:6,title:'سباق الفصل: حجوم وكتل وغازات
   function cardHTML(c,i){
     var body='';
     if(c.nums) body+=c.nums.map(function(n,j){return '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="eq" style="font-size:21px">'+n.lab+'</span>'+ninHTML('p'+i+'_'+j,'','sm')+'</div>'}).join('');
-    if(c.opts) body+='<div class="sel">'+c.opts.map(function(o,j){return '<button type="button" data-j="'+j+'" style="min-height:42px;font-size:20px;padding:0 12px">'+o[0]+'</button>'}).join('')+'</div>';
+    if(c.opts) body+='<div class="sel">'+c.opts.map(function(o,j){return '<button type="button" data-j="'+j+'"'+(o[1]?' data-ok="1"':'')+' style="min-height:42px;font-size:20px;padding:0 12px">'+o[0]+'</button>'}).join('')+'</div>';
     return '<div class="pq" data-i="'+i+'"><div class="pqh"><span class="yr">'+c.yr+'</span>'+(c.mk?'<span class="mk">['+ar(c.mk)+']</span>':'')+'</div><p class="pqt">'+c.q+'</p>'+body+'<div class="fb"></div></div>';
   }
   function bindCards(el,P){

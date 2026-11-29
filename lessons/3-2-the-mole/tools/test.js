@@ -47,7 +47,7 @@ const results=[]; const errs=[];
   await T('formula',async(p,sl)=>{
     await sl.locator('.cv[data-c="m"]').click(); const e1=await sl.locator('#eq').textContent(); await sl.locator('.cv[data-c="M"]').click(); const e2=await sl.locator('#eq').textContent();
     await fill(sl,'.nin[data-n="a"]',36); await fill(sl,'.nin[data-n="b"]',1);
-    return e1==='m = n × M' && e2==='M = m ÷ n' && (await sl.locator('.fb').textContent()).includes('✓')});
+    return e1==='m = n × Mr' && e2==='Mr = m ÷ n' && (await sl.locator('.fb').textContent()).includes('✓')});
   await T('t34a',async(p,sl)=>{await rows(sl,[['r0',12],['r1',56],['r2',2],['r3',32]]); await p.waitForTimeout(300); return (await cnt(sl.locator('tr.mr.ok')))===4});
   await T('t34b',async(p,sl)=>{await rows(sl,[['r0',18],['r1',40],['r2',100],['r3',60]]); await p.waitForTimeout(300); return (await cnt(sl.locator('tr.mr.ok')))===4});
   await T('avo',async(p,sl)=>{await sl.locator('.sb[data-i="1"]').click(); const m=await sl.locator('#cmass').textContent(); await sl.locator('.opt[data-i="0"]').click(); await p.waitForTimeout(200); return m==='56 g' && (await cnt(sl.locator('.opt.ok-b')))===1});
