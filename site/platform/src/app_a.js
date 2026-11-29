@@ -10,6 +10,7 @@ var PATH={
  dice:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/><circle cx="8.5" cy="15.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/><circle cx="12" cy="12" r="1"/>',
  up:'<path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>',
  minus:'<path d="M5 12h14"/>', plus:'<path d="M5 12h14M12 5v14"/>',
+ note:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/>',
  skip:'<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>',
  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
  eyeoff:'<path d="M17.9 17.9A10.4 10.4 0 0 1 12 19C5.5 19 2 12 2 12a18 18 0 0 1 4.1-5.1M9.9 5.2A9.7 9.7 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-2.2 3.2"/><path d="m2 2 20 20"/>',
@@ -174,10 +175,10 @@ function renderTerm(){
 function renderCourse(){
   var g=nav.grade, s=nav.subject, t=nav.sem, cid=courseId(g,s), c=CATALOG.courses[cid], k=courseCounts(cid,t), title=esc(CATALOG.subjects[s].name)+' · الصف '+esc(CATALOG.grades[g])+' · '+(t===1?'الفصل الأول':'الفصل الثاني');
   if(!c||!k.tot){ $('#v-course').innerHTML=backBar(title,'')+'<div class="glass empty"><p>لا توجد دروس في هذا الفصل بعد.</p></div>'; return }
-  var h=backBar(title,ar(k.built)+' من '+ar(k.tot)+' درساً جاهزاً');
+  var nc=PL.noteCounts(D()), h=backBar(title,ar(k.built)+' من '+ar(k.tot)+' درساً جاهزاً');
   h+='<div id="units" style="display:flex;flex-direction:column;gap:16px">'+c.units.filter(function(u){return u.sem===t}).map(function(u){
     var parts=u.title.split(':'), nm=parts[0].trim(), tt=(parts[1]||parts[0]).trim(), nb=u.lessons.filter(function(l){return l.page}).length;
     return '<div class="glass unit'+(nb?' open':'')+'"><button type="button" aria-expanded="'+(nb>0)+'"><span class="un">'+esc(nm)+'</span><span class="ut">'+esc(tt)+'</span><span class="tag'+(nb?' good':'')+'">'+(nb?ar(nb)+' من '+ar(u.lessons.length)+' جاهزة':'قريباً')+'</span><svg class="ic cv" viewBox="0 0 24 24">'+PATH.chev+'</svg></button><div class="lgrid">'+
-     u.lessons.map(function(l){var cd=ar(l.code); return l.page?'<a class="lc built" href="#'+lessonHash(l.id)+'"><span class="cd">'+cd+'</span><span class="tt">'+esc(l.title)+'</span><span class="st">افتح الشرح ←</span></a>':'<div class="lc"><span class="cd">'+cd+'</span><span class="tt">'+esc(l.title)+'</span><span class="st">قريباً</span></div>'}).join('')+'</div></div>'}).join('')+'</div>';
+     u.lessons.map(function(l){var cd=ar(l.code); return l.page?'<div class="lcw"><a class="lc built" href="#'+lessonHash(l.id)+'"><span class="cd">'+cd+'</span><span class="tt">'+esc(l.title)+'</span><span class="st">افتح الشرح ←</span></a>'+(nc[l.id]?'<button type="button" class="nbadge" data-nl="'+esc(l.id)+'" aria-label="ملاحظاتي على هذا الدرس" title="ملاحظاتي على هذا الدرس">'+ic('note')+ar(nc[l.id])+'</button>':'')+'</div>':'<div class="lc"><span class="cd">'+cd+'</span><span class="tt">'+esc(l.title)+'</span><span class="st">قريباً</span></div>'}).join('')+'</div></div>'}).join('')+'</div>';
   $('#v-course').innerHTML=h;
 }

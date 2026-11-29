@@ -79,9 +79,37 @@ async function openByHash(p,h){ await p.evaluate(x=>{location.hash=x},h||'#l-che
   await T('the slide number follows the lesson, the lesson home button returns to the platform, leaving unloads the lesson',async()=>{
     const p=await page(); await addClass(p,'10/3',NAMES,'chem10'); await openByHash(p);
     /* the first slide shows its goals one click at a time (click-by-click points), so Next is pressed until the slide changes */
-    for(let i=0;i<12&&!(await p.innerText('#dLs')).includes('شريحة ٢');i++){ await p.frameLocator('#lf').locator('#bNext').click(); await p.waitForTimeout(450) }
+    for(let i=0;i<12&&!(await p.innerText('#dLs')).includes('شريحة ٢');i++){ await p.frameLocator('#lf').locator('#bNext').click(); await p.waitForTimeout(1100) }
     await p.waitForTimeout(900); assert.ok((await p.innerText('#dLs')).includes('شريحة ٢'),await p.innerText('#dLs'));
     await p.frameLocator('#lf').locator('#bHome').click(); await p.waitForTimeout(500); assert.strictEqual(await p.evaluate(()=>location.hash),'#grade-10-chem-1','the lesson home button returns to the lessons page of its semester'); assert.strictEqual(await p.evaluate(()=>document.getElementById('lf').getAttribute('src')),'about:blank');
+    await p.context().close();
+  });
+  await T('lesson notes: the «ملاحظة» button saves a note on the slide (tied to the class when the drawer is open), the lesson card counts it, the list edits / deletes / opens the slide, a backup keeps it',async()=>{
+    const p=await page(); await addClass(p,'10/3',NAMES,'chem10'); await openByHash(p);
+    const lf=p.frameLocator('#lf'); await lf.locator('#bMine').waitFor(); assert.strictEqual(await lf.locator('#bMine span').isVisible(),false,'no count yet');
+    const stored=async()=>{ await p.waitForTimeout(500); return await p.evaluate(()=>JSON.parse(localStorage.getItem('platform:v1')||'{}').notes||[]) };
+    await p.click('#bX'); await p.waitForTimeout(450);                                   // the drawer opens with the lesson when there is a class
+    await lf.locator('#bMine').click(); assert.strictEqual(await p.locator('#nTie').count(),0,'drawer closed: no tie offered');
+    await p.fill('#nTxt','الطلاب ما فهموا هالشريحة'); await p.click('#nSave'); await p.waitForTimeout(300);
+    assert.strictEqual((await lf.locator('#bMine span').innerText()).trim(),'١','the button counts the notes of this slide');
+    await lf.locator('#bClass').click(); await p.waitForTimeout(500); await lf.locator('#bMine').click(); assert.strictEqual(await p.locator('#nTie').isChecked(),true,'drawer open on a class: tied by default');
+    await p.fill('#nTxt','أضف مثالاً عن الحصة'); await p.keyboard.press('Control+Enter'); await p.waitForTimeout(300);
+    assert.strictEqual((await lf.locator('#bMine span').innerText()).trim(),'٢');
+    /* the first slide shows its goals one click at a time, so Next is pressed until the slide changes */
+    for(let i=0;i<12&&!(await p.innerText('#dLs')).includes('شريحة ٢');i++){ await lf.locator('#bNext').click(); await p.waitForTimeout(1100) }
+    assert.ok((await p.innerText('#dLs')).includes('شريحة ٢')); await p.waitForTimeout(700);
+    assert.strictEqual(await lf.locator('#bMine span').isVisible(),false,'slide 2 has no note yet');
+    await lf.locator('#bMine').click(); await p.fill('#nTxt','شريحة اثنتين'); await p.click('#nSave'); await p.waitForTimeout(300);
+    let notes=await stored(); assert.strictEqual(notes.length,3); assert.deepStrictEqual(notes.map(n=>[n.slide,!!n.classId]),[[1,false],[1,true],[2,true]]);
+    const lid=notes[0].lesson; await p.evaluate(()=>{location.hash='grade-10-chem-1'}); await p.waitForTimeout(500);
+    const badge=p.locator('.nbadge[data-nl="'+lid+'"]'); assert.strictEqual((await badge.innerText()).trim(),'٣','the lesson card shows the number of notes');
+    await badge.click(); await p.waitForTimeout(250); assert.ok((await p.innerText('.mdl')).includes('هالشريحة'));
+    await p.locator('.mdl [data-nedit]').first().click(); await p.fill('#nTxt','نص معدّل'); await p.click('#nSave'); await p.waitForTimeout(250);
+    assert.ok((await stored()).map(n=>n.text).includes('نص معدّل'),'edited');
+    await badge.click(); await p.locator('.mdl [data-ndel]').first().click(); await p.waitForTimeout(250); assert.strictEqual(await p.locator('.mdl .nitem').count(),2,'one note deleted');
+    await p.click('#toast button'); await p.waitForTimeout(250); assert.strictEqual(await p.locator('.mdl .nitem').count(),3,'undo brings it back');
+    await p.locator('.mdl [data-nopen="2"]').click(); await p.waitForTimeout(700); assert.ok((await p.evaluate(()=>document.getElementById('lf').getAttribute('src')||'')).endsWith('#s2'),'the note opens its slide');
+    assert.strictEqual((await stored()).length,3,'the notes are in the saved data, so in a backup');
     await p.context().close();
   });
   await T('drawer closes and opens from the lesson top bar; with no class it offers to add one',async()=>{

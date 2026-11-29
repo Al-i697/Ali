@@ -23,7 +23,7 @@
 .tag.good{background:rgba(166,242,138,.14); border-color:rgba(166,242,138,.55); color:#c8f7b6}
 .bar{height:10px; border-radius:6px; background:rgba(var(--t2),.2); overflow:hidden}
 .bar i{display:block; height:100%; border-radius:6px; background:linear-gradient(to left,var(--gold),#f3d27a)}
-.toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%); z-index:60; max-width:min(92vw,640px); background:#0b1320; color:#fff; border:1.5px solid var(--gold); border-radius:14px; padding:12px 22px; font:700 19px var(--font-display); box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%); z-index:95; max-width:min(92vw,640px); background:#0b1320; color:#fff; border:1.5px solid var(--gold); border-radius:14px; padding:12px 22px; font:700 19px var(--font-display); box-shadow:0 14px 40px rgba(0,0,0,.55)}
 
 /* ---- home ---- */
 .today{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px}
@@ -233,3 +233,15 @@ select.inp{appearance:auto}
 .bcard.wide .bnum{font-size:0; line-height:0} .bcard.wide .bnum svg{width:84px; height:84px}
 .bcard.wide .bname{font-size:44px}
 @media (max-width:900px){.bigcards.three,.bigcards.two{grid-template-columns:1fr}}
+/* the teacher's notes on lessons: a badge on the lesson card, the editor and the list */
+.lcw{position:relative; display:flex}
+.lcw>.lc{flex:1}
+.nbadge{position:absolute; top:10px; inset-inline-end:10px; z-index:2; display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 11px; border-radius:15px; border:1px solid rgba(140,190,255,.65); background:rgba(14,30,66,.9); color:#c3dcff; font:800 16px var(--font-display); cursor:pointer}
+.nbadge:hover{background:rgba(30,60,120,.95)} .nbadge svg{width:16px; height:16px}
+.nlist{display:flex; flex-direction:column; gap:8px; max-height:30vh; overflow:auto} .nlist.tall{max-height:58vh}
+.nitem{display:flex; flex-direction:column; gap:6px; padding:10px 12px; border-radius:12px; background:rgba(var(--d2),.6); border:1px solid rgba(var(--t2),.28)}
+.nitem .ntx{white-space:pre-wrap; overflow-wrap:anywhere; font:600 19px/1.6 var(--font-body)}
+.nitem .nmeta{display:flex; align-items:center; gap:6px; flex-wrap:wrap} .nitem .nmeta .tag{margin-inline-end:auto}
+.nitem .ib{width:36px; height:36px} .nitem .ib svg{width:18px; height:18px}
+.nitem .nsl{align-self:flex-start; padding:3px 12px; border-radius:999px; border:1px solid rgba(140,190,255,.6); background:rgba(140,190,255,.12); color:#c3dcff; font:800 16px var(--font-display); cursor:pointer}
+.mdl .chk{display:flex; gap:8px; align-items:center; font:600 17px var(--font-body)}
