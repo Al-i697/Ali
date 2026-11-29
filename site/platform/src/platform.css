@@ -21,6 +21,7 @@
 .tag.warn{background:rgba(255,196,80,.16); border-color:rgba(255,196,80,.6); color:#ffd88a}
 .tag.bad{background:rgba(255,138,122,.16); border-color:rgba(255,138,122,.6); color:#ffb3a8}
 .tag.good{background:rgba(166,242,138,.14); border-color:rgba(166,242,138,.55); color:#c8f7b6}
+.tag.rnote{background:rgba(140,190,255,.14); border-color:rgba(140,190,255,.55); color:#c3dcff}
 .bar{height:10px; border-radius:6px; background:rgba(var(--t2),.2); overflow:hidden}
 .bar i{display:block; height:100%; border-radius:6px; background:linear-gradient(to left,var(--gold),#f3d27a)}
 .toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%); z-index:60; max-width:min(92vw,640px); background:#0b1320; color:#fff; border:1.5px solid var(--gold); border-radius:14px; padding:12px 22px; font:700 19px var(--font-display); box-shadow:0 14px 40px rgba(0,0,0,.55)}
@@ -99,7 +100,7 @@
 .acts{display:flex; gap:4px}
 .acts button{width:42px; height:42px; border-radius:11px; border:1px solid rgba(var(--t2),.3); background:rgba(var(--t1),.1); display:grid; place-items:center; color:var(--ink); cursor:pointer; padding:0}
 .acts button:hover{background:rgba(var(--t1),.26)}
-.acts button.pos{color:#c8f7b6} .acts button.neg{color:#ffb3a8}
+.acts button.pos{color:#c8f7b6} .acts button.neg{color:#ffb3a8} .acts button.rnote{color:#c3dcff}
 .acts svg{width:21px; height:21px} .acts .dn svg{transform:scaleY(-1)}
 .recs{grid-column:1/-1; display:flex; flex-wrap:wrap; gap:6px; padding:0 8px 4px}
 .recs:empty{display:none}

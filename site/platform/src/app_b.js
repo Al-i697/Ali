@@ -121,7 +121,7 @@ function renderList(){
   var html=v.rows.map(function(r){
     var s=r.student; if(q&&PL.normAr(s.name).indexOf(q)<0) return '';
     var cls='stu'+(r.n>0?' has':(r.n===0?' zero':'')), cnt=r.n===null?'—':(r.n===0?'لا':ar(r.n));
-    var recs=hide?'':r.recs.map(function(x){return '<button type="button" class="tag '+(x.kind==='positive'?'good':x.kind==='negative'?'bad':'')+'" data-rm="'+esc(x.id)+'" title="احذف التسجيل">'+esc(x.reason||x.note)+' ×</button>'}).join('');
+    var recs=hide?'':r.recs.map(function(x){return '<button type="button" class="tag '+(x.kind==='positive'?'good':x.kind==='negative'?'bad':'rnote')+'" data-rm="'+esc(x.id)+'" title="احذف التسجيل">'+esc(x.reason||x.note)+' ×</button>'}).join('');
     var rs='';
     if(host.openRow&&host.openRow.sid===s.id){
       var kind=host.openRow.kind;
@@ -129,7 +129,7 @@ function renderList(){
          '<div class="cust"><input type="text" maxlength="80" placeholder="سبب آخر" aria-label="سبب آخر" data-cust="'+esc(s.id)+'"><button type="button" class="sbtn mini" data-cust-ok="'+esc(s.id)+'" data-kind="'+kind+'">حفظ</button></div>';
     }
     return '<div class="'+cls+'" data-sid="'+esc(s.id)+'"><button class="nm" type="button" data-a="tap" aria-label="'+esc(s.name)+': شارك"><span class="nt"><span>'+esc(s.name)+'</span><span class="prev">قبل: '+ar(r.before.participated)+'/'+ar(r.before.recorded)+'</span></span><span class="cnt" title="'+(r.n===0?'لم يشارك':'')+'">'+cnt+'</span></button>'+
-      '<div class="acts"><button type="button" data-a="minus" aria-label="تراجع">'+ic('minus')+'</button><button type="button" data-a="skip" aria-label="لم يشارك">'+ic('skip')+'</button><button class="pos" type="button" data-a="pos" aria-label="سلوك حسن">'+ic('up')+'</button><button class="neg dn" type="button" data-a="neg" aria-label="سلوك غير حسن">'+ic('up')+'</button></div>'+
+      '<div class="acts"><button type="button" data-a="minus" aria-label="تراجع">'+ic('minus')+'</button><button type="button" data-a="skip" aria-label="لم يشارك">'+ic('skip')+'</button><button class="pos" type="button" data-a="pos" aria-label="سلوك حسن">'+ic('up')+'</button><button class="neg dn" type="button" data-a="neg" aria-label="سلوك غير حسن">'+ic('up')+'</button><button class="rnote" type="button" data-a="note" aria-label="ملاحظة">'+ic('note')+'</button></div>'+
       '<div class="recs">'+recs+'</div>'+rs+'</div>';
   }).join('');
   $('#slist').innerHTML=html||'<p class="hint" style="padding:12px">'+(q?'لا يوجد طالب بهذا الاسم.':'لا طلاب في هذه الشعبة.')+'</p>';
@@ -167,7 +167,7 @@ function onDrawerClick(e){
   if(a==='tap'){ change(function(s){PL.setPart(s,ctx,sid2,(cur||0)+1)}); host.openRow=null }
   else if(a==='minus'){ change(function(s){PL.setPart(s,ctx,sid2,cur>1?cur-1:null)}) }
   else if(a==='skip'){ change(function(s){PL.setPart(s,ctx,sid2,cur===0?null:0)}) }
-  else if(a==='pos'||a==='neg'){ var kind=a==='pos'?'positive':'negative'; host.openRow=(host.openRow&&host.openRow.sid===sid2&&host.openRow.kind===kind)?null:{sid:sid2,kind:kind} }
+  else if(a==='pos'||a==='neg'||a==='note'){ var kind=a==='pos'?'positive':(a==='neg'?'negative':'note'); host.openRow=(host.openRow&&host.openRow.sid===sid2&&host.openRow.kind===kind)?null:{sid:sid2,kind:kind} }
   renderList(); if(pointer&&(a==='tap'||a==='minus'||a==='skip')) focusLesson();
 }
 

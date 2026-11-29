@@ -781,6 +781,7 @@ html[data-fx="0"] .arw{animation:none!important}
 .tag.warn{background:rgba(255,196,80,.16); border-color:rgba(255,196,80,.6); color:#ffd88a}
 .tag.bad{background:rgba(255,138,122,.16); border-color:rgba(255,138,122,.6); color:#ffb3a8}
 .tag.good{background:rgba(166,242,138,.14); border-color:rgba(166,242,138,.55); color:#c8f7b6}
+.tag.rnote{background:rgba(140,190,255,.14); border-color:rgba(140,190,255,.55); color:#c3dcff}
 .bar{height:10px; border-radius:6px; background:rgba(var(--t2),.2); overflow:hidden}
 .bar i{display:block; height:100%; border-radius:6px; background:linear-gradient(to left,var(--gold),#f3d27a)}
 .toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%); z-index:60; max-width:min(92vw,640px); background:#0b1320; color:#fff; border:1.5px solid var(--gold); border-radius:14px; padding:12px 22px; font:700 19px var(--font-display); box-shadow:0 14px 40px rgba(0,0,0,.55)}
@@ -859,7 +860,7 @@ html[data-fx="0"] .arw{animation:none!important}
 .acts{display:flex; gap:4px}
 .acts button{width:42px; height:42px; border-radius:11px; border:1px solid rgba(var(--t2),.3); background:rgba(var(--t1),.1); display:grid; place-items:center; color:var(--ink); cursor:pointer; padding:0}
 .acts button:hover{background:rgba(var(--t1),.26)}
-.acts button.pos{color:#c8f7b6} .acts button.neg{color:#ffb3a8}
+.acts button.pos{color:#c8f7b6} .acts button.neg{color:#ffb3a8} .acts button.rnote{color:#c3dcff}
 .acts svg{width:21px; height:21px} .acts .dn svg{transform:scaleY(-1)}
 .recs{grid-column:1/-1; display:flex; flex-wrap:wrap; gap:6px; padding:0 8px 4px}
 .recs:empty{display:none}
@@ -2141,6 +2142,7 @@ var PATH={
  dice:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/><circle cx="8.5" cy="15.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/><circle cx="12" cy="12" r="1"/>',
  up:'<path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>',
  minus:'<path d="M5 12h14"/>', plus:'<path d="M5 12h14M12 5v14"/>',
+ note:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/>',
  skip:'<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>',
  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
  eyeoff:'<path d="M17.9 17.9A10.4 10.4 0 0 1 12 19C5.5 19 2 12 2 12a18 18 0 0 1 4.1-5.1M9.9 5.2A9.7 9.7 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-2.2 3.2"/><path d="m2 2 20 20"/>',
@@ -2436,7 +2438,7 @@ function renderList(){
   var html=v.rows.map(function(r){
     var s=r.student; if(q&&PL.normAr(s.name).indexOf(q)<0) return '';
     var cls='stu'+(r.n>0?' has':(r.n===0?' zero':'')), cnt=r.n===null?'—':(r.n===0?'لا':ar(r.n));
-    var recs=hide?'':r.recs.map(function(x){return '<button type="button" class="tag '+(x.kind==='positive'?'good':x.kind==='negative'?'bad':'')+'" data-rm="'+esc(x.id)+'" title="احذف التسجيل">'+esc(x.reason||x.note)+' ×</button>'}).join('');
+    var recs=hide?'':r.recs.map(function(x){return '<button type="button" class="tag '+(x.kind==='positive'?'good':x.kind==='negative'?'bad':'rnote')+'" data-rm="'+esc(x.id)+'" title="احذف التسجيل">'+esc(x.reason||x.note)+' ×</button>'}).join('');
     var rs='';
     if(host.openRow&&host.openRow.sid===s.id){
       var kind=host.openRow.kind;
@@ -2444,7 +2446,7 @@ function renderList(){
          '<div class="cust"><input type="text" maxlength="80" placeholder="سبب آخر" aria-label="سبب آخر" data-cust="'+esc(s.id)+'"><button type="button" class="sbtn mini" data-cust-ok="'+esc(s.id)+'" data-kind="'+kind+'">حفظ</button></div>';
     }
     return '<div class="'+cls+'" data-sid="'+esc(s.id)+'"><button class="nm" type="button" data-a="tap" aria-label="'+esc(s.name)+': شارك"><span class="nt"><span>'+esc(s.name)+'</span><span class="prev">قبل: '+ar(r.before.participated)+'/'+ar(r.before.recorded)+'</span></span><span class="cnt" title="'+(r.n===0?'لم يشارك':'')+'">'+cnt+'</span></button>'+
-      '<div class="acts"><button type="button" data-a="minus" aria-label="تراجع">'+ic('minus')+'</button><button type="button" data-a="skip" aria-label="لم يشارك">'+ic('skip')+'</button><button class="pos" type="button" data-a="pos" aria-label="سلوك حسن">'+ic('up')+'</button><button class="neg dn" type="button" data-a="neg" aria-label="سلوك غير حسن">'+ic('up')+'</button></div>'+
+      '<div class="acts"><button type="button" data-a="minus" aria-label="تراجع">'+ic('minus')+'</button><button type="button" data-a="skip" aria-label="لم يشارك">'+ic('skip')+'</button><button class="pos" type="button" data-a="pos" aria-label="سلوك حسن">'+ic('up')+'</button><button class="neg dn" type="button" data-a="neg" aria-label="سلوك غير حسن">'+ic('up')+'</button><button class="rnote" type="button" data-a="note" aria-label="ملاحظة">'+ic('note')+'</button></div>'+
       '<div class="recs">'+recs+'</div>'+rs+'</div>';
   }).join('');
   $('#slist').innerHTML=html||'<p class="hint" style="padding:12px">'+(q?'لا يوجد طالب بهذا الاسم.':'لا طلاب في هذه الشعبة.')+'</p>';
@@ -2482,7 +2484,7 @@ function onDrawerClick(e){
   if(a==='tap'){ change(function(s){PL.setPart(s,ctx,sid2,(cur||0)+1)}); host.openRow=null }
   else if(a==='minus'){ change(function(s){PL.setPart(s,ctx,sid2,cur>1?cur-1:null)}) }
   else if(a==='skip'){ change(function(s){PL.setPart(s,ctx,sid2,cur===0?null:0)}) }
-  else if(a==='pos'||a==='neg'){ var kind=a==='pos'?'positive':'negative'; host.openRow=(host.openRow&&host.openRow.sid===sid2&&host.openRow.kind===kind)?null:{sid:sid2,kind:kind} }
+  else if(a==='pos'||a==='neg'||a==='note'){ var kind=a==='pos'?'positive':(a==='neg'?'negative':'note'); host.openRow=(host.openRow&&host.openRow.sid===sid2&&host.openRow.kind===kind)?null:{sid:sid2,kind:kind} }
   renderList(); if(pointer&&(a==='tap'||a==='minus'||a==='skip')) focusLesson();
 }
 
