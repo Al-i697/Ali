@@ -129,4 +129,27 @@ T('last lesson per class survives a backup and is dropped with the class',()=>{
   const b=PL.parseBackup(PL.exportBackup(st)).state; assert.strictEqual(b.ui.lastLesson[cls.id],'chem10:3_3'); PL.removeClass(st,cls.id); assert.deepStrictEqual(st.ui.lastLesson,{});
 });
 T('normAr matches names typed differently',()=>{ assert.strictEqual(PL.normAr('أَحْمَد'),PL.normAr('احمد')); assert.strictEqual(PL.normAr('فاطمة'),PL.normAr('فاطمه')); assert.strictEqual(PL.normAr('١٠/٣'),'10/3'); });
+T('lesson notes: add, edit, delete, restore, counts, and the tie to a class',()=>{
+  const {st,cls}=fresh();
+  const n=PL.addNote(st,{lesson:'chem10:3_2',slide:5,text:'  الطلاب ما فهموا الجزئية \n الثانية  ',classId:cls.id,date:today,period:2});
+  assert.ok(n&&n.classId===cls.id&&n.period===2&&n.slide===5&&n.text.includes('\n'));
+  assert.ok(!PL.addNote(st,{lesson:'bad id',slide:5,text:'x'})&&!PL.addNote(st,{lesson:'chem10:3_2',slide:0,text:'x'})&&!PL.addNote(st,{lesson:'chem10:3_2',slide:5,text:'   '}));
+  const m=PL.addNote(st,{lesson:'chem10:3_2',slide:2,text:'أضف مثالاً',classId:'nope',date:today}); assert.ok(m&&!m.classId,'an unknown class gives no tie');
+  assert.deepStrictEqual(PL.notesOf(st,'chem10:3_2').map(x=>x.slide),[2,5]); assert.strictEqual(PL.notesOf(st,'chem10:3_2',5).length,1);
+  assert.strictEqual(PL.noteCounts(st)['chem10:3_2'],2);
+  assert.ok(PL.editNote(st,n.id,'نص جديد')&&PL.notesOf(st,'chem10:3_2',5)[0].text==='نص جديد'); assert.ok(!PL.editNote(st,n.id,' '));
+  const gone=PL.delNote(st,n.id); assert.strictEqual(PL.noteCounts(st)['chem10:3_2'],1); PL.restoreNote(st,gone); PL.restoreNote(st,gone); assert.strictEqual(PL.noteCounts(st)['chem10:3_2'],2,'restored once');
+});
+T('lesson notes survive a backup; hostile text, bad ids, a duplicate and a missing class are cleaned',()=>{
+  const {st,cls}=fresh(); const n=PL.addNote(st,{lesson:'env11:3_3',slide:7,text:'<img src=x onerror=alert(1)>\u202e',classId:cls.id,date:today,period:1});
+  const b=PL.parseBackup(PL.exportBackup(st)).state; assert.strictEqual(b.notes.length,1); assert.strictEqual(b.notes[0].classId,cls.id); assert.ok(!/\u202e/.test(b.notes[0].text));
+  const raw=JSON.parse(PL.exportBackup(st)); raw.data.notes.push({id:'../x',lesson:'chem10:3_2',slide:1,text:'a'},{id:'n2',lesson:'bad lesson',slide:1,text:'a'},{id:'n3',lesson:'chem10:3_2',slide:1000,text:'a'},{id:n.id,lesson:'chem10:3_2',slide:1,text:'dup'},{id:'n5',lesson:'chem10:3_2',slide:3,text:'ok',classId:'gone',date:today});
+  const r=PL.normalizeState(raw.data); assert.strictEqual(r.state.notes.length,2); assert.ok(r.warnings>=4); assert.ok(!r.state.notes.find(x=>x.id==='n5').classId,'the tie to a missing class is dropped');
+});
+T('importing a backup adds its notes once; a tie to a class that is not here is dropped',()=>{
+  const {st,cls}=fresh(); PL.addNote(st,{lesson:'chem10:3_2',slide:4,text:'ملاحظة',classId:cls.id,date:today,period:1});
+  const back=PL.parseBackup(PL.exportBackup(st)).state, empty=PL.emptyState();
+  assert.strictEqual(PL.mergeInto(empty,back).notes,1); assert.strictEqual(PL.mergeInto(empty,back).notes,0); assert.strictEqual(empty.notes.length,1);
+  const other=PL.emptyState(), keep=JSON.parse(JSON.stringify(back)); keep.classes=[]; keep.sessions={}; keep.timetable=[]; PL.mergeInto(other,keep); assert.strictEqual(other.notes.length,1); assert.ok(!other.notes[0].classId);
+});
 console.log('\n'+n+' tests passed'+(process.exitCode?' (WITH FAILURES)':''));

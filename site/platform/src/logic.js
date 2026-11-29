@@ -5,7 +5,7 @@
    - flags are prompts for follow-up, not judgements. */
 var PL=(function(){
 'use strict';
-var LIM={name:120, reason:80, note:500, maxStudents:150, maxClasses:40, maxPart:50, maxRecs:500, maxLessons:12};
+var LIM={name:120, reason:80, note:500, noteText:600, maxNotes:2000, maxStudents:150, maxClasses:40, maxPart:50, maxRecs:500, maxLessons:12};
 var FLAGS={minSessions:4, lowRate:25, concernNeg:3};
 var KINDS=['positive','negative','note'];
 var REASONS={
@@ -41,7 +41,7 @@ function dayIndex(iso){var p=iso.split('-').map(Number), g=new Date(p[0],p[1]-1,
 function addDays(iso,n){var p=iso.split('-').map(Number), d=new Date(p[0],p[1]-1,p[2]+n); return todayISO(d)}
 
 /* ---------- state ---------- */
-function emptyState(){return {v:1, classes:[], timetable:[], sessions:{}, ui:{hideBehavior:false, course:'chem10', lastClass:'', lastLesson:{}}, updated:0, lastBackup:0}}
+function emptyState(){return {v:1, classes:[], timetable:[], sessions:{}, notes:[], ui:{hideBehavior:false, course:'chem10', lastClass:'', lastLesson:{}}, updated:0, lastBackup:0}}
 function findClass(st,id){for(var i=0;i<st.classes.length;i++) if(st.classes[i].id===id) return st.classes[i]; return null}
 function findStudent(cls,sid){if(!cls) return null; for(var i=0;i<cls.students.length;i++) if(cls.students[i].id===sid) return cls.students[i]; return null}
 function skey(classId,date,period){return classId+'|'+date+'|'+(period||0)}
@@ -247,10 +247,40 @@ function normalizeState(d){
     });
     if(Object.keys(out.part).length||out.recs.length) st.sessions[key]=out;
   });
+  var nseen={};
+  (Array.isArray(d.notes)?d.notes:[]).slice(0,LIM.maxNotes).forEach(function(n){
+    if(!n||!idOk(n.id)||nseen[n.id]||!lessonIdOk(n.lesson)){warn++; return}
+    var slide=Math.floor(Number(n.slide)), text=cleanText(n.text,LIM.noteText); if(!(slide>=1&&slide<=999)||!text){warn++; return}
+    var o={id:n.id,lesson:n.lesson,slide:slide,text:text,at:Number(n.at)>0?Number(n.at):0};
+    if(n.classId&&cids[n.classId]&&validDate(n.date)){ o.classId=n.classId; o.date=n.date; o.period=n.period>=1&&n.period<=LIM.maxLessons?n.period|0:0 }
+    nseen[n.id]=1; st.notes.push(o);
+  });
   var u=d.ui||{}; if(u.lastLesson&&typeof u.lastLesson==='object') Object.keys(u.lastLesson).forEach(function(c){ if(cids[c]&&LESSON_ID.test(str(u.lastLesson[c]))) st.ui.lastLesson[c]=u.lastLesson[c] }); st.ui.hideBehavior=u.hideBehavior===true; st.ui.course=/^[a-z]+\d+$/.test(str(u.course))?u.course:'chem10'; st.ui.lastClass=cids[u.lastClass]?u.lastClass:(st.classes[0]?st.classes[0].id:'');
   st.updated=Number(d.updated)>0?Number(d.updated):0; st.lastBackup=Number(d.lastBackup)>0?Number(d.lastBackup):0;
   return {state:st, warnings:warn};
 }
+/* the teacher's notes on a slide of a lesson (the «ملاحظة» button in the lesson's top bar): {id, lesson, slide, text, at, classId?, date?, period?}.
+   A note belongs to the lesson and slide; when the class drawer was open on a class it is also tied to that class's lesson (class, date, period). */
+function lessonIdOk(l){return LESSON_ID.test(str(l))}
+function addNote(st,o){
+  o=o||{}; var text=cleanText(o.text,LIM.noteText), slide=Math.floor(Number(o.slide));
+  if(!st.notes) st.notes=[];
+  if(!text||!lessonIdOk(o.lesson)||!(slide>=1&&slide<=999)||st.notes.length>=LIM.maxNotes) return null;
+  var n={id:uid('n'), lesson:o.lesson, slide:slide, text:text, at:Date.now()};
+  if(o.classId&&findClass(st,o.classId)&&validDate(o.date)){ n.classId=o.classId; n.date=o.date; n.period=o.period>=1&&o.period<=LIM.maxLessons?o.period|0:0 }
+  st.notes.push(n); return n;
+}
+function editNote(st,id,text){
+  var t=cleanText(text,LIM.noteText); if(!t) return null;
+  for(var i=0;i<(st.notes||[]).length;i++) if(st.notes[i].id===id){ st.notes[i].text=t; st.notes[i].edited=Date.now(); return st.notes[i] }
+  return null;
+}
+function delNote(st,id){ for(var i=0;i<(st.notes||[]).length;i++) if(st.notes[i].id===id) return st.notes.splice(i,1)[0]; return null }
+function restoreNote(st,n){ if(!st.notes) st.notes=[]; if(n&&idOk(n.id)&&!st.notes.some(function(x){return x.id===n.id})&&st.notes.length<LIM.maxNotes) st.notes.push(n) }
+function notesOf(st,lesson,slide){
+  return (st.notes||[]).filter(function(n){return n.lesson===lesson&&(slide==null||n.slide===slide)}).sort(function(a,b){return a.slide-b.slide||a.at-b.at});
+}
+function noteCounts(st){ var m={}; (st.notes||[]).forEach(function(n){m[n.lesson]=(m[n.lesson]||0)+1}); return m }
 function exportBackup(st){return JSON.stringify({app:'teacher-platform', v:1, exportedAt:new Date().toISOString(), data:st})}
 /* the backup file of the earlier classroom site: {app:'chem10-smart-planner-class', classroom:{groups, order, sessions, tt}}.
    A session there is (class, lesson key, date); here it is (class, date, period) with the lesson kept inside, so two lessons of one day in one class become one session. */
@@ -283,14 +313,18 @@ function mergeInto(st,other){
   other.classes.forEach(function(c){ if(have[c.id]){skipped++; return} if(st.classes.length>=LIM.maxClasses){skipped++; return} st.classes.push(c); added++ });
   other.timetable.forEach(function(t){ if(!findClass(st,t.classId)||st.timetable.some(function(x){return x.day===t.day&&x.period===t.period})) return; st.timetable.push(t) });
   Object.keys(other.sessions).forEach(function(k){ var s=other.sessions[k]; if(!st.sessions[k]&&findClass(st,s.classId)) st.sessions[k]=s });
+  /* notes are added by id; one tied to a class that is not here keeps its text and loses the tie */
+  if(!st.notes) st.notes=[]; var haveN={}, nn=0; st.notes.forEach(function(n){haveN[n.id]=1});
+  (other.notes||[]).forEach(function(n){ if(haveN[n.id]||st.notes.length>=LIM.maxNotes) return; var c=JSON.parse(JSON.stringify(n)); if(c.classId&&!findClass(st,c.classId)){ delete c.classId; delete c.date; delete c.period } st.notes.push(c); haveN[c.id]=1; nn++ });
   if(!st.ui.lastClass&&st.classes[0]) st.ui.lastClass=st.classes[0].id;
-  return {added:added, skipped:skipped};
+  return {added:added, skipped:skipped, notes:nn};
 }
 
 return {LIM:LIM, FLAGS:FLAGS, KINDS:KINDS, REASONS:REASONS, FLAG_TEXT:FLAG_TEXT, uid:uid, clean:clean, normAr:normAr, todayISO:todayISO, validDate:validDate, dayIndex:dayIndex, addDays:addDays,
  emptyState:emptyState, findClass:findClass, findStudent:findStudent, skey:skey, parseNames:parseNames, addClass:addClass, addStudents:addStudents, renameStudent:renameStudent, removeStudent:removeStudent,
  renameClass:renameClass, removeClass:removeClass, setLastLesson:setLastLesson, setSlot:setSlot, todayList:todayList, getSession:getSession, setPart:setPart, addRec:addRec, delRec:delRec, markRest:markRest, clearSession:clearSession,
  sessionView:sessionView, studentCounts:studentCounts, flagsOf:flagsOf, flagHint:flagHint, classSummary:classSummary, studentReport:studentReport, summaryCSV:summaryCSV, reportText:reportText,
+ addNote:addNote, editNote:editNote, delNote:delNote, restoreNote:restoreNote, notesOf:notesOf, noteCounts:noteCounts,
  fromLegacy:fromLegacy, normalizeState:normalizeState, exportBackup:exportBackup, parseBackup:parseBackup, mergeInto:mergeInto};
 })();
 if(typeof module!=='undefined'&&module.exports) module.exports=PL;

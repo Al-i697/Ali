@@ -146,7 +146,7 @@ function importDialog(){
   });
   $('#imGo',m).addEventListener('click',function(){
     if(!parsed) return; var r=null; change(function(s){r=PL.mergeInto(s,parsed.state)}); closeModal();
-    toast(r.added?'تم الدمج: أُضيفت '+ar(r.added)+' شعبة'+(r.skipped?' (وتُركت '+ar(r.skipped)+' موجودة عندك)':''):(r.skipped?'كل الشعب موجودة عندك، وأُضيف ما ينقصها من الحصص فقط.':'لا جديد في الملف.'));
+    toast((r.added?'تم الدمج: أُضيفت '+ar(r.added)+' شعبة'+(r.skipped?' (وتُركت '+ar(r.skipped)+' موجودة عندك)':''):(r.skipped?'كل الشعب موجودة عندك، وأُضيف ما ينقصها من الحصص فقط.':(r.notes?'تم الدمج.':'لا جديد في الملف.')))+(r.notes?' وأُضيفت '+ar(r.notes)+' ملاحظة على الدروس.':''));
   });
   $('[data-close]',m).addEventListener('click',closeModal);
 }
@@ -196,6 +196,7 @@ function renderStudent(){
 
 /* ---------- events, boot ---------- */
 function onDocClick(e){
+  var nb=e.target.closest&&e.target.closest('[data-nl]'); if(nb){ e.preventDefault(); openLessonNotes(nb.getAttribute('data-nl')); return }
   var t=e.target, b=t.closest('[data-act],[data-start],[data-back],[data-nav],[data-nav2],[data-sub],[data-sumof],[data-editc],[data-slot],[data-stu],th[data-k],.unit>button');
   if(!b) return;
   var act=b.getAttribute('data-act');

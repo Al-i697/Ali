@@ -65,6 +65,11 @@ function patchLesson(){
     b.innerHTML='<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round">'+PATH.users+'</svg><span></span>';
     top.insertBefore(b,d.getElementById('bNote')||null); b.addEventListener('click',toggleDrawer);
   }
+  if(top&&!d.getElementById('bMine')){
+    var m=d.createElement('button'); m.type='button'; m.className='tbtn'; m.id='bMine'; m.setAttribute('aria-label','ملاحظة على الشريحة'); m.title='ملاحظة على الشريحة';
+    m.innerHTML='<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round">'+PATH.note+'</svg><span style="display:none"></span>';
+    top.insertBefore(m,d.getElementById('bNote')||null); m.addEventListener('click',function(){ openNoteEditor(host.id,ctx.slide||readSlide()||1,'') });
+  }
   var hm=d.getElementById('bHome'); if(hm&&!hm.__p){hm.__p=1; hm.addEventListener('click',function(e){e.preventDefault(); e.stopPropagation(); var l=LESSONS[host.id], m=l&&/^([a-z]+)(\d+)$/.exec(l.course); go(m?termHash(m[2],m[1],l.sem):'home')},true)}
   var fs=d.getElementById('bFs'); if(fs&&!fs.__p){fs.__p=1; fs.addEventListener('click',function(e){e.stopImmediatePropagation(); e.preventDefault(); hostFullscreen()},true)}
   if(!d.__p){d.__p=1; d.addEventListener('keydown',function(e){ if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(input|textarea|select)$/i.test((e.target&&e.target.tagName)||'')){e.stopImmediatePropagation(); e.preventDefault(); hostFullscreen()} },true)}
@@ -74,6 +79,13 @@ function updateClassBtn(){
   if(!host.d) return; var b=host.d.getElementById('bClass'); if(!b) return;
   var v=ctx.classId?PL.sessionView(D(),ctx):null, n=v?v.totals.students-v.totals.unrecorded:0;
   b.querySelector('span').textContent='الصف'+(v&&n?' '+ar(n):''); b.style.outline=host.open?'2px solid var(--accent)':'';
+  updateNoteBtn();
+}
+/* the note button shows how many notes this slide has */
+function updateNoteBtn(){
+  if(!host.d) return; var b=host.d.getElementById('bMine'); if(!b) return;
+  var n=host.id&&ctx.slide?PL.notesOf(D(),host.id,ctx.slide).length:0, s=b.querySelector('span');
+  s.textContent=n?ar(n):''; s.style.display=n?'':'none'; b.title='ملاحظة على الشريحة'+(n?' ('+ar(n)+')':'');
 }
 
 /* ---------- the class drawer ---------- */
@@ -184,4 +196,57 @@ function bindPick(){
   $('#pickYes').addEventListener('click',function(){ var sid=$('#pick').getAttribute('data-who'), sess=PL.getSession(D(),ctx,false), cur=sess&&sess.part[sid]!==undefined?sess.part[sid]:null; change(function(s){PL.setPart(s,ctx,sid,(cur||0)+1)}); $('#pick').classList.add('hide'); renderList(); focusLesson() });
   $('#pickNo').addEventListener('click',pickRandom);
   $('#pickX').addEventListener('click',function(){$('#pick').classList.add('hide'); focusLesson()});
+}
+
+/* ---------- the teacher's notes on lesson slides (the «ملاحظة» button) ---------- */
+function isoOf(ms){ var d=new Date(ms||0), p=function(x){return (x<10?'0':'')+x}; return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()) }
+function noteItems(items,withSlide){
+  var d=D();
+  return items.map(function(n){
+    var c=n.classId&&PL.findClass(d,n.classId), tag=c?esc(c.name)+(n.period?' · الحصة '+ar(n.period):'')+' · '+ar(n.date):ar(isoOf(n.at));
+    return '<div class="nitem" data-nid="'+esc(n.id)+'">'+(withSlide?'<button type="button" class="nsl" data-nopen="'+n.slide+'">شريحة '+ar(n.slide)+' ←</button>':'')+
+      '<div class="ntx">'+esc(n.text)+'</div><div class="nmeta"><span class="tag">'+tag+'</span><button type="button" class="ib" data-nedit="'+esc(n.id)+'" aria-label="تعديل الملاحظة">'+ic('edit')+'</button><button type="button" class="ib" data-ndel="'+esc(n.id)+'" aria-label="حذف الملاحظة">'+ic('trash')+'</button></div></div>';
+  }).join('');
+}
+function deleteNote(id,after){
+  var gone=null; change(function(s){gone=PL.delNote(s,id)}); if(!gone) return; if(after) after();
+  toast('حُذفت الملاحظة',function(){ change(function(s){PL.restoreNote(s,gone)}); if(after) after() });
+}
+function openNoteEditor(lessonId,slide,noteId){
+  var L=LESSONS[lessonId]; if(!L||!(slide>=1)) return; var d=D(), mine=PL.notesOf(d,lessonId,slide), cur=null;
+  mine.forEach(function(n){ if(n.id===noteId) cur=n });
+  var cls=(!cur&&host.open&&ctx.classId&&host.id===lessonId&&PL.findClass(d,ctx.classId))||null;
+  var m=modal('<h2>ملاحظة على الشريحة '+ar(slide)+'</h2><p class="hint" style="margin:0">'+ar(L.code)+' · '+esc(L.title)+'</p>'+
+    (mine.length&&!cur?'<div class="nlist">'+noteItems(mine,false)+'</div>':'')+
+    '<textarea class="inp" id="nTxt" rows="5" maxlength="'+PL.LIM.noteText+'" placeholder="'+(cur?'عدّل الملاحظة':'اكتب ملاحظتك على هذه الشريحة…')+'" aria-label="الملاحظة">'+(cur?esc(cur.text):'')+'</textarea>'+
+    (cls?'<label class="chk"><input type="checkbox" id="nTie" checked> اربطها بحصة '+esc(cls.name)+' ('+ar(ctx.date)+(ctx.period?' · الحصة '+ar(ctx.period):'')+')</label>':'')+
+    '<div class="acts2"><button class="gbtn" type="button" id="nSave">حفظ</button><button class="sbtn" type="button" id="nX">إغلاق</button></div>');
+  function save(){
+    var txt=$('#nTxt',m).value, tie=$('#nTie',m)&&$('#nTie',m).checked, r=null;
+    if(!txt.trim()){ toast('اكتب الملاحظة أولاً.'); return }
+    change(function(s){ r=cur?PL.editNote(s,cur.id,txt):PL.addNote(s,{lesson:lessonId,slide:slide,text:txt,classId:tie?ctx.classId:'',date:ctx.date,period:ctx.period}) });
+    if(!r){ toast('تعذّر حفظ الملاحظة.'); return }
+    closeModal(); toast('حُفظت الملاحظة'); if(host.id===lessonId) focusLesson();
+  }
+  $('#nSave',m).addEventListener('click',save);
+  $('#nX',m).addEventListener('click',function(){ closeModal(); if(host.id===lessonId) focusLesson() });
+  $('#nTxt',m).addEventListener('keydown',function(e){ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); save() } });
+  m.addEventListener('click',function(e){
+    var ed=e.target.closest('[data-nedit]'), de=e.target.closest('[data-ndel]');
+    if(ed){ closeModal(); openNoteEditor(lessonId,slide,ed.getAttribute('data-nedit')) }
+    else if(de){ deleteNote(de.getAttribute('data-ndel'),function(){ closeModal(); openNoteEditor(lessonId,slide,'') }) }
+  });
+}
+function openLessonNotes(lessonId){
+  var L=LESSONS[lessonId]; if(!L) return; var items=PL.notesOf(D(),lessonId);
+  var m=modal('<h2>ملاحظاتي على الدرس</h2><p class="hint" style="margin:0">'+ar(L.code)+' · '+esc(L.title)+'</p>'+
+    (items.length?'<div class="nlist tall">'+noteItems(items,true)+'</div>':'<p class="hint">ما عندك ملاحظات على هذا الدرس.</p>')+
+    '<div class="acts2"><button class="sbtn" type="button" id="nX">إغلاق</button></div>');
+  $('#nX',m).addEventListener('click',closeModal);
+  m.addEventListener('click',function(e){
+    var op=e.target.closest('[data-nopen]'), ed=e.target.closest('[data-nedit]'), de=e.target.closest('[data-ndel]');
+    if(op){ host.slides[lessonId]=+op.getAttribute('data-nopen'); closeModal(); go(lessonHash(lessonId)) }
+    else if(ed){ var id=ed.getAttribute('data-nedit'), n=PL.notesOf(D(),lessonId).filter(function(x){return x.id===id})[0]; if(n){ closeModal(); openNoteEditor(lessonId,n.slide,id) } }
+    else if(de){ deleteNote(de.getAttribute('data-ndel'),function(){ openLessonNotes(lessonId) }) }
+  });
 }

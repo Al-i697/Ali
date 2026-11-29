@@ -781,7 +781,7 @@ html[data-fx="0"] .arw{animation:none!important}
 .tag.good{background:rgba(166,242,138,.14); border-color:rgba(166,242,138,.55); color:#c8f7b6}
 .bar{height:10px; border-radius:6px; background:rgba(var(--t2),.2); overflow:hidden}
 .bar i{display:block; height:100%; border-radius:6px; background:linear-gradient(to left,var(--gold),#f3d27a)}
-.toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%); z-index:60; max-width:min(92vw,640px); background:#0b1320; color:#fff; border:1.5px solid var(--gold); border-radius:14px; padding:12px 22px; font:700 19px var(--font-display); box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%); z-index:95; max-width:min(92vw,640px); background:#0b1320; color:#fff; border:1.5px solid var(--gold); border-radius:14px; padding:12px 22px; font:700 19px var(--font-display); box-shadow:0 14px 40px rgba(0,0,0,.55)}
 
 /* ---- home ---- */
 .today{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px}
@@ -991,6 +991,18 @@ select.inp{appearance:auto}
 .bcard.wide .bnum{font-size:0; line-height:0} .bcard.wide .bnum svg{width:84px; height:84px}
 .bcard.wide .bname{font-size:44px}
 @media (max-width:900px){.bigcards.three,.bigcards.two{grid-template-columns:1fr}}
+/* the teacher's notes on lessons: a badge on the lesson card, the editor and the list */
+.lcw{position:relative; display:flex}
+.lcw>.lc{flex:1}
+.nbadge{position:absolute; top:10px; inset-inline-end:10px; z-index:2; display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 11px; border-radius:15px; border:1px solid rgba(140,190,255,.65); background:rgba(14,30,66,.9); color:#c3dcff; font:800 16px var(--font-display); cursor:pointer}
+.nbadge:hover{background:rgba(30,60,120,.95)} .nbadge svg{width:16px; height:16px}
+.nlist{display:flex; flex-direction:column; gap:8px; max-height:30vh; overflow:auto} .nlist.tall{max-height:58vh}
+.nitem{display:flex; flex-direction:column; gap:6px; padding:10px 12px; border-radius:12px; background:rgba(var(--d2),.6); border:1px solid rgba(var(--t2),.28)}
+.nitem .ntx{white-space:pre-wrap; overflow-wrap:anywhere; font:600 19px/1.6 var(--font-body)}
+.nitem .nmeta{display:flex; align-items:center; gap:6px; flex-wrap:wrap} .nitem .nmeta .tag{margin-inline-end:auto}
+.nitem .ib{width:36px; height:36px} .nitem .ib svg{width:18px; height:18px}
+.nitem .nsl{align-self:flex-start; padding:3px 12px; border-radius:999px; border:1px solid rgba(140,190,255,.6); background:rgba(140,190,255,.12); color:#c3dcff; font:800 16px var(--font-display); cursor:pointer}
+.mdl .chk{display:flex; gap:8px; align-items:center; font:600 17px var(--font-body)}
 
 </style>
 <script src="shared/stickers_assets.js"></script>
@@ -1802,7 +1814,7 @@ var CATALOG={"note": "Curriculum index seeded from the lesson lists of the earli
    - flags are prompts for follow-up, not judgements. */
 var PL=(function(){
 'use strict';
-var LIM={name:120, reason:80, note:500, maxStudents:150, maxClasses:40, maxPart:50, maxRecs:500, maxLessons:12};
+var LIM={name:120, reason:80, note:500, noteText:600, maxNotes:2000, maxStudents:150, maxClasses:40, maxPart:50, maxRecs:500, maxLessons:12};
 var FLAGS={minSessions:4, lowRate:25, concernNeg:3};
 var KINDS=['positive','negative','note'];
 var REASONS={
@@ -1838,7 +1850,7 @@ function dayIndex(iso){var p=iso.split('-').map(Number), g=new Date(p[0],p[1]-1,
 function addDays(iso,n){var p=iso.split('-').map(Number), d=new Date(p[0],p[1]-1,p[2]+n); return todayISO(d)}
 
 /* ---------- state ---------- */
-function emptyState(){return {v:1, classes:[], timetable:[], sessions:{}, ui:{hideBehavior:false, course:'chem10', lastClass:'', lastLesson:{}}, updated:0, lastBackup:0}}
+function emptyState(){return {v:1, classes:[], timetable:[], sessions:{}, notes:[], ui:{hideBehavior:false, course:'chem10', lastClass:'', lastLesson:{}}, updated:0, lastBackup:0}}
 function findClass(st,id){for(var i=0;i<st.classes.length;i++) if(st.classes[i].id===id) return st.classes[i]; return null}
 function findStudent(cls,sid){if(!cls) return null; for(var i=0;i<cls.students.length;i++) if(cls.students[i].id===sid) return cls.students[i]; return null}
 function skey(classId,date,period){return classId+'|'+date+'|'+(period||0)}
@@ -2044,10 +2056,40 @@ function normalizeState(d){
     });
     if(Object.keys(out.part).length||out.recs.length) st.sessions[key]=out;
   });
+  var nseen={};
+  (Array.isArray(d.notes)?d.notes:[]).slice(0,LIM.maxNotes).forEach(function(n){
+    if(!n||!idOk(n.id)||nseen[n.id]||!lessonIdOk(n.lesson)){warn++; return}
+    var slide=Math.floor(Number(n.slide)), text=cleanText(n.text,LIM.noteText); if(!(slide>=1&&slide<=999)||!text){warn++; return}
+    var o={id:n.id,lesson:n.lesson,slide:slide,text:text,at:Number(n.at)>0?Number(n.at):0};
+    if(n.classId&&cids[n.classId]&&validDate(n.date)){ o.classId=n.classId; o.date=n.date; o.period=n.period>=1&&n.period<=LIM.maxLessons?n.period|0:0 }
+    nseen[n.id]=1; st.notes.push(o);
+  });
   var u=d.ui||{}; if(u.lastLesson&&typeof u.lastLesson==='object') Object.keys(u.lastLesson).forEach(function(c){ if(cids[c]&&LESSON_ID.test(str(u.lastLesson[c]))) st.ui.lastLesson[c]=u.lastLesson[c] }); st.ui.hideBehavior=u.hideBehavior===true; st.ui.course=/^[a-z]+\d+$/.test(str(u.course))?u.course:'chem10'; st.ui.lastClass=cids[u.lastClass]?u.lastClass:(st.classes[0]?st.classes[0].id:'');
   st.updated=Number(d.updated)>0?Number(d.updated):0; st.lastBackup=Number(d.lastBackup)>0?Number(d.lastBackup):0;
   return {state:st, warnings:warn};
 }
+/* the teacher's notes on a slide of a lesson (the «ملاحظة» button in the lesson's top bar): {id, lesson, slide, text, at, classId?, date?, period?}.
+   A note belongs to the lesson and slide; when the class drawer was open on a class it is also tied to that class's lesson (class, date, period). */
+function lessonIdOk(l){return LESSON_ID.test(str(l))}
+function addNote(st,o){
+  o=o||{}; var text=cleanText(o.text,LIM.noteText), slide=Math.floor(Number(o.slide));
+  if(!st.notes) st.notes=[];
+  if(!text||!lessonIdOk(o.lesson)||!(slide>=1&&slide<=999)||st.notes.length>=LIM.maxNotes) return null;
+  var n={id:uid('n'), lesson:o.lesson, slide:slide, text:text, at:Date.now()};
+  if(o.classId&&findClass(st,o.classId)&&validDate(o.date)){ n.classId=o.classId; n.date=o.date; n.period=o.period>=1&&o.period<=LIM.maxLessons?o.period|0:0 }
+  st.notes.push(n); return n;
+}
+function editNote(st,id,text){
+  var t=cleanText(text,LIM.noteText); if(!t) return null;
+  for(var i=0;i<(st.notes||[]).length;i++) if(st.notes[i].id===id){ st.notes[i].text=t; st.notes[i].edited=Date.now(); return st.notes[i] }
+  return null;
+}
+function delNote(st,id){ for(var i=0;i<(st.notes||[]).length;i++) if(st.notes[i].id===id) return st.notes.splice(i,1)[0]; return null }
+function restoreNote(st,n){ if(!st.notes) st.notes=[]; if(n&&idOk(n.id)&&!st.notes.some(function(x){return x.id===n.id})&&st.notes.length<LIM.maxNotes) st.notes.push(n) }
+function notesOf(st,lesson,slide){
+  return (st.notes||[]).filter(function(n){return n.lesson===lesson&&(slide==null||n.slide===slide)}).sort(function(a,b){return a.slide-b.slide||a.at-b.at});
+}
+function noteCounts(st){ var m={}; (st.notes||[]).forEach(function(n){m[n.lesson]=(m[n.lesson]||0)+1}); return m }
 function exportBackup(st){return JSON.stringify({app:'teacher-platform', v:1, exportedAt:new Date().toISOString(), data:st})}
 /* the backup file of the earlier classroom site: {app:'chem10-smart-planner-class', classroom:{groups, order, sessions, tt}}.
    A session there is (class, lesson key, date); here it is (class, date, period) with the lesson kept inside, so two lessons of one day in one class become one session. */
@@ -2080,14 +2122,18 @@ function mergeInto(st,other){
   other.classes.forEach(function(c){ if(have[c.id]){skipped++; return} if(st.classes.length>=LIM.maxClasses){skipped++; return} st.classes.push(c); added++ });
   other.timetable.forEach(function(t){ if(!findClass(st,t.classId)||st.timetable.some(function(x){return x.day===t.day&&x.period===t.period})) return; st.timetable.push(t) });
   Object.keys(other.sessions).forEach(function(k){ var s=other.sessions[k]; if(!st.sessions[k]&&findClass(st,s.classId)) st.sessions[k]=s });
+  /* notes are added by id; one tied to a class that is not here keeps its text and loses the tie */
+  if(!st.notes) st.notes=[]; var haveN={}, nn=0; st.notes.forEach(function(n){haveN[n.id]=1});
+  (other.notes||[]).forEach(function(n){ if(haveN[n.id]||st.notes.length>=LIM.maxNotes) return; var c=JSON.parse(JSON.stringify(n)); if(c.classId&&!findClass(st,c.classId)){ delete c.classId; delete c.date; delete c.period } st.notes.push(c); haveN[c.id]=1; nn++ });
   if(!st.ui.lastClass&&st.classes[0]) st.ui.lastClass=st.classes[0].id;
-  return {added:added, skipped:skipped};
+  return {added:added, skipped:skipped, notes:nn};
 }
 
 return {LIM:LIM, FLAGS:FLAGS, KINDS:KINDS, REASONS:REASONS, FLAG_TEXT:FLAG_TEXT, uid:uid, clean:clean, normAr:normAr, todayISO:todayISO, validDate:validDate, dayIndex:dayIndex, addDays:addDays,
  emptyState:emptyState, findClass:findClass, findStudent:findStudent, skey:skey, parseNames:parseNames, addClass:addClass, addStudents:addStudents, renameStudent:renameStudent, removeStudent:removeStudent,
  renameClass:renameClass, removeClass:removeClass, setLastLesson:setLastLesson, setSlot:setSlot, todayList:todayList, getSession:getSession, setPart:setPart, addRec:addRec, delRec:delRec, markRest:markRest, clearSession:clearSession,
  sessionView:sessionView, studentCounts:studentCounts, flagsOf:flagsOf, flagHint:flagHint, classSummary:classSummary, studentReport:studentReport, summaryCSV:summaryCSV, reportText:reportText,
+ addNote:addNote, editNote:editNote, delNote:delNote, restoreNote:restoreNote, notesOf:notesOf, noteCounts:noteCounts,
  fromLegacy:fromLegacy, normalizeState:normalizeState, exportBackup:exportBackup, parseBackup:parseBackup, mergeInto:mergeInto};
 })();
 if(typeof module!=='undefined'&&module.exports) module.exports=PL;
@@ -2139,6 +2185,7 @@ var PATH={
  dice:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/><circle cx="8.5" cy="15.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/><circle cx="12" cy="12" r="1"/>',
  up:'<path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>',
  minus:'<path d="M5 12h14"/>', plus:'<path d="M5 12h14M12 5v14"/>',
+ note:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/>',
  skip:'<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>',
  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
  eyeoff:'<path d="M17.9 17.9A10.4 10.4 0 0 1 12 19C5.5 19 2 12 2 12a18 18 0 0 1 4.1-5.1M9.9 5.2A9.7 9.7 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-2.2 3.2"/><path d="m2 2 20 20"/>',
@@ -2303,11 +2350,11 @@ function renderTerm(){
 function renderCourse(){
   var g=nav.grade, s=nav.subject, t=nav.sem, cid=courseId(g,s), c=CATALOG.courses[cid], k=courseCounts(cid,t), title=esc(CATALOG.subjects[s].name)+' · الصف '+esc(CATALOG.grades[g])+' · '+(t===1?'الفصل الأول':'الفصل الثاني');
   if(!c||!k.tot){ $('#v-course').innerHTML=backBar(title,'')+'<div class="glass empty"><p>لا توجد دروس في هذا الفصل بعد.</p></div>'; return }
-  var h=backBar(title,ar(k.built)+' من '+ar(k.tot)+' درساً جاهزاً');
+  var nc=PL.noteCounts(D()), h=backBar(title,ar(k.built)+' من '+ar(k.tot)+' درساً جاهزاً');
   h+='<div id="units" style="display:flex;flex-direction:column;gap:16px">'+c.units.filter(function(u){return u.sem===t}).map(function(u){
     var parts=u.title.split(':'), nm=parts[0].trim(), tt=(parts[1]||parts[0]).trim(), nb=u.lessons.filter(function(l){return l.page}).length;
     return '<div class="glass unit'+(nb?' open':'')+'"><button type="button" aria-expanded="'+(nb>0)+'"><span class="un">'+esc(nm)+'</span><span class="ut">'+esc(tt)+'</span><span class="tag'+(nb?' good':'')+'">'+(nb?ar(nb)+' من '+ar(u.lessons.length)+' جاهزة':'قريباً')+'</span><svg class="ic cv" viewBox="0 0 24 24">'+PATH.chev+'</svg></button><div class="lgrid">'+
-     u.lessons.map(function(l){var cd=ar(l.code); return l.page?'<a class="lc built" href="#'+lessonHash(l.id)+'"><span class="cd">'+cd+'</span><span class="tt">'+esc(l.title)+'</span><span class="st">افتح الشرح ←</span></a>':'<div class="lc"><span class="cd">'+cd+'</span><span class="tt">'+esc(l.title)+'</span><span class="st">قريباً</span></div>'}).join('')+'</div></div>'}).join('')+'</div>';
+     u.lessons.map(function(l){var cd=ar(l.code); return l.page?'<div class="lcw"><a class="lc built" href="#'+lessonHash(l.id)+'"><span class="cd">'+cd+'</span><span class="tt">'+esc(l.title)+'</span><span class="st">افتح الشرح ←</span></a>'+(nc[l.id]?'<button type="button" class="nbadge" data-nl="'+esc(l.id)+'" aria-label="ملاحظاتي على هذا الدرس" title="ملاحظاتي على هذا الدرس">'+ic('note')+ar(nc[l.id])+'</button>':'')+'</div>':'<div class="lc"><span class="cd">'+cd+'</span><span class="tt">'+esc(l.title)+'</span><span class="st">قريباً</span></div>'}).join('')+'</div></div>'}).join('')+'</div>';
   $('#v-course').innerHTML=h;
 }
 
@@ -2378,6 +2425,11 @@ function patchLesson(){
     b.innerHTML='<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round">'+PATH.users+'</svg><span></span>';
     top.insertBefore(b,d.getElementById('bNote')||null); b.addEventListener('click',toggleDrawer);
   }
+  if(top&&!d.getElementById('bMine')){
+    var m=d.createElement('button'); m.type='button'; m.className='tbtn'; m.id='bMine'; m.setAttribute('aria-label','ملاحظة على الشريحة'); m.title='ملاحظة على الشريحة';
+    m.innerHTML='<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round">'+PATH.note+'</svg><span style="display:none"></span>';
+    top.insertBefore(m,d.getElementById('bNote')||null); m.addEventListener('click',function(){ openNoteEditor(host.id,ctx.slide||readSlide()||1,'') });
+  }
   var hm=d.getElementById('bHome'); if(hm&&!hm.__p){hm.__p=1; hm.addEventListener('click',function(e){e.preventDefault(); e.stopPropagation(); var l=LESSONS[host.id], m=l&&/^([a-z]+)(\d+)$/.exec(l.course); go(m?termHash(m[2],m[1],l.sem):'home')},true)}
   var fs=d.getElementById('bFs'); if(fs&&!fs.__p){fs.__p=1; fs.addEventListener('click',function(e){e.stopImmediatePropagation(); e.preventDefault(); hostFullscreen()},true)}
   if(!d.__p){d.__p=1; d.addEventListener('keydown',function(e){ if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(input|textarea|select)$/i.test((e.target&&e.target.tagName)||'')){e.stopImmediatePropagation(); e.preventDefault(); hostFullscreen()} },true)}
@@ -2387,6 +2439,13 @@ function updateClassBtn(){
   if(!host.d) return; var b=host.d.getElementById('bClass'); if(!b) return;
   var v=ctx.classId?PL.sessionView(D(),ctx):null, n=v?v.totals.students-v.totals.unrecorded:0;
   b.querySelector('span').textContent='الصف'+(v&&n?' '+ar(n):''); b.style.outline=host.open?'2px solid var(--accent)':'';
+  updateNoteBtn();
+}
+/* the note button shows how many notes this slide has */
+function updateNoteBtn(){
+  if(!host.d) return; var b=host.d.getElementById('bMine'); if(!b) return;
+  var n=host.id&&ctx.slide?PL.notesOf(D(),host.id,ctx.slide).length:0, s=b.querySelector('span');
+  s.textContent=n?ar(n):''; s.style.display=n?'':'none'; b.title='ملاحظة على الشريحة'+(n?' ('+ar(n)+')':'');
 }
 
 /* ---------- the class drawer ---------- */
@@ -2497,6 +2556,59 @@ function bindPick(){
   $('#pickYes').addEventListener('click',function(){ var sid=$('#pick').getAttribute('data-who'), sess=PL.getSession(D(),ctx,false), cur=sess&&sess.part[sid]!==undefined?sess.part[sid]:null; change(function(s){PL.setPart(s,ctx,sid,(cur||0)+1)}); $('#pick').classList.add('hide'); renderList(); focusLesson() });
   $('#pickNo').addEventListener('click',pickRandom);
   $('#pickX').addEventListener('click',function(){$('#pick').classList.add('hide'); focusLesson()});
+}
+
+/* ---------- the teacher's notes on lesson slides (the «ملاحظة» button) ---------- */
+function isoOf(ms){ var d=new Date(ms||0), p=function(x){return (x<10?'0':'')+x}; return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()) }
+function noteItems(items,withSlide){
+  var d=D();
+  return items.map(function(n){
+    var c=n.classId&&PL.findClass(d,n.classId), tag=c?esc(c.name)+(n.period?' · الحصة '+ar(n.period):'')+' · '+ar(n.date):ar(isoOf(n.at));
+    return '<div class="nitem" data-nid="'+esc(n.id)+'">'+(withSlide?'<button type="button" class="nsl" data-nopen="'+n.slide+'">شريحة '+ar(n.slide)+' ←</button>':'')+
+      '<div class="ntx">'+esc(n.text)+'</div><div class="nmeta"><span class="tag">'+tag+'</span><button type="button" class="ib" data-nedit="'+esc(n.id)+'" aria-label="تعديل الملاحظة">'+ic('edit')+'</button><button type="button" class="ib" data-ndel="'+esc(n.id)+'" aria-label="حذف الملاحظة">'+ic('trash')+'</button></div></div>';
+  }).join('');
+}
+function deleteNote(id,after){
+  var gone=null; change(function(s){gone=PL.delNote(s,id)}); if(!gone) return; if(after) after();
+  toast('حُذفت الملاحظة',function(){ change(function(s){PL.restoreNote(s,gone)}); if(after) after() });
+}
+function openNoteEditor(lessonId,slide,noteId){
+  var L=LESSONS[lessonId]; if(!L||!(slide>=1)) return; var d=D(), mine=PL.notesOf(d,lessonId,slide), cur=null;
+  mine.forEach(function(n){ if(n.id===noteId) cur=n });
+  var cls=(!cur&&host.open&&ctx.classId&&host.id===lessonId&&PL.findClass(d,ctx.classId))||null;
+  var m=modal('<h2>ملاحظة على الشريحة '+ar(slide)+'</h2><p class="hint" style="margin:0">'+ar(L.code)+' · '+esc(L.title)+'</p>'+
+    (mine.length&&!cur?'<div class="nlist">'+noteItems(mine,false)+'</div>':'')+
+    '<textarea class="inp" id="nTxt" rows="5" maxlength="'+PL.LIM.noteText+'" placeholder="'+(cur?'عدّل الملاحظة':'اكتب ملاحظتك على هذه الشريحة…')+'" aria-label="الملاحظة">'+(cur?esc(cur.text):'')+'</textarea>'+
+    (cls?'<label class="chk"><input type="checkbox" id="nTie" checked> اربطها بحصة '+esc(cls.name)+' ('+ar(ctx.date)+(ctx.period?' · الحصة '+ar(ctx.period):'')+')</label>':'')+
+    '<div class="acts2"><button class="gbtn" type="button" id="nSave">حفظ</button><button class="sbtn" type="button" id="nX">إغلاق</button></div>');
+  function save(){
+    var txt=$('#nTxt',m).value, tie=$('#nTie',m)&&$('#nTie',m).checked, r=null;
+    if(!txt.trim()){ toast('اكتب الملاحظة أولاً.'); return }
+    change(function(s){ r=cur?PL.editNote(s,cur.id,txt):PL.addNote(s,{lesson:lessonId,slide:slide,text:txt,classId:tie?ctx.classId:'',date:ctx.date,period:ctx.period}) });
+    if(!r){ toast('تعذّر حفظ الملاحظة.'); return }
+    closeModal(); toast('حُفظت الملاحظة'); if(host.id===lessonId) focusLesson();
+  }
+  $('#nSave',m).addEventListener('click',save);
+  $('#nX',m).addEventListener('click',function(){ closeModal(); if(host.id===lessonId) focusLesson() });
+  $('#nTxt',m).addEventListener('keydown',function(e){ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); save() } });
+  m.addEventListener('click',function(e){
+    var ed=e.target.closest('[data-nedit]'), de=e.target.closest('[data-ndel]');
+    if(ed){ closeModal(); openNoteEditor(lessonId,slide,ed.getAttribute('data-nedit')) }
+    else if(de){ deleteNote(de.getAttribute('data-ndel'),function(){ closeModal(); openNoteEditor(lessonId,slide,'') }) }
+  });
+}
+function openLessonNotes(lessonId){
+  var L=LESSONS[lessonId]; if(!L) return; var items=PL.notesOf(D(),lessonId);
+  var m=modal('<h2>ملاحظاتي على الدرس</h2><p class="hint" style="margin:0">'+ar(L.code)+' · '+esc(L.title)+'</p>'+
+    (items.length?'<div class="nlist tall">'+noteItems(items,true)+'</div>':'<p class="hint">ما عندك ملاحظات على هذا الدرس.</p>')+
+    '<div class="acts2"><button class="sbtn" type="button" id="nX">إغلاق</button></div>');
+  $('#nX',m).addEventListener('click',closeModal);
+  m.addEventListener('click',function(e){
+    var op=e.target.closest('[data-nopen]'), ed=e.target.closest('[data-nedit]'), de=e.target.closest('[data-ndel]');
+    if(op){ host.slides[lessonId]=+op.getAttribute('data-nopen'); closeModal(); go(lessonHash(lessonId)) }
+    else if(ed){ var id=ed.getAttribute('data-nedit'), n=PL.notesOf(D(),lessonId).filter(function(x){return x.id===id})[0]; if(n){ closeModal(); openNoteEditor(lessonId,n.slide,id) } }
+    else if(de){ deleteNote(de.getAttribute('data-ndel'),function(){ openLessonNotes(lessonId) }) }
+  });
 }
 
 /* ---------- teacher's records: my classes, summary, student report ---------- */
@@ -2647,7 +2759,7 @@ function importDialog(){
   });
   $('#imGo',m).addEventListener('click',function(){
     if(!parsed) return; var r=null; change(function(s){r=PL.mergeInto(s,parsed.state)}); closeModal();
-    toast(r.added?'تم الدمج: أُضيفت '+ar(r.added)+' شعبة'+(r.skipped?' (وتُركت '+ar(r.skipped)+' موجودة عندك)':''):(r.skipped?'كل الشعب موجودة عندك، وأُضيف ما ينقصها من الحصص فقط.':'لا جديد في الملف.'));
+    toast((r.added?'تم الدمج: أُضيفت '+ar(r.added)+' شعبة'+(r.skipped?' (وتُركت '+ar(r.skipped)+' موجودة عندك)':''):(r.skipped?'كل الشعب موجودة عندك، وأُضيف ما ينقصها من الحصص فقط.':(r.notes?'تم الدمج.':'لا جديد في الملف.')))+(r.notes?' وأُضيفت '+ar(r.notes)+' ملاحظة على الدروس.':''));
   });
   $('[data-close]',m).addEventListener('click',closeModal);
 }
@@ -2697,6 +2809,7 @@ function renderStudent(){
 
 /* ---------- events, boot ---------- */
 function onDocClick(e){
+  var nb=e.target.closest&&e.target.closest('[data-nl]'); if(nb){ e.preventDefault(); openLessonNotes(nb.getAttribute('data-nl')); return }
   var t=e.target, b=t.closest('[data-act],[data-start],[data-back],[data-nav],[data-nav2],[data-sub],[data-sumof],[data-editc],[data-slot],[data-stu],th[data-k],.unit>button');
   if(!b) return;
   var act=b.getAttribute('data-act');
