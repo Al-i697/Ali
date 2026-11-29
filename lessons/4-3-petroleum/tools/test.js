@@ -29,7 +29,7 @@ const results=[]; const errs=[];
     }); return bad.slice(0,3).join(' | ') }) }
   const cnt=async(l)=>await l.count(), vis=async(l)=>await l.isVisible();
   async function ticket(p,sl,seq){
-    for(const a of seq){ const q=sl.locator('.tq.cur'); if(a.num!==undefined) await fill(q,'.nin',a.num); else await q.locator('.opt').nth(a.opt).click();
+    for(const a of seq){ const q=sl.locator('.tq.cur'); if(a.num!==undefined) await fill(q,'.nin',a.num); else await q.locator('.opt[data-i="'+a.opt+'"]').click();
       await p.waitForTimeout(150); await sl.locator('#tkn').click(); await p.waitForTimeout(150) }
     const s=sl.locator('.score'); if(!(await vis(s))) return false;
     const t=await s.locator('b').textContent(); return t.split('/')[0].trim()===t.split('/')[1].trim();
@@ -43,12 +43,12 @@ const results=[]; const errs=[];
 
   const O=(n)=>Array.from({length:n},()=>({opt:0}));
   await T('goals',async(p,sl)=>{await sl.locator('.gi').first().click(); return await sl.locator('.gi.done').count()===1});
-  await T('types',async(p,sl)=>{ if(!await cards(sl)) return false; await sl.locator('#qp .opt').nth(0).click(); return await gb(p,sl)});
-  await T('form',async(p,sl)=>{ for(let i=0;i<5;i++) await sl.locator('#nx').click(); await sl.locator('#qp .opt').nth(0).click(); return await gb(p,sl)});
+  await T('types',async(p,sl)=>{ if(!await cards(sl)) return false; await sl.locator('#qp .opt[data-i="0"]').click(); return await gb(p,sl)});
+  await T('form',async(p,sl)=>{ for(let i=0;i<5;i++) await sl.locator('#nx').click(); await sl.locator('#qp .opt[data-i="0"]').click(); return await gb(p,sl)});
   await T('fields',async(p,sl)=>{ if(!await cards(sl)) return false; await fill(sl,'.nin[data-n="yr"]',45); return await gb(p,sl)});
   await T('burn',async(p,sl)=>{const S=[[1,2,1,2],[1,5,3,4],[2,13,8,10]]; for(let i=0;i<3;i++){ await sl.locator('.tab[data-i="'+i+'"]').click(); for(let k=0;k<4;k++) for(let j=1;j<S[i][k];j++) await sl.locator('.coef button[data-k="'+k+'"][data-d="1"]').click(); await p.waitForTimeout(100); if(!(await sl.locator('.fb').first().textContent()).includes('✓')) return false } return await gb(p,sl)});
-  await T('refine',async(p,sl)=>{ if(!await cards(sl)) return false; await sl.locator('#qp .opt').nth(0).click(); return await gb(p,sl)});
-  await T('process',async(p,sl)=>{ for(let i=0;i<5;i++) await sl.locator('#nx').click(); await sl.locator('#qp .opt').nth(0).click(); return await gb(p,sl)});
+  await T('refine',async(p,sl)=>{ if(!await cards(sl)) return false; await sl.locator('#qp .opt[data-i="0"]').click(); return await gb(p,sl)});
+  await T('process',async(p,sl)=>{ for(let i=0;i<5;i++) await sl.locator('#nx').click(); await sl.locator('#qp .opt[data-i="0"]').click(); return await gb(p,sl)});
   await T('tower',async(p,sl)=>{ for(let i=0;i<8;i++) await sl.locator('.lv').nth(i).click(); return await gb(p,sl)});
   await T('order',async(p,sl)=>{for(const k of ['1','2','3','4','5']) await tap(p,sl,k,'.mslot','.mchip'); return await gb(p,sl)});
   await T('uses',async(p,sl)=>{for(const k of ['gas','gasl','naph','kero','dies','fuel','lube','asph']) await tap(p,sl,k,'.mslot','.mchip'); return await gb(p,sl)});
@@ -56,9 +56,9 @@ const results=[]; const errs=[];
   await T('why',async(p,sl)=>ticket(p,sl,O(5)));
   await T('lab',async(p,sl)=>{ const seq=['h','h','h','s','h','h','s','h','h','s','h','h']; for(const a of seq){ await sl.locator(a==='h'?'#ht':'#sw').click(); await p.waitForTimeout(80) } return await gb(p,sl)});
   await T('labq',async(p,sl)=>ticket(p,sl,O(7)));
-  await T('need',async(p,sl)=>{ await sl.locator('#sd').click(); for(let i=0;i<3;i++){ await sl.locator('.tq.cur .opt').nth(0).click(); await p.waitForTimeout(120); await sl.locator('#tkn').click(); await p.waitForTimeout(120) } return await gb(p,sl)});
-  await T('define',async(p,sl)=>{ if(!await cards(sl)) return false; await sl.locator('#qp .opt').nth(0).click(); return await gb(p,sl)});
-  await T('crack1',async(p,sl)=>{ await sl.locator('[data-h="a"]').click({force:true}); await sl.locator('[data-h="b"]').click({force:true}); await sl.locator('#qp .opt').nth(0).click(); return await gb(p,sl)});
+  await T('need',async(p,sl)=>{ await sl.locator('#sd').click(); for(let i=0;i<3;i++){ await sl.locator('.tq.cur .opt[data-i="0"]').click(); await p.waitForTimeout(120); await sl.locator('#tkn').click(); await p.waitForTimeout(120) } return await gb(p,sl)});
+  await T('define',async(p,sl)=>{ if(!await cards(sl)) return false; await sl.locator('#qp .opt[data-i="0"]').click(); return await gb(p,sl)});
+  await T('crack1',async(p,sl)=>{ await sl.locator('[data-h="a"]').click({force:true}); await sl.locator('[data-h="b"]').click({force:true}); await sl.locator('#qp .opt[data-i="0"]').click(); return await gb(p,sl)});
   await T('crack2',async(p,sl)=>{ for(let i=0;i<3;i++) await sl.locator('[data-st="n"] button[data-d="1"]').click(); await fill(sl,'.nin[data-n="c4"]',4); await fill(sl,'.nin[data-n="h8"]',8); return await gb(p,sl)});
   await T('octane',async(p,sl)=>{ for(let i=0;i<6;i++) await sl.locator('#ob .tab').nth(i).click(); await fill(sl,'.nin[data-n="tot"]',6); return await gb(p,sl)});
   await T('labc',async(p,sl)=>{ for(let k=0;k<8;k++){ await sl.locator('#sl button[data-k="'+k+'"]').click(); await p.waitForTimeout(80) } return await gb(p,sl)});

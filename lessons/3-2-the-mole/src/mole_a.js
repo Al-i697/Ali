@@ -31,7 +31,7 @@ slide({id:'count',ch:1,title:'تمهيد: كم عدد…؟',tag:'سؤال',
   return `<div class="col grow" style="gap:12px;justify-content:flex-start">
    <div style="display:flex;gap:16px">${C.map(function(c){return `<div class="frm brk" style="flex:1;align-items:center;padding:8px 12px 8px;gap:4px"><img class="pic" src="${IMG[c[0]]}" alt="" style="width:112px;height:112px"><h3 style="margin:0;font-family:var(--font-display);font-size:23px;text-align:center;line-height:1.25">${c[1]}</h3></div>`}).join('')}</div>
    <div class="panel" style="padding:12px 20px;gap:6px"><p class="lead" style="font-size:27px;margin:0"><b>لو كان عندنا كيس كامل من الأرز، ما أنسب طريقة لمعرفة عدد حباته؟</b></p>
-    ${optsHTML([{t:'نعدّها حبة حبة'},{t:'نخمّن بالنظر فقط'},{t:'نزن الكتلة الكلية ثم نقسمها على كتلة الحبة الواحدة'}])}
+    ${optsHTML([{t:'نعدّها حبة حبة حتى نصل إلى آخر حبة في الكيس'},{t:'نخمّن عددها بالنظر إلى حجم الكيس وشكله'},{t:'نزن الكتلة الكلية ثم نقسمها على كتلة الحبة'}])}
     <div class="fb" style="min-height:28px"></div></div>
    <div class="gbar hide" id="gb">نعدّ الأشياء الكثيرة بوزنها! فهل نقدر نعدّ الذرات بنفس الفكرة؟</div></div>`;},
  init:function(el){
@@ -153,7 +153,7 @@ slide({id:'single',ch:2,title:'لماذا لا نزن ذرة واحدة؟',tag:'
   <img class="pic fade" src="${IMG.device}" alt="" style="width:400px;flex:none">
   <div class="col" style="flex:1;gap:12px;justify-content:center">
    <div class="panel" style="padding:14px 22px;gap:8px"><p class="lead" style="margin:0;font-size:29px"><b>لماذا لا يستطيع الكيميائي أن يزن ذرة واحدة ثم يجعلها تتفاعل مع ذرة أخرى؟</b></p>
-    ${optsHTML([{t:'لأن الذرات تتغير كتلتها كل لحظة'},{t:'لأن الذرات والجزيئات متناهية الصغر'},{t:'لأن الميزان يحتاج مادة سائلة'}])}<div class="fb" style="min-height:28px"></div></div>
+    ${optsHTML([{t:'لأن الذرات تتغير كتلتها كل لحظة أثناء الوزن'},{t:'لأن الذرات والجزيئات متناهية الصغر'},{t:'لأن الميزان يحتاج مادة سائلة حتى يعمل'}])}<div class="fb" style="min-height:28px"></div></div>
    <div class="frm brk gold hide" id="ans" style="padding:14px 22px"><p class="big" style="margin:0;font-size:28px;line-height:1.55">لا يمكن وزن ذرة مفردة أو جزيء مفرد وجعله يتفاعل مع ذرة أخرى أو جزيء آخر لأن الذرات والجزيئات <b style="color:var(--gold)">متناهية الصغر</b>.</p></div></div></div>`;},
  init:function(el){
   bindMcq($('.panel',el),[{t:'',why:'كتلة الذرة ثابتة؛ المشكلة في صغرها'},{t:'',ok:true,why:'صح'},{t:'',why:'ما لها علاقة بحالة المادة'}],$('.fb',el),function(){var a=$('#ans',el); a.classList.remove('hide'); a.classList.add('up')});

@@ -56,7 +56,7 @@ slide({id:'form',ch:1,title:'كيف يتكوّن الوقود الأحفوري؟
     <div class="fb" style="min-height:24px"></div></div>
    <div class="col" style="width:380px;flex:none;gap:10px;justify-content:center">
     <div class="panel compact" id="qp" style="padding:12px 16px;gap:6px"><div style="font-size:22px;font-weight:800">لماذا يوجد النفط والغاز الطبيعي معاً في العادة؟</div>
-     ${optsHTML([{t:'لأنهما تكوّنا من أجسام كائنات بحرية دقيقة'},{t:'لأنهما يتكوّنان من الفحم'},{t:'لأن الغاز يذوب في النفط فقط'}])}<div class="fb" style="min-height:24px"></div></div>
+     ${optsHTML([{t:'لأنهما تكوّنا من أجسام كائنات بحرية دقيقة'},{t:'لأنهما يتكوّنان من الفحم عند تسخينه تحت الأرض'},{t:'لأن الغاز يذوب في النفط فقط ولا يوجد وحده أبداً'}])}<div class="fb" style="min-height:24px"></div></div>
     <div class="gbar hide" id="gb" style="font-size:21px">الوقود الأحفوري مورد <b>غير متجدد ومحدود</b>: تكوّن عبر ملايين السنين.</div></div></div>`;},
  init:function(el){
   var k=0,d=false,q=false; function chk(){ if(d&&q) unhide(el) }

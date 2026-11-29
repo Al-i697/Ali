@@ -16,7 +16,7 @@ def build(num, title, parts, args, css_extra=(), skin=None, eqlab=False, shuffle
     """skin='photo': still photographs (u4/photobg.js instead of bg.js, no 3D scenes) behind solid coloured cards (u4/skin_photo.css).
     skin='cards': the living background engine (bg.js, 3D molecules, photos that zoom, drift and cross-fade) behind the same solid cards and click-by-click points.
     eqlab=True: adds the formulas-and-equations workshop (u4/eqlab.js + eqlab.css) used by the unit-1 lessons.
-    shuffle=True: adds u4/shuffle.js, which shuffles every group of choices so the right answer is not always the first (unit-1 lessons).
+    shuffle=True: adds u4/shuffle.js, which shuffles every group of choices so the right answer is not always the first (all lessons).
     digits=True: adds u4/digits.js, which shows one numeral style (Western digits, with . , % to match) on every slide.
     book=True: the page of the book on every slide listed in src/pages.js (u4/bookpg.js, a badge above the title) and the shared definition card and how-to strip (u4/defn.js + u4/book.css).
     kinds=True: the kind of each slide (تمهيد، شرح، مثال، نشاط، تدريب، امتحان، تذكرة خروج، الواجب) as a coloured pill, a coloured line under each progress segment and a key in the index (u4/kinds.js + u4/kinds.css).

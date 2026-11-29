@@ -30,7 +30,7 @@ slide({id:'prior',ch:0,title:'التقويم القبلي',tag:'ماذا تذك�
     <div class="gbar hide" id="gb" style="font-size:20px;padding:8px 18px;max-width:560px">اليوم ننتقل إلى مجموعة أخرى: <b>المجموعة I</b>، فلزات تختلف عن الانتقالية في كل ما ذكرناه.</div></div>
    <div class="col" style="width:440px;flex:none;gap:12px;justify-content:center">
     <div class="panel compact" id="q" style="padding:12px 16px;gap:8px"><div style="font-size:22px;font-weight:800">ما الذي يميّز العناصر الانتقالية عن غيرها من الفلزات؟</div>
-     ${optsHTML([{t:'مركّباتها ملوّنة وغالباً تعمل حفّازات'},{t:'تتفاعل بعنف مع الماء'},{t:'لينة وتُقطع بالسكين'}])}<div class="fb" style="min-height:26px"></div></div></div></div>`;},
+     ${optsHTML([{t:'مركّباتها ملوّنة وغالباً تعمل حفّازات'},{t:'تتفاعل بعنف مع الماء وتُخزّن تحت الزيت'},{t:'لينة وتُقطع بالسكين وكثافتها منخفضة جداً'}])}<div class="fb" style="min-height:26px"></div></div></div></div>`;},
  init:function(el){ bindMcq($('#q',el),[{t:'',ok:true,why:'صح: ألوان مركّباتها وحفّازيتها وتعدد تكافؤها'},{t:'',why:'التفاعل العنيف مع الماء ليس من صفات الانتقالية'},{t:'',why:'الانتقالية صلبة وقوية، واللين صفة فلزات أخرى'}],$('.fb',el),function(){unhide(el)}) },
  note:'<ul><li>التقويم القبلي من عرض NotebookLM (تقويم قبلي عن العناصر الانتقالية، وهو الدرس السابق ١-٢) وعرضك («حدّد العناصر الانتقالية في الجدول الدوري، وما الذي يميّزها؟»).</li></ul>'});
 
@@ -111,7 +111,7 @@ slide({id:'store',ch:1,title:'لماذا تُخزَّن في الزيت؟',tag:'
     <div class="gbar hide" id="gb" style="font-size:20px">كلما نزلنا في المجموعة <b>زاد النشاط</b>: يفقد البوتاسيوم لمعانه أسرع الجميع. لذلك تُحفظ في <b>الزيت</b>.</div></div>
    <div class="col" style="width:380px;flex:none;gap:12px;justify-content:center">
     <div class="panel compact" id="q" style="padding:12px 16px;gap:8px"><div style="font-size:22px;font-weight:800">لماذا يجب تخزين الفلزات القلوية داخل زيوت خاصة؟</div>
-     ${optsHTML([{t:'لمنع تفاعلها مع الأكسجين وبخار الماء في الهواء'},{t:'لأنها تذوب في الزيت'},{t:'لتصبح أكثر لمعاناً'}])}<div class="fb" style="min-height:26px"></div></div></div></div>`;},
+     ${optsHTML([{t:'لمنع تفاعلها مع الأكسجين وبخار الماء في الهواء'},{t:'لأنها تذوب في الزيت فتتحول إلى محلول يسهل حفظه'},{t:'لتصبح أكثر لمعاناً وليناً عند استخدامها لاحقاً'}])}<div class="fb" style="min-height:26px"></div></div></div></div>`;},
  init:function(el){
   var run=false, ans=false;
   function chk(){ if(ans&&run) unhide(el) }
