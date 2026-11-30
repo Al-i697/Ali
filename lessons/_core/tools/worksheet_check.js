@@ -24,11 +24,14 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
      const sh=document.querySelector('#wsov .wsheet'), t=sh.innerText, h=sh.innerHTML, blocks=sh.querySelectorAll('.wsq').length;
      const lines=[...sh.querySelectorAll('.wsl:not(.cin)')], filled=lines.filter(l=>/\S/.test(l.textContent)), num=filled.filter(l=>/^-?[\d.]+(e[+-]?\d+)?$/.test(l.textContent.trim()));
      const groups=[...sh.querySelectorAll('.wsbody')].map(b=>({id:b.closest('.wsq').getAttribute('data-id'),opts:b.querySelectorAll('.wso').length,ok:b.querySelectorAll('.wso.ok').length}));
-     return {blocks,lines:lines.length,filled:filled.length,num:num.length,groups,
+     const cards=[...sh.querySelectorAll('.wscard')], cardAns=cards.filter(c=>/\S/.test((c.querySelector('.wsca')||{textContent:''}).textContent)), cardLines=cards.filter(c=>c.querySelectorAll('.wscl').length>=2), tf=[...sh.querySelectorAll('.wsbody .cls .wsel')];
+     return {cards:cards.length,cardAns:cardAns.length,cardLines:cardLines.length,tf:tf.length,tfOk:tf.filter(x=>x.querySelectorAll('.wsc.ok').length===1).length,tfAny:tf.filter(x=>x.querySelectorAll('.wsc.ok').length>0).length,blocks,lines:lines.length,filled:filled.length,num:num.length,groups,
        junk:[/undefined|\[object|\bNaN\b/.test(t)?'undefined/NaN text':'', /class="[^"]*\b(ptn|fx|pt-h)\b/.test(h)?'leftover animation classes':'', sh.querySelector('.wsbody input,.wsbody button,.wsbody .fb,.wsbody .go')?'input/button/feedback element left':''].filter(Boolean),
        hidden:[...sh.querySelectorAll('.wsq')].filter(q=>!q.querySelector('.wsbody *')).map(q=>q.getAttribute('data-id'))}},mode);
    const r=res[mode], nm=mode==='s'?'student':'teacher';
    if(!r.blocks) bad.push(nm+': no blocks'); r.junk.forEach(j=>bad.push(nm+': '+j)); if(r.hidden.length) bad.push(nm+': empty blocks '+r.hidden.join(','));
+   if(mode==='s'){ if(r.cardAns) bad.push('student: '+r.cardAns+' question card(s) print their answer'); if(r.cards!==r.cardLines) bad.push('student: '+(r.cards-r.cardLines)+' question card(s) have no writing lines'); if(r.tfAny) bad.push('student: '+r.tfAny+' true/false row(s) are already ticked') }
+   if(mode==='t'){ if(r.cardAns!==r.cards) bad.push('teacher: '+(r.cards-r.cardAns)+' of '+r.cards+' question cards have no answer'); if(r.tfOk!==r.tf) bad.push('teacher: '+(r.tf-r.tfOk)+' of '+r.tf+' true/false rows do not have exactly one tick') }
    if(mode==='s'&&r.filled) bad.push('student: '+r.filled+' answer line(s) are not empty');
    if(mode==='t'){ if(r.filled!==r.lines) bad.push('teacher: '+(r.lines-r.filled)+' of '+r.lines+' answer lines have no answer'); if(r.num!==r.filled) bad.push('teacher: '+(r.filled-r.num)+' answers are not numbers');
      const noTick=r.groups.filter(g=>g.opts&&g.ok===0).map(g=>g.id); if(noTick.length) bad.push('teacher: no ticked choice in '+noTick.join(',')) }
@@ -39,6 +42,6 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
  // in print only the worksheet shows
  await p.emulateMedia({media:'print'}); const vis=await p.evaluate(()=>[...document.body.children].filter(e=>e.id!=='wsov'&&getComputedStyle(e).display!=='none').map(e=>e.tagName+'#'+e.id)); await p.emulateMedia({media:'screen'});
  if(vis.length) bad.push('in print these stay visible: '+vis.join(', '));
- console.log('printable slides',info.n,'· groups',info.groups.join(','),'· student blocks',res.s.blocks,'· answer lines',res.s.lines,'· pages (student/teacher)',res.s.pages+'/'+res.t.pages,'· teacher answers filled',res.t.filled+'/'+res.t.lines);
+ console.log('printable slides',info.n,'· groups',info.groups.join(','),'· student blocks',res.s.blocks,'· answer lines',res.s.lines,'· pages (student/teacher)',res.s.pages+'/'+res.t.pages,'· teacher answers filled',res.t.filled+'/'+res.t.lines,'· question cards',res.s.cards,'(teacher answers '+res.t.cardAns+')','· true/false rows',res.s.tf);
  console.log(bad.length?bad.join('\n'):'worksheets ok'); console.log('errors',errs.length?errs.slice(0,3):'none');
  await b.close(); process.exit(bad.length||errs.length?1:0)})();

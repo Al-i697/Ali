@@ -15,3 +15,7 @@ var KINDS={world:'intro',lead1:'intro',why:'learn',rankord:'act',hier2:'act',bin
   exA:'exam',exB:'exam',exC:'exam',exD:'exam',
   /* the practical investigation is outside the exam (teacher's request) and comes last: kind إثراء */
   inv1:'extra',inv2:'extra'};
+/* the printable worksheets (u4/worksheet.js): the question cards and the true/false rows print too, with the lead-in questions and the enrichment as groups of their own */
+var WSCARDS=true;
+/* slides that can only be answered on screen (a walker, drag and drop) stay out of the worksheets */
+var WSNO=['world','keysea','keyshark'];

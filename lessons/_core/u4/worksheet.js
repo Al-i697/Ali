@@ -13,12 +13,16 @@
   var _bn=bindNum; bindNum=function(box,ans){ try{ NUMS.set(box,ans) }catch(e){} return _bn.apply(this,arguments) };
   var _bm=bindMcq; bindMcq=function(root,opts){ MCQS.push({root:root,opts:opts}); return _bm.apply(this,arguments) };
 
-  var GROUPS=[['act','الأنشطة'],['ask','التدريبات والتمارين'],['eou','أسئلة نهاية الوحدة'],['exam','أسئلة الامتحانات'],['exit','تذاكر الخروج'],['hw','الواجب']];
+  function cards(){ return typeof WSCARDS!=='undefined'&&WSCARDS }   /* (read when needed: the lesson's src/pages.js is loaded after this file) */
+  /* a lesson that has question cards (press a card to show its answer) and true/false rows sets  var WSCARDS=true  in src/pages.js: they print too, and the lead-in questions and the enrichment get their own groups */
+  var GROUPS=[['intro','أسئلة التمهيد'],['act','الأنشطة'],['ask','التدريبات والتمارين'],['eou','أسئلة نهاية الوحدة'],['exam','أسئلة الامتحانات'],['exit','تذاكر الخروج'],['extra','إثراء (لا يدخل الاختبار)'],['hw','الواجب']];
   var MODE='s', SEL=null, LIST=null;   /* s = student's copy, t = teacher's copy */
 
   function plain(h){ return String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim() }
   function groupOf(s){
     if(s.kind==='hw') return 'hw';
+    if(cards()&&s.kind==='intro') return 'intro';
+    if(cards()&&s.kind==='extra') return 'extra';
     if(s.kind==='exam') return 'exam';
     if(s.kind==='exit') return 'exit';
     if(/نهاية الوحدة/.test(plain(s.title))) return 'eou';
@@ -33,7 +37,7 @@
       var g=groupOf(s); if(!g) return;
       if(g!=='hw'){
         var el=build(i);
-        if(!el.querySelector('input,.opts,.sel')) return;
+        if(!el.querySelector('input,.opts,.sel')&&!(cards()&&el.querySelector('.rcard,.cls'))) return;
         if(el.querySelector('.mslot,.mchip')) return;
         if(/^lab\d*$/.test(s.id)) return;
         if(typeof WSNO!=='undefined'&&WSNO.indexOf(s.id)>=0) return;   /* slides a lesson lists in src/pages.js  var WSNO=[...]  because they can only be answered on screen */
@@ -66,6 +70,18 @@
       if(!found&&o) ok=o.getAttribute('data-ok')==='1';   /* a choice list built by the slide itself marks the right ones with data-ok */
       d.className='wso'+(teacher&&ok?' ok':''); d.innerHTML=b.innerHTML; b.parentNode.replaceChild(d,b);
     });
+    if(cards()){
+      [].slice.call(c.querySelectorAll('.rcard')).forEach(function(b){
+        var q=b.querySelector('.rt>b'), x=b.querySelector('.rx'), n=b.querySelector('.rn'), d=document.createElement('div'); d.className='wscard';
+        d.innerHTML='<div class="wscq"><span class="wscn">'+(n?n.innerHTML:'')+'</span><span>'+(q?q.innerHTML:'')+'</span></div>'+(teacher?'<div class="wsca">'+(x?x.innerHTML:'')+'</div>':'<div class="wscl"></div><div class="wscl"></div>');
+        b.parentNode.replaceChild(d,b);
+      });
+      [].slice.call(c.querySelectorAll('.cls')).forEach(function(r){
+        var a=r.getAttribute('data-a'), box=document.createElement('span'); box.className='wsel';
+        [].slice.call(r.querySelectorAll('button')).forEach(function(b){ var d=document.createElement('span'); d.className='wsc'+(teacher&&b.getAttribute('data-v')===a?' ok':''); d.textContent=b.textContent.trim(); box.appendChild(d); b.parentNode.removeChild(b) });
+        r.appendChild(box);
+      });
+    }
     var oS=[].slice.call(body.querySelectorAll('.sel button')), cS=[].slice.call(c.querySelectorAll('.sel button'));
     cS.forEach(function(b,j){
       var d=document.createElement('span'), ok=oS[j]&&oS[j].getAttribute('data-ok')==='1';
@@ -134,7 +150,7 @@
   }
   function open(){
     var L=collect();
-    if(!SEL){ SEL={}; L.forEach(function(x){ SEL[x.id]=(x.g!=='hw') }) }
+    if(!SEL){ SEL={}; L.forEach(function(x){ SEL[x.id]=(x.g!=='hw'&&x.g!=='extra') }) }
     var ov=document.getElementById('wsov');
     if(!ov){
       ov=document.createElement('div'); ov.id='wsov'; ov.className='wsov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','أوراق الطلاب للطباعة');

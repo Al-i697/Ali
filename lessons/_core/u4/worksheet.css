@@ -47,6 +47,14 @@
 .wsheet .wsbody .pq,.wsheet .wsbody .qr,.wsheet .wsbody .tq,.wsheet .wsbody .panel{break-inside:avoid}
 .wsheet .wsbody .tq{display:block!important; margin:0 0 12px}
 .wsheet .wsbody .qr{margin:8px 0}
+/* question cards (a question with empty lines; the teacher's copy shows the model answer) */
+.wsheet .wscard{margin:0 0 10px; break-inside:avoid}
+.wsheet .wscq{display:flex; gap:10px; align-items:baseline; font-weight:700}
+.wsheet .wscn{flex:none; min-width:1.6em; height:1.6em; line-height:1.6em; text-align:center; border:1.5px solid #14202b; border-radius:50%; font-size:.85em}
+.wsheet .wscl{height:1.9em; border-bottom:1.5px solid #14202b; margin-inline-start:2.6em}
+.wsheet .wsca{margin:4px 2.6em 0 0; padding:4px 10px; border:1.5px solid #0a6b2c; border-radius:8px; font-weight:600}
+.wsheet .wsbody .wsca,.wsheet .wsbody .wsca *{color:#0a6b2c!important}
+.wsheet .wsbody .cls{display:grid!important; grid-template-columns:1fr auto!important; gap:12px; align-items:center; margin:6px 0; padding:2px 8px; border:1.5px solid #8a96a0!important; border-radius:8px}
 /* answer lines, choices */
 .wsheet .xcnt:empty,.wsheet .xv:empty{border-bottom:1.5px solid #14202b; min-height:1.4em}
 .wsheet .wsa{display:inline-flex; align-items:flex-end; gap:6px; vertical-align:bottom}

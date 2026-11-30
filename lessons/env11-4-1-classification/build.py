@@ -3,4 +3,4 @@
 import sys
 sys.path.insert(0, '../_core/tools')
 from u4build import build
-build('e41', 'تصنيف الكائنات الحية البحرية ٤-١', ['photos.js', 'helpers.js', 'svgs.js', 'part_a.js', 'part_b.js', 'part_c.js', 'part_d.js', 'part_e.js', 'part_f.js', 'tail.js'], sys.argv, css_extra=['unit4.css'], skin='cards', shuffle=True, digits=True, book=True, tools=True, kinds=True, predict=False, summary=True, ocean=True)
+build('e41', 'تصنيف الكائنات الحية البحرية ٤-١', ['photos.js', 'helpers.js', 'svgs.js', 'part_a.js', 'part_b.js', 'part_c.js', 'part_d.js', 'part_e.js', 'part_f.js', 'tail.js'], sys.argv, css_extra=['unit4.css'], skin='cards', shuffle=True, digits=True, book=True, tools=True, kinds=True, predict=False, summary=True, worksheet=True, ocean=True)
