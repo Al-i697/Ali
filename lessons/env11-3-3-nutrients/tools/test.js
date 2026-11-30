@@ -1,7 +1,7 @@
 /* Interaction tests for the environmental-science lesson 3-3 (nutrient cycles): every slide is driven the way a student would use it. Run from the lesson folder: node tools/test.js */
 const {chromium}=require('playwright');
 const URL='file://'+process.cwd()+'/lessone33.html';
-const IDS=["goals","lead1","lead2","nut","elem","tab33","forms","act41","cyc","bio","abio","phase","salm1","salm2","res","conc","proc5","gas","exc","upw","run","tect","procq","act44","uptake","snow","harv","q911","act44b","carbon","dz1","dz2","dz3","dz4","dz5","dz6","dzq","eou3","eou7","eou11","abq3","abq4","exam","tk","hw"];
+const IDS=["goals","lead1","lead2","nut","elem","tab33","forms","act41","cyc","bio","abio","phase","res","conc","proc5","gas","exc","upw","run","tect","procq","act44","uptake","snow","harv","q911","act44b","carbon","eou3","eou7","eou11","abq3","abq4","exam","tk","hw","salm1","salm2","dz1","dz2","dz3","dz4","dz5","dz6","dzq"];
 const results=[]; const errs=[]; const ONLY=(process.env.ONLY||'').split(',').filter(Boolean);   /* ONLY=res,cyc node tools/test.js runs just those slides */
 (async()=>{
   const b=await chromium.launch();
