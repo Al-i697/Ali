@@ -1,0 +1,55 @@
+/* ---------- lesson 4-1: styles of this lesson (the look itself is _core/u4/ocean.css) ---------- */
+/* the cover (goals slide) */
+.cv{display:flex; gap:28px; flex:1; align-items:stretch; position:relative}
+.cvt{flex:1; min-width:0; display:flex; flex-direction:column; justify-content:center; gap:2px; padding-top:8px}
+.cvu{display:inline-flex; gap:10px; align-items:center; font:700 18px/1 var(--font-display); color:var(--cyan)}
+.cvu::before{content:""; width:34px; height:3px; background:var(--edge); border-radius:2px}
+.cvn{font:800 92px/1 var(--font-display); color:var(--coral-d); direction:ltr; text-align:right; letter-spacing:-2px; margin-top:4px}
+.cvn i{font-style:normal; color:var(--edge); margin:0 4px}
+.cv h1{margin:0; font:800 46px/1.15 var(--font-display); color:var(--ink)}
+.cven{font:italic 600 22px "STIX Two Text",serif; color:var(--cyan); direction:ltr; text-align:right; margin-top:2px}
+.cvp{margin:14px 0 6px; font:700 19px/1.3 var(--font-display); color:var(--muted)}
+.cvg{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.cvg .gi{font-size:15.5px; line-height:1.4; padding:8px 12px}
+.cva{width:370px; flex:none; display:flex; align-items:center}
+.cva .ofr{width:100%}
+/* a scientific name: printed (italics) or handwritten (each word underlined) */
+.lat.hand{font-style:normal; font-family:"Segoe Print","Bradley Hand",cursive,serif}
+.lat.hand .w{text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:2px}
+/* drawing plates, label slots over a picture */
+.fgv{display:block; width:100%; height:auto}
+.fgv text{font-family:Cairo,Tajawal,sans-serif; font-weight:700; fill:#0E2B45}
+.plate.fp{position:relative}
+.fsl{position:absolute; min-height:0!important; height:11%; display:flex; align-items:center; justify-content:center; padding:0!important; font-size:15px; font-weight:700}
+.fsl .mchip{margin:0; font-size:14px; padding:2px 6px; min-height:0}
+.fsl .ph{font-size:16px}
+.hand-note{font:700 16px var(--font-display); color:var(--coral)}
+/* classification of the penguin: rows with a slot each */
+.rkrows{display:grid; grid-template-columns:1fr 1fr; gap:8px 16px}
+.rkrow{display:flex; gap:8px; align-items:center}
+.rkn{flex:none; width:128px; font:700 17px/1.2 var(--font-display)}
+.rkrow .mslot{flex:1}
+/* six photographs to name with the key */
+.kgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+.kph{display:flex; flex-direction:column; gap:4px; position:relative}
+.kph .kimg{height:108px; border-radius:12px; background-size:cover; background-position:center; border:4px solid #fff; box-shadow:0 6px 14px rgba(14,43,69,.14)}
+.kph .kl{position:absolute; top:6px; inset-inline-end:8px; background:var(--ink); color:#fff; border-radius:8px; padding:1px 9px; font:800 16px var(--font-display)}
+.ktab{width:100%; border-collapse:collapse; font-size:15.5px; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 6px 16px rgba(14,43,69,.08)}
+.ktab th,.ktab td{padding:6px 10px; border-bottom:1px solid var(--line); text-align:start; line-height:1.35}
+.ktab thead th{background:var(--tint); color:var(--cyan)}
+.ktab tbody th{font-weight:700; color:var(--ink); width:44%}
+/* the tray of draggable chips wraps, and its chips are compact */
+.app .stage .tray{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; padding:8px; min-height:56px}
+.app .stage .tray .mchip{font-size:17px; padding:6px 12px; line-height:1.25}
+.ofr.flat .ph{border:0; box-shadow:none}
+.ofr.flat{margin:0}
+.ktab td,.ktab th{color:var(--ink)!important; opacity:1!important}
+.ktab thead th{color:var(--cyan)!important}
+.ladder.sm{gap:4px} .ladder.sm .rk{height:34px; font-size:16px; padding:0 10px; border-radius:9px}
+.ladder.sm .rk .v{font-size:15px; padding:3px 8px; min-width:0}
+.ladder.sm .rk .r{font-size:15px}
+.ladder .rk{height:44px}
+.pgrid .dfc.sm{margin:0}
+.pgrid .pb:last-child:nth-child(odd){grid-column:1/-1}
+.kph .mslot .mchip{font-size:15px; padding:4px 8px; margin:0; line-height:1.25}
+.kph .mslot{padding:2px!important}
