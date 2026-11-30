@@ -1493,6 +1493,7 @@ button.bot b{font-size:30px;font-family:var(--font-display);color:var(--gold)} b
 [data-k=exam]{--k:#FF7C98; --kb:#41283a}
 [data-k=exit]{--k:#FFA35A; --kb:#41302d}
 [data-k=hw]{--k:#CBC5E8; --kb:#35384c}
+[data-k=extra]{--k:#B4C0CC; --kb:#2c3440}
 /* the pill above the title, opposite corner to the page badge */
 .hd .kd{position:absolute; right:0; top:-34px; height:28px; display:inline-flex; align-items:center; gap:8px; padding:0 15px 0 13px; border-radius:15px; background:var(--kb,#161b2c); border:2px solid var(--k); color:#fff; font-weight:800; font-size:16px; line-height:1; white-space:nowrap; z-index:2}
 .hd .kd i{width:11px; height:11px; border-radius:50%; background:var(--k); flex:0 0 auto}
@@ -1609,6 +1610,14 @@ button.bot b{font-size:30px;font-family:var(--font-display);color:var(--gold)} b
 .wsheet .wsbody .pq,.wsheet .wsbody .qr,.wsheet .wsbody .tq,.wsheet .wsbody .panel{break-inside:avoid}
 .wsheet .wsbody .tq{display:block!important; margin:0 0 12px}
 .wsheet .wsbody .qr{margin:8px 0}
+/* question cards (a question with empty lines; the teacher's copy shows the model answer) */
+.wsheet .wscard{margin:0 0 10px; break-inside:avoid}
+.wsheet .wscq{display:flex; gap:10px; align-items:baseline; font-weight:700}
+.wsheet .wscn{flex:none; min-width:1.6em; height:1.6em; line-height:1.6em; text-align:center; border:1.5px solid #14202b; border-radius:50%; font-size:.85em}
+.wsheet .wscl{height:1.9em; border-bottom:1.5px solid #14202b; margin-inline-start:2.6em}
+.wsheet .wsca{margin:4px 2.6em 0 0; padding:4px 10px; border:1.5px solid #0a6b2c; border-radius:8px; font-weight:600}
+.wsheet .wsbody .wsca,.wsheet .wsbody .wsca *{color:#0a6b2c!important}
+.wsheet .wsbody .cls{display:grid!important; grid-template-columns:1fr auto!important; gap:12px; align-items:center; margin:6px 0; padding:2px 8px; border:1.5px solid #8a96a0!important; border-radius:8px}
 /* answer lines, choices */
 .wsheet .xcnt:empty,.wsheet .xv:empty{border-bottom:1.5px solid #14202b; min-height:1.4em}
 .wsheet .wsa{display:inline-flex; align-items:flex-end; gap:6px; vertical-align:bottom}
@@ -3912,7 +3921,7 @@ function warnHTML(o){ return cardHTML('warn',o) }
 function remHTML(o){ return cardHTML('rem',o) }
 
 /* the kind of every slide, shown with one fixed colour and one fixed word (teacher's request, November 2026):
-   تمهيد (lead-in) · شرح (explanation) · مثال (worked example) · نشاط (activity or lab) · تدريب (questions to answer) · امتحان (past exams) · تذكرة خروج · الواجب.
+   تمهيد (lead-in) · شرح (explanation) · مثال (worked example) · نشاط (activity or lab) · تدريب (questions to answer) · امتحان (past exams) · تذكرة خروج · الواجب · إثراء (extra: what is outside the exam, e.g. the case studies of the environmental-science lessons, placed last; adds no minutes to the lesson).
    Where it shows: a pill above the title (opposite corner to the page badge), a coloured line under each segment of the progress bar,
    the word in the footer, and a colour key plus a small tag on every row of the lesson index.
    The kind is worked out from the slide's id, title and tag; a lesson can override any slide with  var KINDS={slideId:'act',...}  in src/pages.js.
@@ -3926,11 +3935,12 @@ function remHTML(o){ return cardHTML('rem',o) }
     ask:['تدريب'],
     exam:['امتحان'],
     exit:['تذكرة خروج'],
-    hw:['الواجب']
+    hw:['الواجب'],
+    extra:['إثراء']
   };
-  var ORDER=['intro','learn','ex','act','ask','exam','exit','hw'];
+  var ORDER=['intro','learn','ex','act','ask','exam','exit','hw','extra'];
   /* suggested minutes for a slide of each kind (used in the teacher notes) */
-  var MIN={intro:3,learn:4,ex:6,act:10,ask:6,exam:6,exit:3,hw:1};
+  var MIN={intro:3,learn:4,ex:6,act:10,ask:6,exam:6,exit:3,hw:1,extra:0};
   function kindOf(o){
     var id=o.id||'', t=o.title||'', tg=o.tag||'';
     if(typeof KINDS!=='undefined'&&KINDS[id]) return KINDS[id];
@@ -3977,9 +3987,9 @@ function remHTML(o){ return cardHTML('rem',o) }
   paintChrome=function(){
     _pc.apply(this,arguments);
     var s=SLIDES[CUR], sm=WHERE&&WHERE.querySelector('small');
-    if(s&&s.kind&&sm&&!/^\s*(تمهيد|شرح|مثال|نشاط|تدريب|امتحان|تذكرة خروج|الواجب) ·/.test(sm.textContent)) sm.textContent=K[s.kind][0]+' · '+sm.textContent;
+    if(s&&s.kind&&sm&&!/^\s*(تمهيد|شرح|مثال|نشاط|تدريب|امتحان|تذكرة خروج|الواجب|إثراء) ·/.test(sm.textContent)) sm.textContent=K[s.kind][0]+' · '+sm.textContent;
     /* the suggested time for a slide of this kind, at the top of the teacher note (a rough guide, ours: «من عندي») */
-    var h4=NOTE&&NOTE.querySelector('h4'); if(s&&s.kind&&h4&&!NOTE.querySelector('.tmin')) h4.insertAdjacentHTML('afterend','<p class="tmin">⏱ الزمن المقترح: <b>'+mins(MIN[s.kind])+'</b> <small>(تقريبي)</small></p>');
+    var h4=NOTE&&NOTE.querySelector('h4'); if(s&&s.kind&&MIN[s.kind]&&h4&&!NOTE.querySelector('.tmin')) h4.insertAdjacentHTML('afterend','<p class="tmin">⏱ الزمن المقترح: <b>'+mins(MIN[s.kind])+'</b> <small>(تقريبي)</small></p>');
   };
   function mins(m){ return m===1?'دقيقة':(m===2?'دقيقتان':ar(m)+(m<=10?' دقائق':' دقيقة')) }
   window.SLIDEKIND={K:K,ORDER:ORDER,MIN:MIN,of:kindOf};
@@ -4253,12 +4263,16 @@ function remHTML(o){ return cardHTML('rem',o) }
   var _bn=bindNum; bindNum=function(box,ans){ try{ NUMS.set(box,ans) }catch(e){} return _bn.apply(this,arguments) };
   var _bm=bindMcq; bindMcq=function(root,opts){ MCQS.push({root:root,opts:opts}); return _bm.apply(this,arguments) };
 
-  var GROUPS=[['act','الأنشطة'],['ask','التدريبات والتمارين'],['eou','أسئلة نهاية الوحدة'],['exam','أسئلة الامتحانات'],['exit','تذاكر الخروج'],['hw','الواجب']];
+  function cards(){ return typeof WSCARDS!=='undefined'&&WSCARDS }   /* (read when needed: the lesson's src/pages.js is loaded after this file) */
+  /* a lesson that has question cards (press a card to show its answer) and true/false rows sets  var WSCARDS=true  in src/pages.js: they print too, and the lead-in questions and the enrichment get their own groups */
+  var GROUPS=[['intro','أسئلة التمهيد'],['act','الأنشطة'],['ask','التدريبات والتمارين'],['eou','أسئلة نهاية الوحدة'],['exam','أسئلة الامتحانات'],['exit','تذاكر الخروج'],['extra','إثراء (لا يدخل الاختبار)'],['hw','الواجب']];
   var MODE='s', SEL=null, LIST=null;   /* s = student's copy, t = teacher's copy */
 
   function plain(h){ return String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim() }
   function groupOf(s){
     if(s.kind==='hw') return 'hw';
+    if(cards()&&s.kind==='intro') return 'intro';
+    if(cards()&&s.kind==='extra') return 'extra';
     if(s.kind==='exam') return 'exam';
     if(s.kind==='exit') return 'exit';
     if(/نهاية الوحدة/.test(plain(s.title))) return 'eou';
@@ -4273,7 +4287,7 @@ function remHTML(o){ return cardHTML('rem',o) }
       var g=groupOf(s); if(!g) return;
       if(g!=='hw'){
         var el=build(i);
-        if(!el.querySelector('input,.opts,.sel')) return;
+        if(!el.querySelector('input,.opts,.sel')&&!(cards()&&el.querySelector('.rcard,.cls'))) return;
         if(el.querySelector('.mslot,.mchip')) return;
         if(/^lab\d*$/.test(s.id)) return;
         if(typeof WSNO!=='undefined'&&WSNO.indexOf(s.id)>=0) return;   /* slides a lesson lists in src/pages.js  var WSNO=[...]  because they can only be answered on screen */
@@ -4306,6 +4320,18 @@ function remHTML(o){ return cardHTML('rem',o) }
       if(!found&&o) ok=o.getAttribute('data-ok')==='1';   /* a choice list built by the slide itself marks the right ones with data-ok */
       d.className='wso'+(teacher&&ok?' ok':''); d.innerHTML=b.innerHTML; b.parentNode.replaceChild(d,b);
     });
+    if(cards()){
+      [].slice.call(c.querySelectorAll('.rcard')).forEach(function(b){
+        var q=b.querySelector('.rt>b'), x=b.querySelector('.rx'), n=b.querySelector('.rn'), d=document.createElement('div'); d.className='wscard';
+        d.innerHTML='<div class="wscq"><span class="wscn">'+(n?n.innerHTML:'')+'</span><span>'+(q?q.innerHTML:'')+'</span></div>'+(teacher?'<div class="wsca">'+(x?x.innerHTML:'')+'</div>':'<div class="wscl"></div><div class="wscl"></div>');
+        b.parentNode.replaceChild(d,b);
+      });
+      [].slice.call(c.querySelectorAll('.cls')).forEach(function(r){
+        var a=r.getAttribute('data-a'), box=document.createElement('span'); box.className='wsel';
+        [].slice.call(r.querySelectorAll('button')).forEach(function(b){ var d=document.createElement('span'); d.className='wsc'+(teacher&&b.getAttribute('data-v')===a?' ok':''); d.textContent=b.textContent.trim(); box.appendChild(d); b.parentNode.removeChild(b) });
+        r.appendChild(box);
+      });
+    }
     var oS=[].slice.call(body.querySelectorAll('.sel button')), cS=[].slice.call(c.querySelectorAll('.sel button'));
     cS.forEach(function(b,j){
       var d=document.createElement('span'), ok=oS[j]&&oS[j].getAttribute('data-ok')==='1';
@@ -4374,7 +4400,7 @@ function remHTML(o){ return cardHTML('rem',o) }
   }
   function open(){
     var L=collect();
-    if(!SEL){ SEL={}; L.forEach(function(x){ SEL[x.id]=(x.g!=='hw') }) }
+    if(!SEL){ SEL={}; L.forEach(function(x){ SEL[x.id]=(x.g!=='hw'&&x.g!=='extra') }) }
     var ov=document.getElementById('wsov');
     if(!ov){
       ov=document.createElement('div'); ov.id='wsov'; ov.className='wsov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','أوراق الطلاب للطباعة');
