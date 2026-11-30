@@ -98,3 +98,15 @@ function keyFlowSVG(){
     ar2(350,164,290,226,'نعم',312,200)+ar2(480,164,440,226,'لا',470,200)+
     box(200,226,140,'سرطان البحر','#E3F4F6')+box(380,226,130,'سمكة','#E3F4F6')+'</svg>';
 }
+
+/* small icons for the five features of the six-animals key (student book table 4-1 style key, end-of-unit question 4): what "tentacles", "antennae", "vertical swimming with a dorsal fin", "long body" and "stripes" look like.
+   Drawn in code (our own): the feature is coral, the animal teal. n = 1..5 (the step of the key) */
+function featIcon(n,sz){
+  var T='#0C7A88', L='#CDEAEE', C='#EE6A4F', I='#0E2B45', s='';
+  if(n===1) s='<path d="M7 24 A17 15 0 0 1 41 24 Z" fill="'+L+'" stroke="'+T+'" stroke-width="2.4"/><g fill="none" stroke="'+C+'" stroke-width="3" stroke-linecap="round"><path d="M13 25 q-3 7 0 12 t0 8"/><path d="M20 25 q-3 7 0 12 t0 8"/><path d="M27 25 q3 7 0 12 t0 8"/><path d="M34 25 q3 7 0 12 t0 8"/></g>';
+  if(n===2) s='<ellipse cx="22" cy="34" rx="18" ry="8" fill="'+L+'" stroke="'+T+'" stroke-width="2.4"/><g stroke="'+C+'" stroke-width="4" stroke-linecap="round"><path d="M34 29 L37 13"/><path d="M40 31 L45 17"/></g>';
+  if(n===3) s='<ellipse cx="22" cy="27" rx="8" ry="17" fill="'+L+'" stroke="'+T+'" stroke-width="2.4"/><path d="M29 14 L41 22 L29 32 Z" fill="'+C+'" stroke="'+C+'" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 42 V9 M3 14 L7 9 L11 14" fill="none" stroke="'+I+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
+  if(n===4) s='<path d="M5 36 C12 14 20 14 24 27 S36 40 43 17" fill="none" stroke="'+C+'" stroke-width="8" stroke-linecap="round"/><circle cx="41" cy="16" r="2.2" fill="#fff"/><path d="M5 45 H43 M9 41 L5 45 L9 49 M39 41 L43 45 L39 49" fill="none" stroke="'+I+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+  if(n===5) s='<defs><clipPath id="fic5"><ellipse cx="22" cy="26" rx="17" ry="11"/></clipPath></defs><path d="M37 26 L46 17 V35 Z" fill="'+T+'"/><ellipse cx="22" cy="26" rx="17" ry="11" fill="#F3A07F"/><g clip-path="url(#fic5)" fill="#fff"><rect x="12" y="10" width="5" height="32"/><rect x="25" y="10" width="5" height="32"/></g><ellipse cx="22" cy="26" rx="17" ry="11" fill="none" stroke="'+T+'" stroke-width="2.2"/><circle cx="9" cy="23" r="1.8" fill="'+I+'"/>';
+  return '<svg class="fic" viewBox="0 0 48 50" width="'+(sz||44)+'" height="'+(sz||44)+'" aria-hidden="true">'+s+'</svg>';
+}

@@ -29,11 +29,37 @@
 .rkrow{display:flex; gap:8px; align-items:center}
 .rkn{flex:none; width:128px; font:700 17px/1.2 var(--font-display)}
 .rkrow .mslot{flex:1}
-/* six photographs to name with the key */
-.kgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
-.kph{display:flex; flex-direction:column; gap:4px; position:relative}
-.kph .kimg{height:108px; border-radius:12px; background-size:cover; background-position:center; border:4px solid #fff; box-shadow:0 6px 14px rgba(14,43,69,.14)}
-.kph .kl{position:absolute; top:6px; inset-inline-end:8px; background:var(--ink); color:#fff; border-radius:8px; padding:1px 9px; font:800 16px var(--font-display)}
+/* six photographs, identified one at a time with the key (slide keysea) */
+.kst6{display:grid; grid-template-columns:repeat(6,1fr); gap:8px}
+.kth{position:relative; display:flex; flex-direction:column; gap:4px; cursor:pointer; background:none; border:0; padding:0; font:inherit; color:inherit; min-width:0}
+.kth .kimg{height:72px; border-radius:12px; background-size:cover; background-position:center; border:3px solid #fff; box-shadow:0 5px 12px rgba(14,43,69,.14); transition:transform .15s,box-shadow .15s}
+.kth:hover .kimg{transform:translateY(-2px)}
+.kth.sel .kimg{border-color:var(--coral); box-shadow:0 0 0 3px rgba(238,106,79,.35),0 6px 14px rgba(14,43,69,.18)}
+.kth .kl{position:absolute; top:5px; inset-inline-end:6px; background:var(--ink); color:#fff; border-radius:8px; padding:0 8px; font:800 15px/22px var(--font-display)}
+.kth .kn{min-height:30px; display:flex; align-items:center; justify-content:center; border-radius:10px; border:2px dashed #8FB9C0; background:rgba(255,255,255,.85); color:#4F6779; font:700 14px/1.2 var(--font-display); text-align:center; padding:2px 4px}
+.kth .kn.done{border:2px solid #16743a; background:#EAF7EF; color:#0f5d2d}
+.kstage{display:flex; gap:14px; align-items:stretch}
+.kbig{flex:none; width:348px; height:258px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.7); border:1.5px solid var(--line); border-radius:16px}
+.kfr{position:relative; background-size:100% 100%; background-repeat:no-repeat; border-radius:10px; box-shadow:0 6px 16px rgba(14,43,69,.18)}
+.kmk{position:absolute; border:4px solid var(--coral); border-radius:50%; box-shadow:0 0 0 2px #fff,inset 0 0 0 2px #fff; animation:kpop .35s ease-out}
+.kmk em{position:absolute; top:100%; left:50%; transform:translate(-50%,6px); white-space:nowrap; font:800 14px/1 var(--font-display); font-style:normal; background:var(--coral-d); color:#fff; padding:4px 9px; border-radius:8px}
+.kmk:first-child em{top:auto; bottom:100%; transform:translate(-50%,-6px)}
+@keyframes kpop{from{transform:scale(1.25); opacity:0} to{transform:none; opacity:1}}
+.kq{flex:1; min-width:0; justify-content:center; padding:12px 14px!important; gap:10px!important}
+.kq .kqrow{display:flex; gap:12px; align-items:center}
+.kq .kic{flex:none; width:64px; height:64px; border-radius:16px; background:var(--tint); display:flex; align-items:center; justify-content:center; border:1.5px solid var(--line)}
+.kq .kqq{font:800 22px/1.3 var(--font-display); color:var(--ink)} .kq .kqq b{color:var(--coral-d)}
+.kq .kn1{display:inline-block; min-width:28px; height:28px; line-height:28px; text-align:center; border-radius:50%; background:var(--edge); color:#fff; font-size:17px; margin-inline-end:4px}
+.kq .kdef{font:600 16px/1.4 var(--font-display); color:var(--muted); margin-top:4px}
+.kq.kwk .kch .kbtn.yn{justify-content:center; min-height:66px; font-size:28px; padding:8px}
+.kq.kwk .kres{font-size:26px; padding:14px 16px}
+.kq .knext{align-self:center; background:var(--edge); color:#fff; border:0; border-radius:12px; padding:10px 22px; font:800 20px var(--font-display); cursor:pointer}
+.kq .knext:hover{filter:brightness(1.1)}
+.ktab tbody tr.cur th,.ktab tbody tr.cur td{background:#FFF1D6}
+.ktab tbody tr.cur th{box-shadow:inset -5px 0 0 var(--coral)}
+.ktab .krn{display:inline-flex; align-items:center; gap:6px; margin-inline-end:8px; vertical-align:middle}
+.ktab .fic{flex:none}
+.ktab .rno{flex:none; min-width:26px; height:26px; line-height:26px; border-radius:50%; background:var(--edge); color:#fff; font:800 15px/26px var(--font-display); text-align:center; padding:0 2px}
 .ktab{width:100%; border-collapse:collapse; font-size:15.5px; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 6px 16px rgba(14,43,69,.08)}
 .ktab th,.ktab td{padding:6px 10px; border-bottom:1px solid var(--line); text-align:start; line-height:1.35}
 .ktab thead th{background:var(--tint); color:var(--cyan)}
@@ -51,5 +77,3 @@
 .ladder .rk{height:44px}
 .pgrid .dfc.sm{margin:0}
 .pgrid .pb:last-child:nth-child(odd){grid-column:1/-1}
-.kph .mslot .mchip{font-size:15px; padding:4px 8px; margin:0; line-height:1.25}
-.kph .mslot{padding:2px!important}

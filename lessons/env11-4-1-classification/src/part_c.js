@@ -64,18 +64,76 @@ slide({id:'keyshark',ch:3,title:'استخدم مفتاح التشعيب: حدّ�
  },
  note:'<ul><li>كتاب الطالب ص١٢٢: «يمكنك استخدام الجدول ٤-١ مع الشكل ٢-٤ الذي يُظهر السمات المميزة للقرش الأزرق لتحديد القرش الأزرق من نوع القرش F». الخطوات الاثنتا عشرة (١أ إلى ٦ب) كما في الجدول ٤-١؛ والمسار الصحيح للقرش الأزرق هو ١ب، ٣ب، ٤ب، ٥ب، ٦أ (باللون الأحمر في الكتاب).</li><li>الصورة: القرش الأزرق من ويكيميديا كومنز (CC BY-SA 4.0)؛ الرسم البيولوجي بالكود (من عندي) يوضح الخطم والعين والشقوق الخيشومية والزعنفة الذيلية غير المتناظرة. ويتكرر المفتاح في كتاب النشاط (نشاط ٤-١ س١ ج، الجدول ٤-٤).</li><li>اختيار خاطئ لا ينقلك إلى الخطوة التالية؛ راجع الصورة واختر السمة الصحيحة.</li></ul>'});
 
-/* 12 use a key on six marine animals (student book end-of-unit question 4, p. 148, photo 15-4) */
-slide({id:'keysea',ch:3,title:'مفتاح التشعيب: ستة أنواع بحرية',tag:'اسحب',
+/* 12 use a key on six marine animals (student book end-of-unit question 4, p. 148, photo 15-4).
+   Rebuilt after the teacher's remark (we do not know the species): the student never has to know a name. He picks a photograph and answers the five questions of the key one at a time by LOOKING at it;
+   each question shows what the feature looks like (a small drawing and one line), a wrong answer shows the feature on the photograph, and the name appears under the photograph at the end of the path. */
+var KSEA_Q=[ /* the five steps of the key (the book's table: "كائن حي له ..."), with what each feature means (our own wording) */
+ {q:'هل للكائن <b>لوامس</b>؟',def:'اللوامس: خيوط أو أذرع طويلة رفيعة تتدلى من الجسم.',row:'كائن حي له لوامس',yes:'قنديل البحر العادي'},
+ {q:'هل للكائن <b>قرون استشعار</b>؟',def:'قرون الاستشعار: زوائد تشبه القرون تبرز من الرأس.',row:'كائن حي له قرون استشعار',yes:'بزّاق البحر'},
+ {q:'هل يسبح الكائن بوضع <b>رأسي</b> وله <b>زعنفة ظهرية بارزة</b>؟',def:'الوضع الرأسي: الجسم منتصب ورأسه إلى أعلى، والزعنفة الظهرية على ظهره.',row:'كائن حي يسبح بوضع رأسي وله زعنفة ظهرية بارزة',yes:'فرس البحر'},
+ {q:'هل جسم الكائن <b>طويل</b>؟',def:'الجسم الطويل: أطول بكثير من عرضه، كالثعبان.',row:'كائن حي جسمه طويل',yes:'ثعبان البحر موراي الأخضر'},
+ {q:'هل للكائن <b>أشرطة</b>؟',def:'الأشرطة: خطوط عريضة ملوّنة تلتف حول الجسم.',row:'كائن حي له أشرطة',yes:'سمكة المهرج'}];
+var KSEA=[ /* ans: the right answer at each step (y/n) until the name; ar: width / height of the photograph; marks: [x,y,w,h] in percent where the feature is; hint: our own note for a mistake that is easy to make */
+ {k:'a',L:'أ',key:'nudi',ar:760/507,ans:'ny',name:'بزّاق البحر',lab:'قرن استشعار',marks:[[75,41,9,22]],hint:{1:'الريشة الصفراء في وسط ظهره خياشيم وليست لوامس. اللوامس تتدلى من الجسم.'}},
+ {k:'b',L:'ب',key:'moray',ar:760/570,ans:'nnny',name:'ثعبان البحر موراي الأخضر',lab:'جسم طويل',marks:[[54,60,44,30]]},
+ {k:'c',L:'ج',key:'snapper',ar:760/570,ans:'nnnnn',name:'سمكة النهاش الأحمر',lab:'',marks:[]},
+ {k:'d',L:'د',key:'clown',ar:760/518,ans:'nnnny',name:'سمكة المهرج',lab:'أشرطة',marks:[[44,60,10,30],[65,61,9,28]],hint:{1:'اللوامس التي تراها في الخلفية للشقائق البحرية، وليست للسمكة. السؤال عن الكائن الذي نحدّده.'}},
+ {k:'e',L:'هـ',key:'jelly',ar:760/507,ans:'y',name:'قنديل البحر العادي',lab:'لوامس',marks:[[32,70,27,42],[72,72,21,38]]},
+ {k:'f',L:'و',key:'seahorse',ar:601/760,ans:'nny',name:'فرس البحر',lab:'وضع رأسي',marks:[[45,40,60,62]],hint:{1:'النتوءات الصغيرة على جسمه ليست لوامس: اللوامس خيوط طويلة تتدلى من الجسم.',2:'هذه النتوءات تغطي جسمه كله وليست قرون استشعار على الرأس.'}}];
+slide({id:'keysea',ch:3,title:'مفتاح التشعيب: ستة أنواع بحرية',tag:'اختر',
  html:function(){
-  var P=[['a','nudi'],['b','moray'],['c','snapper'],['d','clown'],['e','jelly'],['f','seahorse']], LET={a:'أ',b:'ب',c:'ج',d:'د',e:'هـ',f:'و'};
-  var cells=P.map(function(p){ return '<div class="kph"><div class="kimg" style="background-image:url('+PHOTO[p[1]]+')"></div><b class="kl">'+LET[p[0]]+'</b><div class="mslot slot" data-k="'+p[0]+'" style="min-height:40px;justify-content:center"><span class="ph">؟</span></div></div>' }).join('');
-  var K=[['كائن حي له لوامس','قنديل البحر العادي','اذهب إلى الرقم 2'],['كائن حي له قرون استشعار','بزّاق البحر','اذهب إلى الرقم 3'],['كائن حي يسبح بوضع رأسي وله زعنفة ظهرية بارزة','فرس البحر','اذهب إلى الرقم 4'],['كائن حي جسمه طويل','ثعبان البحر موراي الأخضر','اذهب إلى الرقم 5'],['كائن حي له أشرطة','سمكة المهرج','سمكة النهاش الأحمر']];
-  var tb='<table class="ktab"><thead><tr><th></th><th>نعم</th><th>لا</th></tr></thead><tbody>'+K.map(function(r,i){ return '<tr><th><b class="num">'+(i+1)+'</b> '+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>' }).join('')+'</tbody></table>';
-  return '<div style="display:flex;gap:18px;flex:1;align-items:stretch"><div class="col" style="width:470px;flex:none;gap:8px;justify-content:center"><div class="panel" style="padding:8px 12px;font-size:17px;line-height:1.4">استخدم المفتاح لتحدد كل نوع من الأنواع البحرية الستة، ثم اسحب الاسم المناسب إلى صورته.</div>'+tb+'</div>'+
-   '<div class="col grow" style="gap:8px;justify-content:center"><div class="kgrid">'+cells+'</div><div id="tray" class="tray"></div><div class="fb" style="min-height:24px;text-align:center"></div>'+
+  var tb='<table class="ktab"><thead><tr><th></th><th>نعم</th><th>لا</th></tr></thead><tbody>'+KSEA_Q.map(function(r,i){
+   var no=i<4?'اذهب إلى الرقم '+(i+2):'سمكة النهاش الأحمر';
+   return '<tr data-r="'+(i+1)+'"><th><span class="krn"><span class="rno num">'+(i+1)+'</span>'+featIcon(i+1,34)+'</span>'+r.row+'</th><td>'+r.yes+'</td><td>'+no+'</td></tr>' }).join('')+'</tbody></table>';
+  var th=KSEA.map(function(p){ return '<button type="button" class="kth" data-k="'+p.k+'"><div class="kimg" data-ph="'+p.key+'" role="img" aria-label="الصورة '+p.L+'"></div><b class="kl">'+p.L+'</b><div class="kn">؟</div></button>' }).join('');
+  return '<div style="display:flex;gap:18px;flex:1;align-items:stretch"><div class="col" style="width:440px;flex:none;gap:8px;justify-content:center"><div class="panel" style="padding:8px 12px;font-size:17px;line-height:1.4">لا تحتاج إلى معرفة اسم الكائن: اختر صورة ثم أجب عن أسئلة المفتاح <b>بالنظر إليها</b>، وسيظهر الاسم في نهاية الطريق.</div>'+tb+'</div>'+
+   '<div class="col grow" style="gap:8px;justify-content:center;min-width:0"><div class="kst6">'+th+'</div><div class="kstage"><div class="kbig"><div class="kfr"></div></div><div class="kq kwk panel"></div></div><div class="fb" style="min-height:26px;text-align:center"></div>'+
    '<div class="gbar hide" id="gb" style="font-size:18px">قنديل البحر (هـ) · بزّاق البحر (أ) · فرس البحر (و) · ثعبان موراي (ب) · سمكة المهرج (د) · سمكة النهاش الأحمر (ج)</div></div></div>';
  },
  init:function(el){
-  bindMatch(el,[['c','سمكة النهاش الأحمر'],['e','قنديل البحر العادي'],['b','ثعبان البحر موراي الأخضر'],['f','فرس البحر'],['a','بزّاق البحر'],['d','سمكة المهرج']],{more:'صح! كمّل',done:'ممتاز! حدّدت الأنواع الستة بالمفتاح',bad:'اتبع المفتاح من الخطوة 1: ما السمة التي تظهر في هذه الصورة؟'});
+  var st={}, cur=null, ths=$$('.kth',el), fr=$('.kfr',el), q=$('.kq',el), fb=$('.fb',el), rows=$$('.ktab tbody tr',el);
+  KSEA.forEach(function(p){ st[p.k]={i:0,trail:[],done:false,marked:false}; });
+  $$('.kimg',el).forEach(function(d){ d.style.backgroundImage='url('+PHOTO[d.getAttribute('data-ph')]+')' });
+  function byK(k){ return KSEA.filter(function(p){return p.k===k})[0] }
+  function frame(p){ /* the photograph whole, inside a box of 340 x 250, with the rings of its feature */
+   var W=340,H=250,w=Math.min(W,H*p.ar),h=w/p.ar, s=st[p.k];
+   fr.style.width=w+'px'; fr.style.height=h+'px'; fr.style.backgroundImage='url('+PHOTO[p.key]+')'; fr.setAttribute('aria-label','الصورة '+p.L);
+   fr.innerHTML=(s.marked?p.marks.map(function(m,i){ return '<span class="kmk" style="left:'+(m[0]-m[2]/2)+'%;top:'+(m[1]-m[3]/2)+'%;width:'+m[2]+'%;height:'+m[3]+'%">'+(i===0&&p.lab?'<em>'+p.lab+'</em>':'')+'</span>' }).join(''):'');
+  }
+  function select(k){
+   cur=byK(k); var p=cur, s=st[k];
+   ths.forEach(function(b){ b.classList.toggle('sel',b.getAttribute('data-k')===k) });
+   frame(p);
+   if(s.done){
+    var left=KSEA.filter(function(x){return !st[x.k].done}).length;
+    q.innerHTML='<div class="ktrail"><span class="kt0">المسار</span>'+s.trail.map(function(c){return '<span class="kc1">'+c+'</span>'}).join('')+'</div><div class="kres">'+p.name+'</div>'+(left?'<button type="button" class="knext">الصورة التالية ←</button>':'');
+    rows.forEach(function(r){ r.classList.remove('cur') });
+    var nb=$('.knext',q); if(nb) nb.addEventListener('click',function(){ var nx=KSEA.filter(function(x){return !st[x.k].done})[0]; if(nx) select(nx.k) });
+   }else{
+    var n=s.i+1, Q=KSEA_Q[n-1];
+    q.innerHTML='<div class="ktrail"><span class="kt0">الصورة ('+p.L+')</span>'+s.trail.map(function(c){return '<span class="kc1">'+c+'</span>'}).join('')+'</div>'+
+     '<div class="kqrow"><div class="kic">'+featIcon(n,56)+'</div><div><div class="kqq"><span class="kn1 num">'+n+'</span> '+Q.q+'</div><div class="kdef">'+Q.def+'</div></div></div>'+
+     '<div class="kch"><button type="button" class="kbtn yn" data-v="y">نعم</button><button type="button" class="kbtn yn" data-v="n">لا</button></div>';
+    rows.forEach(function(r,i){ r.classList.toggle('cur',i===n-1) });
+    $$('.kbtn',q).forEach(function(b){ b.addEventListener('click',function(){ pick(b.getAttribute('data-v'),b) }) });
+   }
+  }
+  function pick(v,b){
+   var p=cur, s=st[p.k], want=p.ans.charAt(s.i), n=s.i+1, Q=KSEA_Q[s.i];
+   if(v!==want){
+    b.classList.add('bad-b','shake'); later(function(){ b.classList.remove('bad-b','shake') },420);
+    if(want==='y'){ s.marked=true; frame(p) }
+    say(fb,(p.hint&&p.hint[n])||(want==='y'?'بل هذه السمة موجودة: انظر إلى الدائرة على الصورة. '+Q.def:'لا تظهر هذه السمة في هذا الكائن. '+Q.def),'bad'); return }
+   s.trail.push(n+(v==='y'?' نعم':' لا')); s.i++;
+   if(v==='y'){ s.marked=true }
+   if(s.i>=p.ans.length){
+    s.done=true; var t=$('.kn',$('.kth[data-k="'+p.k+'"]',el)); t.textContent=p.name; t.classList.add('done');
+    var all=KSEA.every(function(x){return st[x.k].done});
+    select(p.k); say(fb,all?'ممتاز! حدّدت الأنواع الستة بالمفتاح':'✓ '+(v==='y'?'السمة موجودة (الدائرة تبيّن مكانها): ':'لا توجد أي سمة من السمات الخمس: ')+'هذا '+p.name,'ok');
+    if(all) unhide(el);
+   }else{ select(p.k); say(fb,'صح: '+(v==='y'?'السمة موجودة':'هذه السمة غير موجودة')+'، ننتقل إلى الخطوة '+(s.i+1),'ok') }
+  }
+  ths.forEach(function(b){ b.addEventListener('click',function(){ select(b.getAttribute('data-k')); say(fb,'','') }) });
+  select('a');
  },
- note:'<ul><li>كتاب الطالب ص١٤٨ (أسئلة نهاية الوحدة، السؤال ٤): «تبيّن الصورة ١٥-٤ ستة أنواع بحرية. استخدم مفتاح التشعيب الثنائي لتحدد كل نوع». المفتاح (٥ خطوات) كما في الكتاب. الإجابة (من ملف الأسئلة ومطابقة للمفتاح): قنديل البحر العادي (هـ)، بزّاق البحر (أ)، فرس البحر (و)، ثعبان البحر موراي الأخضر (ب)، سمكة المهرج (د)، سمكة النهاش الأحمر (ج).</li><li>الصور من ويكيميديا كومنز بدل صورة الكتاب (أنواع الكائنات نفسها): قنديل البحر Luc Viatour، بزّاق البحر وفرس البحر Diego Delso، الموراي P.Lindgren، سمكة المهرج Nick Hobgood، النهاش Geeklikepi (تراخيص CC BY-SA).</li></ul>'});
+ note:'<ul><li>كتاب الطالب ص١٤٨ (أسئلة نهاية الوحدة، السؤال ٤): «تبيّن الصورة ١٥-٤ ستة أنواع بحرية. استخدم مفتاح التشعيب الثنائي لتحدد كل نوع». المفتاح (٥ خطوات) كما في الكتاب، ويظهر في الجدول على اليمين مع رمز لكل سمة. الإجابة (من ملف الأسئلة ومطابقة للمفتاح): قنديل البحر العادي (هـ)، بزّاق البحر (أ)، فرس البحر (و)، ثعبان البحر موراي الأخضر (ب)، سمكة المهرج (د)، سمكة النهاش الأحمر (ج).</li><li>تعديل بعد ملاحظة المعلم (الطلاب لا يعرفون هذه الأنواع): بدل سحب الأسماء إلى الصور، يختار الطالب صورة ويجيب عن أسئلة المفتاح (نعم/لا) بالنظر إليها؛ تحت كل سؤال سطر يشرح السمة ورمز يوضّحها، والإجابة الخاطئة تُظهر السمة على الصورة بدائرة، ويظهر الاسم تحت الصورة عند نهاية الطريق. فلا يحتاج الطالب إلى معرفة الاسم مسبقاً.</li><li>من عندي: سطور شرح السمات الخمس (لوامس، قرون استشعار، وضع رأسي، جسم طويل، أشرطة)، والرموز المرسومة بالكود، والدوائر التي تبيّن السمة على كل صورة، وتنبيهات الأخطاء الشائعة (الريشة الصفراء في بزّاق البحر خياشيم، ولوامس الشقيقة في خلفية سمكة المهرج، ونتوءات فرس البحر). الكتاب لا يشرح السمات بل يكتفي بالجدول.</li><li>الصور من ويكيميديا كومنز بدل صورة الكتاب (أنواع الكائنات نفسها): قنديل البحر Luc Viatour، بزّاق البحر وفرس البحر Diego Delso، الموراي P.Lindgren، سمكة المهرج Nick Hobgood، النهاش Geeklikepi (تراخيص CC BY-SA).</li></ul>'});

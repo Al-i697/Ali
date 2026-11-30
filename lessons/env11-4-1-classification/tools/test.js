@@ -54,7 +54,17 @@ const results=[]; const errs=[]; const ONLY=(process.env.ONLY||'').split(',').fi
     const refused=(await sl.locator('.kc1').count())===0 && /لا تنطبق/.test(await sl.locator('.fb').textContent());
     for(const k of ['b','b','b','b','a']){ await sl.locator('.kbtn[data-k="'+k+'"]').click(); await p.waitForTimeout(250) }
     return refused && (await sl.locator('.kres').textContent()).includes('F') && await gb(sl) });
-  await T('keysea',async(p,sl)=>{ await matchAll(p,sl); return (await cnt(sl.locator('.mslot .mchip')))===6 && await gb(sl) });
+  /* the six photographs: the student never has to know a name; he answers the questions of the key (yes/no) for each photograph; a wrong answer is refused with a hint (and shows the ring on the feature when it exists), the name appears at the end of the path */
+  await T('keysea',async(p,sl)=>{
+    await sl.locator('.kbtn[data-v="y"]').click(); await p.waitForTimeout(250);
+    const refused=(await cnt(sl.locator('.kc1')))===0 && /خياشيم/.test(await sl.locator('.fb').textContent());
+    await sl.locator('.kth[data-k="e"]').click(); await sl.locator('.kbtn[data-v="n"]').click(); await p.waitForTimeout(250);
+    const ring=(await cnt(sl.locator('.kmk')))>=1 && (await sl.locator('.kc1').count())===0;
+    const ANS={a:'ny',b:'nnny',c:'nnnnn',d:'nnnny',e:'y',f:'nny'}, NAME={a:'بزّاق البحر',b:'ثعبان البحر موراي الأخضر',c:'سمكة النهاش الأحمر',d:'سمكة المهرج',e:'قنديل البحر العادي',f:'فرس البحر'}; let names=true;
+    for(const k of 'abcdef'){ await sl.locator('.kth[data-k="'+k+'"]').click(); for(const v of ANS[k]){ await sl.locator('.kbtn[data-v="'+v+'"]').click(); await p.waitForTimeout(110) }
+      if((await sl.locator('.kth[data-k="'+k+'"] .kn').textContent())!==NAME[k]) names=false }
+    await p.waitForTimeout(250);
+    return refused && ring && names && (await cnt(sl.locator('.kn.done')))===6 && await gb(sl) });
   await T('draw2',async(p,sl)=>{ await sl.locator('.opt',{hasText:'الرسم (أ)'}).click(); await p.waitForTimeout(200); const bad=await sl.locator('.opt.bad-b').count();
     await sl.locator('.opt',{hasText:'الرسم (ب)'}).click(); await p.waitForTimeout(250); return bad===1 && await gb(sl) });
   await T('draw3',async(p,sl)=>{ await matchAll(p,sl); return (await cnt(sl.locator('.mslot .mchip')))===8 && await gb(sl) });
