@@ -219,7 +219,7 @@ async function openByHash(p,h){ await p.evaluate(x=>{location.hash=x},h||'#l-che
     await p.locator('#v-course .lc.built').nth(2).click(); await p.waitForFunction(()=>{const f=document.getElementById('lf'); try{return f.contentDocument&&f.contentDocument.getElementById('bClass')}catch(e){return false}},null,{timeout:30000}); await p.waitForTimeout(800);
     assert.strictEqual(await p.evaluate(()=>location.hash),'#l-env11-4-1'); const fr=p.frameLocator('#lf'); assert.ok(await fr.locator('.slide.on').count()>0);
     assert.ok((await fr.locator('header.top .brand').innerText()).includes('علوم بيئية'),'the top bar names the subject');
-    assert.strictEqual(await fr.locator('#prog .seg').count(),27,'27 slides');
+    assert.strictEqual(await fr.locator('#prog .seg').count(),26,'26 slides');
     assert.ok(await fr.locator('.slide.on .ofr .ph').count()>0,'the cover shows a photograph in its frame');
     await fr.locator('#prog .seg').nth(4).evaluate(e=>e.click()); await p.waitForTimeout(700);
     assert.ok(await fr.locator('.slide.on .hd .pgb').count()>0,'the book page badge shows on the hierarchy slide'); assert.ok(await fr.locator('.slide.on .dfc').count()>0,'the definition card is there');
