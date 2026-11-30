@@ -1,5 +1,5 @@
 /* Slide-kind check (u4/kinds.js): every slide with a header shows exactly one kind pill with the word of its kind, the pill stays inside the stage and clear of the title and the page badge,
-   every progress segment carries its kind, the footer starts with the kind word, the index has its colour key and a tag on every row, the 8 kind colours are all different,
+   every progress segment carries its kind, the footer starts with the kind word, the index has its colour key and a tag on every row, the 9 kind colours are all different,
    and every id listed in KINDS (src/pages.js) is a real slide.
    node ../_core/tools/kinds_check.js lesson33.html */
 const {chromium}=require('playwright');const path=require('path'),fs=require('fs');
@@ -8,7 +8,7 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
  await p.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
  await p.goto('file://'+file+'?pts=all');await p.waitForTimeout(1500);
  const n=await p.evaluate(()=>document.querySelectorAll('#prog .seg').length), bad=[], ids=[], counts={}; let pills=0;
- const WORD={intro:'تمهيد',learn:'شرح',ex:'مثال',act:'نشاط',ask:'تدريب',exam:'امتحان',exit:'تذكرة خروج',hw:'الواجب'};
+ const WORD={intro:'تمهيد',learn:'شرح',ex:'مثال',act:'نشاط',ask:'تدريب',exam:'امتحان',exit:'تذكرة خروج',hw:'الواجب',extra:'إثراء'};
  for(let i=0;i<n;i++){
   await p.evaluate(i=>document.querySelectorAll('#prog .seg')[i].click(),i); await p.waitForTimeout(1500);
   const r=await p.evaluate(()=>{
@@ -37,8 +37,8 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
  const idx=await p.evaluate(()=>{ const rows=[].slice.call(document.querySelectorAll('.idx .it')); return {rows:rows.length,tagged:rows.filter(r=>r.querySelector('.kl')&&r.getAttribute('data-k')).length,key:document.querySelectorAll('.idx .kkey span').length}});
  if(idx.rows!==n||idx.tagged!==n) bad.push('index: '+idx.tagged+' of '+idx.rows+' rows tagged (slides: '+n+')');
  if(!idx.key) bad.push('index: colour key missing');
- const cols=await p.evaluate(()=>{ const o={}; ['intro','learn','ex','act','ask','exam','exit','hw'].forEach(k=>{ const e=document.createElement('span'); e.setAttribute('data-k',k); e.className='kd'; e.style.cssText='position:fixed;left:-99px'; document.body.appendChild(e); o[k]=getComputedStyle(e).getPropertyValue('--k').trim(); e.remove() }); return o });
- const uniq=new Set(Object.values(cols)); if(uniq.size!==8) bad.push('the 8 kind colours are not all different: '+JSON.stringify(cols));
+ const cols=await p.evaluate(()=>{ const o={}; ['intro','learn','ex','act','ask','exam','exit','hw','extra'].forEach(k=>{ const e=document.createElement('span'); e.setAttribute('data-k',k); e.className='kd'; e.style.cssText='position:fixed;left:-99px'; document.body.appendChild(e); o[k]=getComputedStyle(e).getPropertyValue('--k').trim(); e.remove() }); return o });
+ const uniq=new Set(Object.values(cols)); if(uniq.size!==9) bad.push('the 9 kind colours are not all different: '+JSON.stringify(cols));
  // every id in KINDS is a real slide, and every value is a known kind
  const src=fs.readFileSync(path.join(path.dirname(file),'src','pages.js'),'utf8'), m=src.match(/var KINDS\s*=\s*\{([^}]*)\}/);
  let listed=0; if(m){ m[1].replace(/(\w+)\s*:\s*'(\w+)'/g,(x,k,v)=>{ listed++; if(!ids.includes(k)) bad.push('KINDS: "'+k+'" is not a slide id'); if(!WORD[v]) bad.push('KINDS: "'+k+'" has unknown kind "'+v+'"') }) }

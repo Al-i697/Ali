@@ -3,9 +3,9 @@
    Plain palette backgrounds only; every picture is drawn in code (src/svgs.js) except the three photographs of the book (src/photos.js). */
 var LESSON={
   short:'دورات المغذيات', brand:'الدرس ٣-٣ · دورات المغذيات', subject:'علوم بيئية', mark:'<small>11</small>ع', home:'index.html',
-  chapters:['الأهداف والتمهيد','ما المغذيات؟','دورة المغذيات والطوران','الخزان وتجديده','إزالة المغذيات ودورة الكربون','المنطقة الميتة (دراسة حالة)','الأسئلة والامتحانات'],
-  bgMap:['p_plain_a','p_plain_b','p_plain_c','p_plain_d','p_plain_a','p_plain_b','p_plain_c'],
-  palCh:['navy','emerald','navy','violet','gold','emerald','ember'],
+  chapters:['الأهداف والتمهيد','ما المغذيات؟','دورة المغذيات والطوران','الخزان وتجديده','إزالة المغذيات ودورة الكربون','الأسئلة والامتحانات','إثراء: دراستا حالة (لا تدخلان الاختبار)'],
+  bgMap:['p_plain_a','p_plain_b','p_plain_c','p_plain_d','p_plain_a','p_plain_c','p_plain_b'],
+  palCh:['navy','emerald','navy','violet','gold','ember','emerald'],
   bgId:{}, palId:{},
   /* points that appear one click at a time (slide id: selector); [data-pt] marks them in teaching order inside each slide */
   ptsLate:true,
@@ -20,7 +20,7 @@ var LESSON={
 };
 (function(){
   /* one plain background and one palette per slide, rotating so that neighbouring slides differ */
-  var ids=('goals lead1 lead2 nut elem tab33 forms act41 cyc bio abio phase salm1 salm2 res conc proc5 gas exc upw run tect procq act44 uptake snow harv q911 act44b carbon dz1 dz2 dz3 dz4 dz5 dz6 dzq eou3 eou7 eou11 abq3 abq4 exam tk hw').split(' ');
+  var ids=('goals lead1 lead2 nut elem tab33 forms act41 cyc bio abio phase res conc proc5 gas exc upw run tect procq act44 uptake snow harv q911 act44b carbon eou3 eou7 eou11 abq3 abq4 exam tk hw salm1 salm2 dz1 dz2 dz3 dz4 dz5 dz6 dzq').split(' ');
   var bg=['p_plain_a','p_plain_b','p_plain_c','p_plain_d'], pal=['navy','emerald','violet','gold','ember'];
   ids.forEach(function(id,i){ LESSON.bgId[id]=bg[i%4]; LESSON.palId[id]=pal[i%5] });
 })();

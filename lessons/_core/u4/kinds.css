@@ -7,6 +7,7 @@
 [data-k=exam]{--k:#FF7C98; --kb:#41283a}
 [data-k=exit]{--k:#FFA35A; --kb:#41302d}
 [data-k=hw]{--k:#CBC5E8; --kb:#35384c}
+[data-k=extra]{--k:#B4C0CC; --kb:#2c3440}
 /* the pill above the title, opposite corner to the page badge */
 .hd .kd{position:absolute; right:0; top:-34px; height:28px; display:inline-flex; align-items:center; gap:8px; padding:0 15px 0 13px; border-radius:15px; background:var(--kb,#161b2c); border:2px solid var(--k); color:#fff; font-weight:800; font-size:16px; line-height:1; white-space:nowrap; z-index:2}
 .hd .kd i{width:11px; height:11px; border-radius:50%; background:var(--k); flex:0 0 auto}
