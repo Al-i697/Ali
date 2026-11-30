@@ -10,7 +10,7 @@ var LESSON={
   /* points that appear one click at a time (slide id: selector); [data-pt] marks them in teaching order inside each slide */
   ptsLate:true,
   pts:{
-    world:'[data-pt]',why:'[data-pt]',lead1:'.rcard',hier1:'[data-pt]',binom1:'[data-pt]',key1:'[data-pt]',draw1:'[data-pt]',
-    draw4:'.rcard',draw5:'.rcard',q3tab:'.rcard',plac:'.rcard',exB:'.rcard',exD:'.rcard',inv1:'.rcard',inv2:'.rcard'},
+    world:'[data-pt]',why:'[data-pt]',lead1:'.rcard',hier1:'[data-pt]',pyr:'[data-pt]',binom1:'[data-pt]',key1:'[data-pt]',draw1:'[data-pt]',
+    draw4:'.rcard',draw5:'.rcard',exB:'.rcard',exD:'.rcard',inv1:'.rcard',inv2:'.rcard'},
   stk:{}
 };

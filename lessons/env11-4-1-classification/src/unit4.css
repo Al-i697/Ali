@@ -77,3 +77,20 @@
 .ladder .rk{height:44px}
 .pgrid .dfc.sm{margin:0}
 .pgrid .pb:last-child:nth-child(odd){grid-column:1/-1}
+/* the taxonomic pyramid (slide pyr): labels on the right, the upside-down funnel, two arrows on the left that show with the points */
+.pyr{display:flex; gap:10px; align-items:flex-start; direction:rtl}
+.pyr-lb,.pyr-fn{display:flex; flex-direction:column; gap:3px; flex:none}
+.pyr-lb{width:262px}
+.pyr-fn{width:420px}
+.pyr-l{height:50px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; padding:0 12px; border-radius:12px; border-inline-start:6px solid var(--c); background:var(--t); color:#0E2B45; box-shadow:0 3px 8px rgba(14,43,69,.07)}
+.pyr-l b{font:800 19px/1.15 var(--font-display)}
+.pyr-l em{font:italic 600 13px "STIX Two Text",serif; margin-right:8px; direction:ltr; display:inline-block; color:#3A5469}
+.pyr-l span{font:600 16px/1.2 var(--font-display)}
+.pyr-w{position:relative; display:flex; justify-content:center}
+.pyr-r{height:100%; display:flex; align-items:center; justify-content:center; gap:4px; box-sizing:border-box}
+.pyr-c{position:absolute; top:50%; right:0; height:0; border-top:2.5px dotted #6FA3AE}
+.pyr .pi{flex:none}
+.pyr-ar{display:flex; gap:8px; align-self:stretch}
+.pyr .bar{width:38px; box-sizing:border-box; padding:10px 0 26px; direction:ltr; writing-mode:vertical-rl; text-align:center; font:800 17px/38px var(--font-display); color:#fff; clip-path:polygon(0 0,100% 0,100% 93%,50% 100%,0 93%); opacity:0; transform:translateY(-10px); transition:opacity .5s,transform .5s}
+.pyr .bar.b1{background:#C4452B} .pyr .bar.b2{background:#0C7A88}
+.pyr .bar.on{opacity:1; transform:none}

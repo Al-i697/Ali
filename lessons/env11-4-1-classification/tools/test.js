@@ -1,7 +1,7 @@
 /* Interaction tests for the environmental-science lesson 4-1 (classification of marine organisms): every slide is driven the way a student would use it. Run from the lesson folder: node tools/test.js */
 const {chromium}=require('playwright');
 const URL='file://'+process.cwd()+'/lessone41.html';
-const IDS=["goals","world","lead1","why","hier1","rankord","hier2","binom1","binom2","key1","keyshark","keysea","draw1","draw2","draw3","draw4","draw5","q3tab","plac","exA","exB","exC","exD","tk","hw","inv1","inv2"];
+const IDS=["goals","world","lead1","why","hier1","pyr","rankord","hier2","binom1","binom2","key1","keyshark","keysea","draw1","draw2","draw3","draw4","draw5","exA","exB","exC","exD","tk","hw","inv1","inv2"];
 const results=[]; const errs=[]; const ONLY=(process.env.ONLY||'').split(',').filter(Boolean);   /* ONLY=res,cyc node tools/test.js runs just those slides */
 (async()=>{
   const b=await chromium.launch();
@@ -42,7 +42,7 @@ const results=[]; const errs=[]; const ONLY=(process.env.ONLY||'').split(',').fi
 
   await T('goals',async(p,sl)=>{ await sl.locator('.gi').first().click(); return (await cnt(sl.locator('.gi')))===4 && await cnt(sl.locator('.gi.done'))===1 });
   /* slides that open with a question and then show points (and a picture that follows them) */
-  for(const id of ['world','why','hier1','binom1','key1','draw1'])
+  for(const id of ['world','why','hier1','pyr','binom1','key1','draw1'])
     await T(id,async(p,sl)=>{ await mcqAll(p,sl); return (await fbOk(sl)) && (await cnt(sl.locator('[data-pt]')))>=4 });
   await T('lead1',async(p,sl)=>cards(p,sl));
   await T('rankord',async(p,sl)=>{ await matchAll(p,sl); return (await cnt(sl.locator('.mslot .mchip')))===8 && await gb(sl) });
@@ -68,7 +68,7 @@ const results=[]; const errs=[]; const ONLY=(process.env.ONLY||'').split(',').fi
   await T('draw2',async(p,sl)=>{ await sl.locator('.opt',{hasText:'الرسم (أ)'}).click(); await p.waitForTimeout(200); const bad=await sl.locator('.opt.bad-b').count();
     await sl.locator('.opt',{hasText:'الرسم (ب)'}).click(); await p.waitForTimeout(250); return bad===1 && await gb(sl) });
   await T('draw3',async(p,sl)=>{ await matchAll(p,sl); return (await cnt(sl.locator('.mslot .mchip')))===8 && await gb(sl) });
-  for(const id of ['draw4','draw5','q3tab','plac','exB','exD','inv1','inv2']) await T(id,async(p,sl)=>cards(p,sl));
+  for(const id of ['draw4','draw5','exB','exD','inv1','inv2']) await T(id,async(p,sl)=>cards(p,sl));
   /* the two panels of multiple-choice questions: every choice can be pressed, each panel ends with a tick */
   for(const id of ['exA','exC']) await T(id,async(p,sl)=>{ for(const q of await sl.locator('.lq').all()){ const o=q.locator('.opt'); const n=await o.count(); for(let i=0;i<n;i++){ try{ await o.nth(i).click({timeout:600}) }catch(e){} await p.waitForTimeout(80) } } await p.waitForTimeout(200);
     return (await cnt(sl.locator('.lq .fb.ok')))===2 });
@@ -77,7 +77,7 @@ const results=[]; const errs=[]; const ONLY=(process.env.ONLY||'').split(',').fi
     return (await sl.locator('.sab').first().textContent()).trim()==='أقترب' && (await sl.locator('.stp.final').count())===1 && (await cnt(sl.locator('.sab')))===4 });
 
   /* the points: with no ?pts=all every slide that has points starts hidden and Next shows exactly one more; the ladder follows the points */
-  for(const id of ['world','why','hier1','binom1','key1','draw1']){
+  for(const id of ['world','why','hier1','pyr','binom1','key1','draw1']){
     if(ONLY.length&&!ONLY.includes(id)) continue;
     let p; try{
       p=await open(id,''); const sl=p.locator('.slide.on'); const total=await cnt(sl.locator('.ptn')); const syn=await cnt(sl.locator('[data-s]'));

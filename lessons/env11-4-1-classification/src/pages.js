@@ -5,13 +5,13 @@
    Shown by u4/bookpg.js as a badge above the slide's title. Our own explanation slides, games and the exit ticket carry none. ---------- */
 var BOOKPG={
   world:'كتاب الطالب ص120', lead1:'كتاب الطالب ص120–121', why:'كتاب الطالب ص120', hier1:'كتاب الطالب ص121', hier2:'كتاب الطالب ص124', binom1:'كتاب الطالب ص121–122', key1:'كتاب الطالب ص122', keyshark:'كتاب الطالب ص122',
-  keysea:'كتاب الطالب ص148', draw1:'كتاب الطالب ص123–124', draw3:'كتاب الطالب ص123', draw4:'كتاب الطالب ص124', draw5:'كتاب الطالب ص124', q3tab:'كتاب الطالب ص143', plac:'كتاب النشاط ص145',
+  keysea:'كتاب الطالب ص148', draw1:'كتاب الطالب ص123–124', draw3:'كتاب الطالب ص123', draw4:'كتاب الطالب ص124', draw5:'كتاب الطالب ص124',
   inv1:'كتاب النشاط ص154', inv2:'كتاب النشاط ص155–156'
 };
 /* slides whose title says exercise/question but which come from past exams or the teacher's own deck (no page): checked by book_check.js */
 var BOOKPG_OWN=['exA','exB','exC','exD'];
 /* the kind of a slide when the title alone does not say it (see _core/u4/kinds.js): intro تمهيد · learn شرح · ex مثال · act نشاط · ask تدريب · exam امتحان · exit تذكرة خروج · hw الواجب · extra إثراء */
-var KINDS={world:'intro',lead1:'intro',why:'learn',rankord:'act',hier2:'act',binom2:'act',keyshark:'act',keysea:'act',draw2:'act',draw3:'act',draw4:'ask',draw5:'act',q3tab:'ask',plac:'ask',
+var KINDS={world:'intro',lead1:'intro',why:'learn',pyr:'learn',rankord:'act',hier2:'act',binom2:'act',keyshark:'act',keysea:'act',draw2:'act',draw3:'act',draw4:'ask',draw5:'act',
   exA:'exam',exB:'exam',exC:'exam',exD:'exam',
   /* the practical investigation is outside the exam (teacher's request) and comes last: kind إثراء */
   inv1:'extra',inv2:'extra'};

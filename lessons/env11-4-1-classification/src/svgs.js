@@ -110,3 +110,35 @@ function featIcon(n,sz){
   if(n===5) s='<defs><clipPath id="fic5"><ellipse cx="22" cy="26" rx="17" ry="11"/></clipPath></defs><path d="M37 26 L46 17 V35 Z" fill="'+T+'"/><ellipse cx="22" cy="26" rx="17" ry="11" fill="#F3A07F"/><g clip-path="url(#fic5)" fill="#fff"><rect x="12" y="10" width="5" height="32"/><rect x="25" y="10" width="5" height="32"/></g><ellipse cx="22" cy="26" rx="17" ry="11" fill="none" stroke="'+T+'" stroke-width="2.2"/><circle cx="9" cy="23" r="1.8" fill="'+I+'"/>';
   return '<svg class="fic" viewBox="0 0 48 50" width="'+(sz||44)+'" height="'+(sz||44)+'" aria-hidden="true">'+s+'</svg>';
 }
+
+/* ---- the taxonomic pyramid (slide "pyr"): an upside-down funnel of eight rows, from the domain (all eukaryotes) to the species (the blue shark). Small drawn animals and plants in each row: fewer as we go down.
+   The drawings are our own, schematic; only the ranks and the blue shark's names are from the student book (figure 1-4). ---- */
+function pyrIcon(k,w){
+  var S=' stroke="#0E2B45" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"', F=' fill="#fff"', N=' fill="none"', I='<svg class="pi" viewBox="0 0 60 40" width="'+(w||48)+'" height="'+Math.round((w||48)*2/3)+'" aria-hidden="true"'+S+'>', P={
+    leaf:'<path d="M8 32C8 12 28 6 52 9C52 28 34 36 8 32Z"'+F+'/><path d="M8 32L42 15"'+N+'/>',
+    mush:'<path d="M8 24C8 6 52 6 52 24Z"'+F+'/><rect x="24" y="24" width="12" height="12" rx="3"'+F+'/>',
+    amoeba:'<path d="M12 22C8 10 24 6 32 10C44 4 54 16 48 26C52 34 38 38 30 32C20 38 8 32 12 22Z"'+F+'/><circle cx="30" cy="21" r="4.5" fill="#EE6A4F"/>',
+    crab:'<ellipse cx="30" cy="24" rx="14" ry="9"'+F+'/><path d="M16 22L9 15M14 26L6 29M44 22L51 15M46 26L54 29M22 31L18 37M38 31L42 37"'+N+'/><circle cx="8" cy="12" r="4"'+F+'/><circle cx="52" cy="12" r="4"'+F+'/>',
+    fish:'<ellipse cx="26" cy="20" rx="18" ry="10"'+F+'/><path d="M42 20L56 9V31Z"'+F+'/><circle cx="16" cy="17" r="2" fill="#0E2B45" stroke="none"/>',
+    bird:'<ellipse cx="27" cy="23" rx="15" ry="9"'+F+'/><circle cx="45" cy="14" r="6"'+F+'/><path d="M50 12L58 15L50 17"'+F+'/><path d="M13 22L3 15L6 27Z"'+F+'/><path d="M17 22Q27 9 37 21"'+N+'/><path d="M25 32L25 38M31 32L31 38"'+N+'/><circle cx="46" cy="13" r="1.3" fill="#0E2B45" stroke="none"/>',
+    dolphin:'<path d="M4 27C10 15 26 10 40 14C46 16 52 14 58 8C56 16 55 20 51 22C55 26 57 30 58 35C50 32 44 29 38 30C26 36 12 36 4 27Z"'+F+'/><path d="M24 12L29 3L35 13"'+F+'/><circle cx="14" cy="22" r="1.5" fill="#0E2B45" stroke="none"/>',
+    jelly:'<path d="M10 22A20 16 0 0 1 50 22Z"'+F+'/><path d="M16 23q-3 6 0 11M25 23q-3 6 0 11M35 23q3 6 0 11M44 23q3 6 0 11"'+N+'/>',
+    snail:'<circle cx="35" cy="17" r="12"'+F+'/><path d="M35 17m-5 0a5 5 0 1 1 5 5"'+N+'/><path d="M4 34C4 28 44 28 56 34Z"'+F+'/><path d="M9 30L7 22M14 30L15 22"'+N+'/>',
+    ray:'<path d="M30 6L57 22L30 31L3 22Z"'+F+'/><path d="M30 31L30 39"'+N+'/><circle cx="25" cy="17" r="1.4" fill="#0E2B45" stroke="none"/><circle cx="35" cy="17" r="1.4" fill="#0E2B45" stroke="none"/>'
+  };
+  if(k==='shark'||k==='blue') return '<svg class="pi sh'+(k==='blue'?' bl':'')+'" viewBox="0 0 400 120" width="'+(w||(k==='blue'?66:58))+'" height="'+Math.round((w||(k==='blue'?66:58))*0.3)+'" aria-hidden="true">'+sharkG('translate(0,0) scale(1)',9,k==='blue'?'#BFE0F3':'#fff')+'</svg>';
+  return I+P[k]+'</svg>';
+}
+var PYR_ICONS=[['leaf','mush','amoeba','crab','fish','bird','dolphin'],['crab','jelly','snail','fish','bird','dolphin'],['bird','dolphin','fish','ray','shark'],['ray','shark','shark','shark'],['shark','shark','shark'],['shark','shark'],['blue'],['blue']];
+var PYR_W=[[50,0],[50,0],[50,62],[48,64],[0,66],[0,74],[0,86],[0,60]];   /* icon width per row: [plain icons, sharks] */
+var PYR_COL=[['#7FC4E8','#DDF0FA'],['#7BD3A6','#DCF4E8'],['#C3DF73','#EEF6D3'],['#F7D86B','#FDF3C9'],['#F8B878','#FDE6CF'],['#F4948A','#FCE0DC'],['#D99CCB','#F3E1EE'],['#8FA9F0','#E1E8FC']];
+/* the pyramid with its labels (the ranks and the blue shark from RANKS and BLUE_SHARK) and two arrows that show with the 2nd and 3rd points */
+function pyramidHTML(){
+  var FW=420, H=50, ST=46, rows='', labs='';
+  RANKS.forEach(function(r,i){
+    var t=FW-ST*i, c=PYR_COL[i];
+    rows+='<div class="pyr-w" style="height:'+H+'px"><i class="pyr-c" style="width:'+Math.round((FW-t)/2+ST/4+10)+'px"></i><div class="pyr-r" style="width:'+t+'px;background:'+c[0]+';clip-path:polygon(0 0,100% 0,calc(100% - '+(ST/2)+'px) 100%,'+(ST/2)+'px 100%)">'+PYR_ICONS[i].map(function(k){ return pyrIcon(k,PYR_W[i][k==='shark'||k==='blue'?1:0]) }).join('')+'</div></div>';
+    labs+='<div class="pyr-l" style="--c:'+c[0]+';--t:'+c[1]+'"><div><b>'+r[0]+'</b><em>'+r[1]+'</em></div><span>'+BLUE_SHARK[i]+'</span></div>';
+  });
+  return '<div class="pyr"><div class="pyr-lb">'+labs+'</div><div class="pyr-fn">'+rows+'</div><div class="pyr-ar"><div class="bar b1" data-s="2">عدد الأنواع في المجموعة يقلّ</div><div class="bar b2" data-s="3">التشابه بين الأنواع يزداد</div></div></div>';
+}
