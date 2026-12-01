@@ -66,7 +66,7 @@
     _pc.apply(this,arguments);
     var s=SLIDES[CUR], sm=WHERE&&WHERE.querySelector('small');
     if(s&&s.kind&&sm&&!/^\s*(تمهيد|شرح|مثال|نشاط|تدريب|امتحان|تذكرة خروج|الواجب|إثراء) ·/.test(sm.textContent)) sm.textContent=K[s.kind][0]+' · '+sm.textContent;
-    /* the suggested time for a slide of this kind, at the top of the teacher note (a rough guide, ours: «من عندي») */
+    /* the suggested time for a slide of this kind, at the top of the teacher note (a rough guide) */
     var h4=NOTE&&NOTE.querySelector('h4'); if(s&&s.kind&&MIN[s.kind]&&h4&&!NOTE.querySelector('.tmin')) h4.insertAdjacentHTML('afterend','<p class="tmin">⏱ الزمن المقترح: <b>'+mins(MIN[s.kind])+'</b> <small>(تقريبي)</small></p>');
   };
   function mins(m){ return m===1?'دقيقة':(m===2?'دقيقتان':ar(m)+(m<=10?' دقائق':' دقيقة')) }

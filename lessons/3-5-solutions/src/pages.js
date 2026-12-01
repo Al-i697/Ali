@@ -13,7 +13,7 @@ var BOOKPG={
 var BOOKPG_OWN=[];
 /* the kind of a slide when the title alone does not say it (see _core/u4/kinds.js): intro تمهيد · learn شرح · ex مثال · act نشاط · ask تدريب · exam امتحان · exit تذكرة خروج · hw الواجب */
 var KINDS={vocab:'learn', cg:'learn', cm:'learn', ncv:'learn', what:'learn', tsteps:'learn', method:'learn', map:'learn', labq:'act'};
-/* «توقّع ثم اكتشف»: the prediction asked before a lab slide (see _core/u4/predict.js). The questions are ours (من عندي); the answers are the ones the lab itself shows. */
+/* «توقّع ثم اكتشف»: the prediction asked before a lab slide (see _core/u4/predict.js). The questions are ours; the answers are the ones the lab itself shows. */
 var PREDICT={
   lab:{q:'نضيف الحمض من السحاحة إلى القاعدة (مع الكاشف) نقطة نقطة. كيف يتغير لون الكاشف عند نقطة النهاية؟',opts:['يتغير فجأة بقطرة واحدة تقريباً','يتغير تدريجياً على مدى عدة mL','لا يتغير أبداً'],ok:0,why:'قرب نقطة النهاية تكفي قطرة واحدة لتغيير اللون، لذلك نقترب بالتنقيط ونقرأ الحجم بدقة.',when:'#gb'}
 };

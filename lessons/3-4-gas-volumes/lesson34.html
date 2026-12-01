@@ -3988,7 +3988,7 @@ function remHTML(o){ return cardHTML('rem',o) }
     _pc.apply(this,arguments);
     var s=SLIDES[CUR], sm=WHERE&&WHERE.querySelector('small');
     if(s&&s.kind&&sm&&!/^\s*(تمهيد|شرح|مثال|نشاط|تدريب|امتحان|تذكرة خروج|الواجب|إثراء) ·/.test(sm.textContent)) sm.textContent=K[s.kind][0]+' · '+sm.textContent;
-    /* the suggested time for a slide of this kind, at the top of the teacher note (a rough guide, ours: «من عندي») */
+    /* the suggested time for a slide of this kind, at the top of the teacher note (a rough guide) */
     var h4=NOTE&&NOTE.querySelector('h4'); if(s&&s.kind&&MIN[s.kind]&&h4&&!NOTE.querySelector('.tmin')) h4.insertAdjacentHTML('afterend','<p class="tmin">⏱ الزمن المقترح: <b>'+mins(MIN[s.kind])+'</b> <small>(تقريبي)</small></p>');
   };
   function mins(m){ return m===1?'دقيقة':(m===2?'دقيقتان':ar(m)+(m<=10?' دقائق':' دقيقة')) }
@@ -4671,7 +4671,7 @@ var BOOKPG={
 var BOOKPG_OWN=['labq'];
 /* the kind of a slide when the title alone does not say it (see _core/u4/kinds.js): intro تمهيد · learn شرح · ex مثال · act نشاط · ask تدريب · exam امتحان · exit تذكرة خروج · hw الواجب */
 var KINDS={matrix:'ask', challenge:'ask', avog:'learn', rtp:'learn', tri:'learn', flow34:'learn', labq:'act'};
-/* «توقّع ثم اكتشف»: the prediction asked before a lab slide (see _core/u4/predict.js). The questions are ours (من عندي); the answers are the ones the lab itself shows. */
+/* «توقّع ثم اكتشف»: the prediction asked before a lab slide (see _core/u4/predict.js). The questions are ours; the answers are the ones the lab itself shows. */
 var PREDICT={
   lab:{q:'نضيف حمض الهيدروكلوريك الزائد إلى شريط ماغنيسيوم ونجمع غاز الهيدروجين. إذا ضاعفنا طول الشريط (وكتلته)، فإن حجم الغاز:',opts:['يتضاعف تقريباً','يبقى كما هو','يتناقص'],ok:0,why:'عدد مولات Mg يتضاعف فيتضاعف عدد مولات H₂ (النسبة 1 : 1)، والحجم يتناسب مع عدد المولات.',when:'#gb'}
 };

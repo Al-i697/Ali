@@ -1,5 +1,5 @@
 /* ---------- flat drawn pictures for the light primary-school look (skin 'sci'). Every picture is inline SVG in one consistent style:
-   a dark-coffee outline (4 px, round), flat colours, no gradients. They are ours («من عندي»), drawn from the books' descriptions, not copied from them.
+   a dark-coffee outline (4 px, round), flat colours, no gradients. They are ours, drawn from the books' descriptions, not copied from them.
    ART.name(opts) returns the <svg> markup; the size comes from the CSS of the box that holds it. ---------- */
 var ART=(function(){
   var INK='#3A2418', S='stroke="'+INK+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';

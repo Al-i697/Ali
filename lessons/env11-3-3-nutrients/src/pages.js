@@ -14,7 +14,7 @@ var BOOKPG_OWN=[];
 var KINDS={lead2:'intro',elem:'act',forms:'act',phase:'act',procq:'act',uptake:'act',carbon:'act',q911:'ask',abq3:'ask',abq4:'ask',act41:'ask',act44:'ask',act44b:'ask',
   /* the two case studies come last and are outside the exam (teacher's request): kind إثراء */
   salm1:'extra',salm2:'extra',dz1:'extra',dz2:'extra',dz3:'extra',dz4:'extra',dz5:'extra',dz6:'extra',dzq:'extra'};
-/* «توقّع ثم اكتشف»: the prediction asked before the upwelling picture (see _core/u4/predict.js). The question is ours (من عندي); the answer is the one the picture shows. */
+/* «توقّع ثم اكتشف»: the prediction asked before the upwelling picture (see _core/u4/predict.js). The question is ours; the answer is the one the picture shows. */
 var PREDICT={
   upw:{q:'الرياح تهبّ بمحاذاة الشاطئ وتدفع الماء السطحي الدافئ بعيداً عنه. ما الذي يحلّ محلّه؟',opts:['ماء بارد غني بالمغذيات يصعد من الأعماق','ماء دافئ آتٍ من الشاطئ','لا شيء: يبقى مكانه فارغاً'],ok:0,why:'الماء الذي أُزيح يحلّ محلّه ماء بارد من الأعماق، وهو غني بالمغذيات لأن بقايا الكائنات الميتة تتحلل هناك؛ وهذا هو التيار الصاعد.',when:'#gb'}
 };

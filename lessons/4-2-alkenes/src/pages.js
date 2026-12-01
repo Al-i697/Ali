@@ -12,7 +12,7 @@ var BOOKPG={
 var BOOKPG_OWN=[];
 /* the kind of a slide when the title alone does not say it (see _core/u4/kinds.js): intro تمهيد · learn شرح · ex مثال · act نشاط · ask تدريب · exam امتحان · exit تذكرة خروج · hw الواجب */
 var KINDS={recall:'intro', names:'ask', draw:'ask', eqBr:'ask', compare:'ask', labq:'act'};
-/* «توقّع ثم اكتشف»: the prediction asked before a lab slide (see _core/u4/predict.js). The questions are ours (من عندي); the answers are the ones the lab itself shows. */
+/* «توقّع ثم اكتشف»: the prediction asked before a lab slide (see _core/u4/predict.js). The questions are ours; the answers are the ones the lab itself shows. */
 var PREDICT={
   lab:{q:'نضيف ماء البروم (لونه برتقالي) إلى أنبوبة فيها ألكان وأنبوبة فيها ألكين ثم نرجّ. ماذا نلاحظ؟',opts:['يزول لون ماء البروم مع الألكين فقط','يزول لون ماء البروم مع الألكان فقط','يزول لونه مع الاثنين'],ok:0,why:'الألكين غير مشبع، فيُضاف البروم إلى الرابطة C=C ويزول اللون؛ أما الألكان المشبع فلا يتفاعل ويبقى اللون برتقالياً.',when:'#gb'}
 };

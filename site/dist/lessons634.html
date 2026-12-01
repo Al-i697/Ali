@@ -1712,7 +1712,7 @@ var STK=(function(){
 })();
 
 /* ---------- flat drawn pictures for the light primary-school look (skin 'sci'). Every picture is inline SVG in one consistent style:
-   a dark-coffee outline (4 px, round), flat colours, no gradients. They are ours («من عندي»), drawn from the books' descriptions, not copied from them.
+   a dark-coffee outline (4 px, round), flat colours, no gradients. They are ours, drawn from the books' descriptions, not copied from them.
    ART.name(opts) returns the <svg> markup; the size comes from the CSS of the box that holds it. ---------- */
 var ART=(function(){
   var INK='#3A2418', S='stroke="'+INK+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
@@ -2109,7 +2109,7 @@ function remHTML(o){ return cardHTML('rem',o) }
     _pc.apply(this,arguments);
     var s=SLIDES[CUR], sm=WHERE&&WHERE.querySelector('small');
     if(s&&s.kind&&sm&&!/^\s*(تمهيد|شرح|مثال|نشاط|تدريب|امتحان|تذكرة خروج|الواجب|إثراء) ·/.test(sm.textContent)) sm.textContent=K[s.kind][0]+' · '+sm.textContent;
-    /* the suggested time for a slide of this kind, at the top of the teacher note (a rough guide, ours: «من عندي») */
+    /* the suggested time for a slide of this kind, at the top of the teacher note (a rough guide) */
     var h4=NOTE&&NOTE.querySelector('h4'); if(s&&s.kind&&MIN[s.kind]&&h4&&!NOTE.querySelector('.tmin')) h4.insertAdjacentHTML('afterend','<p class="tmin">⏱ الزمن المقترح: <b>'+mins(MIN[s.kind])+'</b> <small>(تقريبي)</small></p>');
   };
   function mins(m){ return m===1?'دقيقة':(m===2?'دقيقتان':ar(m)+(m<=10?' دقائق':' دقيقة')) }
@@ -2553,7 +2553,7 @@ slide({id:'obs',ch:2,title:'ماذا لاحظنا؟ ولماذا؟',
 slide({id:'more',ch:2,title:'سؤال للصف: ماذا لو غيّرنا المخلوط؟',
  html:function(){ return S6.flabHTML(['sand','flour','chalk','salt'],'b') },
  init:function(el){ S6.bindFlab(el,['sand','flour','chalk','salt']) },
- note:'<ul><li>بعد الاستنتاج (بطلبك): اطلب من طالب أن يأتي أمام الصف، فيختار مخلوطاً، ثم يتوقّع، ثم يجرّب بالضغط على «اسكب». كرّر مع طالب آخر ومخلوط آخر.</li><li>الرمل والدقيق والطباشير من نشاط الكتاب ٣-٤ (كتاب الطالب ص٦١): مواد صلبة غير قابلة للذوبان، تبقى على الورقة. أضفنا الملح (من عندي) لأنه جسر للنشاط الختامي: يذوب فيمرّ مع الماء، فلا يفصله الترشيح وحده.</li><li>هذه الشريحة تمهّد لسؤالي الكتاب بعدها: «ماذا وجدت على ورقة الترشيح؟» و«هل يمكن فصل المواد الصلبة عن المحلول؟».</li></ul>'});
+ note:'<ul><li>بعد الاستنتاج (بطلبك): اطلب من طالب أن يأتي أمام الصف، فيختار مخلوطاً، ثم يتوقّع، ثم يجرّب بالضغط على «اسكب». كرّر مع طالب آخر ومخلوط آخر.</li><li>الرمل والدقيق والطباشير من نشاط الكتاب ٣-٤ (كتاب الطالب ص٦١): مواد صلبة غير قابلة للذوبان، تبقى على الورقة. أضفنا الملح لأنه جسر للنشاط الختامي: يذوب فيمرّ مع الماء، فلا يفصله الترشيح وحده.</li><li>هذه الشريحة تمهّد لسؤالي الكتاب بعدها: «ماذا وجدت على ورقة الترشيح؟» و«هل يمكن فصل المواد الصلبة عن المحلول؟».</li></ul>'});
 
 /* 9 the book's questions 1 and 2 */
 slide({id:'q12',ch:2,title:'أسئلة نشاط الكتاب: السؤالان الأول والثاني',
@@ -2605,7 +2605,7 @@ slide({id:'ex34',ch:4,title:'تمرين ٣-٤: نسمّي أجزاء الجها�
     d.appendChild(b);
   });
  },
- note:'<ul><li>تمرين ٣-٤ في كتاب النشاط (واجب الدرس في دليل المعلم). لم يصلني نص الأسئلة بل إجاباتها في دليل المعلم ص٨٢، وهي: (١) رسم الجهاز: ورقة ترشيح، قمع ترشيح، ماء غير نقي، كأس زجاجية، ماء نظيف. (٢) أ- الترشيح. ب- المواد غير القابلة للذوبان مثل الرمل تكون كبيرة جداً فلا تتمكن من المرور عبر ثقوب ورقة الترشيح وتظل عليها، بينما تمرّ المواد القابلة للذوبان.</li><li>صياغة التمرين هنا (تسمية الأجزاء ثم السؤال) <b>من عندي</b> مبنية على تلك الإجابات؛ أرسل لي صفحة كتاب النشاط إن أردت مطابقتها حرفياً.</li></ul>'});
+ note:'<ul><li>تمرين ٣-٤ في كتاب النشاط (واجب الدرس في دليل المعلم). لم يصلني نص الأسئلة بل إجاباتها في دليل المعلم ص٨٢، وهي: (١) رسم الجهاز: ورقة ترشيح، قمع ترشيح، ماء غير نقي، كأس زجاجية، ماء نظيف. (٢) أ- الترشيح. ب- المواد غير القابلة للذوبان مثل الرمل تكون كبيرة جداً فلا تتمكن من المرور عبر ثقوب ورقة الترشيح وتظل عليها، بينما تمرّ المواد القابلة للذوبان.</li><li>صياغة التمرين هنا (تسمية الأجزاء ثم السؤال) مبنية على تلك الإجابات؛ أرسل لي صفحة كتاب النشاط إن أردت مطابقتها حرفياً.</li></ul>'});
 
 /* 14 the closing individual activity */
 slide({id:'salt',ch:4,title:'نشاط ختامي (فردي): مخلوط الملح والرمل',
@@ -2624,7 +2624,7 @@ var TK=[
 ];
 slide({id:'final',ch:4,title:'تذكرة الخروج',
  html:function(){ return ticketHTML(TK) }, init:function(el){ bindTicket(el,TK,'final') },
- note:'<ul><li>أربعة أسئلة سريعة، سؤال في كل مرة: الإجابات: الترشيح، لأن جزيئاته كبيرة ولا تمرّ من ثقوبها، يمرّ الملح مع الماء، الكمامة. الأسئلة من عندي بناءً على «ماذا تعلّمت؟» في كتاب الطالب ص٦١.</li></ul>'});
+ note:'<ul><li>أربعة أسئلة سريعة، سؤال في كل مرة: الإجابات: الترشيح، لأن جزيئاته كبيرة ولا تمرّ من ثقوبها، يمرّ الملح مع الماء، الكمامة. الأسئلة بناءً على «ماذا تعلّمت؟» في كتاب الطالب ص٦١.</li></ul>'});
 
 slide({id:'hw',ch:4,title:'ماذا تعلّمنا؟ والواجب',
  html:function(){

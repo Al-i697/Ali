@@ -28,7 +28,7 @@ slide({id:'pc',ch:2,title:'تمرين: الفسفور بالنسبة للكرب�
   var fb=$('#pfb',el);
   bindNum($('.nin[data-n="p"]',el),2.58,0.08,function(ok){ if(ok) say(fb,'✓ ٣١ ÷ ١٢ ≈ ٢٫٥٨: كتلة ذرة الفسفور تساوي نحو ٢٫٥٨ مرة كتلة ذرة الكربون','ok'); else say(fb,'قسّم ٣١ على ١٢ (قرّب لمنزلتين)','bad') });
  },
- note:'<ul><li>التمرين من عرضك (صورتك)، بصياغة السؤال نفسها، والحل: كتلة P = ٣١، كتلة C = ١٢، ثم الكسر ٣١ ÷ ١٢.</li><li><b>من عندي:</b> الناتج ٢٫٥٨ (الصورة انتهت عند الكسر)، وجملة النتيجة. النقاط: السؤال ← كتلة P ← كتلة C ← الكسر ← الحساب.</li><li>كان هذا السؤال لوحة صغيرة في شريحة «كم مرة أثقل من الهيدروجين؟» وانتقل إلى شريحته.</li></ul>'});
+ note:'<ul><li>التمرين من عرضك (صورتك)، بصياغة السؤال نفسها، والحل: كتلة P = ٣١، كتلة C = ١٢، ثم الكسر ٣١ ÷ ١٢.</li><li>الناتج ٢٫٥٨ (الصورة انتهت عند الكسر)، وجملة النتيجة. النقاط: السؤال ← كتلة P ← كتلة C ← الكسر ← الحساب.</li><li>كان هذا السؤال لوحة صغيرة في شريحة «كم مرة أثقل من الهيدروجين؟» وانتقل إلى شريحته.</li></ul>'});
 
 /* 10 Table 3-2: find the elements whose Ar is not a whole number */
 slide({id:'table',ch:2,title:'الجدول ٣-٢: الكتل الذرية النسبية (Ar)',tag:'اضغط على الصفوف',
@@ -56,7 +56,7 @@ slide({id:'iso',ch:2,title:'النظائر: لماذا ليست الكتل أع�
   lawHTML({id:'fm',cls:'fmc',t:'متوسط الكتلة الذرية النسبية',sm:true,body:'<div class="eqx" style="direction:rtl;font-family:inherit;font-size:29px;line-height:1.7"><span class="mf" style="white-space:nowrap" dir="ltr">A<sub>r</sub> =</span> <span style="white-space:nowrap">(كتلة النظير ١ × نسبته)</span> + <span style="white-space:nowrap">(كتلة النظير ٢ × نسبته)</span> + …</div><p class="dx">نسبة النظير تُكتب عشرية: <span dir="ltr" style="display:inline-block">75% = 0.75</span></p><p class="dx">مثال الكتاب (الكلور): <span class="mf" dir="ltr" style="display:inline-block">(35 × 0.75) + (37 × 0.25) = 35.5</span></p>'})+
   '</div>'+
   '<div style="width:300px;flex:none"><img class="pic fade" src="'+IMG.goals_navy+'" alt="" style="width:330px;max-width:none"></div></div>';},
- note:'<ul><li>عرضك (شريحة ٩): تعريف النظائر والقانون Ar = (% × كتلة النظير ١) + (% × كتلة النظير ٢) + …</li><li>العنوان هو السؤال التمهيدي (لماذا ٣٥٫٥؟). النقاط بالضغط على «التالي»: ١ التعريف ← ٢ السبب (المتوسط) ← ٣ القانون.</li><li><b>من عندي:</b> صياغة القانون بالكلمات بدل الرمز <span dir="ltr">% × Am₁X</span> في العرض (كان غير مفهوم)، والمثال من كتاب الطالب ص٥٤ (الكلور: ٧٥٪ و٢٥٪ ⟵ ٣٥٫٥). الكتاب نفسه لا يعطي صيغة رمزية.</li></ul>'});
+ note:'<ul><li>عرضك (شريحة ٩): تعريف النظائر والقانون Ar = (% × كتلة النظير ١) + (% × كتلة النظير ٢) + …</li><li>العنوان هو السؤال التمهيدي (لماذا ٣٥٫٥؟). النقاط بالضغط على «التالي»: ١ التعريف ← ٢ السبب (المتوسط) ← ٣ القانون.</li><li>صياغة القانون بالكلمات بدل الرمز <span dir="ltr">% × Am₁X</span> في العرض (كان غير مفهوم)، والمثال من كتاب الطالب ص٥٤ (الكلور: ٧٥٪ و٢٥٪ ⟵ ٣٥٫٥). الكتاب نفسه لا يعطي صيغة رمزية.</li></ul>'});
 
 /* 12 hydrogen isotopes (from the school summary) */
 slide({id:'isoH',ch:2,title:'نظائر الهيدروجين',tag:'احسب النيوترونات',
@@ -125,7 +125,7 @@ slide({id:'types',ch:3,title:'من الذرات إلى المركبات: Mr',
   '<div class="frm brk" data-pt="2" style="flex:1;overflow:hidden"><div class="fh">جزيء (Molecule)</div><div style="height:230px"><img class="pic fill" src="'+IMG.mol+'" alt="نموذج جزيء"></div><div class="panel" style="margin:12px;padding:12px 16px"><p style="font-size:23px;line-height:1.5">من خلال عدد الكرات الملونة يمكن كتابة الصيغة الجزيئية.</p></div></div>'+
   '<div class="frm brk" data-pt="3" style="flex:1;overflow:hidden"><div class="fh">مركب أيوني (Ionic Compound)</div><div style="height:230px"><img class="pic fill" src="'+IMG.lattice+'" alt="شبكة أيونية"></div><div class="panel" style="margin:12px;padding:12px 16px"><p style="font-size:23px;line-height:1.5">في الصيغة البنائية الضخمة نحصي عدد الذرات أو الأيونات المرتبطة بكل عنصر ونضعها في هيئة نسبة.</p></div></div></div>'+
   '<div class="gbar" data-pt="4">اكتب الصيغة النسبية Mr لـ: <span class="eq" style="font-size:32px">H<sub>2</sub> &nbsp;،&nbsp; H<sub>2</sub>O &nbsp;،&nbsp; NaCl</span></div></div>';},
- note:'<ul><li>عرضك (شريحة ١١): الجزيء يُعدّ بالكرات الملونة، والتركيب الأيوني الضخم نحصي ذراته أو أيوناته ونكتب النسبة. العدّ التفاعلي في الشرائح التالية.</li><li>النقاط: ١ سؤال تمهيدي ← ٢ الجزيء ← ٣ المركب الأيوني ← ٤ السؤال الذهبي.</li><li><b>من عندي:</b> صياغة السؤال التمهيدي «كيف نكتب صيغة المادة من نموذجها؟» (ليست من الكتاب ولا من عرضك؛ أُعيدت صياغتها بعد ملاحظتك أنها غير مفهومة). غيّرها أو احذفها وقت التحضير.</li></ul>'});
+ note:'<ul><li>عرضك (شريحة ١١): الجزيء يُعدّ بالكرات الملونة، والتركيب الأيوني الضخم نحصي ذراته أو أيوناته ونكتب النسبة. العدّ التفاعلي في الشرائح التالية.</li><li>النقاط: ١ سؤال تمهيدي ← ٢ الجزيء ← ٣ المركب الأيوني ← ٤ السؤال الذهبي.</li><li>صياغة السؤال التمهيدي «كيف نكتب صيغة المادة من نموذجها؟» (ليست من الكتاب ولا من عرضك؛ أُعيدت صياغتها بعد ملاحظتك أنها غير مفهومة). غيّرها أو احذفها وقت التحضير.</li></ul>'});
 
 /* ---- Mr flow blocks (deck slides 12 and 13) ---- */
 function flowBlock(c,i,mode){

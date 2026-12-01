@@ -16,7 +16,7 @@ slide({id:'manatee',ch:1,title:'نشاط 3-2: خراف البحر',tag:'صنّف
     <div class="clsw" style="max-width:none">${clsHTML(items,[['p','منتج'],['c','مستهلك'],['d','محلل']],19)}</div>
     <div class="fb" style="min-height:24px;text-align:center"></div></div></div>`;},
  init:function(el){ bindCls(el,$('.fb',el),function(){unhide(el)},'فكّر: هل يصنع غذاءه أم يتغذى على غيره أم يفكّك الميتات؟') },
- note:'<ul><li>كتاب الأنشطة ص١٠٥–١٠٦: نشاط ٣-٢ س١(ب) والفقرة عن خراف البحر. الإجابة على س١(ج): الرمّيات في الفقرة هي سمك القرش وسمك الجريث ومزدوجات الأرجل (ثم السرطانات والقواقع والديدان).</li><li>الكتاب بلا إجابات نموذجية، فالتصنيف من عندي.</li></ul>'});
+ note:'<ul><li>كتاب الأنشطة ص١٠٥–١٠٦: نشاط ٣-٢ س١(ب) والفقرة عن خراف البحر. الإجابة على س١(ج): الرمّيات في الفقرة هي سمك القرش وسمك الجريث ومزدوجات الأرجل (ثم السرطانات والقواقع والديدان).</li><li>الكتاب بلا إجابات نموذجية.</li></ul>'});
 
 /* 11 predation (student book p. 92, photo 3-4) */
 explain({id:'pred',ch:1,title:'الافتراس',tag:'اكتشف',
@@ -49,7 +49,7 @@ explain({id:'pred',ch:1,title:'الافتراس',tag:'اكتشف',
       <div class="fb" style="min-height:44px;font-size:20px;text-align:center">اضغط على أي كائن: الأخضر ما يأكله والأحمر من يأكله.</div></div>
      <div class="col" style="width:430px;flex:none;gap:8px;justify-content:center"><div style="font-size:19px;color:var(--muted)">مبسّطة من الشكل 3-1 في كتاب الأنشطة (السهم من الكائن المأكول إلى الآكل).</div>${qaHTML(Q)}</div></div>`;},
    init:function(el){ bindWeb(el,'wA',N,E,$('.fb',el)); bindCards(el,function(){}) },
-   note:'<ul><li>كتاب الأنشطة ص١٠٧–١٠٨: نشاط ٣-٢ س٢(ب) وشكل ٣-١ (الشبكة الغذائية للقارة المتجمدة الجنوبية). رسمتها مبسّطة من الشكل بأسهم ظاهرة فيه، وقد تختلف تفاصيل بعض الأسهم عن الأصل.</li><li>الإجابات النموذجية للأسئلة الثلاثة من عندي (الكتاب بلا إجابات).</li></ul>'});
+   note:'<ul><li>كتاب الأنشطة ص١٠٧–١٠٨: نشاط ٣-٢ س٢(ب) وشكل ٣-١ (الشبكة الغذائية للقارة المتجمدة الجنوبية). رسمتها مبسّطة من الشكل بأسهم ظاهرة فيه، وقد تختلف تفاصيل بعض الأسهم عن الأصل.</li><li>الكتاب بلا إجابات نموذجية للأسئلة الثلاثة.</li></ul>'});
 })();
 
 /* 13 Activity 3-2, question 3 (a, b): the kelp forest food web (figure 3-2 of the activity book, simplified) */
@@ -70,7 +70,7 @@ explain({id:'pred',ch:1,title:'الافتراس',tag:'اكتشف',
       <div class="fb" style="min-height:44px;font-size:20px;text-align:center">اضغط على أي كائن: الأخضر ما يأكله والأحمر من يأكله.</div></div>
      <div class="col" style="width:430px;flex:none;gap:8px;justify-content:center"><div style="font-size:19px;color:var(--muted)">أكمل السلاسل التي تربط طحلب الكِلْب بثعلب البحر (من الشكل 3-2). يُرقَّم المستوى الغذائي: المنتج 1، والمستهلك الأولي 2.</div>${qaHTML(Q)}</div></div>`;},
    init:function(el){ bindWeb(el,'wK',N,E,$('.fb',el)); bindCards(el,function(){}) },
-   note:'<ul><li>كتاب الأنشطة ص١٠٩–١١٠: نشاط ٣-٢ س٣(أ) و(ب)، شكل ٣-٢ (شبكة غذائية لغابات طحلب الكِلْب). الشبكة مبسّطة من الشكل.</li><li>في س٣(ب)-٣ المطبوع «البحر الكلبي ← ... ← ثعلب البحر» ناقص الكلمة الأولى على الأرجح، وفهمته «سرطان البحر الكِلبي». الإجابات من عندي.</li></ul>'});
+   note:'<ul><li>كتاب الأنشطة ص١٠٩–١١٠: نشاط ٣-٢ س٣(أ) و(ب)، شكل ٣-٢ (شبكة غذائية لغابات طحلب الكِلْب). الشبكة مبسّطة من الشكل.</li><li>في س٣(ب)-٣ المطبوع «البحر الكلبي ← ... ← ثعلب البحر» ناقص الكلمة الأولى على الأرجح، وفهمته «سرطان البحر الكِلبي».</li></ul>'});
 })();
 
 /* 14 Activity 3-2, question 3 (c): quinary consumers */
@@ -82,7 +82,7 @@ explain({id:'quin',ch:1,title:'مستهلك خماسي: ثعلب البحر',tag
   {html:'<div class="panel pb" data-pt style="padding:10px 12px"><div style="display:flex;align-items:stretch;gap:5px;direction:rtl">'+[['عوالق نباتية','1'],['عوالق حيوانية','2'],['أسماك صغيرة','3'],['سرطان البحر الكِلبي','4'],['سمكة كبيرة','5'],['ثعلب البحر','6']].map(function(l,i){return '<div style="flex:1;min-width:0;text-align:center;border-radius:10px;padding:6px 2px;background:rgba(var(--t1),.12)"><div style="font-size:15px;font-weight:700;line-height:1.25">'+l[0]+'</div><div style="font-size:14px;color:var(--cyan);font-weight:800">م '+l[1]+'</div></div>'+(i<5?'<div style="align-self:center;font-size:17px;color:#fff3c4">←</div>':'')}).join('')+'</div></div>'},
   'في هذه السلسلة من الشكل 3-2 يكون ثعلب البحر مستهلكاً <b>خماسياً</b> (المستوى 6)، وقد يكون في مستوى أدنى في سلاسل أقصر، كأن يأكل القنفذ مباشرة.'],
  fs:22,
- note:'<ul><li>كتاب الأنشطة ص١١٠: نشاط ٣-٢ س٣(ج). الجواب: المستوى السادس، وسلسلة من الشكل ٣-٢: عوالق نباتية ← عوالق حيوانية ← أسماك صغيرة ← سرطان البحر الكِلبي ← سمكة كبيرة ← ثعلب البحر (من عندي، بحسب أسهم الشكل).</li></ul>'});
+ note:'<ul><li>كتاب الأنشطة ص١١٠: نشاط ٣-٢ س٣(ج). الجواب: المستوى السادس، وسلسلة من الشكل ٣-٢: عوالق نباتية ← عوالق حيوانية ← أسماك صغيرة ← سرطان البحر الكِلبي ← سمكة كبيرة ← ثعلب البحر (بحسب أسهم الشكل).</li></ul>'});
 
 /* 15 Activity 3-2, question 4: figure 3-3, sea otters, sea urchins and kelp over 13 years (values read from the figure, approximate) */
 slide({id:'otter1',ch:1,title:'نشاط 3-2: ثعالب البحر وقنافذ البحر والكِلْب',tag:'حلّل البيانات',
@@ -101,7 +101,7 @@ slide({id:'otter1',ch:1,title:'نشاط 3-2: ثعالب البحر وقنافذ 
      <div class="panel" style="padding:8px 12px;justify-content:center;gap:6px"><div class="sm" style="font-size:16px;font-weight:800;text-align:center;color:var(--cyan)">(أ) وفرة ثعلب البحر</div><div style="font-size:21px;font-weight:700;text-align:center;line-height:1.5">من ≈ 85% إلى ≈ 25% من الحد الأقصى على مدى 13 عاماً (2000-2012)</div></div></div></div>
    <div class="col" style="width:440px;flex:none;gap:8px;justify-content:center">${qaHTML(Q)}</div></div>`;},
  init:function(el){ bindCards(el,function(){}) },
- note:'<ul><li>كتاب الأنشطة ص١١١–١١٢: نشاط ٣-٢ س٤، شكل ٣-٣. القيم على الأعمدة تقريبية قرأتها من الرسم (الأصل رسم بياني بلا أرقام دقيقة).</li><li>الإجابات من عندي: القصة المتوقعة أن انخفاض الثعالب زاد القنافذ التي أفنت الكِلْب.</li></ul>'});
+ note:'<ul><li>كتاب الأنشطة ص١١١–١١٢: نشاط ٣-٢ س٤، شكل ٣-٣. القيم على الأعمدة تقريبية قرأتها من الرسم (الأصل رسم بياني بلا أرقام دقيقة).</li><li>القصة المتوقعة: أن انخفاض الثعالب زاد القنافذ التي أفنت الكِلْب.</li></ul>'});
 
 /* 16 Activity 3-2, question 5: figure 3-4, depth profiles on two islands */
 slide({id:'otter2',ch:1,title:'نشاط 3-2: الكِلْب والقنافذ على جزيرتين',tag:'حلّل البيانات',
@@ -120,4 +120,4 @@ slide({id:'otter2',ch:1,title:'نشاط 3-2: الكِلْب والقنافذ ع�
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${chart('(أ) جزيرة أمشيتكا',[[100,0],[75,6],[50,12],[30,18],[15,24]],[[15,0],[25,3],[40,8],[45,12],[30,17],[20,22]])}${chart('(ب) جزيرة شيميا',[[10,0],[10,24]],[[100,0],[65,6],[30,12],[10,18],[5,24]])}</div></div>
    <div class="col" style="width:450px;flex:none;gap:8px;justify-content:center">${qaHTML(Q)}</div></div>`;},
  init:function(el){ bindCards(el,function(){}) },
- note:'<ul><li>كتاب الأنشطة ص١١٢–١١٣: نشاط ٣-٢ س٥، شكل ٣-٤ (أ: جزيرة أمشيتكا، ب: جزيرة شيميا في بحر بيرينغ). المنحنيان مرسومان تقريباً من الشكل.</li><li>الإجابات من عندي (الكتاب بلا إجابات). جمعتُ البندين ب وج في سؤال واحد.</li></ul>'});
+ note:'<ul><li>كتاب الأنشطة ص١١٢–١١٣: نشاط ٣-٢ س٥، شكل ٣-٤ (أ: جزيرة أمشيتكا، ب: جزيرة شيميا في بحر بيرينغ). المنحنيان مرسومان تقريباً من الشكل.</li><li>الكتاب بلا إجابات نموذجية. جمعتُ البندين ب وج في سؤال واحد.</li></ul>'});

@@ -25,7 +25,7 @@ slide({id:'cpruf',ch:3,title:'ماذا يمثل كل رمز في C = P + R + F +
   $$('.mslot',el).forEach(function(s){ $('.ph',s).textContent='اسحب المعنى المناسب إلى هنا' });
   bindMatch(el,Object.keys(rows).map(function(k){return [k,rows[k]]}),{css:'font-size:19px;padding:8px 12px',more:'صح! كمّل',done:'✓ فهمت معنى كل رمز',bad:'فكّر: أين تذهب هذه الطاقة؟'});
  },
- note:'<ul><li>كتاب الطالب ص٩٦: الصيغة C = P + R + F + U وتفسير الرموز. نشاط المطابقة من عندي.</li></ul>'});
+ note:'<ul><li>كتاب الطالب ص٩٦: الصيغة C = P + R + F + U وتفسير الرموز.</li></ul>'});
 
 /* 31 why only about 10% (student book p. 97): scene with the loss routes (icons 10a) */
 scn('ten',3);
@@ -55,4 +55,4 @@ slide({id:'pcmp',ch:4,title:'قارن بين الأهرامات الثلاثة',
    <div class="fb" style="min-height:24px;text-align:center"></div>
    <div class="gbar hide" id="gb" style="font-size:20px">الأعداد والكتلة قد تُقلبان في حالات خاصة، أما هرم الطاقة فلا يُقلب أبداً.</div></div>`;},
  init:function(el){ bindCls(el,$('.fb',el),function(){unhide(el)},'فكّر: ماذا يقيس هذا الهرم؟') },
- note:'<ul><li>العبارات من نص كتاب الطالب ص٩٧–٩٩. نشاط التصنيف من عندي.</li></ul>'});
+ note:'<ul><li>العبارات من نص كتاب الطالب ص٩٧–٩٩.</li></ul>'});

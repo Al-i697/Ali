@@ -3841,7 +3841,7 @@ function remHTML(o){ return cardHTML('rem',o) }
     _pc.apply(this,arguments);
     var s=SLIDES[CUR], sm=WHERE&&WHERE.querySelector('small');
     if(s&&s.kind&&sm&&!/^\s*(تمهيد|شرح|مثال|نشاط|تدريب|امتحان|تذكرة خروج|الواجب|إثراء) ·/.test(sm.textContent)) sm.textContent=K[s.kind][0]+' · '+sm.textContent;
-    /* the suggested time for a slide of this kind, at the top of the teacher note (a rough guide, ours: «من عندي») */
+    /* the suggested time for a slide of this kind, at the top of the teacher note (a rough guide) */
     var h4=NOTE&&NOTE.querySelector('h4'); if(s&&s.kind&&MIN[s.kind]&&h4&&!NOTE.querySelector('.tmin')) h4.insertAdjacentHTML('afterend','<p class="tmin">⏱ الزمن المقترح: <b>'+mins(MIN[s.kind])+'</b> <small>(تقريبي)</small></p>');
   };
   function mins(m){ return m===1?'دقيقة':(m===2?'دقيقتان':ar(m)+(m<=10?' دقائق':' دقيقة')) }
@@ -4699,7 +4699,7 @@ slide({id:'why12',ch:2,title:'أسباب اختيار ذرة الكربون',tag
   '<div style="display:flex;gap:16px;align-items:stretch">'+
    '<div class="frm brk gold" data-pt="3" style="flex:1;padding:22px 26px;justify-content:center;align-items:center"><p style="font-size:34px;line-height:1.6;text-align:center;margin:0"><b>لأنه مستقر</b></p></div>'+
    '<div class="frm brk gold" data-pt="4" style="flex:1.6;padding:22px 26px;justify-content:center;align-items:center"><p style="font-size:32px;line-height:1.6;text-align:center;margin:0"><b>ويحمل أعداداً صحيحة متساوية من البروتونات والنيوترونات</b><br><span style="font-size:26px" class="mf">6 p = 6 n</span></p></div></div></div>';},
- note:'<ul><li>من عرضك (صورتك): «اقترح العلماء كتلة ذرّة الكربون ككتلة ذرّيّة ثابتة، تُقاس بها كتل الذّرّات الأخرى نسبةً له» ثم «؟» ثم الجواب: «لأنه مستقر ويحمل أعداداً صحيحة متساوية من البروتونات والنيوترونات».</li><li>الكتاب (ص٥٤) لا يعلّل اختيار الكربون؛ يكتفي بأن كتلة ذرة الكربون-١٢ تساوي ١٢ تماماً. السبب هنا من عرضك كما هو.</li><li><b>من عندي:</b> تقسيم الجواب إلى بطاقتين، وإضافة «6 p = 6 n» (من بناء النواة في الشريحة السابقة)، وسؤال «لماذا اختار العلماء ذرة الكربون؟». النقاط: ١ العبارة ← ٢ السؤال ← ٣ مستقر ← ٤ أعداد صحيحة متساوية.</li></ul>'});
+ note:'<ul><li>من عرضك (صورتك): «اقترح العلماء كتلة ذرّة الكربون ككتلة ذرّيّة ثابتة، تُقاس بها كتل الذّرّات الأخرى نسبةً له» ثم «؟» ثم الجواب: «لأنه مستقر ويحمل أعداداً صحيحة متساوية من البروتونات والنيوترونات».</li><li>الكتاب (ص٥٤) لا يعلّل اختيار الكربون؛ يكتفي بأن كتلة ذرة الكربون-١٢ تساوي ١٢ تماماً. السبب هنا من عرضك كما هو.</li><li>تقسيم الجواب إلى بطاقتين، وإضافة «6 p = 6 n» (من بناء النواة في الشريحة السابقة)، وسؤال «لماذا اختار العلماء ذرة الكربون؟». النقاط: ١ العبارة ← ٢ السؤال ← ٣ مستقر ← ٤ أعداد صحيحة متساوية.</li></ul>'});
 
 /* 7 relative atomic mass: the atom balance */
 (function(){
@@ -4824,7 +4824,7 @@ slide({id:'calc2',ch:2,title:'طريقة أخرى: التناسب (الفلور)
     '<div style="display:flex;align-items:center;gap:14px;direction:ltr;font-size:32px;white-space:nowrap" class="mf"><span style="color:var(--gold);width:112px">X</span><span class="arw" style="font-size:44px">⟶</span><span>3.16 × 10<sup>−23</sup> g</span></div></div>'+
    '<div class="frm brk" data-pt="3" style="flex:1.2;padding:20px 18px;justify-content:center;align-items:center"><div class="mf" style="font-size:30px;display:flex;align-items:center;justify-content:center;gap:6px;direction:ltr;white-space:nowrap">X =<span class="frac"><span>3.16 × 10<sup>−23</sup> g</span><span>1.67 × 10<sup>−24</sup> g</span></span></div></div></div>'+
   '<div class="gbox" data-pt="4" style="align-self:center;min-width:400px;font-size:48px;direction:ltr">X = 19 amu</div></div>';},
- note:'<ul><li><b>طريقة إضافية بطلب المعلم</b> (صورة من عرضك: «طريقة أخرى»): كل 1 amu يقابل 1.67×10⁻²⁴ g، فنسبة الكتلة الفعلية للفلور إلى هذه القيمة تعطي X = 19.</li><li>الحساب: ٣٫١٦×١٠⁻²³ ÷ ١٫٦٧×١٠⁻²⁴ = ١٨٫٩ ≈ ١٩. والقيمة ٣٫١٦×١٠⁻²³ من كتاب الطالب.</li><li>النقاط: ١ «للعلم» ← ٢ التناسب ← ٣ المعادلة ← ٤ الناتج. <b>من عندي:</b> ترتيب الظهور وتقريب الناتج إلى ١٩.</li></ul>'});
+ note:'<ul><li><b>طريقة إضافية بطلب المعلم</b> (صورة من عرضك: «طريقة أخرى»): كل 1 amu يقابل 1.67×10⁻²⁴ g، فنسبة الكتلة الفعلية للفلور إلى هذه القيمة تعطي X = 19.</li><li>الحساب: ٣٫١٦×١٠⁻²³ ÷ ١٫٦٧×١٠⁻²⁴ = ١٨٫٩ ≈ ١٩. والقيمة ٣٫١٦×١٠⁻²³ من كتاب الطالب.</li><li>النقاط: ١ «للعلم» ← ٢ التناسب ← ٣ المعادلة ← ٤ الناتج. ترتيب الظهور وتقريب الناتج إلى ١٩.</li></ul>'});
 
 /* ---------- deck B: practice, table, isotopes, chlorine, molecules vs ionic, Mr flows ---------- */
 
@@ -4856,7 +4856,7 @@ slide({id:'pc',ch:2,title:'تمرين: الفسفور بالنسبة للكرب�
   var fb=$('#pfb',el);
   bindNum($('.nin[data-n="p"]',el),2.58,0.08,function(ok){ if(ok) say(fb,'✓ ٣١ ÷ ١٢ ≈ ٢٫٥٨: كتلة ذرة الفسفور تساوي نحو ٢٫٥٨ مرة كتلة ذرة الكربون','ok'); else say(fb,'قسّم ٣١ على ١٢ (قرّب لمنزلتين)','bad') });
  },
- note:'<ul><li>التمرين من عرضك (صورتك)، بصياغة السؤال نفسها، والحل: كتلة P = ٣١، كتلة C = ١٢، ثم الكسر ٣١ ÷ ١٢.</li><li><b>من عندي:</b> الناتج ٢٫٥٨ (الصورة انتهت عند الكسر)، وجملة النتيجة. النقاط: السؤال ← كتلة P ← كتلة C ← الكسر ← الحساب.</li><li>كان هذا السؤال لوحة صغيرة في شريحة «كم مرة أثقل من الهيدروجين؟» وانتقل إلى شريحته.</li></ul>'});
+ note:'<ul><li>التمرين من عرضك (صورتك)، بصياغة السؤال نفسها، والحل: كتلة P = ٣١، كتلة C = ١٢، ثم الكسر ٣١ ÷ ١٢.</li><li>الناتج ٢٫٥٨ (الصورة انتهت عند الكسر)، وجملة النتيجة. النقاط: السؤال ← كتلة P ← كتلة C ← الكسر ← الحساب.</li><li>كان هذا السؤال لوحة صغيرة في شريحة «كم مرة أثقل من الهيدروجين؟» وانتقل إلى شريحته.</li></ul>'});
 
 /* 10 Table 3-2: find the elements whose Ar is not a whole number */
 slide({id:'table',ch:2,title:'الجدول ٣-٢: الكتل الذرية النسبية (Ar)',tag:'اضغط على الصفوف',
@@ -4884,7 +4884,7 @@ slide({id:'iso',ch:2,title:'النظائر: لماذا ليست الكتل أع�
   lawHTML({id:'fm',cls:'fmc',t:'متوسط الكتلة الذرية النسبية',sm:true,body:'<div class="eqx" style="direction:rtl;font-family:inherit;font-size:29px;line-height:1.7"><span class="mf" style="white-space:nowrap" dir="ltr">A<sub>r</sub> =</span> <span style="white-space:nowrap">(كتلة النظير ١ × نسبته)</span> + <span style="white-space:nowrap">(كتلة النظير ٢ × نسبته)</span> + …</div><p class="dx">نسبة النظير تُكتب عشرية: <span dir="ltr" style="display:inline-block">75% = 0.75</span></p><p class="dx">مثال الكتاب (الكلور): <span class="mf" dir="ltr" style="display:inline-block">(35 × 0.75) + (37 × 0.25) = 35.5</span></p>'})+
   '</div>'+
   '<div style="width:300px;flex:none"><img class="pic fade" src="'+IMG.goals_navy+'" alt="" style="width:330px;max-width:none"></div></div>';},
- note:'<ul><li>عرضك (شريحة ٩): تعريف النظائر والقانون Ar = (% × كتلة النظير ١) + (% × كتلة النظير ٢) + …</li><li>العنوان هو السؤال التمهيدي (لماذا ٣٥٫٥؟). النقاط بالضغط على «التالي»: ١ التعريف ← ٢ السبب (المتوسط) ← ٣ القانون.</li><li><b>من عندي:</b> صياغة القانون بالكلمات بدل الرمز <span dir="ltr">% × Am₁X</span> في العرض (كان غير مفهوم)، والمثال من كتاب الطالب ص٥٤ (الكلور: ٧٥٪ و٢٥٪ ⟵ ٣٥٫٥). الكتاب نفسه لا يعطي صيغة رمزية.</li></ul>'});
+ note:'<ul><li>عرضك (شريحة ٩): تعريف النظائر والقانون Ar = (% × كتلة النظير ١) + (% × كتلة النظير ٢) + …</li><li>العنوان هو السؤال التمهيدي (لماذا ٣٥٫٥؟). النقاط بالضغط على «التالي»: ١ التعريف ← ٢ السبب (المتوسط) ← ٣ القانون.</li><li>صياغة القانون بالكلمات بدل الرمز <span dir="ltr">% × Am₁X</span> في العرض (كان غير مفهوم)، والمثال من كتاب الطالب ص٥٤ (الكلور: ٧٥٪ و٢٥٪ ⟵ ٣٥٫٥). الكتاب نفسه لا يعطي صيغة رمزية.</li></ul>'});
 
 /* 12 hydrogen isotopes (from the school summary) */
 slide({id:'isoH',ch:2,title:'نظائر الهيدروجين',tag:'احسب النيوترونات',
@@ -4953,7 +4953,7 @@ slide({id:'types',ch:3,title:'من الذرات إلى المركبات: Mr',
   '<div class="frm brk" data-pt="2" style="flex:1;overflow:hidden"><div class="fh">جزيء (Molecule)</div><div style="height:230px"><img class="pic fill" src="'+IMG.mol+'" alt="نموذج جزيء"></div><div class="panel" style="margin:12px;padding:12px 16px"><p style="font-size:23px;line-height:1.5">من خلال عدد الكرات الملونة يمكن كتابة الصيغة الجزيئية.</p></div></div>'+
   '<div class="frm brk" data-pt="3" style="flex:1;overflow:hidden"><div class="fh">مركب أيوني (Ionic Compound)</div><div style="height:230px"><img class="pic fill" src="'+IMG.lattice+'" alt="شبكة أيونية"></div><div class="panel" style="margin:12px;padding:12px 16px"><p style="font-size:23px;line-height:1.5">في الصيغة البنائية الضخمة نحصي عدد الذرات أو الأيونات المرتبطة بكل عنصر ونضعها في هيئة نسبة.</p></div></div></div>'+
   '<div class="gbar" data-pt="4">اكتب الصيغة النسبية Mr لـ: <span class="eq" style="font-size:32px">H<sub>2</sub> &nbsp;،&nbsp; H<sub>2</sub>O &nbsp;،&nbsp; NaCl</span></div></div>';},
- note:'<ul><li>عرضك (شريحة ١١): الجزيء يُعدّ بالكرات الملونة، والتركيب الأيوني الضخم نحصي ذراته أو أيوناته ونكتب النسبة. العدّ التفاعلي في الشرائح التالية.</li><li>النقاط: ١ سؤال تمهيدي ← ٢ الجزيء ← ٣ المركب الأيوني ← ٤ السؤال الذهبي.</li><li><b>من عندي:</b> صياغة السؤال التمهيدي «كيف نكتب صيغة المادة من نموذجها؟» (ليست من الكتاب ولا من عرضك؛ أُعيدت صياغتها بعد ملاحظتك أنها غير مفهومة). غيّرها أو احذفها وقت التحضير.</li></ul>'});
+ note:'<ul><li>عرضك (شريحة ١١): الجزيء يُعدّ بالكرات الملونة، والتركيب الأيوني الضخم نحصي ذراته أو أيوناته ونكتب النسبة. العدّ التفاعلي في الشرائح التالية.</li><li>النقاط: ١ سؤال تمهيدي ← ٢ الجزيء ← ٣ المركب الأيوني ← ٤ السؤال الذهبي.</li><li>صياغة السؤال التمهيدي «كيف نكتب صيغة المادة من نموذجها؟» (ليست من الكتاب ولا من عرضك؛ أُعيدت صياغتها بعد ملاحظتك أنها غير مفهومة). غيّرها أو احذفها وقت التحضير.</li></ul>'});
 
 /* ---- Mr flow blocks (deck slides 12 and 13) ---- */
 function flowBlock(c,i,mode){
