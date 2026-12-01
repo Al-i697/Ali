@@ -1,0 +1,126 @@
+/* ---------- lesson 4-1: styles of this lesson (the look itself is _core/u4/ocean.css) ---------- */
+/* the cover (goals slide) */
+.cv{display:flex; gap:28px; flex:1; align-items:stretch; position:relative}
+.cvt{flex:1; min-width:0; display:flex; flex-direction:column; justify-content:center; gap:2px; padding-top:8px}
+.cvu{display:inline-flex; gap:10px; align-items:center; font:700 18px/1 var(--font-display); color:var(--cyan)}
+.cvu::before{content:""; width:34px; height:3px; background:var(--edge); border-radius:2px}
+.cvn{font:800 92px/1 var(--font-display); color:var(--coral-d); direction:ltr; text-align:right; letter-spacing:-2px; margin-top:4px}
+.cvn i{font-style:normal; color:var(--edge); margin:0 4px}
+.cv h1{margin:0; font:800 46px/1.15 var(--font-display); color:var(--ink)}
+.cven{font:italic 600 22px "STIX Two Text",serif; color:var(--cyan); direction:ltr; text-align:right; margin-top:2px}
+.cvp{margin:14px 0 6px; font:700 19px/1.3 var(--font-display); color:var(--muted)}
+.cvg{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.cvg .gi{font-size:15.5px; line-height:1.4; padding:8px 12px}
+.cva{width:370px; flex:none; display:flex; align-items:center}
+.cva .ofr{width:100%}
+/* a scientific name: printed (italics) or handwritten (each word underlined) */
+.lat.hand{font-style:normal; font-family:"Segoe Print","Bradley Hand",cursive,serif}
+.lat.hand .w{text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:2px}
+/* drawing plates, label slots over a picture */
+.fgv{display:block; width:100%; height:auto}
+.fgv text{font-family:Cairo,Tajawal,sans-serif; font-weight:700; fill:#0E2B45}
+.plate.fp{position:relative}
+.fsl{position:absolute; min-height:0!important; height:11%; display:flex; align-items:center; justify-content:center; padding:0!important; font-size:15px; font-weight:700}
+.fsl .mchip{margin:0; font-size:14px; padding:2px 6px; min-height:0}
+.fsl .ph{font-size:16px}
+.hand-note{font:700 16px var(--font-display); color:var(--coral)}
+/* classification of the penguin: rows with a slot each */
+.rkrows{display:grid; grid-template-columns:1fr 1fr; gap:8px 16px}
+.rkrow{display:flex; gap:8px; align-items:center}
+.rkn{flex:none; width:128px; font:700 17px/1.2 var(--font-display)}
+.rkrow .mslot{flex:1}
+/* six photographs, identified one at a time with the key (slide keysea) */
+.kst6{display:grid; grid-template-columns:repeat(6,1fr); gap:8px}
+.kth{position:relative; display:flex; flex-direction:column; gap:4px; cursor:pointer; background:none; border:0; padding:0; font:inherit; color:inherit; min-width:0}
+.kth .kimg{height:72px; border-radius:12px; background-size:cover; background-position:center; border:3px solid #fff; box-shadow:0 5px 12px rgba(14,43,69,.14); transition:transform .15s,box-shadow .15s}
+.kth:hover .kimg{transform:translateY(-2px)}
+.kth.sel .kimg{border-color:var(--coral); box-shadow:0 0 0 3px rgba(238,106,79,.35),0 6px 14px rgba(14,43,69,.18)}
+.kth .kl{position:absolute; top:5px; inset-inline-end:6px; background:var(--ink); color:#fff; border-radius:8px; padding:0 8px; font:800 15px/22px var(--font-display)}
+.kth .kn{min-height:30px; display:flex; align-items:center; justify-content:center; border-radius:10px; border:2px dashed #8FB9C0; background:rgba(255,255,255,.85); color:#4F6779; font:700 14px/1.2 var(--font-display); text-align:center; padding:2px 4px}
+.kth .kn.done{border:2px solid #16743a; background:#EAF7EF; color:#0f5d2d}
+.kstage{display:flex; gap:14px; align-items:stretch}
+.kbig{flex:none; width:348px; height:258px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.7); border:1.5px solid var(--line); border-radius:16px}
+.kfr{position:relative; background-size:100% 100%; background-repeat:no-repeat; border-radius:10px; box-shadow:0 6px 16px rgba(14,43,69,.18)}
+.kmk{position:absolute; border:4px solid var(--coral); border-radius:50%; box-shadow:0 0 0 2px #fff,inset 0 0 0 2px #fff; animation:kpop .35s ease-out}
+.kmk em{position:absolute; top:100%; left:50%; transform:translate(-50%,6px); white-space:nowrap; font:800 14px/1 var(--font-display); font-style:normal; background:var(--coral-d); color:#fff; padding:4px 9px; border-radius:8px}
+.kmk:first-child em{top:auto; bottom:100%; transform:translate(-50%,-6px)}
+@keyframes kpop{from{transform:scale(1.25); opacity:0} to{transform:none; opacity:1}}
+.kq{flex:1; min-width:0; justify-content:center; padding:12px 14px!important; gap:10px!important}
+.kq .kqrow{display:flex; gap:12px; align-items:center}
+.kq .kic{flex:none; width:64px; height:64px; border-radius:16px; background:var(--tint); display:flex; align-items:center; justify-content:center; border:1.5px solid var(--line)}
+.kq .kqq{font:800 22px/1.3 var(--font-display); color:var(--ink)} .kq .kqq b{color:var(--coral-d)}
+.kq .kn1{display:inline-block; min-width:28px; height:28px; line-height:28px; text-align:center; border-radius:50%; background:var(--edge); color:#fff; font-size:17px; margin-inline-end:4px}
+.kq .kdef{font:600 16px/1.4 var(--font-display); color:var(--muted); margin-top:4px}
+.kq.kwk .kch .kbtn.yn{justify-content:center; min-height:66px; font-size:28px; padding:8px}
+.kq.kwk .kres{font-size:26px; padding:14px 16px}
+.kq .knext{align-self:center; background:var(--edge); color:#fff; border:0; border-radius:12px; padding:10px 22px; font:800 20px var(--font-display); cursor:pointer}
+.kq .knext:hover{filter:brightness(1.1)}
+.ktab tbody tr.cur th,.ktab tbody tr.cur td{background:#FFF1D6}
+.ktab tbody tr.cur th{box-shadow:inset -5px 0 0 var(--coral)}
+.ktab .krn{display:inline-flex; align-items:center; gap:6px; margin-inline-end:8px; vertical-align:middle}
+.ktab .fic{flex:none}
+.ktab .rno{flex:none; min-width:26px; height:26px; line-height:26px; border-radius:50%; background:var(--edge); color:#fff; font:800 15px/26px var(--font-display); text-align:center; padding:0 2px}
+.ktab{width:100%; border-collapse:collapse; font-size:15.5px; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 6px 16px rgba(14,43,69,.08)}
+.ktab th,.ktab td{padding:6px 10px; border-bottom:1px solid var(--line); text-align:start; line-height:1.35}
+.ktab thead th{background:var(--tint); color:var(--cyan)}
+.ktab tbody th{font-weight:700; color:var(--ink); width:44%}
+/* the tray of draggable chips wraps, and its chips are compact */
+.app .stage .tray{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; padding:8px; min-height:56px}
+.app .stage .tray .mchip{font-size:17px; padding:6px 12px; line-height:1.25}
+.ofr.flat .ph{border:0; box-shadow:none}
+.ofr.flat{margin:0}
+.ktab td,.ktab th{color:var(--ink)!important; opacity:1!important}
+.ktab thead th{color:var(--cyan)!important}
+.ladder.sm{gap:4px} .ladder.sm .rk{height:34px; font-size:16px; padding:0 10px; border-radius:9px}
+.ladder.sm .rk .v{font-size:15px; padding:3px 8px; min-width:0}
+.ladder.sm .rk .r{font-size:15px}
+.ladder .rk{height:44px}
+.pgrid .dfc.sm{margin:0}
+.pgrid .pb:last-child:nth-child(odd){grid-column:1/-1}
+/* the taxonomic pyramid (slide pyr): labels on the right, the upside-down funnel, two arrows on the left that show with the points */
+.pyr{display:flex; gap:10px; align-items:flex-start; direction:rtl}
+.pyr-lb,.pyr-fn{display:flex; flex-direction:column; gap:3px; flex:none}
+.pyr-lb{width:262px}
+.pyr-fn{width:420px}
+.pyr-l{height:50px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; padding:0 12px; border-radius:12px; border-inline-start:6px solid var(--c); background:var(--t); color:#0E2B45; box-shadow:0 3px 8px rgba(14,43,69,.07)}
+.pyr-l b{font:800 19px/1.15 var(--font-display)}
+.pyr-l em{font:italic 600 13px "STIX Two Text",serif; margin-right:8px; direction:ltr; display:inline-block; color:#3A5469}
+.pyr-l span{font:600 16px/1.2 var(--font-display)}
+.pyr-w{position:relative; display:flex; justify-content:center}
+.pyr-r{height:100%; display:flex; align-items:center; justify-content:center; gap:4px; box-sizing:border-box}
+.pyr-c{position:absolute; top:50%; right:0; height:0; border-top:2.5px dotted #6FA3AE}
+.pyr .pi{flex:none}
+.pyr-ar{display:flex; gap:8px; align-self:stretch}
+.pyr .bar{width:38px; box-sizing:border-box; padding:10px 0 26px; direction:ltr; writing-mode:vertical-rl; text-align:center; font:800 17px/38px var(--font-display); color:#fff; clip-path:polygon(0 0,100% 0,100% 93%,50% 100%,0 93%); opacity:0; transform:translateY(-10px); transition:opacity .5s,transform .5s}
+.pyr .bar.b1{background:#C4452B} .pyr .bar.b2{background:#0C7A88}
+.pyr .bar.on{opacity:1; transform:none}
+
+/* ---------- lesson 4-2 ---------- */
+.gic{display:inline-block; flex:none; vertical-align:middle}
+.g8{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:4px}
+.gtile{display:flex; flex-direction:column; align-items:center; gap:1px; padding:7px 4px; border-radius:14px; background:rgba(255,255,255,.72); border:1.5px solid rgba(15,139,154,.32); text-align:center}
+.gtile b{font:800 15.5px/1.2 var(--font-display); color:#0E2B45}
+.gtile i{font-style:normal; font-size:11px; color:#4a6572; direction:ltr}
+.ogg{display:grid; gap:12px; flex:1; align-content:center}
+.ogg.g2{grid-template-columns:1fr 1fr}
+.ogg.g3{grid-template-columns:1fr 1fr 1fr}
+.ogc{padding:9px 12px; display:flex; flex-direction:column; gap:5px}
+.ogh{display:flex; align-items:center; gap:8px; font:800 20px/1.1 var(--font-display); color:#0B6572}
+.ogg .gi{font-size:14.5px; line-height:1.35; padding:4px 10px}
+.gq{display:inline-flex; align-items:center; gap:8px}
+.gch{display:inline-flex; align-items:center; gap:6px; padding:3px 10px 3px 6px; border-radius:20px; background:rgba(255,255,255,.75); border:1.5px solid rgba(15,139,154,.3)}
+.fgv [data-s]{opacity:0; transition:opacity .45s}
+.fgv [data-s].on{opacity:1}
+.flow{display:flex; flex-wrap:wrap; align-items:center; gap:6px 4px}
+.flow .fs{padding:7px 11px; border-radius:12px; background:#fff; border:2px solid #0F8B9A; font:700 17px/1.3 var(--font-body,inherit); color:#0E2B45}
+.flow .fa{color:#B14A31; font-size:18px}
+.flow.v{flex-direction:column; align-items:stretch}
+.flow.v .fa{align-self:center; transform:rotate(-90deg)}
+.cmp td,.cmp th{font-size:17px; line-height:1.4}
+.cmp.tight td,.cmp.tight th{font-size:15.5px; padding:5px 9px}
+.cmp tr.pt-h{display:none}
+.pill8{display:inline-flex; align-items:center; gap:6px; font-weight:700}
+.big2{font:800 40px/1 var(--font-display); color:var(--coral-d)}
+.rbd{position:absolute; width:34px; height:34px; border-radius:50%; background:#fff; border:3px solid #0E2B45; display:flex; align-items:center; justify-content:center; font:800 20px/1 var(--font-display); color:#0E2B45; box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.flow.v .fs{padding:4px 10px; font-size:15.5px; line-height:1.3}
+.flow.v{gap:2px}

@@ -194,7 +194,7 @@ async function openByHash(p,h){ await p.evaluate(x=>{location.hash=x},h||'#l-che
     await p.close();
   });
   await T('environmental science 11, unit 3: lesson 3-2 (scene edition) is listed in the first semester (with unit 4 after it), opens in the frame with the class button and its scene slides, and its home button returns to the semester page',async()=>{
-    const p=await page({hash:'#grade-11-env-1'}); assert.strictEqual(await p.locator('#v-course .unit').count(),4,'four units in the first semester'); assert.strictEqual(await p.locator('#v-course .lc.built').count(),3,'lessons 3-2, 3-3 and 4-1'); assert.ok((await p.innerText('#v-course')).includes('علاقات التغذية'));
+    const p=await page({hash:'#grade-11-env-1'}); assert.strictEqual(await p.locator('#v-course .unit').count(),4,'four units in the first semester'); assert.strictEqual(await p.locator('#v-course .lc.built').count(),4,'lessons 3-2, 3-3, 4-1 and 4-2'); assert.ok((await p.innerText('#v-course')).includes('علاقات التغذية'));
     await p.locator('#v-course .lc.built').first().click(); await p.waitForFunction(()=>{const f=document.getElementById('lf'); try{return f.contentDocument&&f.contentDocument.getElementById('bClass')}catch(e){return false}},null,{timeout:30000}); await p.waitForTimeout(800);
     assert.strictEqual(await p.evaluate(()=>location.hash),'#l-env11-3-2'); const fr=p.frameLocator('#lf'); assert.ok(await fr.locator('.slide.on').count()>0);
     assert.ok((await fr.locator('header.top .brand').innerText()).includes('علوم بيئية'),'the top bar names the subject');
@@ -226,7 +226,19 @@ async function openByHash(p,h){ await p.evaluate(x=>{location.hash=x},h||'#l-che
     assert.ok(await fr.locator('.slide.on .ladder .rk').count()===8,'the ladder has the eight ranks');
     await fr.locator('#bHome').click(); await p.waitForTimeout(500); assert.strictEqual(await p.evaluate(()=>location.hash),'#grade-11-env-1'); await p.context().close();
   });
-  await T('offline copy: the home page offers a download that builds ONE file with all 20 lessons from the site pages; the file opens by itself and runs a lesson (hidden inside the offline copy)',async()=>{
+  await T('environmental science 11, unit 4: lesson 4-2 (the main groups) opens in the frame with the light ocean look, its photographs and book-page badges, a definition card, and its home button returns to the semester page',async()=>{
+    const p=await page({hash:'#grade-11-env-1'}); assert.ok((await p.innerText('#v-course')).includes('المجموعات الرئيسية للكائنات الحية'));
+    await p.locator('#v-course .lc.built').nth(3).click(); await p.waitForFunction(()=>{const f=document.getElementById('lf'); try{return f.contentDocument&&f.contentDocument.getElementById('bClass')}catch(e){return false}},null,{timeout:30000}); await p.waitForTimeout(800);
+    assert.strictEqual(await p.evaluate(()=>location.hash),'#l-env11-4-2'); const fr=p.frameLocator('#lf'); assert.ok(await fr.locator('.slide.on').count()>0);
+    assert.ok((await fr.locator('header.top .brand').innerText()).includes('علوم بيئية'),'the top bar names the subject');
+    assert.strictEqual(await fr.locator('#prog .seg').count(),73,'73 slides');
+    assert.ok(await fr.locator('.slide.on .ofr .ph').count()>0,'the cover shows a photograph in its frame');
+    await fr.locator('#prog .seg').nth(5).evaluate(e=>e.click()); await p.waitForTimeout(700);
+    assert.ok(await fr.locator('.slide.on .hd .pgb').count()>0,'the book page badge shows on the plankton slide'); assert.ok(await fr.locator('.slide.on .dfc').count()>0,'the definition card is there');
+    assert.ok(await fr.locator('#prog .seg').count()===73);
+    await fr.locator('#bHome').click(); await p.waitForTimeout(500); assert.strictEqual(await p.evaluate(()=>location.hash),'#grade-11-env-1'); await p.context().close();
+  });
+  await T('offline copy: the home page offers a download that builds ONE file with all 21 lessons from the site pages; the file opens by itself and runs a lesson (hidden inside the offline copy)',async()=>{
     const p=await page();
     if(process.env.OFFLINE){ assert.strictEqual(await p.locator('[data-act=offline]').count(),0,'no download button inside the offline copy itself'); await p.context().close(); return }
     assert.strictEqual(await p.locator('#v-home .bcard').count(),5); assert.ok(await p.isVisible('#v-home .dlbar [data-act=offline]'));
@@ -239,7 +251,7 @@ async function openByHash(p,h){ await p.evaluate(x=>{location.hash=x},h||'#l-che
     const ctx=await b.newContext({viewport:{width:1280,height:720}}), q=await ctx.newPage(); const e2=[]; q.on('pageerror',e=>e2.push(e.message)); await q.route(/^https?:\/\//,r=>r.abort());
     await q.goto('file://'+out+'#l-chem10-3-3'); await q.waitForTimeout(2500);
     const info=await q.evaluate(()=>({n:Object.keys(window.OFFLINE_LESSONS).length,ok:Object.values(window.OFFLINE_LESSONS).every(t=>t.startsWith('<!doctype html>')&&!t.includes('shared/stickers_assets.js')),stk:typeof STK_IMG}));
-    assert.deepStrictEqual(info,{n:20,ok:true,stk:'object'}); assert.ok(await q.frameLocator('#lf').locator('.slide.on').count()>0,'lesson 3-3 runs inside the downloaded file');
+    assert.deepStrictEqual(info,{n:21,ok:true,stk:'object'}); assert.ok(await q.frameLocator('#lf').locator('.slide.on').count()>0,'lesson 3-3 runs inside the downloaded file');
     assert.strictEqual(e2.length,0,e2.join('|')); await ctx.close(); fs.unlinkSync(out);
   });
   await b.close(); srv.close();

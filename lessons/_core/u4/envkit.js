@@ -51,7 +51,7 @@ function explain(o){
       if(o.lead.gbar) L+='<div class="gbar hide" id="gb" style="font-size:21px">'+o.lead.gbar+'</div>';
     }
     if(o.fig) L+=o.fig;
-    var PT=o.pts.map(function(h){return typeof h==='string'?'<div class="panel pb" data-pt'+(o.fs?' style="font-size:'+o.fs+'px"':'')+'>'+h+'</div>':(h.h||h.html)}).join('');
+    var PT=o.pts.map(function(h){return typeof h==='string'&&h.indexOf('<div data-pt')===0?h:typeof h==='string'?'<div class="panel pb" data-pt'+(o.fs?' style="font-size:'+o.fs+'px"':'')+'>'+h+'</div>':(h.h||h.html)}).join('');
     var P='<div class="col" style="flex:1;min-width:0;gap:'+(o.gap||10)+'px;justify-content:center">'+(o.leadTop?L:'')+(o.figTop||'')+(o.pgrid?'<div class="pgrid">'+PT+'</div>':PT)+'</div>';
     var F=o.fig2?'<div class="col" style="width:'+(o.fw||430)+'px;flex:none;gap:10px;justify-content:center">'+o.fig2+'</div>':'';
     return '<div style="display:flex;gap:20px;flex:1;align-items:stretch">'+(L&&!o.leadTop?'<div class="col" style="width:'+(o.lw||440)+'px;flex:none;gap:12px;justify-content:center">'+L+'</div>':'')+P+F+'</div>';
