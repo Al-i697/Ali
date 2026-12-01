@@ -40,21 +40,22 @@ function placeOk(root,opts,at){
 
 /* Explanation slide, the way the teacher teaches it: a lead-in question first, then the points one click at a time, and, when the slide has a picture, the picture in its own column.
    o: {id,ch,title,tag,lead:{q,opts:[{t,ok,why}],gbar},fig:html under the question,fig2:html in the picture column,fw:its width,pts:[html or {h}],lw:width of the question column,leadTop:true (the question above the points),
-       sync:true (the picture follows the points),fs:font size of the points,gap,figTop:html above the points,leadRow:true (the choices of the question side by side),pgrid:true (the points in two columns),init,note} */
+       sync:true (the picture follows the points),fs:font size of the points,gap,figTop:html above the points,leadRow:true (the choices of the question side by side),pgrid:true (the points in two columns),
+       leadEnd:true (the question comes AFTER the points, as the last click, with a «تحقّق» tag: for questions that can only be answered once the points are explained),init,note} */
 function explain(o){
   var at=(o.lead&&o.lead.at!=null)?o.lead.at:AT_SEQ[AT_N++%AT_SEQ.length];
   slide({id:o.id,ch:o.ch,title:o.title,tag:o.tag,
    html:function(){
-    var L='';
+    var L='', LE=!!o.leadEnd;
     if(o.lead){
-      L+='<div class="panel lq'+((o.fig||o.leadTop)?' cmp':'')+(o.leadRow?' row':'')+'" style="padding:'+(o.leadRow?'10px 14px':'14px 18px')+';gap:8px"><div class="q">'+o.lead.q+'</div>'+optsHTML(o.lead.opts)+'<div class="fb" style="min-height:26px"></div></div>';
+      L+='<div '+(LE?'data-pt ':'')+'class="panel lq'+((o.fig||o.leadTop)?' cmp':'')+(o.leadRow?' row':'')+'" style="padding:'+(o.leadRow?'10px 14px':'14px 18px')+';gap:8px"><div class="q">'+(LE?'<b class="lqk">تحقّق ·</b> ':'')+o.lead.q+'</div>'+optsHTML(o.lead.opts)+'<div class="fb" style="min-height:26px"></div></div>';
       if(o.lead.gbar) L+='<div class="gbar hide" id="gb" style="font-size:21px">'+o.lead.gbar+'</div>';
     }
     if(o.fig) L+=o.fig;
     var PT=o.pts.map(function(h){return typeof h==='string'&&h.indexOf('<div data-pt')===0?h:typeof h==='string'?'<div class="panel pb" data-pt'+(o.fs?' style="font-size:'+o.fs+'px"':'')+'>'+h+'</div>':(h.h||h.html)}).join('');
-    var P='<div class="col" style="flex:1;min-width:0;gap:'+(o.gap||10)+'px;justify-content:center">'+(o.leadTop?L:'')+(o.figTop||'')+(o.pgrid?'<div class="pgrid">'+PT+'</div>':PT)+'</div>';
+    var P='<div class="col" style="flex:1;min-width:0;gap:'+(o.gap||10)+'px;justify-content:center">'+(o.leadTop&&!LE?L:'')+(o.figTop||'')+(o.pgrid?'<div class="pgrid">'+PT+'</div>':PT)+(LE?L:'')+'</div>';
     var F=o.fig2?'<div class="col" style="width:'+(o.fw||430)+'px;flex:none;gap:10px;justify-content:center">'+o.fig2+'</div>':'';
-    return '<div style="display:flex;gap:20px;flex:1;align-items:stretch">'+(L&&!o.leadTop?'<div class="col" style="width:'+(o.lw||440)+'px;flex:none;gap:12px;justify-content:center">'+L+'</div>':'')+P+F+'</div>';
+    return '<div style="display:flex;gap:20px;flex:1;align-items:stretch">'+(L&&!o.leadTop&&!LE?'<div class="col" style="width:'+(o.lw||440)+'px;flex:none;gap:12px;justify-content:center">'+L+'</div>':'')+P+F+'</div>';
    },
    init:function(el){
     if(o.lead){ bindMcq($('.lq',el),o.lead.opts,$('.fb',el),function(){ unhide(el) }); placeOk($('.lq',el),o.lead.opts,at) }
