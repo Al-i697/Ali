@@ -148,7 +148,7 @@ function chainSlide(o){
   slide({id:o.id,ch:o.ch,title:o.title,tag:o.tag||'احسب بالترتيب',
    html:function(){return `<div style="display:flex;gap:20px;flex:1;align-items:stretch">
     <div class="col" style="flex:1;min-width:0;gap:9px;justify-content:center">
-     <div class="frm brk" style="padding:12px 20px;gap:6px;align-items:center"><div class="bigeq" style="font-size:${o.eqSize||34}px;color:var(--gold)">${o.eq}</div><div class="sm" style="font-size:21px;text-align:center;line-height:1.4">${o.data}</div></div>
+     <div class="frm brk" style="padding:12px 20px;gap:6px;align-items:center"><div class="bigeq" style="font-size:${o.eqSize||34}px;color:var(--gold)">${o.eq}</div><div class="sm" style="font-size:${o.dataSize||21}px;text-align:center;line-height:1.4">${o.data}</div></div>
      ${chainHTML(o.id+'c',o.labels.map(function(l){return [l]}))}
      ${o.steps.map(function(s){return qline(s.q,[[s.n,s.u,s.lab]])}).join('')}
      <div class="fb" style="text-align:center;min-height:26px"></div></div>
@@ -180,7 +180,7 @@ function rowsSlide(o){
   slide({id:o.id,ch:o.ch,title:o.title,tag:o.tag||'احسب',
    html:function(){return `<div style="display:flex;gap:20px;flex:1;align-items:stretch">
     <div class="col" style="flex:1;min-width:0;gap:10px;justify-content:center">
-     <div class="panel" style="padding:12px 18px"><p class="lead" style="margin:0;font-size:24px">${o.intro}</p></div>
+     <div class="panel" style="padding:10px 18px"><p class="lead" style="margin:0;font-size:22px">${o.intro}</p></div>
      ${o.rows.map(function(r){return qline(r.q,[[r.n,r.u,r.lab]])}).join('')}
      <div class="fb" style="text-align:center;min-height:26px"></div></div>
     <div class="col" style="width:${o.sideW||360}px;flex:none;gap:10px;justify-content:center">${o.side||''}<div class="gbar hide" id="gb" style="font-size:21px">${o.gbar}</div></div></div>`;},

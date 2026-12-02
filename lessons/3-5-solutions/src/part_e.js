@@ -45,7 +45,7 @@ rowsSlide({id:'q318',ch:4,title:'سؤال ٣-١٨: تركيز حمض الكبر�
 
 /* 23 question 3-19: the volume of acid */
 chainSlide({id:'q319',ch:4,title:'سؤال ٣-١٩: حجم الحمض',
- eq:'NaOH(aq) + HCl(aq) → NaCl(aq) + H<sub>2</sub>O(l)',eqSize:30,dataSize:20,data:'تمّت معايرة <b class="num">25 mL</b> من محلول هيدروكسيد الصوديوم تركيزه <b class="num">0.1 mol/L</b>، مع محلول من حمض الهيدروكلوريك تركيزه <b class="num">0.2 mol/L</b>. احسب بالـ <span class="num">mL</span> حجم حمض الهيدروكلوريك الذي استُخدم في المُعايَرة.',
+ eq:'NaOH(aq) + HCl(aq) → NaCl(aq) + H<sub>2</sub>O(l)',eqSize:30,dataSize:18,data:'تمّت معايرة <b class="num">25 mL</b> من محلول هيدروكسيد الصوديوم تركيزه <b class="num">0.1 mol/L</b>، مع محلول من حمض الهيدروكلوريك تركيزه <b class="num">0.2 mol/L</b>. احسب بالـ <span class="num">mL</span> حجم حمض الهيدروكلوريك الذي استُخدم في المُعايَرة.',
  labels:['المعطى (NaOH)','n(NaOH)','n(HCl)','V(HCl)'],first:'C = 0.1<br>V = 25 mL',
  steps:[{n:'e1',q:'n(NaOH) = C × V',u:'mol',lab:'n =',a:0.0025,t:0.00003,w:'✓ 0.1 × 0.025 = 0.0025 mol',h:'حوّل 25 mL إلى 0.025 L',fill:'0.0025 mol'},{n:'e2',q:'n(HCl) من النسبة 1 : 1',u:'mol',lab:'n =',a:0.0025,t:0.00003,w:'✓ النسبة 1 : 1',h:'1 mol HCl لكل 1 mol NaOH',fill:'0.0025 mol'},{n:'e3',q:'V(HCl) = n ÷ C',u:'mL',lab:'V =',a:12.5,t:0.15,w:'✓ 0.0025 ÷ 0.2 = 0.0125 L = 12.5 mL',h:'V = n ÷ C ثم حوّل إلى mL',fill:'12.5 mL'}],
  side:remHTML({sm:true,tag:'تحقق',t:'تحقق من المنطق',h:'الحمض أقوى تركيزاً (0.2 مقابل 0.1) فنحتاج حجماً <b>أقل</b> منه من القاعدة (12.5 &lt; 25).'}),

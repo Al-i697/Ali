@@ -4842,7 +4842,7 @@ function chainSlide(o){
   slide({id:o.id,ch:o.ch,title:o.title,tag:o.tag||'احسب بالترتيب',
    html:function(){return `<div style="display:flex;gap:20px;flex:1;align-items:stretch">
     <div class="col" style="flex:1;min-width:0;gap:9px;justify-content:center">
-     <div class="frm brk" style="padding:12px 20px;gap:6px;align-items:center"><div class="bigeq" style="font-size:${o.eqSize||34}px;color:var(--gold)">${o.eq}</div><div class="sm" style="font-size:21px;text-align:center;line-height:1.4">${o.data}</div></div>
+     <div class="frm brk" style="padding:12px 20px;gap:6px;align-items:center"><div class="bigeq" style="font-size:${o.eqSize||34}px;color:var(--gold)">${o.eq}</div><div class="sm" style="font-size:${o.dataSize||21}px;text-align:center;line-height:1.4">${o.data}</div></div>
      ${chainHTML(o.id+'c',o.labels.map(function(l){return [l]}))}
      ${o.steps.map(function(s){return qline(s.q,[[s.n,s.u,s.lab]])}).join('')}
      <div class="fb" style="text-align:center;min-height:26px"></div></div>
@@ -4874,7 +4874,7 @@ function rowsSlide(o){
   slide({id:o.id,ch:o.ch,title:o.title,tag:o.tag||'احسب',
    html:function(){return `<div style="display:flex;gap:20px;flex:1;align-items:stretch">
     <div class="col" style="flex:1;min-width:0;gap:10px;justify-content:center">
-     <div class="panel" style="padding:12px 18px"><p class="lead" style="margin:0;font-size:24px">${o.intro}</p></div>
+     <div class="panel" style="padding:10px 18px"><p class="lead" style="margin:0;font-size:22px">${o.intro}</p></div>
      ${o.rows.map(function(r){return qline(r.q,[[r.n,r.u,r.lab]])}).join('')}
      <div class="fb" style="text-align:center;min-height:26px"></div></div>
     <div class="col" style="width:${o.sideW||360}px;flex:none;gap:10px;justify-content:center">${o.side||''}<div class="gbar hide" id="gb" style="font-size:21px">${o.gbar}</div></div></div>`;},
@@ -5345,7 +5345,7 @@ rowsSlide({id:'q318',ch:4,title:'سؤال ٣-١٨: تركيز حمض الكبر�
 
 /* 23 question 3-19: the volume of acid */
 chainSlide({id:'q319',ch:4,title:'سؤال ٣-١٩: حجم الحمض',
- eq:'NaOH(aq) + HCl(aq) → NaCl(aq) + H<sub>2</sub>O(l)',eqSize:30,dataSize:20,data:'تمّت معايرة <b class="num">25 mL</b> من محلول هيدروكسيد الصوديوم تركيزه <b class="num">0.1 mol/L</b>، مع محلول من حمض الهيدروكلوريك تركيزه <b class="num">0.2 mol/L</b>. احسب بالـ <span class="num">mL</span> حجم حمض الهيدروكلوريك الذي استُخدم في المُعايَرة.',
+ eq:'NaOH(aq) + HCl(aq) → NaCl(aq) + H<sub>2</sub>O(l)',eqSize:30,dataSize:18,data:'تمّت معايرة <b class="num">25 mL</b> من محلول هيدروكسيد الصوديوم تركيزه <b class="num">0.1 mol/L</b>، مع محلول من حمض الهيدروكلوريك تركيزه <b class="num">0.2 mol/L</b>. احسب بالـ <span class="num">mL</span> حجم حمض الهيدروكلوريك الذي استُخدم في المُعايَرة.',
  labels:['المعطى (NaOH)','n(NaOH)','n(HCl)','V(HCl)'],first:'C = 0.1<br>V = 25 mL',
  steps:[{n:'e1',q:'n(NaOH) = C × V',u:'mol',lab:'n =',a:0.0025,t:0.00003,w:'✓ 0.1 × 0.025 = 0.0025 mol',h:'حوّل 25 mL إلى 0.025 L',fill:'0.0025 mol'},{n:'e2',q:'n(HCl) من النسبة 1 : 1',u:'mol',lab:'n =',a:0.0025,t:0.00003,w:'✓ النسبة 1 : 1',h:'1 mol HCl لكل 1 mol NaOH',fill:'0.0025 mol'},{n:'e3',q:'V(HCl) = n ÷ C',u:'mL',lab:'V =',a:12.5,t:0.15,w:'✓ 0.0025 ÷ 0.2 = 0.0125 L = 12.5 mL',h:'V = n ÷ C ثم حوّل إلى mL',fill:'12.5 mL'}],
  side:remHTML({sm:true,tag:'تحقق',t:'تحقق من المنطق',h:'الحمض أقوى تركيزاً (0.2 مقابل 0.1) فنحتاج حجماً <b>أقل</b> منه من القاعدة (12.5 &lt; 25).'}),
