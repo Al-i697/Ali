@@ -33,14 +33,16 @@ slide({id:'shrink',ch:3,title:'لماذا ينقص الحجم الكلي؟',tag:
   function w(x,y,cls){return '<g class="'+cls+'"><circle cx="'+(x-15)+'" cy="'+(y+14)+'" r="11" fill="url(#gH)" stroke="rgba(0,0,0,.35)" stroke-width="1.3"/><circle cx="'+(x+15)+'" cy="'+(y+14)+'" r="11" fill="url(#gH)" stroke="rgba(0,0,0,.35)" stroke-width="1.3"/><circle cx="'+x+'" cy="'+y+'" r="20" fill="url(#gO)" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/></g>'}
   return `<div style="display:flex;gap:20px;flex:1;align-items:stretch">
   <div class="col" style="flex:1;min-width:0;gap:10px;justify-content:center">
-   <div class="frm brk" style="padding:10px 16px;gap:8px;align-items:center"><div class="bigeq" style="font-size:34px;color:var(--gold)">2H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2H<sub>2</sub>O(g)</div>
-    <svg id="ssvg" viewBox="0 0 580 150" width="100%" style="max-height:150px" aria-hidden="true">${h2(40,36,'mol')}${h2(40,104,'mol')}${o2(190,70,'mol')}<text x="290" y="82" text-anchor="middle" font-size="40" fill="var(--cyan)">→</text>${w(400,40,'prod')}${w(500,100,'prod')}</svg>
+   <div class="frm brk" style="padding:10px 16px;gap:8px;align-items:center"><p class="lead" style="margin:0;font-size:19px;line-height:1.4;align-self:stretch">يتفاعل <span class="num">48 L</span> من غاز الهيدروجين مع <span class="num">24 L</span> من غاز الأكسجين لتكوين <span class="num">48 L</span> من بخار الماء وفقًا للمُعادلة أدناه.</p>
+    <div style="align-self:stretch">${mxBlock(['2H<sub>2</sub>(g)','O<sub>2</sub>(g)','2H<sub>2</sub>O(g)'],['+','→'],[[mv('48 L'),mv('24 L'),mv('48 L')]])}</div>
+    <svg id="ssvg" viewBox="0 0 580 150" width="100%" style="max-height:112px" aria-hidden="true">${h2(40,36,'mol')}${h2(40,104,'mol')}${o2(190,70,'mol')}<text x="290" y="82" text-anchor="middle" font-size="40" fill="var(--cyan)">→</text>${w(400,40,'prod')}${w(500,100,'prod')}</svg>
     <button class="btn acc" type="button" id="srun" style="font-size:22px">▶ تفاعل</button></div>
    <div class="panel" style="padding:10px 18px;gap:6px"><div style="font-size:20px;font-weight:800;color:var(--cyan)">الحجوم عند درجة حرارة الغرفة والضغط القياسي</div>
     ${barsHTML('sbars',[{lab:'قبل',parts:[[48,'cao','H₂ 48 L'],[24,'left','O₂ 24 L']]},{lab:'بعد',parts:[[48,'made','H₂O 48 L']]}],72)}</div></div>
-  <div class="col" style="width:430px;flex:none;gap:10px;justify-content:center">
-   <div class="panel hide" id="s1" style="padding:12px 18px;gap:6px"><div style="font-size:22px;font-weight:800">١. ما المقصود بالحجم المولي للغاز؟</div>${optsHTML([{t:'كتلة 1 mol من أي غاز عند درجة حرارة الغرفة والضغط القياسي'},{t:'حجم 1 mol من أي غاز: 24 L عند درجة حرارة الغرفة والضغط القياسي'},{t:'حجم 1 L من أي غاز يقاس عند درجة حرارة الغرفة والضغط القياسي'}])}<div class="fb" style="min-height:24px"></div></div>
-   <div class="panel hide" id="s2" style="padding:12px 18px;gap:6px"><div style="font-size:22px;font-weight:800">٢. لماذا نتج 48 L فقط من بخار الماء وليس 72 L؟</div>${optsHTML([{t:'لأن عدد مولات الغاز يتغير: 3 mol تعطي 2 mol'},{t:'لأن جزءاً من الأكسجين تسرّب'},{t:'لأن الحجم يجب أن يبقى ثابتاً، فالنتيجة خطأ'}])}<div class="fb" style="min-height:24px"></div></div>
+  <div class="col" style="width:460px;flex:none;gap:8px;justify-content:center">
+   <div class="panel" style="padding:10px 16px"><p class="lead" style="margin:0;font-size:19px;line-height:1.4">تفاجأ أحد الطلاب أن <span class="num">48 L</span> من <span class="num">H<sub>2</sub></span> تتفاعل مع <span class="num">24 L</span> من <span class="num">O<sub>2</sub></span> وينتج فقط <span class="num">48 L</span> من بخار الماء وليس <span class="num">72 L</span>.</p></div>
+   <div class="panel hide" id="s1" style="padding:10px 16px;gap:6px"><div style="font-size:21px;font-weight:800">١. ما المقصود بالحجم المولي للغاز؟</div>${optsHTML([{t:'كتلة 1 mol من أي غاز عند درجة حرارة الغرفة والضغط القياسي'},{t:'حجم 1 mol من أي غاز: 24 L عند درجة حرارة الغرفة والضغط القياسي'},{t:'حجم 1 L من أي غاز يقاس عند درجة حرارة الغرفة والضغط القياسي'}])}<div class="fb" style="min-height:24px"></div></div>
+   <div class="panel hide" id="s2" style="padding:10px 16px;gap:6px"><div style="font-size:21px;font-weight:800">٢. اشرح لماذا ينتج التفاعُل <span class="num">48 L</span> فقط من بخار الماء وليس <span class="num">72 L</span>.</div>${optsHTML([{t:'لأن عدد مولات الغاز يتغير: 3 mol تعطي 2 mol'},{t:'لأن جزءاً من الأكسجين تسرّب'},{t:'لأن الحجم يجب أن يبقى ثابتاً، فالنتيجة خطأ'}])}<div class="fb" style="min-height:24px"></div></div>
    <div class="gbar hide" id="gb" style="font-size:20px">الحجم يتبع <b>عدد المولات</b> لا الحجم الأصلي: 2 + 1 = 3 mol تعطي 2 mol، أي 72 L تعطي 48 L.</div></div></div>`;},
  init:function(el){
   var run=$('#srun',el);
@@ -57,17 +59,18 @@ function mxBlock(sp,ops,rows){
   var n=sp.length, cols=[], h, i;
   for(i=0;i<n;i++){ cols.push('minmax(0,1fr)'); if(i<n-1) cols.push('30px') }
   h='<div class="mx" style="grid-template-columns:'+cols.join(' ')+'">';
-  sp.forEach(function(s,i){ h+='<div class="mh bigeq">'+s+'</div>'+(i<n-1?'<div class="mop">'+ops[i]+'</div>':'') });
-  rows.forEach(function(r){ r.forEach(function(c,i){ h+='<div class="mc">'+c+'</div>'+(i<n-1?'<div class="mop"></div>':'') }) });
+  /* a space between the cells (not drawn in a grid) keeps the printed spelling of the equation when the text is read: 2H2(g) + O2(g) → 2H2O(g) */
+  sp.forEach(function(s,i){ h+='<div class="mh bigeq">'+s+'</div> '+(i<n-1?'<div class="mop">'+ops[i]+'</div> ':'') });
+  rows.forEach(function(r){ r.forEach(function(c,i){ h+='<div class="mc">'+c+'</div> '+(i<n-1?'<div class="mop"></div> ':'') }) });
   return h+'</div>';
 }
 function mv(t){return '<span class="num mv">'+t+'</span>'}
 slide({id:'matrix',ch:3,title:'نسبة الحجوم في ثلاث معادلات',tag:'تمرين ٣-٥ (ب)',
- html:function(){return `<div class="col grow" style="gap:6px;justify-content:center">
-  <div class="sm" style="font-size:20px;text-align:center;color:var(--muted)">التجارب تبيّن أن الغازات تتفاعل بحجوم نسبتها كنسبة المعادلة. أكمل الأحجام الناقصة.</div>
-  ${mxBlock(['H<sub>2</sub>(g)','Cl<sub>2</sub>(g)','2HCl(g)'],['+','→'],[[mv('24 L'),mv('24 L'),nin('m1','L')],[nin('m2','mL'),nin('m3','mL'),mv('30 mL')]])}
-  ${mxBlock(['2CO(g)','O<sub>2</sub>(g)','2CO<sub>2</sub>(g)'],['+','→'],[[mv('200 mL'),mv('100 mL'),nin('m4','mL')],[nin('m5','L'),nin('m6','L'),mv('12 L')]])}
-  ${mxBlock(['C<sub>3</sub>H<sub>8</sub>(g)','5O<sub>2</sub>(g)','3CO<sub>2</sub>(g)','4H<sub>2</sub>O(g)'],['+','→','+'],[[mv('15 mL'),nin('m7','mL'),mv('45 mL'),nin('m8','mL')],[nin('m9','L'),nin('m10','L'),mv('12 L'),nin('m11','L')]])}
+ html:function(){return `<div class="col grow" style="gap:4px;justify-content:flex-start">
+  <div class="sm" style="font-size:18px;line-height:1.35;text-align:start">توضّح التجارب أنّ بالإمكان توقُّع حجوم الغازات التي تتفاعل معًا من نسبها في المُعادلة الكيميائية للتفاعُل. أكمل المسائل التالية لتوضيح حجوم الغازات المُتفاعلة أو الناتجة:</div>
+  <div style="display:flex;align-items:center;gap:10px"><span style="font-size:24px;font-weight:800;color:var(--cyan);flex:none">١.</span><div style="flex:1;min-width:0">${mxBlock(['H<sub>2</sub>(g)','Cl<sub>2</sub>(g)','2HCl(g)'],['+','→'],[[mv('24 L'),mv('24 L'),nin('m1','L')],[nin('m2','mL'),nin('m3','mL'),mv('30 mL')]])}</div></div>
+  <div style="display:flex;align-items:center;gap:10px"><span style="font-size:24px;font-weight:800;color:var(--cyan);flex:none">٢.</span><div style="flex:1;min-width:0">${mxBlock(['2CO(g)','O<sub>2</sub>(g)','2CO<sub>2</sub>(g)'],['+','→'],[[mv('200 mL'),mv('100 mL'),nin('m4','mL')],[nin('m5','L'),nin('m6','L'),mv('12 L')]])}</div></div>
+  <div style="display:flex;align-items:center;gap:10px"><span style="font-size:24px;font-weight:800;color:var(--cyan);flex:none">٣.</span><div style="flex:1;min-width:0">${mxBlock(['C<sub>3</sub>H<sub>8</sub>(g)','5O<sub>2</sub>(g)','3CO<sub>2</sub>(g)','4H<sub>2</sub>O(g)'],['+','→','+'],[[mv('15 mL'),nin('m7','mL'),mv('45 mL'),nin('m8','mL')],[nin('m9','L'),nin('m10','L'),mv('12 L'),nin('m11','L')]])}</div></div>
   <div class="fb" style="text-align:center;min-height:24px"></div>
   <div class="gbar hide" id="gb" style="font-size:20px">في كل معادلة: نسبة الحجوم = نسبة المعاملات. النسبة نفسها بالـ mL أو بالـ L.</div></div>`;},
  init:function(el){
@@ -76,32 +79,34 @@ slide({id:'matrix',ch:3,title:'نسبة الحجوم في ثلاث معادلا�
  },
  note:'<ul><li>كتاب النشاط تمرين ٣-٥ (ب): ١) 48 L، 15 mL، 15 mL. ٢) 200 mL، 12 L، 6 L. ٣) 75 mL، 60 mL، 4 L، 20 L، 16 L (معادلة C₃H₈ + 5O₂ → 3CO₂ + 4H₂O).</li><li>الخانات مستقلة: يمكنهم البدء من أي معادلة. اطلب منهم كتابة النسبة قبل الحساب.</li></ul>'});
 
-/* 15 question 3-14 */
+/* 15 question 3-14: printed as in the book (student book p69): the balanced equation with the given volume under its substance and a question mark under each unknown one */
 slide({id:'q314',ch:3,title:'سؤال ٣-١٤: احسب حجوم الغازات',tag:'احسب',
  html:function(){
-  var C=[['أ','2H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2H<sub>2</sub>O(g)','معطى: <b class="num">2 L</b> من H<sub>2</sub>',[['a1','L','O₂ ='],['a2','L','H₂O =']]],
-         ['ب','C<sub>5</sub>H<sub>12</sub>(g) + 8O<sub>2</sub>(g) → 5CO<sub>2</sub>(g) + 6H<sub>2</sub>O(g)','معطى: <b class="num">10 mL</b> من C<sub>5</sub>H<sub>12</sub>',[['b1','mL','O₂ ='],['b2','mL','CO₂ ='],['b3','mL','H₂O =']]],
-         ['ج','2C<sub>2</sub>H<sub>6</sub>(g) + 7O<sub>2</sub>(g) → 4CO<sub>2</sub>(g) + 6H<sub>2</sub>O(g)','معطى: <b class="num">15 mL</b> من O<sub>2</sub>',[['c1','mL','C₂H₆ ='],['c2','mL','CO₂ ='],['c3','mL','H₂O =']]]];
+  var C=[['أ',['2H<sub>2</sub>(g)','O<sub>2</sub>(g)','2H<sub>2</sub>O(g)'],['+','→'],[mv('2 L'),nin('a1','L'),nin('a2','L')]],
+         ['ب',['C<sub>5</sub>H<sub>12</sub>(g)','8O<sub>2</sub>(g)','5CO<sub>2</sub>(g)','6H<sub>2</sub>O(g)'],['+','→','+'],[mv('10 mL'),nin('b1','mL'),nin('b2','mL'),nin('b3','mL')]],
+         ['ج',['2C<sub>2</sub>H<sub>6</sub>(g)','7O<sub>2</sub>(g)','4CO<sub>2</sub>(g)','6H<sub>2</sub>O(g)'],['+','→','+'],[nin('c1','mL'),mv('15 mL'),nin('c2','mL'),nin('c3','mL')]]];
   return `<div class="col grow" style="gap:8px;justify-content:center">
-  ${C.map(function(c){return `<div class="frm brk" style="padding:10px 18px;gap:6px"><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span style="font-size:24px;font-weight:800;color:var(--cyan)">${c[0]}</span><span class="bigeq" style="font-size:28px;color:var(--gold)">${c[1]}</span><span style="font-size:21px">${c[2]}</span></div>
-    <div style="display:flex;gap:22px;flex-wrap:wrap;align-items:center">${c[3].map(function(b){return '<span style="display:flex;align-items:center;gap:8px"><span class="ql" style="font-size:21px;color:var(--muted);font-weight:700">'+b[2]+'</span>'+nin(b[0],b[1])+'</span>'}).join('')}</div></div>`}).join('')}
+  <div class="panel" style="padding:10px 18px"><p class="lead" style="margin:0;font-size:24px">احسب حجوم الغازات اللازمة أو الناتجة في كل من التفاعُلات التالية:</p></div>
+  ${C.map(function(c){return `<div class="frm brk" style="padding:8px 16px;flex-direction:row;align-items:center;gap:14px"><span style="font-size:26px;font-weight:800;color:var(--cyan);flex:none">${c[0]}.</span><div style="flex:1;min-width:0">${mxBlock(c[1],c[2],[c[3]])}</div></div>`}).join('')}
   <div class="fb" style="text-align:center;min-height:24px"></div>
   <div class="gbar hide" id="gb" style="font-size:20px">اقسم على معامل المعطى ثم اضرب في معامل المطلوب: <b>الحجم المطلوب = المعطى × (معامله ÷ معامل المعطى)</b></div></div>`;},
  init:function(el){
   var A=[['a1',1,'✓ 2 ÷ 2 × 1 = 1 L'],['a2',2,'✓ 2 ÷ 2 × 2 = 2 L'],['b1',80,'✓ 10 × 8 = 80 mL'],['b2',50,'✓ 10 × 5 = 50 mL'],['b3',60,'✓ 10 × 6 = 60 mL'],['c1',15*2/7,'✓ 15 ÷ 7 × 2 = 4.29 mL'],['c2',15*4/7,'✓ 15 ÷ 7 × 4 = 8.57 mL'],['c3',15*6/7,'✓ 15 ÷ 7 × 6 = 12.86 mL']];
   bindAll(el,A.map(function(a){return {n:a[0],a:a[1],t:Math.max(a[1]*0.01,0.03),w:a[2],h:'اقسم على معامل المعطى ثم اضرب في معامل المطلوب'}}),$('.fb',el),function(){var g=$('#gb',el); g.classList.remove('hide'); g.classList.add('up')});
  },
- note:'<ul><li>كتاب الطالب سؤال ٣-١٤، وإجاباته في عرضك القديم (شريحة «إجابات ص٦٩»): أ) O₂ = 1 L و H₂O = 2 L. ب) 80 و 50 و 60 mL. ج) 4.29 و 8.57 و 12.86 mL.</li><li>في (ج) المعطى هو O₂، ولذلك نقسم على 7 أولاً.</li></ul>'});
+ note:'<ul><li>كتاب الطالب سؤال ٣-١٤ (ص٦٩): المعادلة الموزونة والحجم تحت المادة المعطاة، وعلامة الاستفهام مكان كل حجم مجهول، وهنا صندوق إجابة مكانها. إجاباته في عرضك القديم (شريحة «إجابات ص٦٩»): أ) O₂ = 1 L و H₂O = 2 L. ب) 80 و 50 و 60 mL. ج) 4.29 و 8.57 و 12.86 mL.</li><li>في (ج) المعطى هو O₂ (تحت <b>7O₂</b> في المعادلة)، ولذلك نقسم على 7 أولاً ثم نضرب في معامل المطلوب.</li></ul>'});
 
 /* 16 a limiting gas: NO with O2 (activity book exercise 3-5 c and a 2025/2026 exam item) */
 slide({id:'challenge',ch:3,title:'التحدي: أي الغازين فائض؟',tag:'تمرين ٣-٥ (ج)',
  html:function(){return `<div style="display:flex;gap:20px;flex:1;align-items:stretch">
-  <div class="col" style="width:560px;flex:none;gap:10px;justify-content:flex-start">
-   <div class="frm brk" style="padding:12px 20px;gap:8px"><div class="bigeq" style="font-size:34px;color:var(--gold);text-align:center">2NO(g) + O<sub>2</sub>(g) → 2NO<sub>2</sub>(g)</div>
-    <p class="lead" style="margin:0;font-size:23px">خُلط كيميائياً <b class="num" style="color:var(--gold)">80 mL</b> من NO مع <b class="num" style="color:var(--gold)">30 mL</b> من O<sub>2</sub>. أي الغازين <b>فائض</b> في التفاعل؟</p>
-    ${optsHTML([{t:'أحادي أكسيد النيتروجين NO'},{t:'غاز الأكسجين O₂ (الغاز الآخر)'}])}<div class="fb" style="min-height:26px"></div></div>
-   <div class="panel hide" id="qn" style="padding:10px 18px;gap:8px"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-size:23px;font-weight:700">أقصى حجم من NO<sub>2</sub> =</span>${nin('n1','mL')}</div>
-    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-size:23px;font-weight:700">حجم الغاز الذي لم يتفاعل =</span>${nin('n2','mL')}</div><div class="fb fq" style="min-height:24px"></div></div></div>
+  <div class="col" style="width:600px;flex:none;gap:10px;justify-content:flex-start">
+   <div class="frm brk" style="padding:12px 20px;gap:8px"><p class="lead" style="margin:0;font-size:20px;line-height:1.45">يتفاعل أحادي أكسيد النيتروجين (<span class="num">NO</span>) مع الأكسجين (<span class="num">O<sub>2</sub></span>) لتكوين ثنائي أكسيد النيتروجين (<span class="num">NO<sub>2</sub></span>) وفقًا للمُعادلة التالية:</p>
+    <div class="bigeq" style="font-size:32px;color:var(--gold);text-align:center">2NO(g) + O<sub>2</sub>(g) → 2NO<sub>2</sub>(g)</div>
+    <p class="lead" style="margin:0;font-size:20px;line-height:1.45">في إحدى التجارب، خلط كيميائي <span class="num">80 mL</span> من <span class="num">NO</span> مع <span class="num">30 mL</span> من <span class="num">O<sub>2</sub></span> لتحضير غاز ثنائي أكسيد النيتروجين <span class="num">NO<sub>2</sub></span>.</p>
+    <p class="lead" style="margin:0;font-size:21px;line-height:1.4">١. أيّ الغازَين فائض في التفاعُل: أحادي أكسيد النيتروجين أم الأكسجين؟</p>
+    ${optsHTML([{t:'أحادي أكسيد النيتروجين'},{t:'الأكسجين'}])}<div class="fb" style="min-height:26px"></div></div>
+   <div class="panel hide" id="qn" style="padding:10px 18px;gap:8px"><div style="font-size:21px;font-weight:700;line-height:1.4">٢. احسب الحجم الأقصى الذي يتكوّن من ثنائي أكسيد النيتروجين في تجربة الكيميائي.</div><div>${nin('n1','mL')}</div>
+    <div style="font-size:21px;font-weight:700;line-height:1.4">٣. احسب حجم الغاز الذي لم يتفاعل، والذي تمّ تحديده في الجُزئيّة (١).</div><div>${nin('n2','mL')}</div><div class="fb fq" style="min-height:24px"></div></div></div>
   <div class="col" style="flex:1;min-width:0;gap:12px;justify-content:center">
    <div class="panel" style="padding:12px 20px;gap:8px"><div style="font-size:21px;font-weight:800;color:var(--cyan)">كم يلزم من كل غاز؟ النسبة 2 : 1 : 2</div>
     ${barsHTML('cbars',[{lab:'NO',parts:[[60,'used','يتفاعل 60 mL'],[20,'left','يبقى 20 mL']]},{lab:'O₂',parts:[[30,'used','يتفاعل 30 mL']]},{lab:'NO₂',parts:[[60,'made','يتكوّن 60 mL']]}],80)}</div>

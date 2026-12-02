@@ -116,15 +116,15 @@ function tiltBalance(svg,leftHeavier){
 slide({id:'cuo',ch:3,title:'السؤال ٣-١١: أكسيد النحاس (II) والكربون',tag:'أكمل ثم قارن',
  html:function(){return `<div style="display:flex;gap:20px;flex:1;align-items:stretch">
   <div class="col" style="flex:1;min-width:0;gap:8px;justify-content:flex-start">
-   <div class="frm brk" style="padding:10px 18px;gap:4px"><div class="bigeq" style="font-size:34px;color:var(--gold);text-align:center">2CuO + C → 2Cu + CO<sub>2</sub></div><p class="lead" style="margin:0;font-size:22px">استُخدم <b class="num">0.75 g</b> من الكربون و<b class="num">5.2 g</b> من أكسيد النحاس (II) <span class="num">(Cu = 63.5, O = 16, C = 12)</span></p></div>
-   ${qline('عدد مولات الكربون <span class="num">0.75 ÷ 12</span>',[['c1','mol','n(C) =']])}
+   <div class="frm brk" style="padding:8px 18px;gap:3px"><p class="lead" style="margin:0;font-size:19px;line-height:1.4">يتفاعل أكسيد النحاس (II) والكربون عند تسخينهما معًا لإنتاج النحاس، وفقًا للمعادلة أدناه.</p><div class="bigeq" style="font-size:28px;color:var(--gold);text-align:center">2CuO(s) + C(s) → 2Cu(s) + CO<sub>2</sub>(g)</div><p class="lead" style="margin:0;font-size:19px;line-height:1.4">تم خلال تجربة استخدام <span class="num">0.75 g</span> من الكربون، و<span class="num">5.2 g</span> من أكسيد النحاس</p><p style="margin:0;font-size:16px;color:var(--muted)">(الكتل الذرّية النسبية: <span class="num">Cu = 63.5، O = 16، C = 12</span>)</p></div>
+   ${qline('أ. احسب عدد مولات الكربون في <span class="num">0.75 g</span>.',[['c1','mol','n(C) =']])}
    ${qline('كتلة الصيغة النسبية لـ CuO',[['c2','g/mol','Mr =']])}
-   ${qline('عدد مولات CuO',[['c3','mol','n(CuO) =']])}
+   ${qline('ب. احسب عدد مولات أكسيد النحاس (II) في <span class="num">5.2 g</span>.',[['c3','mol','n(CuO) =']])}
    ${qline('CuO: عدد المولات ÷ المعامل (٢)',[['c4','','=']])}
    ${qline('C: عدد المولات ÷ المعامل (١)',[['c5','','=']])}
    <div class="fb" style="text-align:center;min-height:24px"></div></div>
   <div class="col" style="width:400px;flex:none;align-items:stretch;justify-content:flex-start;gap:8px">${balanceSVG('C','CuO')}
-   <div class="hide" id="pick"><div style="font-size:21px;font-weight:800;margin-bottom:4px">أي المادتين المحددة للتفاعل؟ اشرح السبب.</div>${optsHTML([{t:'CuO: 0.0327 أقل من 0.0625'},{t:'C: كتلته أصغر من كتلة أكسيد النحاس'},{t:'C: عدد مولاته أكبر من مولات CuO'}])}<div class="fb2 fb" style="min-height:24px"></div></div>
+   <div class="hide" id="pick"><div style="font-size:21px;font-weight:800;margin-bottom:4px">ج. أي المادّتَين المُتفاعلتَين هي المادة المُحدِّدة للتفاعُل؟ اشرح أسبابك.</div>${optsHTML([{t:'CuO: 0.0327 أقل من 0.0625'},{t:'C: كتلته أصغر من كتلة أكسيد النحاس'},{t:'C: عدد مولاته أكبر من مولات CuO'}])}<div class="fb2 fb" style="min-height:24px"></div></div>
    <div class="gbar hide" id="gb" style="font-size:21px;padding:8px 14px"><b>CuO</b> محددة (الأقل) و<b>C</b> فائضة (الأكثر)</div></div></div>`;},
  init:function(el){
   var fb=$('.fb',el), svg=$('.bal',el);
@@ -139,16 +139,18 @@ slide({id:'cuo',ch:3,title:'السؤال ٣-١١: أكسيد النحاس (II) �
 slide({id:'fe48',ch:3,title:'الحديد والكبريت',tag:'ورقة العمل ٣-٣',
  html:function(){return `<div style="display:flex;gap:20px;flex:1;align-items:stretch">
   <div class="col" style="flex:1;min-width:0;gap:8px;justify-content:center">
-   <div class="frm brk" style="padding:10px 18px;gap:4px"><div class="bigeq" style="font-size:34px;color:var(--gold);text-align:center">Fe + S → FeS</div><p class="lead" style="margin:0;font-size:22px">استُخدم <b class="num">7 g</b> من الحديد و<b class="num">10 g</b> من الكبريت <span class="num">(Fe = 56, S = 32)</span></p></div>
+   <div class="frm brk" style="padding:8px 18px;gap:3px"><p class="lead" style="margin:0;font-size:19px;line-height:1.4">يتكوّن كبريتيد الحديد (II) الأسود الصلب عند تفاعُل احتراق الحديد مع الكبريت.</p><p style="margin:0;font-size:18px">(<span class="num">A<sub>r</sub>: Fe = 56، S = 32</span>).</p><div class="bigeq" style="font-size:30px;color:var(--gold);text-align:center">Fe(s) + S(s) → FeS(s)</div></div>
+   <p class="lead" style="margin:0;font-size:19px;line-height:1.4"><b style="color:var(--cyan)">ب.</b> ١. إذا تمّ استخدام <span class="num">7 g</span> من الحديد و <span class="num">10 g</span> من الكبريت، فما المادّة الفائضة في هذه الحالة؟</p>
    ${qline('عدد مولات الحديد',[['f1','mol','n(Fe) =']])}
    ${qline('عدد مولات الكبريت',[['f2','mol','n(S) =']])}
    <div class="hide" id="pick"><div style="font-size:23px;font-weight:800;margin-bottom:4px">النسبة 1 : 1. ما المادة الفائضة؟</div>${optsHTML([{t:'الحديد'},{t:'الكبريت'}]).replace('class="opts"','class="opts" style="flex-direction:row;gap:10px"')}<div class="fb2 fb" style="min-height:24px"></div></div>
    <div class="fb" style="text-align:center;min-height:24px"></div></div>
   <div class="col" style="flex:1;min-width:0;gap:8px;justify-content:center"><div class="panel" style="padding:10px 16px;gap:6px"><div style="font-size:21px;font-weight:800;color:var(--cyan)">أسئلة الورقة</div>
-   ${qline('أ. كتلة S التي تتفاعل مع <span class="num">56 g</span> Fe',[['w1','g']])}
-   ${qline('ب. كتلة FeS بعد التفاعل',[['w2','g']])}
+   ${qline('أ. ما كتلة الكبريت بالجرام التي ستتفاعل مع <span class="num">56 g</span> من الحديد؟',[['w1','g']])}
+   <div style="font-size:19px;line-height:1.4"><b>ب.</b> ٢. ما المواد التي ستكون موجودة بعد اكتمال التفاعُل؟ وكم تبلغ كتلة كل منها؟</div>
+   ${qline('كتلة FeS',[['w2','g']])}
    ${qline('كتلة S المتبقية',[['w3','g']])}
-   ${qline('ج. كتلة Fe اللازمة لـ <span class="num">10 g</span> S',[['w4','g']])}
+   ${qline('ج. ما كتلة الحديد اللازمة للتفاعُل كليًّا مع <span class="num">10 g</span> من الكبريت؟',[['w4','g']])}
    <div class="fb wfb" style="min-height:24px"></div></div></div></div>`;},
  init:function(el){
   var fb=$('.fb',el), wfb=$('.wfb',el), pk=$('#pick',el);
@@ -164,12 +166,12 @@ slide({id:'ag',ch:3,title:'النحاس وأيونات الفضة',tag:'تحدٍ
  html:function(){return `<div style="display:flex;gap:20px;flex:1;align-items:stretch">
   <div class="col" style="width:250px;flex:none;align-items:center;justify-content:center"><img class="pic" src="${IMG.flasks}" alt="" style="width:230px"></div>
   <div class="col" style="flex:1;min-width:0;gap:6px;justify-content:flex-start">
-   <div class="frm brk" style="padding:8px 18px;gap:2px"><div class="bigeq" style="font-size:30px;color:var(--gold);text-align:center">Cu + 2Ag<sup>+</sup> → Cu<sup>2+</sup> + 2Ag</div><p class="lead" style="margin:0;font-size:21px">أُضيف <b class="num">6.35 g</b> من فلز النحاس إلى محلول يحتوي على <b class="num">0.1 mol</b> من أيونات الفضة <span class="num">(Cu = 63.5)</span></p></div>
-   ${qline('١. عدد مولات النحاس',[['g1','mol','n(Cu) =']])}
+   <div class="frm brk" style="padding:8px 18px;gap:2px"><p class="lead" style="margin:0;font-size:19px;line-height:1.4"><b style="color:var(--cyan)">ج.</b> يزيح النحاس الفضّة ويحلّ محلّها في مُركّباتها.</p><div class="bigeq" style="font-size:26px;color:var(--gold);text-align:center">Cu(s) + 2Ag<sup>+</sup>(aq) → Cu<sup>2+</sup>(aq) + 2Ag(s)</div><p class="lead" style="margin:0;font-size:19px;line-height:1.4">تمّت إضافة <span class="num">6.35 g</span> من فلزّ النحاس إلى محلول يحتوي على <span class="num">0.1 mol</span> من أيونات الفضّة:</p></div>
+   ${qline('١. احسب عدد مولات النحاس التي أضيفت إلى المحلول. (الكتلة الذرّية النسبية: <span class="num">Cu = 63.5</span>)',[['g1','mol','n(Cu) =']])}
    ${qline('Cu: عدد المولات ÷ المعامل (١)',[['g2','','=']])}
    ${qline('Ag<sup>+</sup>: عدد المولات ÷ المعامل (٢)',[['g3','','=']])}
    <div class="fb" style="text-align:center;min-height:24px"></div>
-   <div class="hide" id="pick"><div style="font-size:23px;font-weight:800;margin-bottom:4px">٢. ما المادة المحددة: النحاس أم أيونات الفضة؟</div>${optsHTML([{t:'النحاس لأن 0.1 أكبر من 0.05'},{t:'أيونات الفضة لأن 0.05 أقل من 0.1'},{t:'كلاهما لأن مولاتهما متساوية'}])}<div class="fb2 fb" style="min-height:24px"></div></div></div></div>`;},
+   <div class="hide" id="pick"><div style="font-size:21px;font-weight:800;margin-bottom:4px;line-height:1.4">٢. اذكر المادّة المُحدّدة في هذا التفاعُل: أهي فلزّ النحاس أم أيونات الفضّة؟ وبيّن السبب.</div>${optsHTML([{t:'النحاس لأن 0.1 أكبر من 0.05'},{t:'أيونات الفضة لأن 0.05 أقل من 0.1'},{t:'كلاهما لأن مولاتهما متساوية'}])}<div class="fb2 fb" style="min-height:24px"></div></div></div></div>`;},
  init:function(el){
   var fb=$('.fb',el);
   bindSeq(el,[{n:'g1',a:0.1,t:0.002,w:'✓ 6.35 ÷ 63.5 = 0.1 mol',h:'n = m ÷ Mr'},{n:'g2',a:0.1,t:0.002,w:'✓ 0.1 ÷ 1 = 0.1',h:'معامل Cu هو 1'},{n:'g3',a:0.05,t:0.001,w:'✓ 0.1 ÷ 2 = 0.05',h:'اقسم 0.1 على معامل Ag⁺ وهو 2'}],fb,function(){ var p=$('#pick',el); p.classList.remove('hide'); p.classList.add('up') });

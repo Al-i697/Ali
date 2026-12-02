@@ -194,3 +194,7 @@ text.hl{fill:var(--gold)!important}
 .pq .yr{background:rgba(10,24,52,.92); color:#fff}
 .qr{background:rgba(var(--d2),.85)}
 .nin.lock{opacity:.62}   /* the rows that wait for the previous answer stay readable */
+
+/* question 5 of the unit: the printed questions are long, so the tool buttons and the step rows are compact */
+.slide[data-id=q5] .pqx .sel button{min-height:32px; font-size:17px; padding:0 12px}
+.slide[data-id=q5] .pqx{gap:3px}

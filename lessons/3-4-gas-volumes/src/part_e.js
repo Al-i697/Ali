@@ -140,11 +140,12 @@ slide({id:'lab',ch:5,title:'المختبر الافتراضي: طول الشري
 slide({id:'ex34a',ch:5,title:'تمرين ٣-٤: معالجة البيانات',tag:'متوسط وتفسير',
  html:function(){return `<div style="display:flex;gap:20px;flex:1;align-items:stretch">
   <div class="col" style="width:440px;flex:none;gap:10px;justify-content:center">
-   <div class="panel" style="padding:12px 18px;gap:8px"><p class="lead" style="margin:0;font-size:22px">حصل طالب على النتائج الآتية عند قياس حجم H<sub>2</sub> الناتج من شريط Mg طوله <b class="num">5 cm</b>:</p>
-    <table class="mtab"><thead><tr><th>رقم التجربة</th><th>حجم H₂ (mL)</th></tr></thead><tbody><tr><td>1</td><td><span class="num">85</span></td></tr><tr><td>2</td><td><span class="num">79</span></td></tr><tr><td>3</td><td><span class="num">82</span></td></tr><tr><td><b>المتوسط</b></td><td>${nin('mean','mL')}</td></tr></tbody></table><div class="fb fm" style="min-height:24px"></div></div></div>
+   <div class="panel" style="padding:12px 18px;gap:8px"><p class="lead" style="margin:0;font-size:20px;line-height:1.45">حصل أحد الطلاب على النتائج الموضّحة في الجدول أدناه عند قياس حجم الهيدروجين الناتج.</p>
+    <table class="mtab"><thead><tr><th>رقم التجربة</th><th>حجم غاز الهيدروجين الذي تمّ تجميعه (mL)</th></tr></thead><tbody><tr><td>1</td><td><span class="num">85</span></td></tr><tr><td>2</td><td><span class="num">79</span></td></tr><tr><td>3</td><td><span class="num">82</span></td></tr><tr><td><b>مُتوسّط حجم الغاز</b></td><td>${nin('mean','mL')}</td></tr></tbody></table>
+    <p class="lead" style="margin:0;font-size:20px;line-height:1.45"><b style="color:var(--cyan)">أ.</b> ١. أكمل الجدول بحساب مُتوسّط النتائج التي تمّ الحصول عليها.</p><div class="fb fm" style="min-height:24px"></div></div></div>
  <div class="col" style="flex:1;min-width:0;gap:10px;justify-content:center">
    <div class="panel" id="exsv" style="padding:8px 10px;align-items:center">${labSVG({id:'ea',callouts:1,h:400})}</div>
-   <div class="panel hide" id="rsn" style="padding:12px 18px;gap:8px"><div style="font-size:22px;font-weight:800">اختر <b>الأسباب المحتملة</b> لعدم تطابق النتائج الثلاث (أ.٢):</div>
+   <div class="panel hide" id="rsn" style="padding:12px 18px;gap:8px"><div style="font-size:22px;font-weight:800">٢. ما أسباب عدم تطابُق النتائج الثلاث؟</div><div class="sm" style="font-size:18px;color:var(--muted)">اختر الأسباب المحتملة (أربعة منها صحيحة):</div>
     <div style="display:flex;flex-direction:column;gap:8px" id="rsl"></div><div class="fb fr" style="min-height:24px"></div></div>
    <div class="gbar hide" id="gb" style="font-size:20px">نكرر التجربة <b>ثلاث مرات</b> ونأخذ <b>المتوسط</b> لتقليل أثر هذه الأخطاء، ثم نحسب بالمتوسط 82 mL.</div></div></div>`;},
  init:function(el){
@@ -162,13 +163,14 @@ slide({id:'ex34a',ch:5,title:'تمرين ٣-٤: معالجة البيانات',t
 
 /* 25 exercise 3-4 (b, c): the mass of the strip and the mass of magnesium sulfate it would give */
 chainSlide({id:'ex34b',ch:5,title:'تمرين ٣-٤: كتلة الشريط وكتلة كبريتات Mg',
- eq:'Mg(s) + H<sub>2</sub>SO<sub>4</sub>(aq) → MgSO<sub>4</sub>(aq) + H<sub>2</sub>(g)',eqSize:30,
- data:'متوسط حجم <span class="num">H<sub>2</sub></span> الناتج من الشريط (<span class="num">5 cm</span>) = <b class="num">82 mL</b><br><span class="num">Mg = 24</span> ، <span class="num">Mr(MgSO<sub>4</sub>) = 24 + 32 + 4×16 = 120 g/mol</span>',
+ eq:'Mg(s) + H<sub>2</sub>SO<sub>4</sub>(aq) → MgSO<sub>4</sub>(aq) + H<sub>2</sub>(g)',eqSize:26,
+ dataSize:19,
+ data:'<b style="color:var(--cyan)">ب.</b> إذا كان ناتج تفاعُل الحمض مع <span class="num">24 g</span> من الماغنيسيوم يساوي <span class="num">24000 mL</span> من الهيدروجين، فما كتلة الماغنيسيوم اللازمة لإنتاج مُتوسّط حجم الهيدروجين الذي حصل عليه الطالب؟<br><b style="color:var(--cyan)">ج.</b> استخدِم إجابتك عن الجُزئيّة (ب)، لتحسب كتلة كبريتات الماغنيسيوم التي سينتجها شريط ماغنيسيوم طوله <span class="num">5 cm</span>.',
  labels:['المعطى','n(H₂) = n(Mg)','m(Mg)','m(MgSO₄)'],first:'V = 82 mL',
  steps:[{n:'b1',q:'n(H<sub>2</sub>) = V ÷ 24000',u:'mol',lab:'n =',a:82/24000,t:0.00003,w:'✓ 82 ÷ 24000 = 0.00342 mol',h:'اقسم 82 على 24000',fill:'0.00342 mol'},
         {n:'b2',q:'m(Mg) = n × 24 (النسبة 1 : 1)',u:'g',lab:'m =',a:0.082,t:0.0012,w:'✓ 0.00342 × 24 = 0.082 g من Mg',h:'n(Mg) = n(H₂) ثم × 24',fill:'0.082 g'},
         {n:'b3',q:'m(MgSO<sub>4</sub>) = n × 120',u:'g',lab:'m =',a:0.41,t:0.006,w:'✓ 0.00342 × 120 = 0.41 g من MgSO₄',h:'n(MgSO₄) = n(Mg) ثم × 120',fill:'0.41 g'}],
- side:'<div class="defc gold" style="flex:none"><b>اختصار للتحقق</b><span class="bigeq" style="font-size:20px;text-align:start">24 g Mg → 24000 mL H<sub>2</sub></span><span class="bigeq" style="font-size:20px;text-align:start">24 g Mg → 120 g MgSO<sub>4</sub></span><span class="bigeq" style="font-size:20px;color:var(--gold);text-align:start">1 mL H<sub>2</sub> ≙ 0.001 g Mg ≙ 0.005 g MgSO<sub>4</sub></span></div>',
+ side:'<div class="defc blue" style="flex:none"><b>معطيات الحل</b><span>متوسط الحجم من الجزئية (أ): <b class="num">82 mL</b></span><span class="num">Mg = 24 ، Mr(MgSO<sub>4</sub>) = 24 + 32 + 4×16 = 120 g/mol</span></div><div class="defc gold" style="flex:none"><b>اختصار للتحقق</b><span class="bigeq" style="font-size:20px;text-align:start">24 g Mg → 24000 mL H<sub>2</sub></span><span class="bigeq" style="font-size:20px;text-align:start">24 g Mg → 120 g MgSO<sub>4</sub></span><span class="bigeq" style="font-size:20px;color:var(--gold);text-align:start">1 mL H<sub>2</sub> ≙ 0.001 g Mg ≙ 0.005 g MgSO<sub>4</sub></span></div>',
  gbar:'تحقق: 82 × 0.001 = 0.082 g ، و82 × 0.005 = <b>0.41 g</b> من كبريتات المغنيسيوم.',
  note:'<ul><li>كتاب النشاط تمرين ٣-٤ (ب، ج): كتلة Mg = 82 ÷ 24000 × 24 = 0.082 g، وكتلة كبريتات Mg = 0.082 × 120 ÷ 24 = <b>0.41 g</b>.</li><li><b>تصحيح مهم:</b> في عرض NotebookLM (الشريحة ٩) كتب في المسار الأول 0.14 g لكتلة كبريتات المغنيسيوم، والصحيح 0.41 g (0.082 × 120 ÷ 24)، كما أن عنواني المسارين مقلوبان مقابل نتيجتيهما. اعتمدنا القيمة الصحيحة.</li><li>الدليل: يمكن الوصول للإجابات بطرق أخرى تتناسب مع المنهج.</li></ul>'});
 
@@ -176,7 +178,7 @@ chainSlide({id:'ex34b',ch:5,title:'تمرين ٣-٤: كتلة الشريط وك�
 slide({id:'ex34c',ch:5,title:'تمرين ٣-٤ (د): خطّط تجربة للتحقق',tag:'رتّب الخطوات',
  html:function(){return `<div style="display:flex;gap:18px;flex:1;align-items:stretch">
   <div class="col" style="width:520px;flex:none;gap:8px;justify-content:flex-start">
-   <div class="panel" style="padding:10px 16px"><p class="lead" style="margin:0;font-size:21px;line-height:1.45">توقّعنا أن شريطاً طوله 5 cm يُنتج <b class="num">0.41 g</b> من كبريتات المغنيسيوم. رتّب خطوات التجربة للتحقق من ذلك:</p></div>
+   <div class="panel" style="padding:10px 16px"><p class="lead" style="margin:0;font-size:21px;line-height:1.45"><b style="color:var(--cyan)">د.</b> خطِّط لإجراء تجربة بهدف التحقُّق من صحّة توقُّعك أعلاه.</p><p class="sm" style="margin:6px 0 0;font-size:18px;color:var(--muted)">رتّب خطوات التجربة بسحبها إلى أماكنها (التوقع: 0.41 g من كبريتات المغنيسيوم).</p></div>
    <div class="imp-tray" id="tray" style="display:flex;flex-direction:column;gap:7px"></div></div>
   <div class="col" style="flex:1;min-width:0;gap:7px;justify-content:flex-start">
    ${[0,1,2,3,4,5].map(function(i){return `<div style="display:flex;align-items:center;gap:10px"><div class="mk" style="width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:23px;flex:none">${ar(i+1)}</div><div class="mslot slot" data-k="${i}" style="flex:1;min-height:60px"><span class="ph" style="font-size:18px">اسحب الخطوة المناسبة</span></div></div>`}).join('')}

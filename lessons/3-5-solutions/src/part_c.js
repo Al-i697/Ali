@@ -24,7 +24,7 @@ slide({id:'cm',ch:2,title:'التركيز المولي: المثلث',tag:'اض�
 
 /* 9 example 3-8 */
 chainSlide({id:'ex38',ch:2,title:'مثال ٣-٨: التركيز المولي من الكتلة',
- eq:'C = n ÷ V',eqSize:46,data:'احسب التركيز المولي (mol/L) لمحلول من NaOH يحتوي على <b class="num">100 g</b> من NaOH في حجم نهائي <b class="num">2500 mL</b>.<br><span class="num">Na = 23 ، O = 16 ، H = 1</span>',
+ eq:'C = n ÷ V',eqSize:46,data:'احسب التركيز المولي بالـ <span class="num">(mol/L)</span> لمحلول من هيدروكسيد الصوديوم <span class="num">NaOH</span>، يحتوي على <b class="num">100 g</b> من <span class="num">NaOH</span> في حجم نهائي يساوي <b class="num">2500 mL</b>. (الكتلة الذرّية النسبية: <span class="num">Na = 23، O = 16، H = 1</span>)',
  labels:['المعطى','V بالـ L','n (mol)','C (mol/L)'],first:'m = 100 g<br>V = 2500 mL',
  steps:[{n:'e1',q:'حوّل الحجم إلى L',u:'L',lab:'V =',a:2.5,t:0.03,w:'✓ 2500 ÷ 1000 = 2.5 L',h:'mL ÷ 1000 = L',fill:'2.5 L'},{n:'e2',q:'n = m ÷ Mr',u:'mol',lab:'n =',a:2.5,t:0.03,w:'✓ Mr = 40 ← 100 ÷ 40 = 2.5 mol',h:'Mr(NaOH) = 23 + 16 + 1 = 40',fill:'2.5 mol'},{n:'e3',q:'C = n ÷ V',u:'mol/L',lab:'C =',a:1,t:0.01,w:'✓ 2.5 ÷ 2.5 = 1 mol/L',h:'اقسم عدد المولات على الحجم باللتر',fill:'1 mol/L'}],
  side:'<div class="col" style="align-items:center">'+triSVG('2.5 mol','C = ؟','2.5 L',{w:290})+'</div>',
@@ -42,8 +42,8 @@ chainSlide({id:'ncv',ch:2,title:'عدد المولات من التركيز وا�
 
 /* 11 question 3-17 */
 rowsSlide({id:'q317',ch:2,title:'سؤال ٣-١٧: احسب التركيز المولي',
- intro:'احسب التركيز المولي (mol/L) لكل من المحاليل الآتية. <span class="num">Na = 23 ، O = 16 ، H = 1 ، Cl = 35.5 ، N = 14</span>',
- rows:[{n:'a',q:'أ. 1 mol من NaOH في 500 mL من المحلول',u:'mol/L',lab:'C =',a:2,t:0.02,w:'✓ 500 mL = 0.5 L ← 1 ÷ 0.5 = 2 mol/L',h:'حوّل 500 mL إلى L'},{n:'b',q:'ب. 0.2 mol من NaCl في 1000 mL من المحلول',u:'mol/L',lab:'C =',a:0.2,t:0.002,w:'✓ 1000 mL = 1 L ← 0.2 ÷ 1 = 0.2 mol/L',h:'حوّل 1000 mL إلى L'},{n:'c',q:'ج. 0.1 mol من NaNO<sub>3</sub> في 100 mL من المحلول',u:'mol/L',lab:'C =',a:1,t:0.01,w:'✓ 100 mL = 0.1 L ← 0.1 ÷ 0.1 = 1 mol/L',h:'حوّل 100 mL إلى L'},{n:'d',q:'د. 0.8 g من NaOH الصلب في محلول حجمه النهائي 1 L',u:'mol/L',lab:'C =',a:0.02,t:0.0003,w:'✓ n = 0.8 ÷ 40 = 0.02 mol ← 0.02 ÷ 1 = 0.02 mol/L',h:'n = m ÷ Mr ثم C = n ÷ V'}],
+ intro:'احسب التركيز المولي بالـ <span class="num">(mol/L)</span> لكل من المحاليل الآتية (الكتلة الذرّية النسبية: <span class="num">H = 1، O = 16، Na = 23، N = 14، Cl = 35.5</span>):',
+ rows:[{n:'a',q:'أ. <span class="num">1 mol</span> من هيدروكسيد الصوديوم الذائب في ماء مُقطّر لتحضير <span class="num">500 mL</span> من المحلول.',u:'mol/L',lab:'C =',a:2,t:0.02,w:'✓ 500 mL = 0.5 L ← 1 ÷ 0.5 = 2 mol/L',h:'حوّل 500 mL إلى L'},{n:'b',q:'ب. <span class="num">0.2 mol</span> من كلوريد الصوديوم الذائب في ماء مُقطّر لتحضير <span class="num">1000 mL</span> من المحلول.',u:'mol/L',lab:'C =',a:0.2,t:0.002,w:'✓ 1000 mL = 1 L ← 0.2 ÷ 1 = 0.2 mol/L',h:'حوّل 1000 mL إلى L'},{n:'c',q:'ج. <span class="num">0.1 mol</span> من نترات الصوديوم الذائبة في ماء مُقطّر لتحضير <span class="num">100 mL</span> من المحلول.',u:'mol/L',lab:'C =',a:1,t:0.01,w:'✓ 100 mL = 0.1 L ← 0.1 ÷ 0.1 = 1 mol/L',h:'حوّل 100 mL إلى L'},{n:'d',q:'د. <span class="num">0.8 g</span> من هيدروكسيد الصوديوم الصلب الذائب في ماء مُقطّر ليصبح حجم المحلول النهائي <span class="num">1 L</span>.',u:'mol/L',lab:'C =',a:0.02,t:0.0003,w:'✓ n = 0.8 ÷ 40 = 0.02 mol ← 0.02 ÷ 1 = 0.02 mol/L',h:'n = m ÷ Mr ثم C = n ÷ V'}],
  side:'<div class="col" style="align-items:center">'+triSVG('n (mol)','C = ؟','V (L)',{w:270})+'</div>',
  gbar:'في (د) نبدأ بتحويل الكتلة إلى مولات: <b>n = m ÷ Mr</b> ثم نقسم على الحجم.',
  note:'<ul><li>كتاب الطالب سؤال ٣-١٧ (ص٧٦). الإجابات: ٢ و٠٫٢ و١ و٠٫٠٢ mol/L.</li><li><b>تصحيح:</b> في عرض NotebookLM (شريحة ٧) الجزء (د) مكتوب «0.8 g في 100 mL» فتصبح إجابته 0.2 mol/L، لكن الكتاب يقول إن الحجم النهائي <b>1 L</b> والإجابة <b>0.02 mol/L</b> فاعتمدت الكتاب. (إذا كانت طبعتكم تقول 100 mL فالإجابة 0.2.)</li></ul>'});

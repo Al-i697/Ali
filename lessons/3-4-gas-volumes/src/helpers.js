@@ -143,12 +143,12 @@ function bindAll(el,list,fb,done){
     });
   });
 }
-/* a conversion-chain slide: equation + data on top, the chain, one answer line per step; o: {id,ch,title,eq,data,labels,first,steps:[{n,q,u,lab,a,t,w,h,fill}],side,gbar,note} */
+/* a conversion-chain slide: equation + data on top, the chain, one answer line per step; o: {id,ch,title,pre (the text printed before the equation),eq,data,labels,first,steps:[{n,q,u,lab,a,t,w,h,fill}],side,gbar,note} */
 function chainSlide(o){
   slide({id:o.id,ch:o.ch,title:o.title,tag:o.tag||'احسب بالترتيب',
    html:function(){return `<div style="display:flex;gap:20px;flex:1;align-items:stretch">
     <div class="col" style="flex:1;min-width:0;gap:9px;justify-content:center">
-     <div class="frm brk" style="padding:12px 20px;gap:6px;align-items:center"><div class="bigeq" style="font-size:${o.eqSize||34}px;color:var(--gold)">${o.eq}</div><div class="sm" style="font-size:21px;text-align:center;line-height:1.4">${o.data}</div></div>
+     <div class="frm brk" style="padding:12px 20px;gap:6px;align-items:center">${o.pre?'<div class="sm" style="font-size:'+(o.preSize||21)+'px;text-align:start;line-height:1.4;align-self:stretch">'+o.pre+'</div>':''}<div class="bigeq" style="font-size:${o.eqSize||34}px;color:var(--gold)">${o.eq}</div><div class="sm" style="font-size:${o.dataSize||21}px;text-align:${o.pre?'start':'center'};line-height:1.4;align-self:stretch">${o.data}</div></div>
      ${chainHTML(o.id+'c',o.labels.map(function(l){return [l]}))}
      ${o.steps.map(function(s){return qline(s.q,[[s.n,s.u,s.lab]])}).join('')}
      <div class="fb" style="text-align:center;min-height:26px"></div></div>

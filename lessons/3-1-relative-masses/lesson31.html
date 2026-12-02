@@ -1722,6 +1722,13 @@ body.tl-laser .view, body.tl-laser .view *{cursor:none!important}
 .slide[data-id=q31] .qd .sel button{font-size:25px; min-height:46px; padding:0 10px}
 .slide[data-id=q31] .qd svg{height:150px}
 
+/* ex31a: the blanks of the printed boxes that are words are lists */
+.bsel{font:700 20px var(--font-body); min-width:150px; min-height:38px; border-radius:10px; border:2px solid rgba(var(--t2),.45); background:var(--field); color:var(--field-ink); padding:0 8px; margin:0 4px}
+.bsel.ok{border-color:#35b27a; background:#d8f5e5}
+.bsel.bad{border-color:#e0605c; background:#fde1df}
+.slide[data-id=q31] .qd svg{height:92px}
+.slide[data-id=q31] .qd .sel button{font-size:21px; min-height:34px}
+
 
 </style>
 <script>
@@ -3932,7 +3939,7 @@ function remHTML(o){ return cardHTML('rem',o) }
 /* The student's one-page summary of the lesson, printable (teacher's request, November 2026).
    A «ملخص الطالب للطباعة» button in the lesson index (or the key S) opens the page; «طباعة» prints it on one A4 sheet.
    Nothing is written twice: the page is assembled from what the lesson already says —
-     the goals (the goals slide), the lesson's own summary bullets («خلاصة الدرس» on the last slide), the definition / law / warning / reminder cards of the slides,
+     the goals (the goals slide; a goal button may carry data-short="…", a shorter wording for the one page), the lesson's own summary bullets («خلاصة الدرس» on the last slide), the definition / law / warning / reminder cards of the slides,
      the homework (last slide) and the pages of the books used (BOOKPG).
    Laws that appear only as a clickable triangle (no static card) are listed in src/pages.js:  var SUMLAWS=[['قانون المول','n = m ÷ M','…'],…]
    Shared by every lesson: build(..., summary=True) in _core/tools/u4build.py adds this file and u4/summary.css (it needs book=True for the cards). */
@@ -3954,7 +3961,7 @@ function remHTML(o){ return cardHTML('rem',o) }
     var D={goals:[],bul:[],defs:[],laws:[],warn:[],rem:[],hw:[],pages:{sb:[],ab:[]}}, seen={};
     SLIDES.forEach(function(s){
       var r=parse(s), id=s.id;
-      if(id==='goals') r.querySelectorAll('.gi').forEach(function(g){ var sp=g.querySelectorAll('span'); D.goals.push(clean((sp[sp.length-1]||g).innerHTML)) });
+      if(id==='goals'||/^goals[A-Z0-9]/.test(id)) r.querySelectorAll('.gi').forEach(function(g){ var sp=g.querySelectorAll('span'); D.goals.push(g.getAttribute('data-short')||clean((sp[sp.length-1]||g).innerHTML)) });
       if(id==='hw'){
         var pl=r.querySelectorAll('.panel'); if(pl[0]) pl[0].querySelectorAll('li').forEach(function(l){ D.bul.push(clean(l.innerHTML)) });
         r.querySelectorAll('.stp').forEach(function(p){ var sp=p.querySelectorAll('span'); D.hw.push(clean((sp[sp.length-1]||p).innerHTML)) });
@@ -4831,13 +4838,14 @@ slide({id:'calc2',ch:2,title:'طريقة أخرى: التناسب (الفلور)
 /* 9 Question 3-2 (the phosphorus exercise now has its own slide, next) */
 slide({id:'q32',ch:2,title:'كم مرة أثقل من الهيدروجين؟',tag:'تمرين',
  html:function(){
-  var rows=[['ذرة الهيليوم He','6.68 × 10<sup>−24</sup> g'],['ذرة الكربون C','1.99 × 10<sup>−23</sup> g'],['ذرة الأكسجين O','2.66 × 10<sup>−23</sup> g'],['ذرة اليورانيوم U','3.97 × 10<sup>−22</sup> g']];
-  return '<div class="col grow" style="gap:12px;justify-content:flex-start"><p class="sm muted" style="font-size:21px">متوسط كتلة ذرة H = <span class="num">1.67 × 10<sup>−24</sup></span> g. قرّب إجابتك لأقرب عدد صحيح (السؤال ٣-٢).</p>'+
-   rows.map(function(r,i){return '<div class="panel" style="display:flex;align-items:center;gap:18px;padding:12px 22px"><span style="font-size:26px;font-weight:700;width:200px">'+r[0]+'</span><span class="eq" style="font-size:28px;width:250px">'+r[1]+'</span>'+ninHTML('q'+i,'','sm')+'<div class="fb" style="flex:1;min-height:0;font-size:20px"></div></div>'}).join('')+'</div>';
+  /* printed in the book (p58) as: «يبلغ متوسّط كتلة ذرّة الهيدروجين 1.67 × 10-24 g. كم مرّة تكون الذرّات الآتية أثقل قياسًا على ذرّة الهيدروجين؟ قرّب إجابتك إلى أقرب عدد صحيح.» then أ–د */
+  var rows=[['أ.','ذرّة الهيليوم','6.68×10<sup>−24</sup> g'],['ب.','ذرّة الكربون','1.99×10<sup>−23</sup> g'],['ج.','ذرّة الأكسجين','2.66×10<sup>−23</sup> g'],['د.','ذرّة اليورانيوم','3.97×10<sup>−22</sup> g']];
+  return '<div class="col grow" style="gap:8px;justify-content:flex-start"><div class="panel" style="padding:8px 22px;gap:4px"><p style="margin:0;font-size:21px;line-height:1.5">يبلغ مُتوسِّط كتلة ذرّة الهيدروجين <span class="num">1.67 × 10<sup>−24</sup> g</span>.<br>كم مرّة تكون الذرّات الآتية أثقل قياسًا على ذرّة الهيدروجين؟<br>قرّب إجابتك إلى أقرب عدد صحيح.</p></div>'+
+   rows.map(function(r,i){return '<div class="panel" style="display:flex;align-items:center;gap:14px;padding:7px 22px"><span style="font-size:25px;font-weight:700;flex:none;width:420px">'+r[0]+' '+r[1]+' (<span class="num">'+r[2]+'</span>)</span>'+ninHTML('q'+i,'','sm')+'<div class="fb" style="flex:1;min-height:0;font-size:20px"></div></div>'}).join('')+'</div>';
  },
  init:function(el){
   var rows=[[4,0.5,'٦٫٦٨ ÷ ١٫٦٧ ≈ ٤'],[12,0.6,'١١٫٩ ≈ ١٢'],[16,0.6,'١٥٫٩ ≈ ١٦'],[238,1.5,'٢٣٧٫٧ ≈ ٢٣٨']];
-  $$('.panel',el).slice(0,4).forEach(function(p,i){
+  $$('.panel',el).filter(function(p){return $('.nin',p)}).forEach(function(p,i){
     var fb=$('.fb',p); bindNum($('.nin',p),rows[i][0],rows[i][1],function(ok){ if(ok) say(fb,'✓ '+rows[i][2],'ok'); else say(fb,'قسّم على ١٫٦٧×١٠⁻٢٤','bad') });
   });
  },
@@ -5023,16 +5031,16 @@ function bindFlow(el,C,mode){
    {name:'كربونات الكالسيوم',f:'CaCO<sub>3</sub>',cnt:[['1','Ca²⁺'],['1','CO₃²⁻']],calc:'40 + 12 + (3 × 16)',mr:100},
    {name:'أكسيد الماغنيسيوم',f:'MgO',cnt:[['1','Mg²⁺'],['1','O²⁻']],calc:'24 + 16',mr:40},
    {name:'نترات الأمونيوم',f:'NH<sub>4</sub>NO<sub>3</sub>',cnt:[['1','NH₄⁺'],['1','NO₃⁻']],calc:'(2 × 14) + (4 × 1) + (3 × 16)',mr:80,hint:'NH₄⁺ فيه N و٤ H، و NO₃⁻ فيه N و٣ O'},
-   {name:'البروبانول',f:'C<sub>3</sub>H<sub>7</sub>OH',cnt:[['3','C'],['8','H'],['1','O']],calc:'(3 × 12) + (8 × 1) + 16',mr:60,hint:'عدّ ذرات H: ٧ + ١ من OH'}
+   {name:'بروبانول',f:'C<sub>3</sub>H<sub>7</sub>OH',cnt:[['3','C'],['8','H'],['1','O']],calc:'(3 × 12) + (8 × 1) + 16',mr:60,hint:'عدّ ذرات H: ٧ + ١ من OH'}
   ];
   function cntHTML(c){return c.map(function(x){return '<span class="xc"><b>'+x[0]+'</b> '+x[1]+'</span>'}).join('')}
   slide({id:'ex31b',ch:3,title:'تمرين ٣-١ (ب): أكمل الجدول',tag:'عدّ ثم احسب',
    html:function(){
-    return '<style>.slide[data-id=ex31b] .xg{display:grid;grid-template-columns:318px 1fr 1fr 150px;gap:4px 10px;align-items:center;align-content:start;direction:rtl}'+
+    return '<style>.slide[data-id=ex31b] .xg{display:grid;grid-template-columns:176px 150px 1fr 1fr 128px;gap:4px 8px;align-items:center;align-content:start;direction:rtl}'+
      '.slide[data-id=ex31b] .xh{font-size:16px;font-weight:800;color:var(--accent);padding:0 8px;line-height:1.1}'+
      '.slide[data-id=ex31b] .xr{display:contents}'+
      '.slide[data-id=ex31b] .xr>div{background:var(--paper);min-height:40px;padding:0 12px;display:flex;align-items:center;gap:8px}'+
-     '.slide[data-id=ex31b] .xr>div:first-child{border-radius:0 14px 14px 0;justify-content:space-between}'+
+     '.slide[data-id=ex31b] .xr>div:first-child{border-radius:0 14px 14px 0}.slide[data-id=ex31b] .xh2{grid-column:span 2}'+
      '.slide[data-id=ex31b] .xr>div:last-child{border-radius:14px 0 0 14px;justify-content:center}'+
      '.slide[data-id=ex31b] .xn{font-size:19px;white-space:nowrap}.slide[data-id=ex31b] .xf{font-family:var(--font-display);font-weight:800;font-size:25px;direction:ltr}'+
      '.slide[data-id=ex31b] .xc{display:inline-block;direction:ltr;background:rgba(10,24,52,.92);color:#fff;border-radius:8px;padding:1px 9px;font-size:20px;margin-inline-end:6px}.slide[data-id=ex31b] .xc b{color:var(--gold)}'+
@@ -5040,10 +5048,10 @@ function bindFlow(el,C,mode){
      '.slide[data-id=ex31b] .rv{border:0;border-radius:10px;padding:4px 12px;font:700 17px var(--font-body);background:var(--field);color:var(--field-ink);cursor:pointer}'+
      '.slide[data-id=ex31b] .xr.done>div{box-shadow:inset 0 0 0 2px rgba(120,220,150,.45)}'+
      '.slide[data-id=ex31b] .ars{display:flex;gap:8px;justify-content:center;direction:ltr;margin-bottom:2px}.slide[data-id=ex31b] .ars span{background:var(--field);color:var(--field-ink);border-radius:10px;padding:0 12px;font-size:18px}.slide[data-id=ex31b] .ars b{font-family:var(--font-display);margin-inline-start:6px}</style>'+
-     '<div class="col grow" style="gap:4px;justify-content:flex-start"><div class="ars">'+['H','C','N','O','Mg','Ca'].map(function(s){return '<span>'+s+'<b>'+AR_T[s]+'</b></span>'}).join('')+'</div>'+
-     '<div class="xg"><div class="xh">المادة والصيغة</div><div class="xh">عدد الذرات أو الأيونات في الصيغة</div><div class="xh">الحساب</div><div class="xh" style="text-align:center">Mr</div>'+
+     '<div class="col grow" style="gap:4px;justify-content:flex-start"><div class="panel" style="padding:6px 16px;gap:0"><p style="margin:0;font-size:19px;line-height:1.45"><b style="color:var(--cyan)">ب.</b> أكمل الفراغات في الجدول أدناه لمجموعة من الموادّ المُختلفة.<br>(الكتل الذرّية النسبية: '+['O','H','C','N','Ca','Mg'].map(function(s){return '<span class="num">'+s+' = '+AR_T[s]+'</span>'}).join('، ')+').</p></div>'+
+     '<div class="xg"><div class="xh">المادّة</div><div class="xh">الصيغة الكيميائية</div><div class="xh">أعداد الذرّات أو الأيونات الموجودة في الصيغة</div><div class="xh xh2">كتلة الصيغة النسبية</div>'+
      R.map(function(r,i){
-       return '<div class="xr'+(r.ex?' done':'')+'" data-i="'+i+'"><div><span class="xn">'+r.name+'</span><span class="xf">'+r.f+'</span></div>'+
+       return '<div class="xr'+(r.ex?' done':'')+'" data-i="'+i+'"><div><span class="xn">'+r.name+'</span></div><div><span class="xf">'+r.f+'</span></div>'+
         '<div class="xcnt">'+(r.ex?cntHTML(r.cnt):'<button class="rv" type="button">اعدّ أولاً ثم اضغط للتحقق</button>')+'</div>'+
         '<div class="xv num xcalc">'+(r.ex?r.calc+' = '+r.mr:'')+'</div>'+
         '<div>'+(r.ex?'<b class="xf" style="color:var(--ok)">'+r.mr+'</b>':ninHTML('x'+i,'','sm'))+'</div></div>';
@@ -5094,11 +5102,11 @@ function bindMrCard(card,c){
 
 /* 17 race: question 3-3 */
 (function(){
-  var Q=[['أ','الأكسجين','O<sub>2</sub>',32],['ب','الأمونيا','NH<sub>3</sub>',17],['ج','ثاني أكسيد الكبريت','SO<sub>2</sub>',64],['د','الأوكتان','C<sub>8</sub>H<sub>18</sub>',114],
+  var Q=[['أ','الأكسجين','O<sub>2</sub>',32],['ب','الأمونيا','NH<sub>3</sub>',17],['ج','ثنائي أكسيد الكبريت','SO<sub>2</sub>',64],['د','الأوكتان','C<sub>8</sub>H<sub>18</sub>',114],
          ['هـ','حمض الكبريتيك','H<sub>2</sub>SO<sub>4</sub>',98],['و','بروميد البوتاسيوم','KBr',119],['ز','نترات النحاس (II)','Cu(NO<sub>3</sub>)<sub>2</sub>',187.5],['ح','كلوريد الألومنيوم','AlCl<sub>3</sub>',133.5]];
   slide({id:'race',ch:3,title:'سباق الفصل: احسب Mr',tag:'مسابقة',
-   html:function(){return '<div class="col grow" style="gap:10px"><div class="chips" style="gap:8px;direction:ltr;justify-content:center">'+['H','C','N','O','S','Al','Cl','K','Br','Cu'].map(function(s){return '<span class="pill" style="min-height:38px;padding:0 12px;font-size:20px;font-family:var(--font-display)">'+s+' = '+AR_T[s]+'</span>'}).join('')+'</div>'+
-    '<div class="rgrid">'+Q.map(function(q,i){return '<div class="rc" data-i="'+i+'"><div class="nm">'+q[0]+'. '+q[1]+'</div><div class="f">'+q[2]+'</div><div class="ans"></div>'+ninHTML('r'+i,'','sm')+'</div>'}).join('')+'</div></div>'+
+   html:function(){return '<div class="col grow" style="gap:10px"><div class="panel" style="padding:10px 20px"><p style="margin:0;font-size:21px;line-height:1.5">احسب كتل الصيغة النسبية (<span class="num">M<sub>r</sub></span>) للمواد الآتية (الكتل الذرّية النسبية: '+['H','C','N','O','Al','S','Cl','K','Cu','Br'].map(function(s){return '<span class="num">'+s+' = '+AR_T[s]+'</span>'}).join('، ')+'):</p></div>'+
+    '<div class="rgrid">'+Q.map(function(q,i){return '<div class="rc" data-i="'+i+'"><div class="nm">'+q[0]+'. '+q[1]+'</div> <div class="f">'+q[2]+'</div><div class="ans"></div>'+ninHTML('r'+i,'','sm')+'</div>'}).join('')+'</div></div>'+
     '<div class="teams"><div class="team"><div style="font-weight:700;font-size:21px">الفريق الأول</div><b class="num" id="tA">0</b><div class="pm"><button type="button" data-t="A" data-d="-1" aria-label="أنقص">−</button><button type="button" data-t="A" data-d="1" aria-label="زِد">+</button></div></div>'+
     '<div class="team b"><div style="font-weight:700;font-size:21px">الفريق الثاني</div><b class="num" id="tB">0</b><div class="pm"><button type="button" data-t="B" data-d="-1" aria-label="أنقص">−</button><button type="button" data-t="B" data-d="1" aria-label="زِد">+</button></div></div>'+
     '<p class="sm muted" id="left" style="text-align:center">٨ أسئلة متبقية</p></div>';},
@@ -5217,10 +5225,10 @@ function bindMrCard(card,c){
   ];
   var ORDER=[[0,1,2],[1,2,0],[2,0,1],[1,0,2],[0,2,1],[1,2,0],[2,0,1]];   /* the teacher removed card F (a C5 chain), so G and H keep the book's letters */
   slide({id:'q31',ch:4,title:'السؤال ٣-١: اكتب صيغة كل مخطط',tag:'اختر الصيغة',
-   html:function(){return '<div class="col grow" style="gap:10px"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">'+D.map(function(d,i){
+   html:function(){return '<div class="col grow" style="gap:8px"><div class="panel" style="padding:6px 18px;gap:1px;font-size:17px;line-height:1.4"><div>تُمثّل المُخطّطات أدناه من <span class="num">A</span> إلى <span class="num">H</span> الصيَغ البنائية لثمانية مُركّبات مختلفة.</div><div><b>أ.</b> ما نوع الصيغة البنائية الموجودة في المُركّبَين <span class="num">C</span> و <span class="num">G</span>؟</div><div><b>ب.</b> ما الاسم المُعطى لنوع الجُسيمات المُبيّنة في المُركّبات <span class="num">A</span> و <span class="num">B</span> و <span class="num">D</span> و <span class="num">E</span> و <span class="num">F</span> و <span class="num">H</span>؟</div><div><b>ج.</b> اكتب الصيغة الأبسط لكل مُركّب من <span class="num">A</span> إلى <span class="num">H</span>؟</div></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">'+D.map(function(d,i){
       var order=ORDER[i], opts=order.map(function(k){return d.opts[k]});
       return '<div class="qd" data-i="'+i+'"><div class="id">'+d.id+'</div><svg viewBox="0 0 240 150">'+d.svg+'</svg><div class="sel">'+opts.map(function(o,j){return '<button type="button" data-j="'+j+'"'+(o.replace(/<\/?sub>/g,'')===d.ans.replace(/[₀-₉]/g,function(c){return '₀₁₂₃₄₅₆₇₈₉'.indexOf(c)})?' data-ok="1"':'')+'>'+o+'</button>'}).join('')+'</div></div>'}).join('')+
-    '</div><div style="display:flex;gap:14px;align-items:center"><button class="btn acc sm" type="button" id="typ">ما نوع الجسيمات؟</button><div class="fb" style="flex:1;min-height:30px;font-size:21px"></div></div></div>';},
+    '</div><div style="display:flex;gap:14px;align-items:center"><button class="btn acc sm" type="button" id="typ">إجابة (أ) و(ب)</button><div class="fb" style="flex:1;min-height:30px;font-size:21px"></div></div></div>';},
    init:function(el){
     var done=0;
     D.forEach(function(d,i){
@@ -5244,10 +5252,16 @@ function bindMrCard(card,c){
 /* ---------- deck C: exercise 3-1 (a), the concept map (deck slides 14 and 15) ---------- */
 slide({id:'ex31a',ch:4,title:'تمرين ٣-١ (أ): العلاقات النسبية للذرات',tag:'أكمل الفراغات',
  html:function(){
-  var sents=[['C','يُستخدم نظير الكربون','12','كمقياس للكتلة الذرية النسبية.'],['C,He','تساوي كتلة ذرة الكربون','3','أضعاف كتلة ذرة الهيليوم.'],['He,H','تساوي كتلة ذرة الهيليوم','4','أضعاف كتلة ذرة الهيدروجين.'],['N,Li','تساوي كتلة ذرة النيتروجين','2','ضعفَي كتلة ذرة الليثيوم.']];
-  return '<div class="col grow" style="gap:12px;justify-content:flex-start"><div class="frm brk" style="padding:12px 14px"><svg id="nl" viewBox="0 0 1160 112" style="width:100%;height:auto" aria-label="خط أعداد من ١ إلى ١٤"></svg></div>'+
+  /* the four boxes printed in the activity book (p36): the blanks are numbers or words, filled here with a box or a list */
+  function sel(id,opts){return '<select class="bsel" data-n="'+id+'" aria-label="املأ الفراغ"><option value="">........</option>'+opts.map(function(o){return '<option value="'+o+'">'+o+'</option>'}).join('')+'</select>'}
+  var EL=['الهيدروجين','الهيليوم','الليثيوم','الكربون','النيتروجين'], WD=['النسبية','المطلقة','الفعلية'];
+  var boxes=[['C','يُستخدَم نظير الكربون '+ninHTML('b1','','sm')+' كمقياس للكتلة الذرّية '+sel('b2',WD)+'.'],
+             ['C,He','تُساوي كتلة ذرّة واحدة من الكربون '+ninHTML('b3','','sm')+' أضعاف كتلة ذرّة واحدة من '+sel('b4',EL)+'.'],
+             ['He,H','تُساوي كتلة ذرّة واحدة من '+sel('b5',EL)+' '+ninHTML('b6','','sm')+' أضعاف كتلة ذرّة واحدة من الهيدروجين.'],
+             ['N,Li','تُساوي كتلة ذرّة واحدة من '+sel('b7',EL)+' ضِعفَي كتلة ذرّة واحدة من '+sel('b8',EL)+'.']];
+  return '<div class="col grow" style="gap:10px;justify-content:flex-start"><div class="panel" style="padding:8px 18px"><p class="lead" style="margin:0;font-size:22px"><b style="color:var(--cyan)">أ.</b> املأ الفراغات في المُخطّط الآتي:</p></div><div class="frm brk" style="padding:12px 14px"><svg id="nl" viewBox="0 0 1160 112" style="width:100%;height:auto" aria-label="خط أعداد من ١ إلى ١٤"></svg></div>'+
    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'+
-   sents.map(function(s,i){return '<div class="frm brk sent" data-e="'+s[0]+'" style="padding:12px 16px;gap:8px;background:rgba(var(--t2),.08)"><div style="font-size:23px;line-height:1.6">'+s[1]+' <span style="display:inline-block;vertical-align:middle">'+ninHTML('s'+i,'','sm')+'</span> '+s[3]+'</div><div class="fb" style="min-height:24px;font-size:19px"></div></div>'}).join('')+'</div></div>';
+   boxes.map(function(b,i){return '<div class="frm brk sent" data-e="'+b[0]+'" style="padding:12px 16px;gap:8px;background:rgba(var(--t2),.08)"><div style="font-size:22px;line-height:1.9">'+b[1]+'</div><div class="fb" style="min-height:24px;font-size:19px"></div></div>'}).join('')+'</div></div>';
  },
  init:function(el){
   var E=[['H',1],['He',4],['Li',7],['C',12],['N',14]], hl={};
@@ -5258,13 +5272,16 @@ slide({id:'ex31a',ch:4,title:'تمرين ٣-١ (أ): العلاقات النسب
     $('#nl',el).innerHTML=s;
   }
   line();
-  var ans=[12,3,4,2];
-  $$('.sent',el).forEach(function(s,i){
-    var fb=$('.fb',s);
-    bindNum($('.nin',s),ans[i],0.01,function(ok){
-      if(ok){say(fb,'✓','ok'); s.getAttribute('data-e').split(',').forEach(function(e){hl[e]=true}); line()}
-      else say(fb,'✗ فكّر في الأرقام على خط الأعداد','bad');
-    });
+  /* the right word or number for each blank; a box is done when all its blanks are right */
+  var KEY={b1:12,b2:'النسبية',b3:3,b4:'الهيليوم',b5:'الهيليوم',b6:4,b7:'النيتروجين',b8:'الليثيوم'};
+  $$('.sent',el).forEach(function(s){
+    var fb=$('.fb',s), left=0;
+    function got(){ left--; if(!left){ say(fb,'✓','ok'); s.getAttribute('data-e').split(',').forEach(function(e){hl[e]=true}); line() } }
+    $$('.nin',s).forEach(function(n){ left++; bindNum(n,KEY[n.getAttribute('data-n')],0.01,function(ok){ if(ok) got(); else say(fb,'✗ فكّر في الأرقام على خط الأعداد','bad') }) });
+    $$('select.bsel',s).forEach(function(sl){ left++; sl.addEventListener('change',function(){
+      if(!sl.value) return;
+      if(sl.value===KEY[sl.getAttribute('data-n')]){ sl.disabled=true; sl.classList.add('ok'); got() } else { sl.classList.add('bad'); later(function(){sl.classList.remove('bad'); sl.value=''},500); say(fb,'✗ راجع الشكل وفكّر في كتل الذرات','bad') }
+    }) });
   });
  },
  note:'<ul><li>عرضك (شريحتا ١٤ و١٥) وكتاب النشاط ص٣٦: الإجابات ١٢، ٣، ٤، ٢.</li><li>الأرقام على خط الأعداد = Ar (H=١، He=٤، Li=٧، C=١٢، N=١٤).</li></ul>'});
@@ -5590,13 +5607,13 @@ slide({id:'ex31a',ch:4,title:'تمرين ٣-١ (أ): العلاقات النسب
    html:function(){
     function row(lab,id,unit){return '<div class="frm brk" style="padding:8px 14px;gap:4px"><div style="font-size:21px;line-height:1.35">'+lab+'</div><div style="display:flex;align-items:center;gap:10px">'+ninHTML(id,unit,'sm')+'<div class="fb" style="flex:1;min-height:22px;font-size:18px"></div></div></div>'}
     return '<div class="col grow" style="gap:8px;justify-content:flex-start">'+
-     '<div class="frm brk" style="padding:8px 18px;gap:2px;align-items:center"><p class="lead" style="margin:0;font-size:21px">تبيّن المعادلة كيف يُصنع سماد كبريتات الأمونيوم:</p><div class="bigeq" style="font-size:30px;color:var(--gold)">2NH<sub>3</sub>(aq) + H<sub>2</sub>SO<sub>4</sub>(aq) → (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>(aq)</div></div>'+
+     '<div class="frm brk" style="padding:8px 18px;gap:2px;align-items:center"><p class="lead" style="margin:0;font-size:21px">تُبيّن المعادلة أدناه كيف يُصنع سماد كبريتات الأمونيوم.</p><div class="bigeq" style="font-size:30px;color:var(--gold)">2NH<sub>3</sub>(aq) + H<sub>2</sub>SO<sub>4</sub>(aq) → (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>(aq)</div></div>'+
      '<div style="display:flex;gap:12px;flex:1;align-items:flex-start">'+
-      '<div class="frm brk" id="eoa" style="flex:1;padding:10px 14px;gap:6px"><div style="font-size:21px;font-weight:800">أ. اكتب المعادلة اللفظية لهذا التفاعل</div>'+optsHTML([{t:veq('الأمونيا + حمض الكبريتيك','كبريتات الأمونيوم')},{t:veq('كبريتات الأمونيوم + حمض الكبريتيك','الأمونيا')},{t:veq('الأمونيا + كبريتات الأمونيوم','حمض الكبريتيك')}])+'<div class="fb fa" style="min-height:22px;font-size:18px"></div></div>'+
+      '<div class="frm brk" id="eoa" style="flex:1;padding:10px 14px;gap:6px"><div style="font-size:21px;font-weight:800">أ. اكتب المعادلة اللفظية لهذا التفاعُل.</div>'+optsHTML([{t:veq('الأمونيا + حمض الكبريتيك','كبريتات الأمونيوم')},{t:veq('كبريتات الأمونيوم + حمض الكبريتيك','الأمونيا')},{t:veq('الأمونيا + كبريتات الأمونيوم','حمض الكبريتيك')}])+'<div class="fb fa" style="min-height:22px;font-size:18px"></div></div>'+
       '<div class="col" style="flex:1;gap:6px">'+
-       row('ب. كم عدد ذرات الهيدروجين في صيغة كبريتات الأمونيوم <span class="num">(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub></span>؟','b','ذرة')+
-       row('ج. احسب Mr لحمض الكبريتيك <span class="num">H<sub>2</sub>SO<sub>4</sub></span> <span class="num">(H = 1, S = 32, O = 16)</span>','c','g/mol')+
-       row('د. كل <span class="num">17 g</span> من الأمونيا تنتج <span class="num">66 g</span> من كبريتات الأمونيوم. كم تنتج <span class="num">3.4 g</span> من الأمونيا؟','d','g')+
+       row('ب. ما عدد ذرّات الهيدروجين في صيغة كبريتات الأمونيوم؟','b','ذرة')+
+       row('ج. احسب كتلة الصيغة النسبية لحمض الكبريتيك. (الكتل الذرّية النسبية: <span class="num">H = 1، S = 32، O = 16</span>)','c','')+
+       row('د. في هذا التفاعُل، كل <span class="num">17 g</span> من الأمونيا تُنتج <span class="num">66 g</span> من كبريتات الأمونيوم. ما الكتلة التي قد تُنتجها <span class="num">3.4 g</span> من الأمونيا؟','d','g')+
       '</div></div></div>';
    },
    init:function(el){

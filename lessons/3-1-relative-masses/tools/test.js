@@ -69,14 +69,19 @@ const results=[]; const errs=[];
     return (await sl.locator('#bfb').textContent()).includes('Ar');
   });
   await T('q32',11,async(p,sl)=>{
-    const v=[4,12,16,238]; for(let i=0;i<4;i++) await fill(sl.locator('.panel').nth(i),'.nin',v[i]); await p.waitForTimeout(150);
+    const v=[4,12,16,238]; for(let i=0;i<4;i++) await fill(sl.locator('.panel').nth(i+1),'.nin',v[i]); await p.waitForTimeout(150);   /* panel 0 is the printed statement */
     return (await cnt(sl.locator('.ok-b')))===4;
   });
   await T('why12',7,async(p,sl)=>{ await p.waitForTimeout(300); return (await cnt(sl.locator('.frm,.gbar')))===4&&(await sl.locator('.gbar').isVisible()) });
   await T('digits',7,async(p,sl)=>{ const bad=await p.evaluate(()=>[...document.querySelectorAll('#stage .slide')].filter(s=>/[٠-٩]/.test(s.innerText)).length); return bad===0 });
   await T('pc',12,async(p,sl)=>{ await fill(sl,'.nin[data-n="p"]',2.58); await p.waitForTimeout(150); return (await cnt(sl.locator('.ok-b')))===1&&(await sl.locator('#pfb').textContent()).includes('✓') });
   await T('calc2',10,async(p,sl)=>{ await p.waitForTimeout(300); return (await sl.locator('.gbox').isVisible())&&(await sl.locator('.gbox').textContent()).includes('19') });
-  await T('ex31a',28,async(p,sl)=>{const v=[12,3,4,2]; for(let i=0;i<4;i++) await fill(sl.locator('.sent').nth(i),'.nin',v[i]); await p.waitForTimeout(150); return (await cnt(sl.locator('.sent .ok-b')))===4});
+  await T('ex31a',28,async(p,sl)=>{
+    /* the four boxes of the activity book: a blank is a number box or a list of words */
+    const K=[[['b1',12],['b2','النسبية']],[['b3',3],['b4','الهيليوم']],[['b5','الهيليوم'],['b6',4]],[['b7','النيتروجين'],['b8','الليثيوم']]];
+    for(let i=0;i<4;i++){ for(const [n,v] of K[i]){ if(typeof v==='number') await fill(sl.locator('.sent').nth(i),'.nin[data-n="'+n+'"]',v); else await sl.locator('select[data-n="'+n+'"]').selectOption(v) } }
+    await p.waitForTimeout(200);
+    let ok=0; for(let i=0;i<4;i++){ if((await sl.locator('.sent .fb').nth(i).textContent()).includes('✓')) ok++ } return ok===4});
   await T('tk1',17,async(p,sl)=>{
     const pick=[1,1,1]; for(let i=0;i<3;i++){ await sl.locator('.tq.cur .opt[data-i="'+pick[i]+'"]').click(); await sl.locator('#tkn').click(); await p.waitForTimeout(250) }
     await fill(sl,'.tq.cur .nin',10.2); await sl.locator('#tkn').click(); await p.waitForTimeout(250);

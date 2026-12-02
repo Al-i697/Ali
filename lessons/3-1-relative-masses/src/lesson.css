@@ -23,3 +23,10 @@
 .slide[data-id=lattice] .mod .fb{font-size:24px!important}
 .slide[data-id=q31] .qd .sel button{font-size:25px; min-height:46px; padding:0 10px}
 .slide[data-id=q31] .qd svg{height:150px}
+
+/* ex31a: the blanks of the printed boxes that are words are lists */
+.bsel{font:700 20px var(--font-body); min-width:150px; min-height:38px; border-radius:10px; border:2px solid rgba(var(--t2),.45); background:var(--field); color:var(--field-ink); padding:0 8px; margin:0 4px}
+.bsel.ok{border-color:#35b27a; background:#d8f5e5}
+.bsel.bad{border-color:#e0605c; background:#fde1df}
+.slide[data-id=q31] .qd svg{height:92px}
+.slide[data-id=q31] .qd .sel button{font-size:21px; min-height:34px}

@@ -22,7 +22,7 @@ slide({id:'cg',ch:1,title:'تركيز الكتلة: المثلث',tag:'اضغط 
 
 /* 5 example 3-7 */
 chainSlide({id:'ex37',ch:1,title:'مثال ٣-٧: تركيز الكتلة',
- eq:'C = m ÷ V',eqSize:46,data:'احسب تركيز الكتلة (g/L) لمحلول من هيدروكسيد الصوديوم NaOH يحتوي على <b class="num">10 g</b> من NaOH في حجم نهائي مقداره <b class="num">250 mL</b>.',
+ eq:'C = m ÷ V',eqSize:46,data:'احسب تركيز الكتلة بالـ <span class="num">(g/L)</span> لمحلول من هيدروكسيد الصوديوم <span class="num">NaOH</span>، يحتوي على <b class="num">10 g</b> من <span class="num">NaOH</span> في حجم نهائي مقداره <b class="num">250 mL</b>.',
  labels:['المعطى','V بالـ L','C (g/L)'],first:'m = 10 g<br>V = 250 mL',
  steps:[{n:'e1',q:'حوّل الحجم إلى L (÷ 1000)',u:'L',lab:'V =',a:0.25,t:0.003,w:'✓ 250 ÷ 1000 = 0.25 L',h:'mL ÷ 1000 = L',fill:'0.25 L'},{n:'e2',q:'C = m ÷ V',u:'g/L',lab:'C =',a:40,t:0.4,w:'✓ 10 ÷ 0.25 = 40 g/L',h:'اقسم 10 على 0.25',fill:'40 g/L'}],
  side:'<div class="col" style="align-items:center">'+triSVG('10 g','0.25 L','C = ؟',{w:290})+'</div>',
@@ -31,8 +31,8 @@ chainSlide({id:'ex37',ch:1,title:'مثال ٣-٧: تركيز الكتلة',
 
 /* 6 question 3-16 */
 rowsSlide({id:'q316',ch:1,title:'سؤال ٣-١٦: احسب تركيز الكتلة',
- intro:'احسب تركيز الكتلة بالـ g/L لكل من المحاليل الآتية. انتبه إلى وحدة الحجم.',
- rows:[{n:'a',q:'أ. 5 g من الملح في محلول حجمه 2 L',u:'g/L',lab:'C =',a:2.5,t:0.03,w:'✓ 5 ÷ 2 = 2.5 g/L',h:'C = m ÷ V'},{n:'b',q:'ب. 5 g من السكر في محلول حجمه 100 mL',u:'g/L',lab:'C =',a:50,t:0.5,w:'✓ V = 0.1 L ← 5 ÷ 0.1 = 50 g/L',h:'حوّل 100 mL إلى L أولاً'},{n:'c',q:'ج. 0.1 g من Na<sub>2</sub>CO<sub>3</sub> في محلول حجمه 5000 mL',u:'g/L',lab:'C =',a:0.02,t:0.0003,w:'✓ V = 5 L ← 0.1 ÷ 5 = 0.02 g/L',h:'حوّل 5000 mL إلى L أولاً'}],
+ intro:'احسب تركيز الكتلة بالـ <span class="num">(g/L)</span> لكل من المحاليل الآتية:',
+ rows:[{n:'a',q:'أ. <span class="num">5 g</span> من ملح في محلول حجمه <span class="num">2 L</span>.',u:'g/L',lab:'C =',a:2.5,t:0.03,w:'✓ 5 ÷ 2 = 2.5 g/L',h:'C = m ÷ V'},{n:'b',q:'ب. <span class="num">5 g</span> من السكّر الذائب في محلول حجمه <span class="num">100 mL</span>.',u:'g/L',lab:'C =',a:50,t:0.5,w:'✓ V = 0.1 L ← 5 ÷ 0.1 = 50 g/L',h:'حوّل 100 mL إلى L أولاً'},{n:'c',q:'ج. <span class="num">0.1 g</span> من كربونات الصوديوم الذائبة في محلول حجمه <span class="num">5000 mL</span>.',u:'g/L',lab:'C =',a:0.02,t:0.0003,w:'✓ V = 5 L ← 0.1 ÷ 5 = 0.02 g/L',h:'حوّل 5000 mL إلى L أولاً'}],
  side:'<div class="col" style="align-items:center">'+triSVG('m (g)','V (L)','C = ؟',{w:290})+'</div>',
  gbar:'اقسم دائماً على الحجم <b>باللتر</b>: 100 mL = 0.1 L و5000 mL = 5 L.',
  note:'<ul><li>كتاب الطالب سؤال ٣-١٦ (ص٧٦). الإجابات: ٢٫٥ و٥٠ و٠٫٠٢ g/L (عرض NotebookLM شريحة ٥ كتب «ص٦٩» والصحيح ص٧٦).</li></ul>'});

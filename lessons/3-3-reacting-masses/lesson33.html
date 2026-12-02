@@ -4103,7 +4103,7 @@ function remHTML(o){ return cardHTML('rem',o) }
 /* The student's one-page summary of the lesson, printable (teacher's request, November 2026).
    A «ملخص الطالب للطباعة» button in the lesson index (or the key S) opens the page; «طباعة» prints it on one A4 sheet.
    Nothing is written twice: the page is assembled from what the lesson already says —
-     the goals (the goals slide), the lesson's own summary bullets («خلاصة الدرس» on the last slide), the definition / law / warning / reminder cards of the slides,
+     the goals (the goals slide; a goal button may carry data-short="…", a shorter wording for the one page), the lesson's own summary bullets («خلاصة الدرس» on the last slide), the definition / law / warning / reminder cards of the slides,
      the homework (last slide) and the pages of the books used (BOOKPG).
    Laws that appear only as a clickable triangle (no static card) are listed in src/pages.js:  var SUMLAWS=[['قانون المول','n = m ÷ M','…'],…]
    Shared by every lesson: build(..., summary=True) in _core/tools/u4build.py adds this file and u4/summary.css (it needs book=True for the cards). */
@@ -4125,7 +4125,7 @@ function remHTML(o){ return cardHTML('rem',o) }
     var D={goals:[],bul:[],defs:[],laws:[],warn:[],rem:[],hw:[],pages:{sb:[],ab:[]}}, seen={};
     SLIDES.forEach(function(s){
       var r=parse(s), id=s.id;
-      if(id==='goals') r.querySelectorAll('.gi').forEach(function(g){ var sp=g.querySelectorAll('span'); D.goals.push(clean((sp[sp.length-1]||g).innerHTML)) });
+      if(id==='goals'||/^goals[A-Z0-9]/.test(id)) r.querySelectorAll('.gi').forEach(function(g){ var sp=g.querySelectorAll('span'); D.goals.push(g.getAttribute('data-short')||clean((sp[sp.length-1]||g).innerHTML)) });
       if(id==='hw'){
         var pl=r.querySelectorAll('.panel'); if(pl[0]) pl[0].querySelectorAll('li').forEach(function(l){ D.bul.push(clean(l.innerHTML)) });
         r.querySelectorAll('.stp').forEach(function(p){ var sp=p.querySelectorAll('span'); D.hw.push(clean((sp[sp.length-1]||p).innerHTML)) });
@@ -5052,15 +5052,15 @@ function tiltBalance(svg,leftHeavier){
 slide({id:'cuo',ch:3,title:'السؤال ٣-١١: أكسيد النحاس (II) والكربون',tag:'أكمل ثم قارن',
  html:function(){return `<div style="display:flex;gap:20px;flex:1;align-items:stretch">
   <div class="col" style="flex:1;min-width:0;gap:8px;justify-content:flex-start">
-   <div class="frm brk" style="padding:10px 18px;gap:4px"><div class="bigeq" style="font-size:34px;color:var(--gold);text-align:center">2CuO + C → 2Cu + CO<sub>2</sub></div><p class="lead" style="margin:0;font-size:22px">استُخدم <b class="num">0.75 g</b> من الكربون و<b class="num">5.2 g</b> من أكسيد النحاس (II) <span class="num">(Cu = 63.5, O = 16, C = 12)</span></p></div>
-   ${qline('عدد مولات الكربون <span class="num">0.75 ÷ 12</span>',[['c1','mol','n(C) =']])}
+   <div class="frm brk" style="padding:8px 18px;gap:3px"><p class="lead" style="margin:0;font-size:19px;line-height:1.4">يتفاعل أكسيد النحاس (II) والكربون عند تسخينهما معًا لإنتاج النحاس، وفقًا للمعادلة أدناه.</p><div class="bigeq" style="font-size:28px;color:var(--gold);text-align:center">2CuO(s) + C(s) → 2Cu(s) + CO<sub>2</sub>(g)</div><p class="lead" style="margin:0;font-size:19px;line-height:1.4">تم خلال تجربة استخدام <span class="num">0.75 g</span> من الكربون، و<span class="num">5.2 g</span> من أكسيد النحاس</p><p style="margin:0;font-size:16px;color:var(--muted)">(الكتل الذرّية النسبية: <span class="num">Cu = 63.5، O = 16، C = 12</span>)</p></div>
+   ${qline('أ. احسب عدد مولات الكربون في <span class="num">0.75 g</span>.',[['c1','mol','n(C) =']])}
    ${qline('كتلة الصيغة النسبية لـ CuO',[['c2','g/mol','Mr =']])}
-   ${qline('عدد مولات CuO',[['c3','mol','n(CuO) =']])}
+   ${qline('ب. احسب عدد مولات أكسيد النحاس (II) في <span class="num">5.2 g</span>.',[['c3','mol','n(CuO) =']])}
    ${qline('CuO: عدد المولات ÷ المعامل (٢)',[['c4','','=']])}
    ${qline('C: عدد المولات ÷ المعامل (١)',[['c5','','=']])}
    <div class="fb" style="text-align:center;min-height:24px"></div></div>
   <div class="col" style="width:400px;flex:none;align-items:stretch;justify-content:flex-start;gap:8px">${balanceSVG('C','CuO')}
-   <div class="hide" id="pick"><div style="font-size:21px;font-weight:800;margin-bottom:4px">أي المادتين المحددة للتفاعل؟ اشرح السبب.</div>${optsHTML([{t:'CuO: 0.0327 أقل من 0.0625'},{t:'C: كتلته أصغر من كتلة أكسيد النحاس'},{t:'C: عدد مولاته أكبر من مولات CuO'}])}<div class="fb2 fb" style="min-height:24px"></div></div>
+   <div class="hide" id="pick"><div style="font-size:21px;font-weight:800;margin-bottom:4px">ج. أي المادّتَين المُتفاعلتَين هي المادة المُحدِّدة للتفاعُل؟ اشرح أسبابك.</div>${optsHTML([{t:'CuO: 0.0327 أقل من 0.0625'},{t:'C: كتلته أصغر من كتلة أكسيد النحاس'},{t:'C: عدد مولاته أكبر من مولات CuO'}])}<div class="fb2 fb" style="min-height:24px"></div></div>
    <div class="gbar hide" id="gb" style="font-size:21px;padding:8px 14px"><b>CuO</b> محددة (الأقل) و<b>C</b> فائضة (الأكثر)</div></div></div>`;},
  init:function(el){
   var fb=$('.fb',el), svg=$('.bal',el);
@@ -5075,16 +5075,18 @@ slide({id:'cuo',ch:3,title:'السؤال ٣-١١: أكسيد النحاس (II) �
 slide({id:'fe48',ch:3,title:'الحديد والكبريت',tag:'ورقة العمل ٣-٣',
  html:function(){return `<div style="display:flex;gap:20px;flex:1;align-items:stretch">
   <div class="col" style="flex:1;min-width:0;gap:8px;justify-content:center">
-   <div class="frm brk" style="padding:10px 18px;gap:4px"><div class="bigeq" style="font-size:34px;color:var(--gold);text-align:center">Fe + S → FeS</div><p class="lead" style="margin:0;font-size:22px">استُخدم <b class="num">7 g</b> من الحديد و<b class="num">10 g</b> من الكبريت <span class="num">(Fe = 56, S = 32)</span></p></div>
+   <div class="frm brk" style="padding:8px 18px;gap:3px"><p class="lead" style="margin:0;font-size:19px;line-height:1.4">يتكوّن كبريتيد الحديد (II) الأسود الصلب عند تفاعُل احتراق الحديد مع الكبريت.</p><p style="margin:0;font-size:18px">(<span class="num">A<sub>r</sub>: Fe = 56، S = 32</span>).</p><div class="bigeq" style="font-size:30px;color:var(--gold);text-align:center">Fe(s) + S(s) → FeS(s)</div></div>
+   <p class="lead" style="margin:0;font-size:19px;line-height:1.4"><b style="color:var(--cyan)">ب.</b> ١. إذا تمّ استخدام <span class="num">7 g</span> من الحديد و <span class="num">10 g</span> من الكبريت، فما المادّة الفائضة في هذه الحالة؟</p>
    ${qline('عدد مولات الحديد',[['f1','mol','n(Fe) =']])}
    ${qline('عدد مولات الكبريت',[['f2','mol','n(S) =']])}
    <div class="hide" id="pick"><div style="font-size:23px;font-weight:800;margin-bottom:4px">النسبة 1 : 1. ما المادة الفائضة؟</div>${optsHTML([{t:'الحديد'},{t:'الكبريت'}]).replace('class="opts"','class="opts" style="flex-direction:row;gap:10px"')}<div class="fb2 fb" style="min-height:24px"></div></div>
    <div class="fb" style="text-align:center;min-height:24px"></div></div>
   <div class="col" style="flex:1;min-width:0;gap:8px;justify-content:center"><div class="panel" style="padding:10px 16px;gap:6px"><div style="font-size:21px;font-weight:800;color:var(--cyan)">أسئلة الورقة</div>
-   ${qline('أ. كتلة S التي تتفاعل مع <span class="num">56 g</span> Fe',[['w1','g']])}
-   ${qline('ب. كتلة FeS بعد التفاعل',[['w2','g']])}
+   ${qline('أ. ما كتلة الكبريت بالجرام التي ستتفاعل مع <span class="num">56 g</span> من الحديد؟',[['w1','g']])}
+   <div style="font-size:19px;line-height:1.4"><b>ب.</b> ٢. ما المواد التي ستكون موجودة بعد اكتمال التفاعُل؟ وكم تبلغ كتلة كل منها؟</div>
+   ${qline('كتلة FeS',[['w2','g']])}
    ${qline('كتلة S المتبقية',[['w3','g']])}
-   ${qline('ج. كتلة Fe اللازمة لـ <span class="num">10 g</span> S',[['w4','g']])}
+   ${qline('ج. ما كتلة الحديد اللازمة للتفاعُل كليًّا مع <span class="num">10 g</span> من الكبريت؟',[['w4','g']])}
    <div class="fb wfb" style="min-height:24px"></div></div></div></div>`;},
  init:function(el){
   var fb=$('.fb',el), wfb=$('.wfb',el), pk=$('#pick',el);
@@ -5100,12 +5102,12 @@ slide({id:'ag',ch:3,title:'النحاس وأيونات الفضة',tag:'تحدٍ
  html:function(){return `<div style="display:flex;gap:20px;flex:1;align-items:stretch">
   <div class="col" style="width:250px;flex:none;align-items:center;justify-content:center"><img class="pic" src="${IMG.flasks}" alt="" style="width:230px"></div>
   <div class="col" style="flex:1;min-width:0;gap:6px;justify-content:flex-start">
-   <div class="frm brk" style="padding:8px 18px;gap:2px"><div class="bigeq" style="font-size:30px;color:var(--gold);text-align:center">Cu + 2Ag<sup>+</sup> → Cu<sup>2+</sup> + 2Ag</div><p class="lead" style="margin:0;font-size:21px">أُضيف <b class="num">6.35 g</b> من فلز النحاس إلى محلول يحتوي على <b class="num">0.1 mol</b> من أيونات الفضة <span class="num">(Cu = 63.5)</span></p></div>
-   ${qline('١. عدد مولات النحاس',[['g1','mol','n(Cu) =']])}
+   <div class="frm brk" style="padding:8px 18px;gap:2px"><p class="lead" style="margin:0;font-size:19px;line-height:1.4"><b style="color:var(--cyan)">ج.</b> يزيح النحاس الفضّة ويحلّ محلّها في مُركّباتها.</p><div class="bigeq" style="font-size:26px;color:var(--gold);text-align:center">Cu(s) + 2Ag<sup>+</sup>(aq) → Cu<sup>2+</sup>(aq) + 2Ag(s)</div><p class="lead" style="margin:0;font-size:19px;line-height:1.4">تمّت إضافة <span class="num">6.35 g</span> من فلزّ النحاس إلى محلول يحتوي على <span class="num">0.1 mol</span> من أيونات الفضّة:</p></div>
+   ${qline('١. احسب عدد مولات النحاس التي أضيفت إلى المحلول. (الكتلة الذرّية النسبية: <span class="num">Cu = 63.5</span>)',[['g1','mol','n(Cu) =']])}
    ${qline('Cu: عدد المولات ÷ المعامل (١)',[['g2','','=']])}
    ${qline('Ag<sup>+</sup>: عدد المولات ÷ المعامل (٢)',[['g3','','=']])}
    <div class="fb" style="text-align:center;min-height:24px"></div>
-   <div class="hide" id="pick"><div style="font-size:23px;font-weight:800;margin-bottom:4px">٢. ما المادة المحددة: النحاس أم أيونات الفضة؟</div>${optsHTML([{t:'النحاس لأن 0.1 أكبر من 0.05'},{t:'أيونات الفضة لأن 0.05 أقل من 0.1'},{t:'كلاهما لأن مولاتهما متساوية'}])}<div class="fb2 fb" style="min-height:24px"></div></div></div></div>`;},
+   <div class="hide" id="pick"><div style="font-size:21px;font-weight:800;margin-bottom:4px;line-height:1.4">٢. اذكر المادّة المُحدّدة في هذا التفاعُل: أهي فلزّ النحاس أم أيونات الفضّة؟ وبيّن السبب.</div>${optsHTML([{t:'النحاس لأن 0.1 أكبر من 0.05'},{t:'أيونات الفضة لأن 0.05 أقل من 0.1'},{t:'كلاهما لأن مولاتهما متساوية'}])}<div class="fb2 fb" style="min-height:24px"></div></div></div></div>`;},
  init:function(el){
   var fb=$('.fb',el);
   bindSeq(el,[{n:'g1',a:0.1,t:0.002,w:'✓ 6.35 ÷ 63.5 = 0.1 mol',h:'n = m ÷ Mr'},{n:'g2',a:0.1,t:0.002,w:'✓ 0.1 ÷ 1 = 0.1',h:'معامل Cu هو 1'},{n:'g3',a:0.05,t:0.001,w:'✓ 0.1 ÷ 2 = 0.05',h:'اقسم 0.1 على معامل Ag⁺ وهو 2'}],fb,function(){ var p=$('#pick',el); p.classList.remove('hide'); p.classList.add('up') });
@@ -5213,7 +5215,8 @@ slide({id:'scaleup',ch:4,title:'الكميات تكبر والنسبة ثابت�
 /* 18b proportion in chemical calculations (activity book exercise 3-2) */
 slide({id:'prop',ch:4,title:'التناسب في الحسابات الكيميائية',tag:'تمرين ٣-٢',
  html:function(){
-  var Q=[['أ','يلزم <b class="num">5 طن</b> من ZnO لإنتاج <b class="num">4 طن</b> من الخارصين. ما كتلة الخارصين الناتجة من <b class="num">20 طناً</b> من ZnO؟','t'],['ب','تحوّل <b class="num">14 طناً</b> من النيتروجين إلى <b class="num">17 طناً</b> من الأمونيا. ما كتلة النيتروجين اللازمة لإنتاج <b class="num">34 طناً</b> من الأمونيا؟','t'],['ج','<b class="num">27 g</b> من Al تعطي <b class="num">51 g</b> من Al<sub>2</sub>O<sub>3</sub>. كم g من Al<sub>2</sub>O<sub>3</sub> تنتج من <b class="num">4.5 g</b> من Al؟','g']];
+  var Q=[['أ','يُستخرَج فلزّ الخارصين من أكسيده (<span class="num">ZnO</span>)، وخلال عملية الاستخراج الصناعي، يلزم <span class="num">5</span> أطنان من أكسيد الخارصين لإنتاج <span class="num">4</span> أطنان من الخارصين. احسب، بالأطنان، كتلة الخارصين الناتجة من <span class="num">20</span> طنًّا من أكسيد الخارصين.','t'],['ب','يتفاعل النيتروجين والهيدروجين معًا لإنتاج الأمونيا. ومع اكتمال التفاعُل، يكون قد تمّ تحويل <span class="num">14</span> طنًّا من النيتروجين إلى <span class="num">17</span> طنًّا من الأمونيا. ما كتلة النيتروجين اللازمة لإنتاج <span class="num">34</span> طنًّا من الأمونيا؟','t'],['ج','يتفاعل الألومنيوم والأكسجين معًا لتكوين أكسيد الألومنيوم. عندما يتفاعل <span class="num">27 g</span> من الألومنيوم تمامًا ينتج <span class="num">51 g</span> من أكسيد الألومنيوم، فما مقدار أكسيد الألومنيوم الذي ينتج من تفاعُل <span class="num">4.5 g</span> من الألومنيوم؟','g']];
+
   return `<div class="col grow" style="gap:12px;justify-content:center"><div style="display:flex;gap:14px">${Q.map(function(q,i){return `<div class="frm brk" style="flex:1;min-width:0;padding:14px 16px;gap:10px"><div style="font-size:21px;font-weight:800;color:var(--cyan)">${q[0]}</div><p class="lead" style="margin:0;font-size:22px;line-height:1.5">${q[1]}</p>${nin('p'+i,q[2])}</div>`}).join('')}</div>
    <div class="fb" style="text-align:center;min-height:30px;font-size:23px"></div>
    <div class="gbar hide" id="gb" style="font-size:22px">النسبة بين الكتل <b>ثابتة</b>: نضرب في نسبة المعطى فقط، وتصلح للأطنان والجرامات</div></div>`;},
@@ -5238,7 +5241,7 @@ slide({id:'method',ch:4,title:'كيف نحسب كتلة مادة من المعا
 /* 20 example 3-2: aluminium oxide */
 slide({id:'ex32',ch:4,title:'مثال ٣-٢: كتلة أكسيد الألومنيوم',tag:'خطوة بخطوة',
  html:function(){return `<div class="col grow" style="gap:10px;justify-content:flex-start">
-  <div class="frm brk" style="padding:12px 20px;gap:6px;align-items:center"><p class="lead" style="margin:0;font-size:24px">كم تبلغ كتلة أكسيد الألومنيوم الناتجة عندما يتفاعل <b class="num">9.2 g</b> من فلز الألومنيوم بشكل كامل مع غاز الأكسجين؟ <span class="num">(Al = 27, O = 16)</span></p>
+  <div class="frm brk" style="padding:12px 20px;gap:6px;align-items:center"><p class="lead" style="margin:0;font-size:24px">كم تبلغ كتلة أكسيد الألومنيوم الناتجة عندما يتفاعل <b class="num">9.2 g</b> من فلزّ الألومنيوم بشكل كامل مع غاز الأكسجين؟ (الكتلة الذرّية النسبية: <span class="num">Al = 27، O = 16</span>)</p>
    <div class="bigeq" style="font-size:34px;color:var(--gold)">4Al + 3O<sub>2</sub> → 2Al<sub>2</sub>O<sub>3</sub> <span style="font-size:.6em;color:var(--muted)">(Al : Al<sub>2</sub>O<sub>3</sub> = 4 : 2)</span></div></div>
   ${chainHTML('c32',[['كتلة Al',''],['مولات Al',''],['مولات Al₂O₃',''],['كتلة Al₂O₃','']])}
   <div style="display:flex;gap:12px"><div class="col" style="flex:1;gap:7px">${qline('الخطوة ١: عدد مولات Al <span class="num">9.2 ÷ 27</span>',[['e1','mol','n =']])}${qline('الخطوة ٢: كل 4 mol Al تعطي 2 mol Al<sub>2</sub>O<sub>3</sub>',[['e2','mol','n =']])}</div>
@@ -5253,7 +5256,7 @@ slide({id:'ex32',ch:4,title:'مثال ٣-٢: كتلة أكسيد الألومن�
 /* 21 example 3-3: iron(III) oxide for half a kilogram of iron */
 slide({id:'ex33',ch:4,title:'مثال ٣-٣: كتلة أكسيد الحديد (III) اللازمة',tag:'خطوة بخطوة',
  html:function(){return `<div class="col grow" style="gap:10px;justify-content:flex-start">
-  <div class="frm brk" style="padding:12px 20px;gap:6px;align-items:center"><p class="lead" style="margin:0;font-size:24px">ما كتلة أكسيد الحديد (III) اللازمة لإنتاج <b class="num">0.5 kg</b> من الحديد؟ <span class="num">(Fe = 56, O = 16)</span></p>
+  <div class="frm brk" style="padding:12px 20px;gap:6px;align-items:center"><p class="lead" style="margin:0;font-size:22px;align-self:stretch">يمكن اختزال أكسيد الحديد (III) بأحادي أكسيد الكربون لإنتاج الحديد.</p><p class="lead" style="margin:0;font-size:22px;align-self:stretch">ما كتلة أكسيد الحديد (III) اللازمة لإنتاج <b class="num">0.5 kg</b> من الحديد؟ (الكتلة الذرّية النسبية: <span class="num">Fe = 56، O = 16</span>)</p>
    <div class="bigeq" style="font-size:32px;color:var(--gold)">Fe<sub>2</sub>O<sub>3</sub> + 3CO → 2Fe + 3CO<sub>2</sub> <span style="font-size:.6em;color:var(--muted)">(Fe<sub>2</sub>O<sub>3</sub> : Fe = 1 : 2)</span></div></div>
   ${chainHTML('c33',[['كتلة Fe',''],['مولات Fe',''],['مولات Fe₂O₃',''],['كتلة Fe₂O₃','']])}
   <div style="display:flex;gap:12px"><div class="col" style="flex:1;gap:7px">${qline('الخطوة ١: <span class="num">0.5 kg</span> بالجرامات',[['x1','g','m =']])}${qline('عدد مولات Fe',[['x2','mol','n =']])}${qline('الخطوة ٢: كل 1 mol Fe<sub>2</sub>O<sub>3</sub> تنتج 2 mol Fe',[['x3','mol','n =']])}</div>
@@ -5268,13 +5271,13 @@ slide({id:'ex33',ch:4,title:'مثال ٣-٣: كتلة أكسيد الحديد (I
 /* 22 question 3-8 */
 slide({id:'q38',ch:4,title:'السؤال ٣-٨: كتلة أكسيد الألومنيوم على الألومنيوم',tag:'أجب',
  html:function(){return `<div class="col grow" style="gap:9px;justify-content:flex-start">
-  ${arStrip(['Al','O'])}
-  <div class="frm brk" style="padding:10px 18px;gap:4px;align-items:center"><p class="lead" style="margin:0;font-size:23px">يكوّن الألومنيوم طبقة من أكسيد الألومنيوم عندما يتعرض للهواء. احسب كتلة Al<sub>2</sub>O<sub>3</sub> الممكن أن تتكون عند تفاعل <b class="num">2.0 g</b> من الألومنيوم بشكل كامل.</p><div class="bigeq" style="font-size:30px;color:var(--gold)">4Al(s) + 3O<sub>2</sub>(g) → 2Al<sub>2</sub>O<sub>3</sub>(s)</div></div>
-  ${qline('أ. عدد مولات الألومنيوم',[['q1','mol','n(Al) =']])}
-  ${qline('ب. النسبة Al<sub>2</sub>O<sub>3</sub> : Al من المعادلة',[['q2','','Al₂O₃'],['q3','',':  Al']])}
-  ${qline('ج. عدد مولات Al<sub>2</sub>O<sub>3</sub> الناتجة',[['q4','mol','n =']])}
-  ${qline('د. كتلة الصيغة النسبية لـ Al<sub>2</sub>O<sub>3</sub>',[['q5','g/mol','Mr =']])}
-  ${qline('هـ. كتلة Al<sub>2</sub>O<sub>3</sub> الناتجة',[['q6','g','m =']])}
+  <div class="panel" style="padding:6px 16px"><p style="margin:0;font-size:17px;line-height:1.4">مستخدمًا الكتل الذرّية النسبية الآتية: ${['Na','C','O','H','S','N','Al','Cl','Fe','Ca','Cu'].map(function(e){return '<span class="num">'+e+' = '+AR[e]+'</span>'}).join('، ')}، أجب عن الأسئلة الآتية:</p></div>
+  <div class="frm brk" style="padding:8px 18px;gap:3px;align-items:flex-start"><p class="lead" style="margin:0;font-size:19px;line-height:1.4">يكوّن الألومنيوم طبقة من أكسيد الألومنيوم عندما يتعرّض للهواء، وفقًا للمعادلة أدناه.</p><div class="bigeq" style="font-size:26px;color:var(--gold);align-self:center">4Al(s) + 3O<sub>2</sub>(g) → 2Al<sub>2</sub>O<sub>3</sub>(s)</div><p class="lead" style="margin:0;font-size:19px;line-height:1.4">استخدم الخطوات الآتية، لتحسب كتلة أكسيد الألومنيوم التي يمكن أن تتكوّن عند تفاعُل <span class="num">2.0 g</span> من الألومنيوم بشكل كامل.</p></div>
+  ${qline('أ. احسب عدد مولات الألومنيوم (<span class="num">Al</span>).',[['q1','mol','n(Al) =']])}
+  ${qline('ب. ما نسبة <span class="num">Al<sub>2</sub>O<sub>3</sub> : Al</span> بالاستناد إلى المعادلة الموزونة؟',[['q2','','Al₂O₃'],['q3','',':  Al']])}
+  ${qline('ج. احسب عدد مولات أكسيد الألومنيوم (<span class="num">Al<sub>2</sub>O<sub>3</sub></span>) الناتجة بالاستناد إلى القيمة التي حصلت عليها في الجزئية أ.',[['q4','mol','n =']])}
+  ${qline('د. احسب كتلة الصيغة النسبية لـ <span class="num">Al<sub>2</sub>O<sub>3</sub></span>.',[['q5','','Mr =']])}
+  ${qline('هـ. احسب كتلة <span class="num">Al<sub>2</sub>O<sub>3</sub></span> الناتجة.',[['q6','g','m =']])}
   <div class="fb" style="text-align:center;min-height:26px"></div></div>`;},
  init:function(el){
   bindSeq(el,[{n:'q1',a:2/27,t:0.001,w:'✓ 2.0 ÷ 27 = 0.0741 mol',h:'n = m ÷ Mr'},{n:'q2',a:2,t:0.01,w:'✓ 2',h:'اكتب المعاملين كما في المعادلة: 2 و 4'},{n:'q3',a:4,t:0.01,w:'✓ النسبة 2 : 4',h:'معامل Al هو 4'},{n:'q4',a:2/27/2,t:0.0006,w:'✓ 0.0741 × 2 ÷ 4 = 0.0370 mol',h:'اضرب في 2 واقسم على 4'},{n:'q5',a:102,t:0.8,w:'✓ 102 g/mol',h:'(2 × 27) + (3 × 16)'},{n:'q6',a:3.78,t:0.05,w:'✓ 0.0370 × 102 = 3.78 g',h:'m = n × Mr'}],$('.fb',el));
@@ -5284,9 +5287,9 @@ slide({id:'q38',ch:4,title:'السؤال ٣-٨: كتلة أكسيد الألوم
 /* 23 questions 3-9 and 3-10 */
 slide({id:'q39',ch:4,title:'السؤالان ٣-٩ و٣-١٠',tag:'أجب',
  html:function(){return `<div style="display:flex;gap:16px;flex:1;align-items:stretch">
-  <div class="col" style="flex:1;min-width:0;gap:8px;justify-content:center"><div class="frm brk" style="padding:10px 16px;gap:4px"><div style="font-size:20px;font-weight:800;color:var(--cyan)">٣-٩</div><p class="lead" style="margin:0;font-size:22px">احسب كتلة أكسيد الحديد (III) اللازمة لإنتاج <b class="num">2 طن</b> من الحديد.</p><div class="bigeq" style="font-size:25px;color:var(--gold)">Fe<sub>2</sub>O<sub>3</sub> + 3CO → 2Fe + 3CO<sub>2</sub></div></div>
+  <div class="col" style="flex:1;min-width:0;gap:8px;justify-content:center"><div class="frm brk" style="padding:10px 16px;gap:4px"><div style="font-size:20px;font-weight:800;color:var(--cyan)">٣-٩</div><p class="lead" style="margin:0;font-size:18px;line-height:1.4">يُختزل أكسيد الحديد (III) بأحادي أكسيد الكربون لإنتاج فلزّ الحديد، وفقًا للمعادلة أدناه:</p><div class="bigeq" style="font-size:19px;color:var(--gold)">Fe<sub>2</sub>O<sub>3</sub>(s) + 3CO(g) → 2Fe(s) + 3CO<sub>2</sub>(g)</div><p class="lead" style="margin:0;font-size:18px;line-height:1.4">احسب كتلة أكسيد الحديد (III) اللازمة لإنتاج <span class="num">2</span> طن من الحديد.</p></div>
    ${qline('n(Fe) في 2 طن (2×10⁶ g)',[['a1','mol','n =']])}${qline('n(Fe<sub>2</sub>O<sub>3</sub>) اللازمة',[['a2','mol','n =']])}${qline('كتلة Fe<sub>2</sub>O<sub>3</sub>',[['a3','طن','m =']])}<div class="fb fa" style="min-height:24px;text-align:center"></div></div>
-  <div class="col" style="flex:1;min-width:0;gap:8px;justify-content:center"><div class="frm brk" style="padding:10px 16px;gap:4px"><div style="font-size:20px;font-weight:800;color:var(--cyan)">٣-١٠ (Ca = 40, O = 16, H = 1, N = 14, Cl = 35.5)</div><p class="lead" style="margin:0;font-size:22px">احسب كتلة NH<sub>4</sub>Cl اللازمة للتفاعل مع <b class="num">12 g</b> من Ca(OH)<sub>2</sub>.</p><div class="bigeq" style="font-size:22px;color:var(--gold)">Ca(OH)<sub>2</sub> + 2NH<sub>4</sub>Cl → CaCl<sub>2</sub> + 2H<sub>2</sub>O + 2NH<sub>3</sub></div></div>
+  <div class="col" style="flex:1;min-width:0;gap:8px;justify-content:center"><div class="frm brk" style="padding:10px 16px;gap:4px"><div style="font-size:20px;font-weight:800;color:var(--cyan)">٣-١٠</div><p class="lead" style="margin:0;font-size:18px;line-height:1.4">يتفاعل هيدروكسيد الكالسيوم وكلوريد الأمونيوم عند تسخينهما معًا، لإنتاج كلوريد الكالسيوم والماء وغاز الأمونيا، وفقًا للمعادلة أدناه:</p><div class="bigeq" style="font-size:17px;color:var(--gold)">Ca(OH)<sub>2</sub>(s) + 2NH<sub>4</sub>Cl(s) → CaCl<sub>2</sub>(s) + 2H<sub>2</sub>O(l) + 2NH<sub>3</sub>(g)</div><p class="lead" style="margin:0;font-size:18px;line-height:1.4">احسب كتلة كلوريد الأمونيوم اللازمة للتفاعُل مع <span class="num">12 g</span> من هيدروكسيد الكالسيوم.</p></div>
    ${qline('n(Ca(OH)<sub>2</sub>)',[['b1','mol','n =']])}${qline('n(NH<sub>4</sub>Cl) اللازمة',[['b2','mol','n =']])}${qline('كتلة NH<sub>4</sub>Cl',[['b3','g','m =']])}<div class="fb fb2x" style="min-height:24px;text-align:center"></div></div></div>`;},
  init:function(el){
   bindSeq(el,[{n:'a1',a:2e6/56,t:400,w:'✓ 2×10⁶ ÷ 56 ≈ 35714 mol',h:'2 طن = 2 000 000 g ثم ÷ 56'},{n:'a2',a:2e6/56/2,t:200,w:'✓ 35714 ÷ 2 ≈ 17857 mol',h:'النسبة Fe₂O₃ : Fe = 1 : 2'},{n:'a3',a:2.857,t:0.03,w:'✓ 17857 × 160 ≈ 2.86×10⁶ g = 2.86 طن',h:'Mr(Fe₂O₃) = 160 ثم حوّل إلى طن'}],$('.fa',el));
@@ -5299,9 +5302,9 @@ slide({id:'eou3',ch:4,title:'سؤال نهاية الوحدة ٣ (أ) و(ب)',ta
  html:function(){return `<div class="col grow" style="gap:8px;justify-content:flex-start">
   ${arStrip(['H','C','O','Na','Ca'])}
   <div style="display:flex;gap:16px;flex:1;align-items:stretch">
-  <div class="col" style="flex:1;min-width:0;gap:8px;justify-content:flex-start"><div class="frm brk" style="padding:10px 16px;gap:4px"><div style="font-size:20px;font-weight:800;color:var(--cyan)">٣ (أ)</div><div class="bigeq" style="font-size:24px;color:var(--gold)">CaO + H<sub>2</sub>O → Ca(OH)<sub>2</sub></div><p class="lead" style="margin:0;font-size:21px">في عبوة معدنية <b class="num">168 g</b> من CaO. كم مولاً فيها؟ وما كتلة الماء اللازمة للتفاعل معها؟ (1 mol مع 1 mol)</p></div>
+  <div class="col" style="flex:1;min-width:0;gap:8px;justify-content:flex-start"><div class="frm brk" style="padding:10px 16px;gap:4px"><div style="font-size:20px;font-weight:800;color:var(--cyan)">٣ أ.</div><p class="lead" style="margin:0;font-size:17px;line-height:1.4">المعادلة الكيميائية الموزونة للتفاعُل الذي يحدث بين أكسيد الكالسيوم والماء هي:</p><div class="bigeq" style="font-size:22px;color:var(--gold)">CaO(s) + H<sub>2</sub>O(l) → Ca(OH)<sub>2</sub>(aq)</div><p class="lead" style="margin:0;font-size:17px;line-height:1.4">وتُبيّن هذه المعادلة أن <span class="num">1 mol</span> من أكسيد الكالسيوم يتفاعل مع <span class="num">1 mol</span> من الماء.</p><p class="lead" style="margin:0;font-size:17px;line-height:1.4">١. تحتوي عبوة معدنية على <span class="num">168 g</span> من أكسيد الكالسيوم. احسب عدد مولات أكسيد الكالسيوم في هذه العبوة. (الكتل الذرّية النسبية: <span class="num">Ca = 40، O = 16</span>)</p><p class="lead" style="margin:0;font-size:17px;line-height:1.4">٢. احسب كتلة الماء اللازمة للتفاعُل مع <span class="num">168 g</span> من أكسيد الكالسيوم.</p></div>
    ${qline('n(CaO) في 168 g',[['e1','mol','n =']])}${qline('كتلة H<sub>2</sub>O اللازمة',[['e2','g','m =']])}<div class="fb fe1" style="min-height:24px;text-align:center"></div></div>
-  <div class="col" style="flex:1;min-width:0;gap:8px;justify-content:flex-start"><div class="frm brk" style="padding:10px 16px;gap:4px"><div style="font-size:20px;font-weight:800;color:var(--cyan)">٣ (ب)</div><div class="bigeq" style="font-size:21px;color:var(--gold)">2NaHCO<sub>3</sub> → Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O + CO<sub>2</sub></div><p class="lead" style="margin:0;font-size:21px">تفكّك <b class="num">4.2 g</b> من NaHCO<sub>3</sub>. كم مولاً تفكّك؟ وما كتلة Na<sub>2</sub>CO<sub>3</sub> الناتجة؟</p></div>
+  <div class="col" style="flex:1;min-width:0;gap:8px;justify-content:flex-start"><div class="frm brk" style="padding:10px 16px;gap:4px"><div style="font-size:20px;font-weight:800;color:var(--cyan)">٣ ب.</div><p class="lead" style="margin:0;font-size:17px;line-height:1.4">المعادلة الموزونة للتفكُّك الحراري لكربونات الصوديوم الهيدروجينية هي:</p><div class="bigeq" style="font-size:19px;color:var(--gold)">2NaHCO<sub>3</sub>(s) → Na<sub>2</sub>CO<sub>3</sub>(s) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)</div><p class="lead" style="margin:0;font-size:17px;line-height:1.4">١. تمّ تفكيك <span class="num">4.2 g</span> من كربونات الصوديوم الهيدروجينية. ما عدد مولات كربونات الصوديوم الهيدروجينية التي تفكّكت؟</p><p class="lead" style="margin:0;font-size:17px;line-height:1.4">٢. احسب كتلة <span class="num">Na<sub>2</sub>CO<sub>3</sub></span> التي نتجت من تفكيك <span class="num">4.2 g</span> من كربونات الصوديوم الهيدروجينية.</p></div>
    ${qline('n(NaHCO<sub>3</sub>) في 4.2 g',[['f1','mol','n =']])}${qline('n(Na<sub>2</sub>CO<sub>3</sub>) (نسبة 2 : 1)',[['f2','mol','n =']])}${qline('كتلة Na<sub>2</sub>CO<sub>3</sub>',[['f3','g','m =']])}<div class="fb fe2" style="min-height:24px;text-align:center"></div></div></div></div>`;},
  init:function(el){
   bindSeq(el,[{n:'e1',a:3,t:0.03,w:'✓ Mr(CaO) = 56 ← 168 ÷ 56 = 3 mol',h:'Mr(CaO) = 40 + 16 = 56 ثم n = m ÷ Mr'},{n:'e2',a:54,t:0.6,w:'✓ النسبة 1 : 1 فهي 3 mol ماء ← 3 × 18 = 54 g',h:'عدد مولات الماء = عدد مولات CaO ثم × 18'}],$('.fe1',el));
@@ -5312,11 +5315,11 @@ slide({id:'eou3',ch:4,title:'سؤال نهاية الوحدة ٣ (أ) و(ب)',ta
 /* 24 the activity book worksheet, mass parts of the Solvay process */
 slide({id:'solv',ch:4,title:'عملية سولفاي (الكتل)',tag:'ورقة العمل ٣-٣ سؤال ٢',
  html:function(){return `<div class="col grow" style="gap:8px;justify-content:flex-start">
-  ${arStrip(['H','C','N','O','Na','Cl'])}
+  <div class="panel" style="padding:6px 14px;gap:2px"><p style="margin:0;font-size:16px;line-height:1.4">تُعدّ كربونات الصوديوم <span class="num">Na<sub>2</sub>CO<sub>3</sub></span>، مادّةً كيميائيةً مهمّةً تُستخدم في العديد من العمليات الصناعية، من بينها صناعة الزجاج. تُصنّع كربونات الصوديوم بدءًا بملح كلوريد الصوديوم <span class="num">NaCl</span>، باستخدام طريقة تُسمّى عملية سولفاي <span class="num">Solvay</span>. تتضمّن هذه الطريقة مرحلتين، تتمثّلان بالمُعادلتَين الآتيتَين:</p><p style="margin:0;font-size:15px"><span class="num">A<sub>r</sub>: H = 1، C = 12، N = 14، O = 16، Na = 23، Cl = 35.5</span></p></div>
   <div style="display:flex;gap:16px;flex:1">
-   <div class="col" style="flex:1;min-width:0;gap:8px;justify-content:center"><div class="frm brk" style="padding:10px 16px;gap:4px"><div style="font-size:20px;font-weight:800;color:var(--cyan)">المرحلة ١ (أ.١)</div><div class="bigeq" style="font-size:19px;color:var(--gold)">NaCl + NH<sub>3</sub> + H<sub>2</sub>O + CO<sub>2</sub> → NaHCO<sub>3</sub> + NH<sub>4</sub>Cl</div><p class="lead" style="margin:0;font-size:21px">ما كتلة NaCl اللازمة لإنتاج <b class="num">7560 g</b> من NaHCO<sub>3</sub>؟</p></div>
+   <div class="col" style="flex:1;min-width:0;gap:8px;justify-content:center"><div class="frm brk" style="padding:10px 16px;gap:4px"><div style="font-size:18px;font-weight:800;color:var(--cyan)">المرحلة <span class="num">1</span>:</div><div class="bigeq" style="font-size:15px;color:var(--gold)">NaCl(aq) + NH<sub>3</sub>(g) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g) → NaHCO<sub>3</sub>(s) + NH<sub>4</sub>Cl(aq)</div><p class="lead" style="margin:0;font-size:16px;line-height:1.4"><b>أ.</b> مُستخدمًا المُعادَلة في المرحلة <span class="num">1</span>، ١. ما كتلة كلوريد الصوديوم اللازمة لإنتاج <span class="num">7560 g</span> من كربونات الصوديوم الهيدروجينية (<span class="num">NaHCO<sub>3</sub></span>)؟</p></div>
     ${qline('Mr لـ NaHCO<sub>3</sub>',[['s1','g/mol','Mr =']])}${qline('n(NaHCO<sub>3</sub>) (نسبة 1 : 1 مع NaCl)',[['s2','mol','n =']])}${qline('كتلة NaCl',[['s3','g','m =']])}<div class="fb fa" style="min-height:24px;text-align:center"></div></div>
-   <div class="col" style="flex:1;min-width:0;gap:8px;justify-content:center"><div class="frm brk" style="padding:10px 16px;gap:4px"><div style="font-size:20px;font-weight:800;color:var(--cyan)">المرحلة ٢ (ب.١)</div><div class="bigeq" style="font-size:21px;color:var(--gold)">2NaHCO<sub>3</sub> → Na<sub>2</sub>CO<sub>3</sub> + CO<sub>2</sub> + H<sub>2</sub>O</div><p class="lead" style="margin:0;font-size:21px">ما كتلة Na<sub>2</sub>CO<sub>3</sub> الممكن إنتاجها من <b class="num">7560 g</b> من NaHCO<sub>3</sub>؟</p></div>
+   <div class="col" style="flex:1;min-width:0;gap:8px;justify-content:center"><div class="frm brk" style="padding:10px 16px;gap:4px"><div style="font-size:18px;font-weight:800;color:var(--cyan)">المرحلة <span class="num">2</span>:</div><div class="bigeq" style="font-size:19px;color:var(--gold)">2NaHCO<sub>3</sub>(s) → Na<sub>2</sub>CO<sub>3</sub>(s) + CO<sub>2</sub>(g) + H<sub>2</sub>O(g)</div><p class="lead" style="margin:0;font-size:16px;line-height:1.4"><b>ب.</b> اعتمادًا على المُعادَلة في المرحلة <span class="num">2</span>، ١. ما كتلة كربونات الصوديوم التي يمكن إنتاجها من <span class="num">7560 g</span> من كربونات الصوديوم الهيدروجينية (<span class="num">NaHCO<sub>3</sub></span>)؟</p></div>
     ${qline('n(Na<sub>2</sub>CO<sub>3</sub>) (نسبة 2 : 1)',[['t1','mol','n =']])}${qline('كتلة Na<sub>2</sub>CO<sub>3</sub>',[['t2','g','m =']])}<div class="fb fb2x" style="min-height:24px;text-align:center"></div>
     <div class="sm" style="font-size:20px;color:var(--ink);opacity:.92;text-align:center">أجزاء الحجم (أ.٢ و ب.٢) نكملها في الدرس ٣-٤</div></div></div></div>`;},
  init:function(el){

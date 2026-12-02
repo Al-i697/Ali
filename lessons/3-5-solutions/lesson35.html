@@ -1893,6 +1893,10 @@ text.hl{fill:var(--gold)!important}
 .qr{background:rgba(var(--d2),.85)}
 .nin.lock{opacity:.62}   /* the rows that wait for the previous answer stay readable */
 
+/* question 5 of the unit: the printed questions are long, so the tool buttons and the step rows are compact */
+.slide[data-id=q5] .pqx .sel button{min-height:32px; font-size:17px; padding:0 12px}
+.slide[data-id=q5] .pqx{gap:3px}
+
 
 </style>
 <script>
@@ -4161,7 +4165,7 @@ function remHTML(o){ return cardHTML('rem',o) }
 /* The student's one-page summary of the lesson, printable (teacher's request, November 2026).
    A «ملخص الطالب للطباعة» button in the lesson index (or the key S) opens the page; «طباعة» prints it on one A4 sheet.
    Nothing is written twice: the page is assembled from what the lesson already says —
-     the goals (the goals slide), the lesson's own summary bullets («خلاصة الدرس» on the last slide), the definition / law / warning / reminder cards of the slides,
+     the goals (the goals slide; a goal button may carry data-short="…", a shorter wording for the one page), the lesson's own summary bullets («خلاصة الدرس» on the last slide), the definition / law / warning / reminder cards of the slides,
      the homework (last slide) and the pages of the books used (BOOKPG).
    Laws that appear only as a clickable triangle (no static card) are listed in src/pages.js:  var SUMLAWS=[['قانون المول','n = m ÷ M','…'],…]
    Shared by every lesson: build(..., summary=True) in _core/tools/u4build.py adds this file and u4/summary.css (it needs book=True for the cards). */
@@ -4183,7 +4187,7 @@ function remHTML(o){ return cardHTML('rem',o) }
     var D={goals:[],bul:[],defs:[],laws:[],warn:[],rem:[],hw:[],pages:{sb:[],ab:[]}}, seen={};
     SLIDES.forEach(function(s){
       var r=parse(s), id=s.id;
-      if(id==='goals') r.querySelectorAll('.gi').forEach(function(g){ var sp=g.querySelectorAll('span'); D.goals.push(clean((sp[sp.length-1]||g).innerHTML)) });
+      if(id==='goals'||/^goals[A-Z0-9]/.test(id)) r.querySelectorAll('.gi').forEach(function(g){ var sp=g.querySelectorAll('span'); D.goals.push(g.getAttribute('data-short')||clean((sp[sp.length-1]||g).innerHTML)) });
       if(id==='hw'){
         var pl=r.querySelectorAll('.panel'); if(pl[0]) pl[0].querySelectorAll('li').forEach(function(l){ D.bul.push(clean(l.innerHTML)) });
         r.querySelectorAll('.stp').forEach(function(p){ var sp=p.querySelectorAll('span'); D.hw.push(clean((sp[sp.length-1]||p).innerHTML)) });
@@ -4990,7 +4994,7 @@ slide({id:'cg',ch:1,title:'تركيز الكتلة: المثلث',tag:'اضغط 
 
 /* 5 example 3-7 */
 chainSlide({id:'ex37',ch:1,title:'مثال ٣-٧: تركيز الكتلة',
- eq:'C = m ÷ V',eqSize:46,data:'احسب تركيز الكتلة (g/L) لمحلول من هيدروكسيد الصوديوم NaOH يحتوي على <b class="num">10 g</b> من NaOH في حجم نهائي مقداره <b class="num">250 mL</b>.',
+ eq:'C = m ÷ V',eqSize:46,data:'احسب تركيز الكتلة بالـ <span class="num">(g/L)</span> لمحلول من هيدروكسيد الصوديوم <span class="num">NaOH</span>، يحتوي على <b class="num">10 g</b> من <span class="num">NaOH</span> في حجم نهائي مقداره <b class="num">250 mL</b>.',
  labels:['المعطى','V بالـ L','C (g/L)'],first:'m = 10 g<br>V = 250 mL',
  steps:[{n:'e1',q:'حوّل الحجم إلى L (÷ 1000)',u:'L',lab:'V =',a:0.25,t:0.003,w:'✓ 250 ÷ 1000 = 0.25 L',h:'mL ÷ 1000 = L',fill:'0.25 L'},{n:'e2',q:'C = m ÷ V',u:'g/L',lab:'C =',a:40,t:0.4,w:'✓ 10 ÷ 0.25 = 40 g/L',h:'اقسم 10 على 0.25',fill:'40 g/L'}],
  side:'<div class="col" style="align-items:center">'+triSVG('10 g','0.25 L','C = ؟',{w:290})+'</div>',
@@ -4999,8 +5003,8 @@ chainSlide({id:'ex37',ch:1,title:'مثال ٣-٧: تركيز الكتلة',
 
 /* 6 question 3-16 */
 rowsSlide({id:'q316',ch:1,title:'سؤال ٣-١٦: احسب تركيز الكتلة',
- intro:'احسب تركيز الكتلة بالـ g/L لكل من المحاليل الآتية. انتبه إلى وحدة الحجم.',
- rows:[{n:'a',q:'أ. 5 g من الملح في محلول حجمه 2 L',u:'g/L',lab:'C =',a:2.5,t:0.03,w:'✓ 5 ÷ 2 = 2.5 g/L',h:'C = m ÷ V'},{n:'b',q:'ب. 5 g من السكر في محلول حجمه 100 mL',u:'g/L',lab:'C =',a:50,t:0.5,w:'✓ V = 0.1 L ← 5 ÷ 0.1 = 50 g/L',h:'حوّل 100 mL إلى L أولاً'},{n:'c',q:'ج. 0.1 g من Na<sub>2</sub>CO<sub>3</sub> في محلول حجمه 5000 mL',u:'g/L',lab:'C =',a:0.02,t:0.0003,w:'✓ V = 5 L ← 0.1 ÷ 5 = 0.02 g/L',h:'حوّل 5000 mL إلى L أولاً'}],
+ intro:'احسب تركيز الكتلة بالـ <span class="num">(g/L)</span> لكل من المحاليل الآتية:',
+ rows:[{n:'a',q:'أ. <span class="num">5 g</span> من ملح في محلول حجمه <span class="num">2 L</span>.',u:'g/L',lab:'C =',a:2.5,t:0.03,w:'✓ 5 ÷ 2 = 2.5 g/L',h:'C = m ÷ V'},{n:'b',q:'ب. <span class="num">5 g</span> من السكّر الذائب في محلول حجمه <span class="num">100 mL</span>.',u:'g/L',lab:'C =',a:50,t:0.5,w:'✓ V = 0.1 L ← 5 ÷ 0.1 = 50 g/L',h:'حوّل 100 mL إلى L أولاً'},{n:'c',q:'ج. <span class="num">0.1 g</span> من كربونات الصوديوم الذائبة في محلول حجمه <span class="num">5000 mL</span>.',u:'g/L',lab:'C =',a:0.02,t:0.0003,w:'✓ V = 5 L ← 0.1 ÷ 5 = 0.02 g/L',h:'حوّل 5000 mL إلى L أولاً'}],
  side:'<div class="col" style="align-items:center">'+triSVG('m (g)','V (L)','C = ؟',{w:290})+'</div>',
  gbar:'اقسم دائماً على الحجم <b>باللتر</b>: 100 mL = 0.1 L و5000 mL = 5 L.',
  note:'<ul><li>كتاب الطالب سؤال ٣-١٦ (ص٧٦). الإجابات: ٢٫٥ و٥٠ و٠٫٠٢ g/L (عرض NotebookLM شريحة ٥ كتب «ص٦٩» والصحيح ص٧٦).</li></ul>'});
@@ -5045,7 +5049,7 @@ slide({id:'cm',ch:2,title:'التركيز المولي: المثلث',tag:'اض�
 
 /* 9 example 3-8 */
 chainSlide({id:'ex38',ch:2,title:'مثال ٣-٨: التركيز المولي من الكتلة',
- eq:'C = n ÷ V',eqSize:46,data:'احسب التركيز المولي (mol/L) لمحلول من NaOH يحتوي على <b class="num">100 g</b> من NaOH في حجم نهائي <b class="num">2500 mL</b>.<br><span class="num">Na = 23 ، O = 16 ، H = 1</span>',
+ eq:'C = n ÷ V',eqSize:46,data:'احسب التركيز المولي بالـ <span class="num">(mol/L)</span> لمحلول من هيدروكسيد الصوديوم <span class="num">NaOH</span>، يحتوي على <b class="num">100 g</b> من <span class="num">NaOH</span> في حجم نهائي يساوي <b class="num">2500 mL</b>. (الكتلة الذرّية النسبية: <span class="num">Na = 23، O = 16، H = 1</span>)',
  labels:['المعطى','V بالـ L','n (mol)','C (mol/L)'],first:'m = 100 g<br>V = 2500 mL',
  steps:[{n:'e1',q:'حوّل الحجم إلى L',u:'L',lab:'V =',a:2.5,t:0.03,w:'✓ 2500 ÷ 1000 = 2.5 L',h:'mL ÷ 1000 = L',fill:'2.5 L'},{n:'e2',q:'n = m ÷ Mr',u:'mol',lab:'n =',a:2.5,t:0.03,w:'✓ Mr = 40 ← 100 ÷ 40 = 2.5 mol',h:'Mr(NaOH) = 23 + 16 + 1 = 40',fill:'2.5 mol'},{n:'e3',q:'C = n ÷ V',u:'mol/L',lab:'C =',a:1,t:0.01,w:'✓ 2.5 ÷ 2.5 = 1 mol/L',h:'اقسم عدد المولات على الحجم باللتر',fill:'1 mol/L'}],
  side:'<div class="col" style="align-items:center">'+triSVG('2.5 mol','C = ؟','2.5 L',{w:290})+'</div>',
@@ -5063,8 +5067,8 @@ chainSlide({id:'ncv',ch:2,title:'عدد المولات من التركيز وا�
 
 /* 11 question 3-17 */
 rowsSlide({id:'q317',ch:2,title:'سؤال ٣-١٧: احسب التركيز المولي',
- intro:'احسب التركيز المولي (mol/L) لكل من المحاليل الآتية. <span class="num">Na = 23 ، O = 16 ، H = 1 ، Cl = 35.5 ، N = 14</span>',
- rows:[{n:'a',q:'أ. 1 mol من NaOH في 500 mL من المحلول',u:'mol/L',lab:'C =',a:2,t:0.02,w:'✓ 500 mL = 0.5 L ← 1 ÷ 0.5 = 2 mol/L',h:'حوّل 500 mL إلى L'},{n:'b',q:'ب. 0.2 mol من NaCl في 1000 mL من المحلول',u:'mol/L',lab:'C =',a:0.2,t:0.002,w:'✓ 1000 mL = 1 L ← 0.2 ÷ 1 = 0.2 mol/L',h:'حوّل 1000 mL إلى L'},{n:'c',q:'ج. 0.1 mol من NaNO<sub>3</sub> في 100 mL من المحلول',u:'mol/L',lab:'C =',a:1,t:0.01,w:'✓ 100 mL = 0.1 L ← 0.1 ÷ 0.1 = 1 mol/L',h:'حوّل 100 mL إلى L'},{n:'d',q:'د. 0.8 g من NaOH الصلب في محلول حجمه النهائي 1 L',u:'mol/L',lab:'C =',a:0.02,t:0.0003,w:'✓ n = 0.8 ÷ 40 = 0.02 mol ← 0.02 ÷ 1 = 0.02 mol/L',h:'n = m ÷ Mr ثم C = n ÷ V'}],
+ intro:'احسب التركيز المولي بالـ <span class="num">(mol/L)</span> لكل من المحاليل الآتية (الكتلة الذرّية النسبية: <span class="num">H = 1، O = 16، Na = 23، N = 14، Cl = 35.5</span>):',
+ rows:[{n:'a',q:'أ. <span class="num">1 mol</span> من هيدروكسيد الصوديوم الذائب في ماء مُقطّر لتحضير <span class="num">500 mL</span> من المحلول.',u:'mol/L',lab:'C =',a:2,t:0.02,w:'✓ 500 mL = 0.5 L ← 1 ÷ 0.5 = 2 mol/L',h:'حوّل 500 mL إلى L'},{n:'b',q:'ب. <span class="num">0.2 mol</span> من كلوريد الصوديوم الذائب في ماء مُقطّر لتحضير <span class="num">1000 mL</span> من المحلول.',u:'mol/L',lab:'C =',a:0.2,t:0.002,w:'✓ 1000 mL = 1 L ← 0.2 ÷ 1 = 0.2 mol/L',h:'حوّل 1000 mL إلى L'},{n:'c',q:'ج. <span class="num">0.1 mol</span> من نترات الصوديوم الذائبة في ماء مُقطّر لتحضير <span class="num">100 mL</span> من المحلول.',u:'mol/L',lab:'C =',a:1,t:0.01,w:'✓ 100 mL = 0.1 L ← 0.1 ÷ 0.1 = 1 mol/L',h:'حوّل 100 mL إلى L'},{n:'d',q:'د. <span class="num">0.8 g</span> من هيدروكسيد الصوديوم الصلب الذائب في ماء مُقطّر ليصبح حجم المحلول النهائي <span class="num">1 L</span>.',u:'mol/L',lab:'C =',a:0.02,t:0.0003,w:'✓ n = 0.8 ÷ 40 = 0.02 mol ← 0.02 ÷ 1 = 0.02 mol/L',h:'n = m ÷ Mr ثم C = n ÷ V'}],
  side:'<div class="col" style="align-items:center">'+triSVG('n (mol)','C = ؟','V (L)',{w:270})+'</div>',
  gbar:'في (د) نبدأ بتحويل الكتلة إلى مولات: <b>n = m ÷ Mr</b> ثم نقسم على الحجم.',
  note:'<ul><li>كتاب الطالب سؤال ٣-١٧ (ص٧٦). الإجابات: ٢ و٠٫٢ و١ و٠٫٠٢ mol/L.</li><li><b>تصحيح:</b> في عرض NotebookLM (شريحة ٧) الجزء (د) مكتوب «0.8 g في 100 mL» فتصبح إجابته 0.2 mol/L، لكن الكتاب يقول إن الحجم النهائي <b>1 L</b> والإجابة <b>0.02 mol/L</b> فاعتمدت الكتاب. (إذا كانت طبعتكم تقول 100 mL فالإجابة 0.2.)</li></ul>'});
@@ -5283,8 +5287,8 @@ slide({id:'lab',ch:3,title:'المختبر الافتراضي: معايرة HCl 
 /* 18 the questions of the activity */
 (function(){
   var items=[
-   {q:'اكتب المعادلة الموزونة لتفاعل HCl مع NaOH في النشاط:',opts:[{t:'NaOH + HCl → NaCl + H<sub>2</sub>O',ok:true,why:'صح: حمض + قاعدة ← ملح + ماء'},{t:'2NaOH + HCl → Na<sub>2</sub>Cl + H<sub>2</sub>O'},{t:'NaOH + HCl → NaCl + H<sub>2</sub>'}]},
-   {q:'التركيز المولي لحمض HCl يساوي:',opts:[{t:'تركيز NaOH × 0.025 L ÷ متوسط حجم HCl (بالـ L)',ok:true,why:'صح: n(NaOH) = n(HCl) (النسبة 1 : 1) ثم C = n ÷ V'},{t:'تركيز NaOH × متوسط حجم HCl (بالـ L) ÷ 0.025 L'},{t:'0.025 L ÷ (تركيز NaOH × متوسط حجم HCl)'}]},
+   {q:'اكتب المعادلة اللفظية والمعادلة الكيميائية الرمزية الموزونة للتفاعُل.',opts:[{t:'NaOH + HCl → NaCl + H<sub>2</sub>O',ok:true,why:'صح: حمض + قاعدة ← ملح + ماء'},{t:'2NaOH + HCl → Na<sub>2</sub>Cl + H<sub>2</sub>O'},{t:'NaOH + HCl → NaCl + H<sub>2</sub>'}]},
+   {q:'احسب القيمة الدقيقة للتركيز المولي بالـ <span class="num">mol/L</span> للحمض الذي استخدمته.',opts:[{t:'تركيز NaOH × 0.025 L ÷ متوسط حجم HCl (بالـ L)',ok:true,why:'صح: n(NaOH) = n(HCl) (النسبة 1 : 1) ثم C = n ÷ V'},{t:'تركيز NaOH × متوسط حجم HCl (بالـ L) ÷ 0.025 L'},{t:'0.025 L ÷ (تركيز NaOH × متوسط حجم HCl)'}]},
    {type:'num',q:'كان متوسط حجم HCl <span class="num">24.8 mL</span> لمعايرة <span class="num">25.0 mL</span> من NaOH تركيزه <span class="num">0.100 mol/L</span>. احسب تركيز HCl.',unit:'mol/L',ans:0.1008,tol:0.0015,why:'n(NaOH) = 0.1 × 0.025 = 0.0025 mol = n(HCl) ← 0.0025 ÷ 0.0248 = 0.1008 mol/L',hint:'n(NaOH) ثم النسبة 1 : 1 ثم ÷ الحجم بالـ L'},
    {q:'لماذا نكرر المعايرة حتى نحصل على نتيجتين متقاربتين (فرق ≤ 0.1 mL) ونأخذ متوسطهما؟',opts:[{t:'لتقليل الأخطاء العشوائية وزيادة الثقة في النتيجة',ok:true,why:'صح: تكرار القياس يقلل أثر الأخطاء'},{t:'لأن الكاشف يتغير لونه في كل مرة بدرجة مختلفة عن المرة السابقة'},{t:'لنستهلك كمية أكبر من الحمض في كل تكرار'}]}
   ];
@@ -5315,7 +5319,7 @@ slide({id:'method',ch:4,title:'حسابات المعايرة: ثلاث خطوا�
 
 /* 20 example 3-9 */
 chainSlide({id:'ex39',ch:4,title:'مثال ٣-٩: تركيز الحمض من المعايرة',
- eq:'NaOH + HCl → NaCl + H<sub>2</sub>O',eqSize:34,data:'وُجد أن <b class="num">20 mL</b> من حمض HCl تعادل <b class="num">25 mL</b> من محلول NaOH تركيزه <b class="num">0.10 mol/L</b>. ما التركيز المولي لـ HCl؟',
+ eq:'NaOH(aq) + HCl(aq) → NaCl(aq) + H<sub>2</sub>O(l)',eqSize:30,dataSize:20,data:'تمّت مُعايرة محلول من حمض الهيدروكلوريك باستخدام محلول قياسي من هيدروكسيد الصوديوم. فوُجد أن <b class="num">20 mL</b> من الحمض تُعادل <b class="num">25 mL</b> من محلول <span class="num">NaOH</span>، تركيزه المولي <b class="num">0.10 mol/L</b>. ما التركيز المولي لمحلول حمض الهيدروكلوريك؟',
  labels:['المعطى (NaOH)','n(NaOH)','n(HCl)','C(HCl)'],first:'C = 0.10<br>V = 25 mL',
  steps:[{n:'e1',q:'n(NaOH) = C × V',u:'mol',lab:'n =',a:0.0025,t:0.00003,w:'✓ 0.10 × 0.025 = 0.0025 mol',h:'حوّل 25 mL إلى 0.025 L ثم اضرب',fill:'0.0025 mol'},{n:'e2',q:'n(HCl) من النسبة 1 : 1',u:'mol',lab:'n =',a:0.0025,t:0.00003,w:'✓ النسبة 1 : 1 فالعدد نفسه 0.0025 mol',h:'1 mol من NaOH تعادل 1 mol من HCl',fill:'0.0025 mol'},{n:'e3',q:'C(HCl) = n ÷ V',u:'mol/L',lab:'C =',a:0.125,t:0.002,w:'✓ 0.0025 ÷ 0.020 = 0.125 mol/L',h:'اقسم على 0.020 L (حجم الحمض)',fill:'0.125 mol/L'}],
  side:'<div class="defc gold" style="flex:none"><b>النسبة من المعادلة</b><span>HCl : NaOH = <b>1 : 1</b></span></div>',
@@ -5324,7 +5328,7 @@ chainSlide({id:'ex39',ch:4,title:'مثال ٣-٩: تركيز الحمض من ا�
 
 /* 21 example 3-10: a 1 : 2 ratio */
 chainSlide({id:'ex310',ch:4,title:'مثال ٣-١٠: نسبة ١ : ٢',
- eq:'H<sub>2</sub>SO<sub>4</sub> + 2KOH → K<sub>2</sub>SO<sub>4</sub> + 2H<sub>2</sub>O',eqSize:30,data:'تمت معايرة <b class="num">16.7 mL</b> من H<sub>2</sub>SO<sub>4</sub> تركيزه <b class="num">0.015 mol/L</b> بمحلول KOH تركيزه <b class="num">0.05 mol/L</b>. ما حجم محلول KOH الذي عادل الحمض؟',
+ eq:'H<sub>2</sub>SO<sub>4</sub>(aq) + 2KOH(aq) → K<sub>2</sub>SO<sub>4</sub>(aq) + 2H<sub>2</sub>O(l)',eqSize:26,dataSize:20,data:'تمّت معايرة <b class="num">16.7 mL</b> من محلول من حمض الكبريتيك، تركيزه المولي <b class="num">0.015 mol/L</b>، بمحلول من هيدروكسيد البوتاسيوم القياسي، تركيزه <b class="num">0.05 mol/L</b>. ما حجم محلول <span class="num">KOH</span> الذي عادله حمض الكبريتيك؟',
  labels:['المعطى (حمض)','n(H₂SO₄)','n(KOH)','V(KOH)'],first:'C = 0.015<br>V = 16.7 mL',
  steps:[{n:'e1',q:'n(H<sub>2</sub>SO<sub>4</sub>) = C × V',u:'mol',lab:'n =',a:0.015*0.0167,t:0.000004,w:'✓ 0.015 × 0.0167 = 0.00025 mol (2.51 × 10⁻⁴)',h:'حوّل 16.7 mL إلى L: 0.0167 ثم اضرب. اكتب 0.00025',fill:'2.51×10<sup>-4</sup>'},{n:'e2',q:'n(KOH) من النسبة 1 : 2',u:'mol',lab:'n =',a:0.015*0.0167*2,t:0.000008,w:'✓ × 2 = 0.0005 mol (5.02 × 10⁻⁴)',h:'1 mol من الحمض تعادل 2 mol من KOH. اكتب 0.0005',fill:'5.02×10<sup>-4</sup>'},{n:'e3',q:'V(KOH) = n ÷ C',u:'mL',lab:'V =',a:10.0,t:0.15,w:'✓ 5.02×10⁻⁴ ÷ 0.05 = 0.01 L = 10 mL',h:'اقسم على 0.05 ثم حوّل إلى mL',fill:'10 mL'}],
  side:'<div class="defc gold" style="flex:none"><b>النسبة من المعادلة</b><span>H<sub>2</sub>SO<sub>4</sub> : KOH = <b>1 : 2</b></span></div>',
@@ -5333,15 +5337,15 @@ chainSlide({id:'ex310',ch:4,title:'مثال ٣-١٠: نسبة ١ : ٢',
 
 /* 22 question 3-18 */
 rowsSlide({id:'q318',ch:4,title:'سؤال ٣-١٨: تركيز حمض الكبريتيك',
- intro:'تفاعل <b class="num">20 mL</b> من NaOH تركيزه <b class="num">0.1 mol/L</b> مع <b class="num">22.7 mL</b> من حمض الكبريتيك: <span class="num">2NaOH + H<sub>2</sub>SO<sub>4</sub> → Na<sub>2</sub>SO<sub>4</sub> + 2H<sub>2</sub>O</span>. احسب تركيز الحمض بالخطوات:',
- rows:[{n:'a',q:'أ. عدد مولات NaOH في 20 mL',u:'mol',lab:'n =',a:0.002,t:0.00003,w:'✓ 0.1 × 0.020 = 0.002 mol',h:'n = C × V (بالـ L)'},{n:'b',q:'ب. عدد مولات H<sub>2</sub>SO<sub>4</sub> لكل 1 mol من NaOH',u:'mol',lab:'=',a:0.5,t:0.005,w:'✓ النسبة H₂SO₄ : NaOH = 1 : 2 = 0.5',h:'انظر إلى المعاملات في المعادلة'},{n:'c',q:'ج. عدد مولات H<sub>2</sub>SO<sub>4</sub> المتفاعلة',u:'mol',lab:'n =',a:0.001,t:0.000015,w:'✓ 0.002 × 0.5 = 0.001 mol',h:'اضرب نتيجة (أ) في نتيجة (ب)'},{n:'d',q:'د. التركيز المولي لحمض الكبريتيك',u:'mol/L',lab:'C =',a:0.001/0.0227,t:0.0007,w:'✓ 0.001 ÷ 0.0227 = 0.044 mol/L',h:'اقسم على 22.7 mL = 0.0227 L'}],
+ intro:'في عملية مُعايَرة، تفاعل <b class="num">20 mL</b> من محلول هيدروكسيد الصوديوم تركيزه <b class="num">0.1 mol/L</b> مع <b class="num">22.7 mL</b> من حمض الكبريتيك.<br><span class="num">2NaOH(aq) + H<sub>2</sub>SO<sub>4</sub>(aq) → Na<sub>2</sub>SO<sub>4</sub>(aq) + 2H<sub>2</sub>O(l)</span><br>استخدم الخطوات الآتية، لتحسب تركيز حمض الكبريتيك المُستخدَم في المُعايَرة.',
+ rows:[{n:'a',q:'أ. احسب عدد مولات هيدروكسيد الصوديوم في <span class="num">20 mL</span> من محلوله.',u:'mol',lab:'n =',a:0.002,t:0.00003,w:'✓ 0.1 × 0.020 = 0.002 mol',h:'n = C × V (بالـ L)'},{n:'b',q:'ب. ما نسبة <span class="num">H<sub>2</sub>SO<sub>4</sub> : NaOH</span> من المعادلة السابقة.',u:'mol',lab:'=',a:0.5,t:0.005,w:'✓ النسبة H₂SO₄ : NaOH = 1 : 2 = 0.5',h:'انظر إلى المعاملات في المعادلة'},{n:'c',q:'ج. اكتب عدد مولات <span class="num">H<sub>2</sub>SO<sub>4</sub></span> التي تتفاعل مع القيمة التي حصلت عليها في الجزئية (أ).',u:'mol',lab:'n =',a:0.001,t:0.000015,w:'✓ 0.002 × 0.5 = 0.001 mol',h:'اضرب نتيجة (أ) في نتيجة (ب)'},{n:'d',q:'د. احسب التركيز المولي لحمض الكبريتيك.',u:'mol/L',lab:'C =',a:0.001/0.0227,t:0.0007,w:'✓ 0.001 ÷ 0.0227 = 0.044 mol/L',h:'اقسم على 22.7 mL = 0.0227 L'}],
  side:warnHTML({sm:true,t:'انتبه للنسبة',h:'2NaOH : 1H<sub>2</sub>SO<sub>4</sub> ← عدد مولات الحمض <b>نصف</b> عدد مولات القاعدة.'}),
  gbar:'<b>0.044 mol/L</b>. الخطوات: مولات القاعدة ← نسبة ← مولات الحمض ← ÷ الحجم.',
  note:'<ul><li>كتاب الطالب سؤال ٣-١٨ (ص٧٦). الإجابة: ٠٫٠٠٢ mol، ٠٫٥، ٠٫٠٠١ mol، ٠٫٠٤٤ mol/L.</li></ul>'});
 
 /* 23 question 3-19: the volume of acid */
 chainSlide({id:'q319',ch:4,title:'سؤال ٣-١٩: حجم الحمض',
- eq:'NaOH + HCl → NaCl + H<sub>2</sub>O',eqSize:34,data:'تمت معايرة <b class="num">25 mL</b> من NaOH تركيزه <b class="num">0.1 mol/L</b> مع HCl تركيزه <b class="num">0.2 mol/L</b>. احسب حجم الحمض المستخدم بالـ mL.',
+ eq:'NaOH(aq) + HCl(aq) → NaCl(aq) + H<sub>2</sub>O(l)',eqSize:30,dataSize:20,data:'تمّت معايرة <b class="num">25 mL</b> من محلول هيدروكسيد الصوديوم تركيزه <b class="num">0.1 mol/L</b>، مع محلول من حمض الهيدروكلوريك تركيزه <b class="num">0.2 mol/L</b>. احسب بالـ <span class="num">mL</span> حجم حمض الهيدروكلوريك الذي استُخدم في المُعايَرة.',
  labels:['المعطى (NaOH)','n(NaOH)','n(HCl)','V(HCl)'],first:'C = 0.1<br>V = 25 mL',
  steps:[{n:'e1',q:'n(NaOH) = C × V',u:'mol',lab:'n =',a:0.0025,t:0.00003,w:'✓ 0.1 × 0.025 = 0.0025 mol',h:'حوّل 25 mL إلى 0.025 L',fill:'0.0025 mol'},{n:'e2',q:'n(HCl) من النسبة 1 : 1',u:'mol',lab:'n =',a:0.0025,t:0.00003,w:'✓ النسبة 1 : 1',h:'1 mol HCl لكل 1 mol NaOH',fill:'0.0025 mol'},{n:'e3',q:'V(HCl) = n ÷ C',u:'mL',lab:'V =',a:12.5,t:0.15,w:'✓ 0.0025 ÷ 0.2 = 0.0125 L = 12.5 mL',h:'V = n ÷ C ثم حوّل إلى mL',fill:'12.5 mL'}],
  side:remHTML({sm:true,tag:'تحقق',t:'تحقق من المنطق',h:'الحمض أقوى تركيزاً (0.2 مقابل 0.1) فنحتاج حجماً <b>أقل</b> منه من القاعدة (12.5 &lt; 25).'}),
@@ -5350,7 +5354,7 @@ chainSlide({id:'q319',ch:4,title:'سؤال ٣-١٩: حجم الحمض',
 
 /* 24 question 3-20: calcium carbonate with the acid (the deck's worked example) */
 chainSlide({id:'q320',ch:4,title:'سؤال ٣-٢٠: مادة صلبة مع الحمض',
- eq:'CaCO<sub>3</sub>(s) + 2HCl(aq) → CaCl<sub>2</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)',eqSize:26,data:'أذاب طالب <b class="num">10.0 g</b> من كربونات الكالسيوم في <b class="num">250 mL</b> من حمض HCl. احسب تركيز الحمض المستخدم في التفاعل. <span class="num">C = 12 ، O = 16 ، Ca = 40</span>',
+ eq:'CaCO<sub>3</sub>(s) + 2HCl(aq) → CaCl<sub>2</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)',eqSize:26,dataSize:20,data:'أذاب طالب <b class="num">10.0 g</b> من كربونات الكالسيوم في <b class="num">250 mL</b> من حمض الهيدروكلوريك. (الكتلة الذرّية النسبية: <span class="num">C = 12، O = 16، Ca = 40</span>). احسب التركيز المولي <span class="num">(mol/L)</span> لحمض الهيدروكلوريك المُستخدَم في التفاعُل.',
  labels:['المعطى','n(CaCO₃)','n(HCl)','C(HCl)'],first:'m = 10.0 g<br>V = 250 mL',
  steps:[{n:'e1',q:'n(CaCO<sub>3</sub>) = m ÷ Mr',u:'mol',lab:'n =',a:0.1,t:0.002,w:'✓ Mr = 100 ← 10.0 ÷ 100 = 0.1 mol',h:'Mr(CaCO₃) = 40 + 12 + 3 × 16 = 100',fill:'0.1 mol'},{n:'e2',q:'n(HCl) من النسبة 1 : 2',u:'mol',lab:'n =',a:0.2,t:0.003,w:'✓ 0.1 × 2 = 0.2 mol',h:'1 mol من CaCO₃ تتفاعل مع 2 mol من HCl',fill:'0.2 mol'},{n:'e3',q:'C(HCl) = n ÷ V',u:'mol/L',lab:'C =',a:0.8,t:0.01,w:'✓ 0.2 ÷ 0.25 = 0.8 mol/L',h:'اقسم على 0.25 L',fill:'0.8 mol/L'}],
  side:'<div class="defc gold" style="flex:none"><b>معطى صلب</b><span>نبدأ من الكتلة (n = m ÷ Mr) بدل C × V، وبقية الخطوات نفسها.</span></div>',
@@ -5486,14 +5490,13 @@ slide({id:'map',ch:6,title:'الخريطة الكبرى: كل حسابات ال�
 /* 31 end-of-unit question 5 */
 slide({id:'q5',ch:6,title:'سؤال ٥ نهاية الوحدة',tag:'أجب',
  html:function(){return `<div style="display:flex;gap:16px;flex:1;align-items:stretch">
-  <div class="frm brk" style="width:470px;flex:none;padding:12px 18px;gap:7px;justify-content:flex-start"><div style="font-size:23px;font-weight:800;color:var(--cyan)">أ</div>
-   <p class="lead" style="margin:0;font-size:21px;line-height:1.5">أُذيب <b class="num">2 g</b> من NaOH في الماء لتحضير محلول حجمه النهائي <b class="num">250 mL</b>. <span class="num">Na = 23 ، H = 1 ، O = 16</span></p>
-   ${qline('١. تركيز المحلول بالـ g/L',[['p1','g/L','C =']])}${qline('٢. تركيزه بالـ mol/L',[['p2','mol/L','C =']])}<div class="fb fa1" style="min-height:24px;text-align:center"></div></div>
-  <div class="frm brk" style="flex:1;min-width:0;padding:12px 18px;gap:7px;justify-content:flex-start"><div style="font-size:23px;font-weight:800;color:var(--cyan)">ب: معايرة KOH بحمض الكبريتيك</div>
-   <p class="lead" style="margin:0;font-size:20px;line-height:1.45">وُضعت <b class="num">25 mL</b> من KOH في دورق مخروطي مع الكاشف، وتمت معادلتها بـ <b class="num">23.6 mL</b> من H<sub>2</sub>SO<sub>4</sub> تركيزه <b class="num">0.1 mol/L</b>.</p>
-   <div class="pqx" id="x1"><div style="font-size:19px;font-weight:700">١. الأداة التي قاست 25 mL بدقة:</div><div class="sel"><button type="button" data-ok="1">الماصة</button><button type="button" data-ok="0">السحاحة</button><button type="button" data-ok="0">المخبار المدرج</button></div></div>
-   <div class="pqx" id="x2"><div style="font-size:19px;font-weight:700">٢. الأداة التي أضافت الحمض بدقة:</div><div class="sel"><button type="button" data-ok="0">الماصة</button><button type="button" data-ok="1">السحاحة</button><button type="button" data-ok="0">القارورة الحجمية</button></div></div>
-   ${qline('٣. n(H<sub>2</sub>SO<sub>4</sub>)',[['p3','mol','n =']])}${qline('n(KOH) (النسبة 1 : 2)',[['p4','mol','n =']])}${qline('C(KOH)',[['p5','mol/L','C =']])}<div class="fb fa2" style="min-height:24px;text-align:center"></div>
+  <div class="frm brk" style="width:470px;flex:none;padding:12px 18px;gap:7px;justify-content:flex-start"><div style="font-size:23px;font-weight:800;color:var(--cyan)">٥ أ.</div>
+   <p class="lead" style="margin:0;font-size:19px;line-height:1.45">تمّت إذابة <b class="num">2 g</b> من هيدروكسيد الصوديوم في الماء لتحضير محلول بحجم نهائي يساوي <b class="num">250 mL</b>.</p>
+   <p class="lead" style="margin:0;font-size:18px;line-height:1.4">١. احسب تركيز محلول هيدروكسيد الصوديوم بالـ <span class="num">g/L</span>.</p>${qline('',[['p1','g/L','C =']])}<p class="lead" style="margin:0;font-size:18px;line-height:1.4">٢. احسب تركيز محلول هيدروكسيد الصوديوم بالـ <span class="num">mol/L</span>. (الكتلة الذرّية النسبية: <span class="num">Na = 23، H = 1، O = 16</span>)</p>${qline('',[['p2','mol/L','C =']])}<div class="fb fa1" style="min-height:24px;text-align:center"></div></div>
+  <div class="frm brk" style="flex:1;min-width:0;padding:12px 18px;gap:7px;justify-content:flex-start"><p class="lead" style="margin:0;font-size:16.5px;line-height:1.35"><b style="color:var(--cyan)">ب.</b> حُدّد تركيز مادة قلوية أخرى، هي محلول هيدروكسيد البوتاسيوم، باستخدام المُعايَرة.</p>
+   <div class="pqx" id="x1"><div style="font-size:16.5px;font-weight:700;line-height:1.35">١. تمّ وضع <span class="num">25 mL</span> من محلول هيدروكسيد البوتاسيوم في دورق مخروطيّ، ثم أُضيف إليه كاشف. سمِّ الأداة المُستخدَمة لقياس هذا الحجم المُحدّد بدقّة.</div><div class="sel"><button type="button" data-ok="1">الماصة</button><button type="button" data-ok="0">السحاحة</button><button type="button" data-ok="0">المخبار المدرج</button></div></div>
+   <div class="pqx" id="x2"><div style="font-size:16.5px;font-weight:700;line-height:1.35">٢. الحمض الذي استُخدم لمعايرة محلول هيدروكسيد البوتاسيوم هو حمض الكبريتيك. سمِّ الأداة المُستخدَمة لإضافة حمض الكبريتيك بشكل دقيق إلى محلول هيدروكسيد البوتاسيوم.</div><div class="sel"><button type="button" data-ok="0">الماصة</button><button type="button" data-ok="1">السحاحة</button><button type="button" data-ok="0">القارورة الحجمية</button></div></div>
+   <p class="lead" style="margin:0;font-size:16.5px;line-height:1.35">٣. تمّت معادلة <span class="num">25 mL</span> من هيدروكسيد البوتاسيوم بـ <span class="num">23.6 mL</span> من محلول من حمض الكبريتيك تركيزه <span class="num">0.1 mol/L</span>. احسب تركيز محلول هيدروكسيد البوتاسيوم بوحدة <span class="num">mol/L</span>.</p>${qline('n(H<sub>2</sub>SO<sub>4</sub>)',[['p3','mol','n =']])}${qline('n(KOH) (النسبة 1 : 2)',[['p4','mol','n =']])}${qline('C(KOH)',[['p5','mol/L','C =']])}<div class="fb fa2" style="min-height:24px;text-align:center"></div>
    <div class="gbar hide" id="gb" style="font-size:19px">(أ) 8 g/L و0.2 mol/L. (ب) C(KOH) = <b class="num">0.189 mol/L</b>.</div></div></div>`;},
  init:function(el){
   var d1=false, d2=false, d3=0;

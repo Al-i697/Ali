@@ -28,11 +28,11 @@ function bindMrCard(card,c){
 
 /* 17 race: question 3-3 */
 (function(){
-  var Q=[['أ','الأكسجين','O<sub>2</sub>',32],['ب','الأمونيا','NH<sub>3</sub>',17],['ج','ثاني أكسيد الكبريت','SO<sub>2</sub>',64],['د','الأوكتان','C<sub>8</sub>H<sub>18</sub>',114],
+  var Q=[['أ','الأكسجين','O<sub>2</sub>',32],['ب','الأمونيا','NH<sub>3</sub>',17],['ج','ثنائي أكسيد الكبريت','SO<sub>2</sub>',64],['د','الأوكتان','C<sub>8</sub>H<sub>18</sub>',114],
          ['هـ','حمض الكبريتيك','H<sub>2</sub>SO<sub>4</sub>',98],['و','بروميد البوتاسيوم','KBr',119],['ز','نترات النحاس (II)','Cu(NO<sub>3</sub>)<sub>2</sub>',187.5],['ح','كلوريد الألومنيوم','AlCl<sub>3</sub>',133.5]];
   slide({id:'race',ch:3,title:'سباق الفصل: احسب Mr',tag:'مسابقة',
-   html:function(){return '<div class="col grow" style="gap:10px"><div class="chips" style="gap:8px;direction:ltr;justify-content:center">'+['H','C','N','O','S','Al','Cl','K','Br','Cu'].map(function(s){return '<span class="pill" style="min-height:38px;padding:0 12px;font-size:20px;font-family:var(--font-display)">'+s+' = '+AR_T[s]+'</span>'}).join('')+'</div>'+
-    '<div class="rgrid">'+Q.map(function(q,i){return '<div class="rc" data-i="'+i+'"><div class="nm">'+q[0]+'. '+q[1]+'</div><div class="f">'+q[2]+'</div><div class="ans"></div>'+ninHTML('r'+i,'','sm')+'</div>'}).join('')+'</div></div>'+
+   html:function(){return '<div class="col grow" style="gap:10px"><div class="panel" style="padding:10px 20px"><p style="margin:0;font-size:21px;line-height:1.5">احسب كتل الصيغة النسبية (<span class="num">M<sub>r</sub></span>) للمواد الآتية (الكتل الذرّية النسبية: '+['H','C','N','O','Al','S','Cl','K','Cu','Br'].map(function(s){return '<span class="num">'+s+' = '+AR_T[s]+'</span>'}).join('، ')+'):</p></div>'+
+    '<div class="rgrid">'+Q.map(function(q,i){return '<div class="rc" data-i="'+i+'"><div class="nm">'+q[0]+'. '+q[1]+'</div> <div class="f">'+q[2]+'</div><div class="ans"></div>'+ninHTML('r'+i,'','sm')+'</div>'}).join('')+'</div></div>'+
     '<div class="teams"><div class="team"><div style="font-weight:700;font-size:21px">الفريق الأول</div><b class="num" id="tA">0</b><div class="pm"><button type="button" data-t="A" data-d="-1" aria-label="أنقص">−</button><button type="button" data-t="A" data-d="1" aria-label="زِد">+</button></div></div>'+
     '<div class="team b"><div style="font-weight:700;font-size:21px">الفريق الثاني</div><b class="num" id="tB">0</b><div class="pm"><button type="button" data-t="B" data-d="-1" aria-label="أنقص">−</button><button type="button" data-t="B" data-d="1" aria-label="زِد">+</button></div></div>'+
     '<p class="sm muted" id="left" style="text-align:center">٨ أسئلة متبقية</p></div>';},
@@ -151,10 +151,10 @@ function bindMrCard(card,c){
   ];
   var ORDER=[[0,1,2],[1,2,0],[2,0,1],[1,0,2],[0,2,1],[1,2,0],[2,0,1]];   /* the teacher removed card F (a C5 chain), so G and H keep the book's letters */
   slide({id:'q31',ch:4,title:'السؤال ٣-١: اكتب صيغة كل مخطط',tag:'اختر الصيغة',
-   html:function(){return '<div class="col grow" style="gap:10px"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">'+D.map(function(d,i){
+   html:function(){return '<div class="col grow" style="gap:8px"><div class="panel" style="padding:6px 18px;gap:1px;font-size:17px;line-height:1.4"><div>تُمثّل المُخطّطات أدناه من <span class="num">A</span> إلى <span class="num">H</span> الصيَغ البنائية لثمانية مُركّبات مختلفة.</div><div><b>أ.</b> ما نوع الصيغة البنائية الموجودة في المُركّبَين <span class="num">C</span> و <span class="num">G</span>؟</div><div><b>ب.</b> ما الاسم المُعطى لنوع الجُسيمات المُبيّنة في المُركّبات <span class="num">A</span> و <span class="num">B</span> و <span class="num">D</span> و <span class="num">E</span> و <span class="num">F</span> و <span class="num">H</span>؟</div><div><b>ج.</b> اكتب الصيغة الأبسط لكل مُركّب من <span class="num">A</span> إلى <span class="num">H</span>؟</div></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">'+D.map(function(d,i){
       var order=ORDER[i], opts=order.map(function(k){return d.opts[k]});
       return '<div class="qd" data-i="'+i+'"><div class="id">'+d.id+'</div><svg viewBox="0 0 240 150">'+d.svg+'</svg><div class="sel">'+opts.map(function(o,j){return '<button type="button" data-j="'+j+'"'+(o.replace(/<\/?sub>/g,'')===d.ans.replace(/[₀-₉]/g,function(c){return '₀₁₂₃₄₅₆₇₈₉'.indexOf(c)})?' data-ok="1"':'')+'>'+o+'</button>'}).join('')+'</div></div>'}).join('')+
-    '</div><div style="display:flex;gap:14px;align-items:center"><button class="btn acc sm" type="button" id="typ">ما نوع الجسيمات؟</button><div class="fb" style="flex:1;min-height:30px;font-size:21px"></div></div></div>';},
+    '</div><div style="display:flex;gap:14px;align-items:center"><button class="btn acc sm" type="button" id="typ">إجابة (أ) و(ب)</button><div class="fb" style="flex:1;min-height:30px;font-size:21px"></div></div></div>';},
    init:function(el){
     var done=0;
     D.forEach(function(d,i){

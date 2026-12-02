@@ -1,10 +1,16 @@
 /* ---------- deck C: exercise 3-1 (a), the concept map (deck slides 14 and 15) ---------- */
 slide({id:'ex31a',ch:4,title:'تمرين ٣-١ (أ): العلاقات النسبية للذرات',tag:'أكمل الفراغات',
  html:function(){
-  var sents=[['C','يُستخدم نظير الكربون','12','كمقياس للكتلة الذرية النسبية.'],['C,He','تساوي كتلة ذرة الكربون','3','أضعاف كتلة ذرة الهيليوم.'],['He,H','تساوي كتلة ذرة الهيليوم','4','أضعاف كتلة ذرة الهيدروجين.'],['N,Li','تساوي كتلة ذرة النيتروجين','2','ضعفَي كتلة ذرة الليثيوم.']];
-  return '<div class="col grow" style="gap:12px;justify-content:flex-start"><div class="frm brk" style="padding:12px 14px"><svg id="nl" viewBox="0 0 1160 112" style="width:100%;height:auto" aria-label="خط أعداد من ١ إلى ١٤"></svg></div>'+
+  /* the four boxes printed in the activity book (p36): the blanks are numbers or words, filled here with a box or a list */
+  function sel(id,opts){return '<select class="bsel" data-n="'+id+'" aria-label="املأ الفراغ"><option value="">........</option>'+opts.map(function(o){return '<option value="'+o+'">'+o+'</option>'}).join('')+'</select>'}
+  var EL=['الهيدروجين','الهيليوم','الليثيوم','الكربون','النيتروجين'], WD=['النسبية','المطلقة','الفعلية'];
+  var boxes=[['C','يُستخدَم نظير الكربون '+ninHTML('b1','','sm')+' كمقياس للكتلة الذرّية '+sel('b2',WD)+'.'],
+             ['C,He','تُساوي كتلة ذرّة واحدة من الكربون '+ninHTML('b3','','sm')+' أضعاف كتلة ذرّة واحدة من '+sel('b4',EL)+'.'],
+             ['He,H','تُساوي كتلة ذرّة واحدة من '+sel('b5',EL)+' '+ninHTML('b6','','sm')+' أضعاف كتلة ذرّة واحدة من الهيدروجين.'],
+             ['N,Li','تُساوي كتلة ذرّة واحدة من '+sel('b7',EL)+' ضِعفَي كتلة ذرّة واحدة من '+sel('b8',EL)+'.']];
+  return '<div class="col grow" style="gap:10px;justify-content:flex-start"><div class="panel" style="padding:8px 18px"><p class="lead" style="margin:0;font-size:22px"><b style="color:var(--cyan)">أ.</b> املأ الفراغات في المُخطّط الآتي:</p></div><div class="frm brk" style="padding:12px 14px"><svg id="nl" viewBox="0 0 1160 112" style="width:100%;height:auto" aria-label="خط أعداد من ١ إلى ١٤"></svg></div>'+
    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'+
-   sents.map(function(s,i){return '<div class="frm brk sent" data-e="'+s[0]+'" style="padding:12px 16px;gap:8px;background:rgba(var(--t2),.08)"><div style="font-size:23px;line-height:1.6">'+s[1]+' <span style="display:inline-block;vertical-align:middle">'+ninHTML('s'+i,'','sm')+'</span> '+s[3]+'</div><div class="fb" style="min-height:24px;font-size:19px"></div></div>'}).join('')+'</div></div>';
+   boxes.map(function(b,i){return '<div class="frm brk sent" data-e="'+b[0]+'" style="padding:12px 16px;gap:8px;background:rgba(var(--t2),.08)"><div style="font-size:22px;line-height:1.9">'+b[1]+'</div><div class="fb" style="min-height:24px;font-size:19px"></div></div>'}).join('')+'</div></div>';
  },
  init:function(el){
   var E=[['H',1],['He',4],['Li',7],['C',12],['N',14]], hl={};
@@ -15,13 +21,16 @@ slide({id:'ex31a',ch:4,title:'تمرين ٣-١ (أ): العلاقات النسب
     $('#nl',el).innerHTML=s;
   }
   line();
-  var ans=[12,3,4,2];
-  $$('.sent',el).forEach(function(s,i){
-    var fb=$('.fb',s);
-    bindNum($('.nin',s),ans[i],0.01,function(ok){
-      if(ok){say(fb,'✓','ok'); s.getAttribute('data-e').split(',').forEach(function(e){hl[e]=true}); line()}
-      else say(fb,'✗ فكّر في الأرقام على خط الأعداد','bad');
-    });
+  /* the right word or number for each blank; a box is done when all its blanks are right */
+  var KEY={b1:12,b2:'النسبية',b3:3,b4:'الهيليوم',b5:'الهيليوم',b6:4,b7:'النيتروجين',b8:'الليثيوم'};
+  $$('.sent',el).forEach(function(s){
+    var fb=$('.fb',s), left=0;
+    function got(){ left--; if(!left){ say(fb,'✓','ok'); s.getAttribute('data-e').split(',').forEach(function(e){hl[e]=true}); line() } }
+    $$('.nin',s).forEach(function(n){ left++; bindNum(n,KEY[n.getAttribute('data-n')],0.01,function(ok){ if(ok) got(); else say(fb,'✗ فكّر في الأرقام على خط الأعداد','bad') }) });
+    $$('select.bsel',s).forEach(function(sl){ left++; sl.addEventListener('change',function(){
+      if(!sl.value) return;
+      if(sl.value===KEY[sl.getAttribute('data-n')]){ sl.disabled=true; sl.classList.add('ok'); got() } else { sl.classList.add('bad'); later(function(){sl.classList.remove('bad'); sl.value=''},500); say(fb,'✗ راجع الشكل وفكّر في كتل الذرات','bad') }
+    }) });
   });
  },
  note:'<ul><li>عرضك (شريحتا ١٤ و١٥) وكتاب النشاط ص٣٦: الإجابات ١٢، ٣، ٤، ٢.</li><li>الأرقام على خط الأعداد = Ar (H=١، He=٤، Li=٧، C=١٢، N=١٤).</li></ul>'});

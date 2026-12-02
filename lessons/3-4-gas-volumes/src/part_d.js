@@ -33,8 +33,9 @@ slide({id:'flow34',ch:4,title:'خريطة الحل: من المعطى إلى ا�
 
 /* 18 question 3-15: sodium with water */
 chainSlide({id:'q315',ch:4,title:'سؤال ٣-١٥: كتلة ← حجم غاز',
- eq:'2Na(s) + 2H<sub>2</sub>O(l) → 2NaOH(aq) + H<sub>2</sub>(g)',eqSize:30,
- data:'أُضيف <b class="num">0.5 g</b> من فلز الصوديوم إلى فائض من الماء. كم mL من غاز H<sub>2</sub> ينتج عند درجة حرارة الغرفة والضغط القياسي؟ <span class="num">(Na = 23)</span>',
+ pre:'عند إضافة الصوديوم إلى الماء، ينتج محلول هيدروكسيد الصوديوم وغاز الهيدروجين.',
+ eq:'2Na(s) + 2H<sub>2</sub>O(l) → 2NaOH(aq) + H<sub>2</sub>(g)',eqSize:30,dataSize:20,
+ data:'إذا أضيف <span class="num">0.5 g</span> من فلزّ الصوديوم إلى فائض من الماء عند درجة حرارة الغرفة والضغط القياسي، فكم يبلغ حجم غاز الهيدروجين الناتج بالـ <span class="num">mL</span>؟ (الكتلة الذرّية النسبية: <span class="num">Na = 23</span>؛ <span class="num">1 mol</span> من أي غاز عند درجة حرارة الغرفة والضغط القياسي يشغل حجمًا يساوي <span class="num">24 L</span>).',
  labels:['المعطى','n(Na)','n(H₂)','V(H₂)'],first:'m = 0.5 g',
  steps:[{n:'s1',q:'n(Na) = الكتلة ÷ Mr',u:'mol',lab:'n =',a:0.5/23,t:0.0002,w:'✓ 0.5 ÷ 23 = 0.0217 mol',h:'اقسم 0.5 على 23',fill:'0.0217 mol'},
         {n:'s2',q:'n(H<sub>2</sub>) من نسبة المعادلة (2 : 1)',u:'mol',lab:'n =',a:0.5/23/2,t:0.0001,w:'✓ 0.0217 ÷ 2 = 0.0109 mol',h:'2 mol من Na تعطي 1 mol من H₂',fill:'0.0109 mol'},
@@ -57,15 +58,17 @@ chainSlide({id:'zn',ch:4,title:'ورقة العمل ٣-٥ (١ ج): الخارص�
 
 /* 20 end-of-unit question 4: magnesium nitrate */
 slide({id:'mgno3',ch:4,title:'سؤال ٤ نهاية الوحدة: نترات الماغنيسيوم',tag:'كتلة ← غاز وغاز ← غاز',
- html:function(){return `<div style="display:flex;gap:18px;flex:1;align-items:stretch">
-  <div class="frm brk" style="flex:1;min-width:0;padding:12px 20px;gap:8px;justify-content:flex-start"><div style="font-size:23px;font-weight:800;color:var(--cyan)">أ</div>
-   <div class="bigeq" style="font-size:25px;color:var(--gold)">2Mg(NO<sub>3</sub>)<sub>2</sub>(s) → 2MgO(s) + 4NO<sub>2</sub>(g) + O<sub>2</sub>(g)</div>
-   <p class="lead" style="margin:0;font-size:21px;line-height:1.5">تفككت عينة من نترات الماغنيسيوم كتلتها <b class="num">2.96 g</b> <span class="num">(Mg = 24 ، N = 14 ، O = 16)</span>.</p>
-   ${qline('١. عدد مولات Mg(NO<sub>3</sub>)<sub>2</sub>',[['g1','mol','n =']])}${qline('٢. حجم NO<sub>2</sub> الناتج',[['g2','mL','V =']])}${qline('٣. حجم O<sub>2</sub> الناتج',[['g3','mL','V =']])}<div class="fb fa1" style="min-height:24px;text-align:center"></div></div>
-  <div class="frm brk" style="width:430px;flex:none;padding:12px 20px;gap:8px;justify-content:flex-start"><div style="font-size:23px;font-weight:800;color:var(--cyan)">ب</div>
-   <div class="bigeq" style="font-size:25px;color:var(--gold)">2NO<sub>2</sub> + 4H<sub>2</sub> → N<sub>2</sub> + 4H<sub>2</sub>O</div>
-   <p class="lead" style="margin:0;font-size:21px;line-height:1.5">إذا تم تحويل <b class="num">24 L</b> من NO<sub>2</sub> بهذه الطريقة:</p>
-   ${qline('١. حجم H<sub>2</sub> اللازم',[['h1','L','V =']])}${qline('٢. حجم N<sub>2</sub> الناتج',[['h2','L','V =']])}<div class="fb fa2" style="min-height:24px;text-align:center"></div>
+ html:function(){return `<div style="display:flex;gap:16px;flex:1;align-items:stretch">
+  <div class="frm brk" style="flex:1;min-width:0;padding:10px 18px;gap:7px;justify-content:flex-start">
+   <p class="lead" style="margin:0;font-size:19px;line-height:1.45">تتفكّك نترات الماغنيسيوم عند تسخينها لتكوّن أكسيد الماغنيسيوم وثاني أكسيد النيتروجين والأكسجين وفقًا للمعادلة الآتية:</p>
+   <div class="bigeq" style="font-size:24px;color:var(--gold)">2Mg(NO<sub>3</sub>)<sub>2</sub>(s) → 2MgO(s) + 4NO<sub>2</sub>(g) + O<sub>2</sub>(g)</div>
+   <p class="lead" style="margin:0;font-size:19px;line-height:1.45"><b style="color:var(--cyan)">أ.</b> في تجربة، تفكّكت عيّنة من نترات الماغنيسيوم كتلتها <span class="num">2.96 g</span>.</p>
+   ${qline('١. احسب عدد مولات <span class="num">Mg(NO<sub>3</sub>)<sub>2</sub></span> في <span class="num">2.96 g</span>. (الكتلة الذرّية النسبية: <span class="num">Mg = 24، N = 14، O = 16</span>)',[['g1','mol','n =']])}${qline('٢. احسب حجم غاز ثاني أكسيد النيتروجين الناتج عند درجة حرارة الغرفة والضغط القياسي.',[['g2','mL','V =']])}${qline('٣. احسب حجم غاز الأكسجين الناتج عند درجة حرارة الغرفة والضغط القياسي.',[['g3','mL','V =']])}<div class="fb fa1" style="min-height:24px;text-align:center"></div></div>
+  <div class="frm brk" style="width:470px;flex:none;padding:10px 18px;gap:7px;justify-content:flex-start">
+   <p class="lead" style="margin:0;font-size:19px;line-height:1.45"><b style="color:var(--cyan)">ب.</b> يُعدّ ثاني أكسيد النيتروجين غازًا سامًّا. ويمكن تحويله إلى غازات أخرى غير ضارّة، بجعله يتفاعل مع الهيدروجين بواسطة عامل حفّاز ساخن. والمعادلة الكلّية لهذه العملية هي:</p>
+   <div class="bigeq" style="font-size:24px;color:var(--gold)">2NO<sub>2</sub>(g) + 4H<sub>2</sub>(g) → N<sub>2</sub>(g) + 4H<sub>2</sub>O(g)</div>
+   <p class="lead" style="margin:0;font-size:19px;line-height:1.45">إذا تمّ تحويل <span class="num">24 L</span> من <span class="num">NO<sub>2</sub></span> عند درجة حرارة الغرفة والضغط القياسي:</p>
+   ${qline('١. فما حجم غاز الهيدروجين اللازم للتفاعُل؟',[['h1','L','V =']])}${qline('٢. ما حجم غاز النيتروجين الناتج؟',[['h2','L','V =']])}<div class="fb fa2" style="min-height:24px;text-align:center"></div>
    <div class="gbar hide" id="gb" style="font-size:19px">(أ) كتلة ← مولات ← نسبة ← حجم. (ب) غازات فقط: <b>نسبة الحجوم</b> مباشرة.</div></div></div>`;},
  init:function(el){
   var d1=false, d2=false;

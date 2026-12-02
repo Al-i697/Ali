@@ -3,13 +3,14 @@
 /* 9 Question 3-2 (the phosphorus exercise now has its own slide, next) */
 slide({id:'q32',ch:2,title:'كم مرة أثقل من الهيدروجين؟',tag:'تمرين',
  html:function(){
-  var rows=[['ذرة الهيليوم He','6.68 × 10<sup>−24</sup> g'],['ذرة الكربون C','1.99 × 10<sup>−23</sup> g'],['ذرة الأكسجين O','2.66 × 10<sup>−23</sup> g'],['ذرة اليورانيوم U','3.97 × 10<sup>−22</sup> g']];
-  return '<div class="col grow" style="gap:12px;justify-content:flex-start"><p class="sm muted" style="font-size:21px">متوسط كتلة ذرة H = <span class="num">1.67 × 10<sup>−24</sup></span> g. قرّب إجابتك لأقرب عدد صحيح (السؤال ٣-٢).</p>'+
-   rows.map(function(r,i){return '<div class="panel" style="display:flex;align-items:center;gap:18px;padding:12px 22px"><span style="font-size:26px;font-weight:700;width:200px">'+r[0]+'</span><span class="eq" style="font-size:28px;width:250px">'+r[1]+'</span>'+ninHTML('q'+i,'','sm')+'<div class="fb" style="flex:1;min-height:0;font-size:20px"></div></div>'}).join('')+'</div>';
+  /* printed in the book (p58) as: «يبلغ متوسّط كتلة ذرّة الهيدروجين 1.67 × 10-24 g. كم مرّة تكون الذرّات الآتية أثقل قياسًا على ذرّة الهيدروجين؟ قرّب إجابتك إلى أقرب عدد صحيح.» then أ–د */
+  var rows=[['أ.','ذرّة الهيليوم','6.68×10<sup>−24</sup> g'],['ب.','ذرّة الكربون','1.99×10<sup>−23</sup> g'],['ج.','ذرّة الأكسجين','2.66×10<sup>−23</sup> g'],['د.','ذرّة اليورانيوم','3.97×10<sup>−22</sup> g']];
+  return '<div class="col grow" style="gap:8px;justify-content:flex-start"><div class="panel" style="padding:8px 22px;gap:4px"><p style="margin:0;font-size:21px;line-height:1.5">يبلغ مُتوسِّط كتلة ذرّة الهيدروجين <span class="num">1.67 × 10<sup>−24</sup> g</span>.<br>كم مرّة تكون الذرّات الآتية أثقل قياسًا على ذرّة الهيدروجين؟<br>قرّب إجابتك إلى أقرب عدد صحيح.</p></div>'+
+   rows.map(function(r,i){return '<div class="panel" style="display:flex;align-items:center;gap:14px;padding:7px 22px"><span style="font-size:25px;font-weight:700;flex:none;width:420px">'+r[0]+' '+r[1]+' (<span class="num">'+r[2]+'</span>)</span>'+ninHTML('q'+i,'','sm')+'<div class="fb" style="flex:1;min-height:0;font-size:20px"></div></div>'}).join('')+'</div>';
  },
  init:function(el){
   var rows=[[4,0.5,'٦٫٦٨ ÷ ١٫٦٧ ≈ ٤'],[12,0.6,'١١٫٩ ≈ ١٢'],[16,0.6,'١٥٫٩ ≈ ١٦'],[238,1.5,'٢٣٧٫٧ ≈ ٢٣٨']];
-  $$('.panel',el).slice(0,4).forEach(function(p,i){
+  $$('.panel',el).filter(function(p){return $('.nin',p)}).forEach(function(p,i){
     var fb=$('.fb',p); bindNum($('.nin',p),rows[i][0],rows[i][1],function(ok){ if(ok) say(fb,'✓ '+rows[i][2],'ok'); else say(fb,'قسّم على ١٫٦٧×١٠⁻٢٤','bad') });
   });
  },
@@ -195,16 +196,16 @@ function bindFlow(el,C,mode){
    {name:'كربونات الكالسيوم',f:'CaCO<sub>3</sub>',cnt:[['1','Ca²⁺'],['1','CO₃²⁻']],calc:'40 + 12 + (3 × 16)',mr:100},
    {name:'أكسيد الماغنيسيوم',f:'MgO',cnt:[['1','Mg²⁺'],['1','O²⁻']],calc:'24 + 16',mr:40},
    {name:'نترات الأمونيوم',f:'NH<sub>4</sub>NO<sub>3</sub>',cnt:[['1','NH₄⁺'],['1','NO₃⁻']],calc:'(2 × 14) + (4 × 1) + (3 × 16)',mr:80,hint:'NH₄⁺ فيه N و٤ H، و NO₃⁻ فيه N و٣ O'},
-   {name:'البروبانول',f:'C<sub>3</sub>H<sub>7</sub>OH',cnt:[['3','C'],['8','H'],['1','O']],calc:'(3 × 12) + (8 × 1) + 16',mr:60,hint:'عدّ ذرات H: ٧ + ١ من OH'}
+   {name:'بروبانول',f:'C<sub>3</sub>H<sub>7</sub>OH',cnt:[['3','C'],['8','H'],['1','O']],calc:'(3 × 12) + (8 × 1) + 16',mr:60,hint:'عدّ ذرات H: ٧ + ١ من OH'}
   ];
   function cntHTML(c){return c.map(function(x){return '<span class="xc"><b>'+x[0]+'</b> '+x[1]+'</span>'}).join('')}
   slide({id:'ex31b',ch:3,title:'تمرين ٣-١ (ب): أكمل الجدول',tag:'عدّ ثم احسب',
    html:function(){
-    return '<style>.slide[data-id=ex31b] .xg{display:grid;grid-template-columns:318px 1fr 1fr 150px;gap:4px 10px;align-items:center;align-content:start;direction:rtl}'+
+    return '<style>.slide[data-id=ex31b] .xg{display:grid;grid-template-columns:176px 150px 1fr 1fr 128px;gap:4px 8px;align-items:center;align-content:start;direction:rtl}'+
      '.slide[data-id=ex31b] .xh{font-size:16px;font-weight:800;color:var(--accent);padding:0 8px;line-height:1.1}'+
      '.slide[data-id=ex31b] .xr{display:contents}'+
      '.slide[data-id=ex31b] .xr>div{background:var(--paper);min-height:40px;padding:0 12px;display:flex;align-items:center;gap:8px}'+
-     '.slide[data-id=ex31b] .xr>div:first-child{border-radius:0 14px 14px 0;justify-content:space-between}'+
+     '.slide[data-id=ex31b] .xr>div:first-child{border-radius:0 14px 14px 0}.slide[data-id=ex31b] .xh2{grid-column:span 2}'+
      '.slide[data-id=ex31b] .xr>div:last-child{border-radius:14px 0 0 14px;justify-content:center}'+
      '.slide[data-id=ex31b] .xn{font-size:19px;white-space:nowrap}.slide[data-id=ex31b] .xf{font-family:var(--font-display);font-weight:800;font-size:25px;direction:ltr}'+
      '.slide[data-id=ex31b] .xc{display:inline-block;direction:ltr;background:rgba(10,24,52,.92);color:#fff;border-radius:8px;padding:1px 9px;font-size:20px;margin-inline-end:6px}.slide[data-id=ex31b] .xc b{color:var(--gold)}'+
@@ -212,10 +213,10 @@ function bindFlow(el,C,mode){
      '.slide[data-id=ex31b] .rv{border:0;border-radius:10px;padding:4px 12px;font:700 17px var(--font-body);background:var(--field);color:var(--field-ink);cursor:pointer}'+
      '.slide[data-id=ex31b] .xr.done>div{box-shadow:inset 0 0 0 2px rgba(120,220,150,.45)}'+
      '.slide[data-id=ex31b] .ars{display:flex;gap:8px;justify-content:center;direction:ltr;margin-bottom:2px}.slide[data-id=ex31b] .ars span{background:var(--field);color:var(--field-ink);border-radius:10px;padding:0 12px;font-size:18px}.slide[data-id=ex31b] .ars b{font-family:var(--font-display);margin-inline-start:6px}</style>'+
-     '<div class="col grow" style="gap:4px;justify-content:flex-start"><div class="ars">'+['H','C','N','O','Mg','Ca'].map(function(s){return '<span>'+s+'<b>'+AR_T[s]+'</b></span>'}).join('')+'</div>'+
-     '<div class="xg"><div class="xh">المادة والصيغة</div><div class="xh">عدد الذرات أو الأيونات في الصيغة</div><div class="xh">الحساب</div><div class="xh" style="text-align:center">Mr</div>'+
+     '<div class="col grow" style="gap:4px;justify-content:flex-start"><div class="panel" style="padding:6px 16px;gap:0"><p style="margin:0;font-size:19px;line-height:1.45"><b style="color:var(--cyan)">ب.</b> أكمل الفراغات في الجدول أدناه لمجموعة من الموادّ المُختلفة.<br>(الكتل الذرّية النسبية: '+['O','H','C','N','Ca','Mg'].map(function(s){return '<span class="num">'+s+' = '+AR_T[s]+'</span>'}).join('، ')+').</p></div>'+
+     '<div class="xg"><div class="xh">المادّة</div><div class="xh">الصيغة الكيميائية</div><div class="xh">أعداد الذرّات أو الأيونات الموجودة في الصيغة</div><div class="xh xh2">كتلة الصيغة النسبية</div>'+
      R.map(function(r,i){
-       return '<div class="xr'+(r.ex?' done':'')+'" data-i="'+i+'"><div><span class="xn">'+r.name+'</span><span class="xf">'+r.f+'</span></div>'+
+       return '<div class="xr'+(r.ex?' done':'')+'" data-i="'+i+'"><div><span class="xn">'+r.name+'</span></div><div><span class="xf">'+r.f+'</span></div>'+
         '<div class="xcnt">'+(r.ex?cntHTML(r.cnt):'<button class="rv" type="button">اعدّ أولاً ثم اضغط للتحقق</button>')+'</div>'+
         '<div class="xv num xcalc">'+(r.ex?r.calc+' = '+r.mr:'')+'</div>'+
         '<div>'+(r.ex?'<b class="xf" style="color:var(--ok)">'+r.mr+'</b>':ninHTML('x'+i,'','sm'))+'</div></div>';

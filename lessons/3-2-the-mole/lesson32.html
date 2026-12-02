@@ -3965,7 +3965,7 @@ function remHTML(o){ return cardHTML('rem',o) }
 /* The student's one-page summary of the lesson, printable (teacher's request, November 2026).
    A «ملخص الطالب للطباعة» button in the lesson index (or the key S) opens the page; «طباعة» prints it on one A4 sheet.
    Nothing is written twice: the page is assembled from what the lesson already says —
-     the goals (the goals slide), the lesson's own summary bullets («خلاصة الدرس» on the last slide), the definition / law / warning / reminder cards of the slides,
+     the goals (the goals slide; a goal button may carry data-short="…", a shorter wording for the one page), the lesson's own summary bullets («خلاصة الدرس» on the last slide), the definition / law / warning / reminder cards of the slides,
      the homework (last slide) and the pages of the books used (BOOKPG).
    Laws that appear only as a clickable triangle (no static card) are listed in src/pages.js:  var SUMLAWS=[['قانون المول','n = m ÷ M','…'],…]
    Shared by every lesson: build(..., summary=True) in _core/tools/u4build.py adds this file and u4/summary.css (it needs book=True for the cards). */
@@ -3987,7 +3987,7 @@ function remHTML(o){ return cardHTML('rem',o) }
     var D={goals:[],bul:[],defs:[],laws:[],warn:[],rem:[],hw:[],pages:{sb:[],ab:[]}}, seen={};
     SLIDES.forEach(function(s){
       var r=parse(s), id=s.id;
-      if(id==='goals') r.querySelectorAll('.gi').forEach(function(g){ var sp=g.querySelectorAll('span'); D.goals.push(clean((sp[sp.length-1]||g).innerHTML)) });
+      if(id==='goals'||/^goals[A-Z0-9]/.test(id)) r.querySelectorAll('.gi').forEach(function(g){ var sp=g.querySelectorAll('span'); D.goals.push(g.getAttribute('data-short')||clean((sp[sp.length-1]||g).innerHTML)) });
       if(id==='hw'){
         var pl=r.querySelectorAll('.panel'); if(pl[0]) pl[0].querySelectorAll('li').forEach(function(l){ D.bul.push(clean(l.innerHTML)) });
         r.querySelectorAll('.stp').forEach(function(p){ var sp=p.querySelectorAll('span'); D.hw.push(clean((sp[sp.length-1]||p).innerHTML)) });
@@ -4856,7 +4856,7 @@ slide({id:'ar',ch:4,title:'الكتل الذرية النسبية وكتلة ا�
  html:function(){
   var W=[['HCl','كلوريد الهيدروجين'],['H2SO4','حمض الكبريتيك'],['C6H12O6','الجلوكوز']];
   return `<div class="col grow" style="gap:12px;justify-content:flex-start">
-   <div class="frm brk" style="padding:8px 18px;gap:6px"><div class="sm" style="font-size:20px;text-align:center">مستخدماً الكتل الذرية النسبية الآتية، أجب عن الأسئلة ٣-٥ و٣-٦:</div>${arStrip(['P','O','C','H','S','N','Al','Cl','Na','Cu'])}</div>
+   <div class="frm brk" style="padding:8px 18px;gap:6px"><div class="sm" style="font-size:19px;line-height:1.45">مستخدمًا الكتل الذرّية النسبية الآتية: ${['Na','Cu','O','C','H','S','N','Al','Cl','P'].map(function(e){return '<span class="num">'+e+' = '+AR[e]+'</span>'}).join('، ')}، أجب عن السؤالين ٣-٥ و٣-٦:</div></div>
    <p class="lead" style="margin:0;font-size:25px"><b>قبل ما نبدأ: كتلة مول واحد (الكتلة المولية) لكل مادة =</b></p>
    ${W.map(function(w,i){return `<div class="qr tight"><div class="qt">${w[1]} ${fh(w[0])}</div><div class="qa"><span class="ql">Mr =</span>${nin('w'+i,'g/mol')}</div><div class="fb"></div></div>`}).join('')}</div>`;},
  init:function(el){
@@ -4868,10 +4868,10 @@ slide({id:'ar',ch:4,title:'الكتل الذرية النسبية وكتلة ا�
 /* 15 worked example 3-1 */
 slide({id:'ex31',ch:4,title:'مثال ٣-١',tag:'خطوة بخطوة',
  html:function(){return `<div style="display:flex;gap:18px;flex:1;align-items:stretch">
-  <div class="frm brk" style="flex:1;padding:14px 18px;gap:12px"><p class="lead" style="margin:0;font-size:27px"><b>١. كم عدد المولات في <span class="num">60 g</span> من هيدروكسيد الصوديوم <span class="num">NaOH</span>؟</b></p>
+  <div class="frm brk" style="flex:1;padding:14px 18px;gap:12px"><p class="lead" style="margin:0;font-size:27px"><b>١. كم عدد المولات في <span class="num">60 g</span> من هيدروكسيد الصوديوم؟</b></p>
    <div class="qr"><div class="qt" style="font-size:23px;white-space:normal">الخطوة ١: Mr(NaOH) = 23 + 16 + 1</div><div class="qa">${nin('a1','g/mol')}</div>
     <div class="qt" style="font-size:23px;white-space:normal">الخطوة ٢: n = m ÷ Mr = 60 ÷ Mr</div><div class="qa">${nin('a2','mol')}</div><div class="fb"></div></div></div>
-  <div class="frm brk" style="flex:1;padding:14px 18px;gap:12px"><p class="lead" style="margin:0;font-size:27px"><b>٢. ما كتلة <span class="num">0.5 mol</span> من كبريتات النحاس (II) المائية <span class="num">CuSO<sub>4</sub>·5H<sub>2</sub>O</span>؟</b></p>
+  <div class="frm brk" style="flex:1;padding:14px 18px;gap:12px"><p class="lead" style="margin:0;font-size:27px"><b>٢. ما كتلة <span class="num">0.5 mol</span> من كبريتات النحاس (II) المائية؟</b></p>
    <div class="qr"><div class="qt" style="font-size:23px;white-space:normal">الخطوة ١: Mr = 63.5 + 32 + (4 × 16) + 5 × (18)</div><div class="qa">${nin('b1','g/mol')}</div>
     <div class="qt" style="font-size:23px;white-space:normal">الخطوة ٢: m = n × Mr = 0.5 × Mr</div><div class="qa">${nin('b2','g')}</div><div class="fb"></div></div></div></div>`;},
  init:function(el){
@@ -4885,8 +4885,8 @@ slide({id:'ex31',ch:4,title:'مثال ٣-١',tag:'خطوة بخطوة',
 slide({id:'q35',ch:4,title:'السؤال ٣-٥: احسب الكتلة بالجرامات',tag:'أجب',
  html:function(){
   var Q=[['أ','2 mol من Na','Na'],['ب','0.5 mol من CuCO3','CuCO3'],['ج','4 mol من Al(NO3)3','Al(NO3)3'],['د','0.02 mol من CuSO4.5H2O','CuSO4.5H2O']];
-  return `<div class="col grow" style="gap:9px;justify-content:flex-start">${arStrip(['Na','Cu','C','O','Al','N','S','H'])}
-   ${Q.map(function(q,i){var t=q[1].split(' من ');return `<div class="qr"><div class="qt">${q[0]}. <span class="num">${t[0]}</span> من ${fh(t[1])}</div><div class="qa"><span class="ql">Mr =</span>${nin('m'+i,'g/mol')}<span class="ql">m =</span>${nin('g'+i,'g')}</div><div class="fb"></div></div>`}).join('')}</div>`;},
+  return `<div class="col grow" style="gap:9px;justify-content:flex-start"><div class="panel" style="padding:8px 18px"><p class="lead" style="margin:0;font-size:24px">احسب الكتلة بالجرامات لكل من:</p></div>${arStrip(['Na','Cu','C','O','Al','N','S','H'])}
+   ${Q.map(function(q,i){var t=q[1].split(' من ');return `<div class="qr"><div class="qt">${q[0]}. <span class="num">${t[0]}</span> من ${fh(t[1]).replace(/·/g,'.')}</div><div class="qa"><span class="ql">Mr =</span>${nin('m'+i,'g/mol')}<span class="ql">m =</span>${nin('g'+i,'g')}</div><div class="fb"></div></div>`}).join('')}</div>`;},
  init:function(el){
   var D=[['Na',2],['CuCO3',.5],['Al(NO3)3',4],['CuSO4.5H2O',.02]];
   bindRows(el,D.map(function(d){var M=MR(d[0]), m=Math.round(M*d[1]*1e4)/1e4; return {a:[M,m],t:[0.01,tolOf(m)*2],w:['✓ Mr = '+M+' g/mol','✓ m = '+d[1]+' × '+M+' = '+m+' g'],h:['اجمع Ar لكل ذرات الصيغة','m = n × Mr']}}));
@@ -4898,7 +4898,7 @@ slide({id:'q36',ch:4,title:'السؤال ٣-٦: احسب عدد المولات',
  html:function(){
   var Q=[['أ','7.75 g من','P'],['ب','292 g من','HCl'],['ج','2.94 g من','H2SO4'],['د','0.126 g من','C6H12O6']];
   return `<div class="col grow" style="gap:10px;justify-content:flex-start">
-   <div class="panel" style="padding:8px 18px;align-items:center"><div class="bigeq" style="font-size:34px;color:var(--gold)">n = m ÷ Mr</div></div>
+   <div class="panel" style="padding:8px 18px;gap:2px"><p class="lead" style="margin:0;font-size:24px">احسب عدد المولات في كل من:</p><div class="bigeq" style="font-size:30px;color:var(--gold)">n = m ÷ Mr</div></div>
    ${Q.map(function(q,i){return `<div class="qr"><div class="qt">${q[0]}. <span class="num">${q[1].split(' ')[0]} g</span> من ${fh(q[2])}</div><div class="qa"><span class="ql">n =</span>${nin('n'+i,'mol')}</div><div class="fb"></div></div>`}).join('')}
    <p class="sm muted" style="text-align:center;margin:0;font-size:20px">يمكنك كتابة الجواب بالصيغة العلمية، مثلاً 7e-4</p></div>`;},
  init:function(el){
@@ -4912,8 +4912,8 @@ slide({id:'q37',ch:4,title:'السؤال ٣-٧: احسب عدد الجسيمات
  html:function(){
   var N=[['أ','0.25 mol',0.25],['ب','8 mol',8],['ج','0.03 mol',0.03],['د','0.0007 mol',0.0007]];
   return `<div class="col grow" style="gap:10px;justify-content:flex-start">
-   <div class="panel" style="padding:10px 18px;align-items:center;gap:2px"><p class="lead" style="margin:0;font-size:27px">يحتوي المول الواحد من أي مادة على <b class="num" style="color:var(--gold)">6.02×10<sup>23</sup></b> من الجسيمات</p><div class="bigeq" style="font-size:32px">N = n × 6.02×10<sup style="font-size:.6em">23</sup></div></div>
-   <p class="lead" style="margin:0;font-size:25px"><b>احسب عدد الجسيمات في كل من إجاباتك عن السؤال ٣-٦:</b></p>
+   <div class="panel" style="padding:10px 18px;align-items:center;gap:2px"><p class="lead" style="margin:0;font-size:26px">يحتوي المول الواحد من أي مادة على <b class="num" style="color:var(--gold)">6.02 × 10<sup>23</sup></b> من الجُسيمات.</p><div class="bigeq" style="font-size:32px">N = n × 6.02×10<sup style="font-size:.6em">23</sup></div></div>
+   <p class="lead" style="margin:0;font-size:25px"><b>احسب عدد الجُسيمات في كل من إجاباتك عن السؤال ٣-٦.</b></p>
    ${N.map(function(q,i){return `<div class="qr"><div class="qt">${q[0]}. <span class="num">${q[1]}</span></div><div class="qa"><span class="ql">N =</span>${nin('c'+i,'')}<span class="ql num">× 10</span>${nin('e'+i,'')}<span class="ql">جسيم</span></div><div class="fb"></div></div>`}).join('')}</div>`;},
  init:function(el){
   var D=[0.25,8,0.03,0.0007];
@@ -4973,10 +4973,10 @@ slide({id:'act31',ch:4,title:'نتائج نشاط ٣-١ بالمولات',tag:'�
 (function(){
   var R={a:[['Cu','m',127],['Mg','n',0.5],['Cl2','m',35.5],['H2','m',4],['S8','n',2],['O3','m',1.6]],b:[['H2SO4','n',2.5],['CO2','n',0.4],['NH3','m',25.5],['CaCO3','m',100],['MgSO4.7H2O','m',82]]};
   function table(list){
-    return `<div class="col grow" style="gap:6px;justify-content:flex-start">${arStrip(['H','C','N','O','Mg','S','Cl','Ca','Cu'])}
+    return `<div class="col grow" style="gap:6px;justify-content:flex-start"><div class="panel" style="padding:4px 14px"><p style="margin:0;font-size:16px;line-height:1.4"><b style="color:var(--cyan)">أ.</b> املأ مُثلّث الحساب لتوضيح العلاقة بين الكتلة المولية والكتلة وعدد المولات. ثم أكمل الجدول الآتي مُستخدمًا <span class="num">A<sub>r</sub></span> و <span class="num">Mr</span> وعدد المولات والكتلة. (استخدم قيَم <span class="num">A<sub>r</sub></span> الآتية: ${['H','C','N','O','Mg','S','Cl','Ca','Cu'].map(function(e){return '<span class="num">'+e+' = '+AR[e]+'</span>'}).join('، ')}).</p></div>
      <table class="mtab" style="margin-top:2px"><colgroup><col style="width:19%"><col style="width:27%"><col style="width:27%"><col style="width:27%"></colgroup>
-      <thead><tr><th>المادة</th><th>A<sub>r</sub> أو Mr</th><th>عدد المولات (mol)</th><th>الكتلة (g)</th></tr></thead>
-      <tbody>${list.map(function(r,i){var given=r[2]; return `<tr class="qr"><td>${fh(r[0])}</td><td><div style="display:flex;justify-content:center">${nin('r'+i,'')}</div></td><td>${r[1]==='n'?'<span class="num">'+given+'</span>':'<div style="display:flex;justify-content:center">'+nin('n'+i,'')+'</div>'}</td><td>${r[1]==='m'?'<span class="num">'+given+'</span>':'<div style="display:flex;justify-content:center">'+nin('m'+i,'')+'</div>'}</td></tr>`}).join('')}</tbody></table>
+      <thead><tr><th>المادّة</th><th>A<sub>r</sub> أو Mr</th><th>عدد المولات</th><th>الكتلة (g)</th></tr></thead>
+      <tbody>${list.map(function(r,i){var given=r[2]; return `<tr class="qr"><td>${fh(r[0]).replace(/·/g,'.')}</td><td><div style="display:flex;justify-content:center">${nin('r'+i,'')}</div></td><td>${r[1]==='n'?'<span class="num">'+given+'</span>':'<div style="display:flex;justify-content:center">'+nin('n'+i,'')+'</div>'}</td><td>${r[1]==='m'?'<span class="num">'+given+'</span>':'<div style="display:flex;justify-content:center">'+nin('m'+i,'')+'</div>'}</td></tr>`}).join('')}</tbody></table>
      <div class="fb fbg" style="text-align:center;min-height:26px"></div></div>`;
   }
   function bind(el,list){
@@ -5025,13 +5025,13 @@ slide({id:'race',ch:5,title:'سباق الفصل: حسابات المول',tag:'
 /* end-of-unit question 2 (student book p.78): carbon-12 as the standard, then moles and particles in CO2 */
 slide({id:'eou2',ch:6,title:'سؤال نهاية الوحدة ٢',tag:'أجب',
  html:function(){return `<div style="display:flex;gap:18px;flex:1;align-items:stretch">
-  <div class="frm brk" style="flex:1;padding:14px 18px;gap:10px"><p class="lead" style="margin:0;font-size:25px"><b>٢ (أ). يُستخدم الكربون ذرة قياسية لمقياس الكتلة الذرية النسبية. أي نظائر الكربون هو المقياس؟</b></p>
+  <div class="frm brk" style="flex:1;padding:12px 16px;gap:8px"><p class="lead" style="margin:0;font-size:21px;line-height:1.5">يُستخدم الكربون كذرّة قياسية بالنسبة لمقياس الكتلة الذرّية النسبية.</p><p class="lead" style="margin:0;font-size:21px;line-height:1.5"><b style="color:var(--cyan)">أ.</b> أي من نظائر الكربون الآتية هو مقياس الكتلة الذرّية النسبية الذي تتمّ عملية القياس نسبة إليه؟</p>
    ${optsHTML([{t:'الكربون-6'},{t:'الكربون-12'},{t:'الكربون-13'},{t:'الكربون-14'}])}<div class="fb fa" style="min-height:24px"></div></div>
-  <div class="frm brk" style="flex:1.15;padding:14px 18px;gap:10px"><p class="lead" style="margin:0;font-size:25px"><b>٢ (ب). عيّنة من <span class="num">CO<sub>2</sub></span> كتلتها <span class="num">8.8 g</span> <span class="num">(C = 12, O = 16)</span></b></p>
-   <div class="qr"><div class="qt" style="font-size:22px;white-space:normal">١. كتلة الصيغة النسبية لـ CO₂</div><div class="qa">${nin('a1','g/mol')}</div>
-    <div class="qt" style="font-size:22px;white-space:normal">٢. عدد المولات في <span class="num">8.8 g</span>: <span class="num">n = m ÷ Mr</span></div><div class="qa">${nin('a2','mol')}</div>
-    <div class="qt" style="font-size:22px;white-space:normal">٣. عدد الجزيئات <span class="num">N = n × 6.02×10²³</span> (المعامل a في <span class="num">a × 10²³</span>)</div><div class="qa">${nin('a3','×10²³')}</div>
-    <div class="qt" style="font-size:22px;white-space:normal">٤. ذرات الأكسجين: في كل جزيء ذرتا O (المعامل a في <span class="num">a × 10²³</span>)</div><div class="qa">${nin('a4','×10²³')}</div><div class="fb"></div></div></div></div>`;},
+  <div class="frm brk" style="flex:1.2;padding:12px 16px;gap:8px"><p class="lead" style="margin:0;font-size:21px;line-height:1.5"><b style="color:var(--cyan)">ب.</b></p>
+   <div class="qr"><div class="qt" style="font-size:20px;white-space:normal">١. احسب كتلة الصيغة النسبية للغاز <span class="num">CO<sub>2</sub></span>؟. (الكتل الذرّية النسبية: <span class="num">O = 16، C = 12</span>)</div><div class="qa">${nin('a1','')}</div>
+    <div class="qt" style="font-size:20px;white-space:normal">٢. ما عدد المولات في <span class="num">8.8 g</span> من <span class="num">CO<sub>2</sub></span>؟</div><div class="qa">${nin('a2','mol')}</div>
+    <div class="qt" style="font-size:20px;white-space:normal">٣. ما عدد جُزيئات <span class="num">CO<sub>2</sub></span> في <span class="num">8.8 g</span> من <span class="num">CO<sub>2</sub></span>؟ (كل <span class="num">1 mol</span> يحتوي على <span class="num">6.02 x 10<sup>23</sup></span> جُسيم)</div><div class="qa">${nin('a3','×10²³')}</div>
+    <div class="qt" style="font-size:20px;white-space:normal">٤. ما عدد ذرّات الأكسجين في <span class="num">8.8 g</span> من <span class="num">CO<sub>2</sub></span>؟</div><div class="qa">${nin('a4','×10²³')}</div><div class="fb"></div></div></div></div>`;},
  init:function(el){
   var cols=$$('.frm',el);
   bindMcq(cols[0],[{why:'المقياس هو النظير الذي عدده الكتلي 12 (6 بروتونات و6 نيوترونات)'},{ok:true,why:'الكربون-12 كتلته 12 و.ك.ذ تماماً بالتعريف'},{why:'المقياس هو النظير الذي عدده الكتلي 12'},{why:'المقياس هو النظير الذي عدده الكتلي 12'}],$('.fa',cols[0]),null);
