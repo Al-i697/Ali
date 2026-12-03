@@ -1541,14 +1541,15 @@ button.bot b{font-size:30px;font-family:var(--font-display);color:var(--gold)} b
 .sheet2 footer{margin-top:auto; padding-top:8px; border-top:1.5px dashed #9aa7b0; font-size:14px; color:#37464f}
 .sheet2 b{font-weight:800}
 @media (max-width:760px){ .sheet2 .sg{grid-template-columns:1fr} .sheet2 .sbox{padding:18px 16px} }
-@page{size:A4; margin:10mm}
+/* no page margin, so the browser prints no header or footer of its own (see worksheet.css); the margin is the sheet's padding */
+@page{size:A4; margin:0}
 @media print{
   html.sum-open body>*:not(#sumov){display:none!important}
   html.sum-open,html.sum-open body{background:#fff!important}
   html.sum-open .sumov{position:static; display:block; padding:0; background:#fff; overflow:visible}
   html.sum-open .sumov .sbar{display:none}
   html.sum-open .sheet2{width:100%; box-shadow:none; border-radius:0}
-  html.sum-open .sheet2 .sbox{padding:0; gap:8px}
+  html.sum-open .sheet2 .sbox{padding:10mm; gap:8px}
   html.sum-open .sheet2 .ss ul{font-size:13.5px; line-height:1.45}
   html.sum-open .sheet2 .sc{font-size:13px; line-height:1.42; padding:4px 9px 5px}
   html.sum-open .sheet2 .sc .se{font-size:17px}
@@ -1608,6 +1609,7 @@ button.bot b{font-size:30px;font-family:var(--font-display);color:var(--gold)} b
 .wsheet .wsbody .panel,.wsheet .wsbody .pq,.wsheet .wsbody .frm,.wsheet .wsbody .dfc,.wsheet .wsbody .chip,.wsheet .wsbody .pill{border:1.5px solid #8a96a0!important; border-radius:10px}
 .wsheet .wsbody .pgrid{display:grid!important; grid-template-columns:1fr!important; gap:10px}
 .wsheet .wsbody .pq,.wsheet .wsbody .qr,.wsheet .wsbody .tq,.wsheet .wsbody .panel{break-inside:avoid}
+.wsheet .wsbody .col>*{break-inside:avoid}   /* a block of the slide's column (a formula with its rows, a table) is never cut between two pages */
 .wsheet .wsbody .tq{display:block!important; margin:0 0 12px}
 .wsheet .wsbody .qr{margin:8px 0}
 /* question cards (a question with empty lines; the teacher's copy shows the model answer) */
@@ -1641,16 +1643,17 @@ button.bot b{font-size:30px;font-family:var(--font-display);color:var(--gold)} b
 @media (max-width:760px){ .wsheet .wsbox{padding:16px 14px} }
 @media print{
   /* on paper the credit sits at the foot of every page */
-  html.ws-open .wsheet .wscr{position:fixed; left:0; right:0; bottom:0; margin:0; padding:3px 0 0; background:#fff; z-index:5}
+  html.ws-open .wsheet .wscr{position:fixed; left:10mm; right:10mm; bottom:5mm; margin:0; padding:3px 0 0; background:#fff; z-index:5}
   html.ws-open body>*:not(#wsov){display:none!important}
   html.ws-open,html.ws-open body{background:#fff!important; height:auto!important; overflow:visible!important; position:static!important}
   html.ws-open .wsov{position:static; display:block; padding:0; background:#fff; overflow:visible}
   html.ws-open .wsov .wsbar{display:none}
   html.ws-open .wsheet{width:100%; box-shadow:none; border-radius:0}
-  html.ws-open .wsheet .wsbox{padding:0 0 9mm; -webkit-box-decoration-break:clone; box-decoration-break:clone}   /* the padding repeats at the foot of every page: a band kept free for the credit */
+  html.ws-open .wsheet .wsbox{padding:10mm 10mm 17mm; -webkit-box-decoration-break:clone; box-decoration-break:clone}   /* the page margin lives here (the padding repeats on every page; the foot band is kept free for the credit) */
   .wsheet *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
 }
-@page{size:A4; margin:10mm}
+/* the page has NO margin of its own: with a margin the browser prints its own header and footer in it (the file's address, the date, the page number: the teacher's computer path ended up on the students' sheets). The margin is padding inside the sheet instead. */
+@page{size:A4; margin:0}
 
 /* ===== teacher tools (u4/tools.js): dock, drawing layer, laser pointer, timer, blank screen ===== */
 .view{position:relative}

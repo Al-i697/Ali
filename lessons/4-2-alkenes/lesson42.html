@@ -1541,14 +1541,15 @@ button.bot b{font-size:30px;font-family:var(--font-display);color:var(--gold)} b
 .sheet2 footer{margin-top:auto; padding-top:8px; border-top:1.5px dashed #9aa7b0; font-size:14px; color:#37464f}
 .sheet2 b{font-weight:800}
 @media (max-width:760px){ .sheet2 .sg{grid-template-columns:1fr} .sheet2 .sbox{padding:18px 16px} }
-@page{size:A4; margin:10mm}
+/* no page margin, so the browser prints no header or footer of its own (see worksheet.css); the margin is the sheet's padding */
+@page{size:A4; margin:0}
 @media print{
   html.sum-open body>*:not(#sumov){display:none!important}
   html.sum-open,html.sum-open body{background:#fff!important}
   html.sum-open .sumov{position:static; display:block; padding:0; background:#fff; overflow:visible}
   html.sum-open .sumov .sbar{display:none}
   html.sum-open .sheet2{width:100%; box-shadow:none; border-radius:0}
-  html.sum-open .sheet2 .sbox{padding:0; gap:8px}
+  html.sum-open .sheet2 .sbox{padding:10mm; gap:8px}
   html.sum-open .sheet2 .ss ul{font-size:13.5px; line-height:1.45}
   html.sum-open .sheet2 .sc{font-size:13px; line-height:1.42; padding:4px 9px 5px}
   html.sum-open .sheet2 .sc .se{font-size:17px}
@@ -3792,7 +3793,7 @@ function remHTML(o){ return cardHTML('rem',o) }
 /* The student's one-page summary of the lesson, printable (teacher's request, November 2026).
    A «ملخص الطالب للطباعة» button in the lesson index (or the key S) opens the page; «طباعة» prints it on one A4 sheet.
    Nothing is written twice: the page is assembled from what the lesson already says —
-     the goals (the goals slide), the lesson's own summary bullets («خلاصة الدرس» on the last slide), the definition / law / warning / reminder cards of the slides,
+     the goals (the goals slide; a goal button may carry data-short="…", a shorter wording for the one page), the lesson's own summary bullets («خلاصة الدرس» on the last slide), the definition / law / warning / reminder cards of the slides,
      the homework (last slide) and the pages of the books used (BOOKPG).
    Laws that appear only as a clickable triangle (no static card) are listed in src/pages.js:  var SUMLAWS=[['قانون المول','n = m ÷ M','…'],…]
    Shared by every lesson: build(..., summary=True) in _core/tools/u4build.py adds this file and u4/summary.css (it needs book=True for the cards). */
@@ -3814,7 +3815,7 @@ function remHTML(o){ return cardHTML('rem',o) }
     var D={goals:[],bul:[],defs:[],laws:[],warn:[],rem:[],hw:[],pages:{sb:[],ab:[]}}, seen={};
     SLIDES.forEach(function(s){
       var r=parse(s), id=s.id;
-      if(id==='goals') r.querySelectorAll('.gi').forEach(function(g){ var sp=g.querySelectorAll('span'); D.goals.push(clean((sp[sp.length-1]||g).innerHTML)) });
+      if(id==='goals'||/^goals[A-Z0-9]/.test(id)) r.querySelectorAll('.gi').forEach(function(g){ var sp=g.querySelectorAll('span'); D.goals.push(g.getAttribute('data-short')||clean((sp[sp.length-1]||g).innerHTML)) });
       if(id==='hw'){
         var pl=r.querySelectorAll('.panel'); if(pl[0]) pl[0].querySelectorAll('li').forEach(function(l){ D.bul.push(clean(l.innerHTML)) });
         r.querySelectorAll('.stp').forEach(function(p){ var sp=p.querySelectorAll('span'); D.hw.push(clean((sp[sp.length-1]||p).innerHTML)) });
