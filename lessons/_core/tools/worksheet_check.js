@@ -25,10 +25,11 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
      const lines=[...sh.querySelectorAll('.wsl:not(.cin)')], filled=lines.filter(l=>/\S/.test(l.textContent)), num=filled.filter(l=>/^-?[\d.]+(e[+-]?\d+)?$/.test(l.textContent.trim()));
      const groups=[...sh.querySelectorAll('.wsbody')].map(b=>({id:b.closest('.wsq').getAttribute('data-id'),opts:b.querySelectorAll('.wso').length,ok:b.querySelectorAll('.wso.ok').length}));
      const cards=[...sh.querySelectorAll('.wscard')], cardAns=cards.filter(c=>/\S/.test((c.querySelector('.wsca')||{textContent:''}).textContent)), cardLines=cards.filter(c=>c.querySelectorAll('.wscl').length>=2), tf=[...sh.querySelectorAll('.wsbody .cls .wsel')];
-     return {cards:cards.length,cardAns:cardAns.length,cardLines:cardLines.length,tf:tf.length,tfOk:tf.filter(x=>x.querySelectorAll('.wsc.ok').length===1).length,tfAny:tf.filter(x=>x.querySelectorAll('.wsc.ok').length>0).length,blocks,lines:lines.length,filled:filled.length,num:num.length,groups,
+     return {credit:[...sh.querySelectorAll('.wscr')].filter(e=>/أ\. علي الهنداسي/.test(e.textContent)).length,cards:cards.length,cardAns:cardAns.length,cardLines:cardLines.length,tf:tf.length,tfOk:tf.filter(x=>x.querySelectorAll('.wsc.ok').length===1).length,tfAny:tf.filter(x=>x.querySelectorAll('.wsc.ok').length>0).length,blocks,lines:lines.length,filled:filled.length,num:num.length,groups,
        junk:[/undefined|\[object|\bNaN\b/.test(t)?'undefined/NaN text':'', /class="[^"]*\b(ptn|fx|pt-h)\b/.test(h)?'leftover animation classes':'', sh.querySelector('.wsbody input,.wsbody button,.wsbody .fb,.wsbody .go')?'input/button/feedback element left':''].filter(Boolean),
        hidden:[...sh.querySelectorAll('.wsq')].filter(q=>!q.querySelector('.wsbody *')).map(q=>q.getAttribute('data-id'))}},mode);
    const r=res[mode], nm=mode==='s'?'student':'teacher';
+   if(r.credit!==1) bad.push(nm+': the teacher\'s credit line is printed '+r.credit+' times (must be once)');   /* «إعداد: أ. علي الهنداسي © جميع الحقوق محفوظة» */
    if(!r.blocks) bad.push(nm+': no blocks'); r.junk.forEach(j=>bad.push(nm+': '+j)); if(r.hidden.length) bad.push(nm+': empty blocks '+r.hidden.join(','));
    if(mode==='s'){ if(r.cardAns) bad.push('student: '+r.cardAns+' question card(s) print their answer'); if(r.cards!==r.cardLines) bad.push('student: '+(r.cards-r.cardLines)+' question card(s) have no writing lines'); if(r.tfAny) bad.push('student: '+r.tfAny+' true/false row(s) are already ticked') }
    if(mode==='t'){ if(r.cardAns!==r.cards) bad.push('teacher: '+(r.cards-r.cardAns)+' of '+r.cards+' question cards have no answer'); if(r.tfOk!==r.tf) bad.push('teacher: '+(r.tf-r.tfOk)+' of '+r.tf+' true/false rows do not have exactly one tick') }
@@ -37,6 +38,7 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
      const noTick=r.groups.filter(g=>g.opts&&g.ok===0).map(g=>g.id); if(noTick.length) bad.push('teacher: no ticked choice in '+noTick.join(',')) }
    await p.emulateMedia({media:'print'}); const pdf=await p.pdf({format:'A4',printBackground:true,preferCSSPageSize:true}); await p.emulateMedia({media:'screen'});
    const pages=(pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g)||[]).length; r.pages=pages; if(pages<1) bad.push(nm+': empty print');
+   { const txt=require('child_process').spawnSync('pdftotext',['-','-'],{input:pdf}).stdout; const t=txt?txt.toString('utf8'):''; if(t){ const per=t.split('\f').filter(x=>x.trim()); const miss=per.map((x,i)=>/الهنداسي/.test(x)?0:i+1).filter(Boolean); if(miss.length) bad.push(nm+': no credit line at the foot of printed page(s) '+miss.join(',')) } }
    if(out){ fs.mkdirSync(out,{recursive:true}); fs.writeFileSync(path.join(out,path.basename(file,'.html')+'_'+(mode==='s'?'students':'teacher')+'.pdf'),pdf) }
  }
  // in print only the worksheet shows

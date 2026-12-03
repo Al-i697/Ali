@@ -1636,14 +1636,18 @@ button.bot b{font-size:30px;font-family:var(--font-display);color:var(--gold)} b
 .wsheet .wsc.ok{font-weight:800}
 .wsheet .wsc.ok:before{content:"☑ "}
 .wsheet .wsbody .wsc.ok{color:#0a6b2c!important}
+/* the teacher's credit: the last line of the sheet on the screen */
+.wsheet .wscr{margin-top:18px; padding-top:7px; border-top:1.5px solid #9aa7b0; text-align:center; white-space:pre; font:700 14px Cairo,Tajawal,sans-serif; color:#37464f}
 @media (max-width:760px){ .wsheet .wsbox{padding:16px 14px} }
 @media print{
+  /* on paper the credit sits at the foot of every page */
+  html.ws-open .wsheet .wscr{position:fixed; left:0; right:0; bottom:0; margin:0; padding:3px 0 0; background:#fff; z-index:5}
   html.ws-open body>*:not(#wsov){display:none!important}
   html.ws-open,html.ws-open body{background:#fff!important; height:auto!important; overflow:visible!important; position:static!important}
   html.ws-open .wsov{position:static; display:block; padding:0; background:#fff; overflow:visible}
   html.ws-open .wsov .wsbar{display:none}
   html.ws-open .wsheet{width:100%; box-shadow:none; border-radius:0}
-  html.ws-open .wsheet .wsbox{padding:0}
+  html.ws-open .wsheet .wsbox{padding:0 0 9mm; -webkit-box-decoration-break:clone; box-decoration-break:clone}   /* the padding repeats at the foot of every page: a band kept free for the credit */
   .wsheet *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
 }
 @page{size:A4; margin:10mm}
@@ -4077,6 +4081,7 @@ function remHTML(o){ return cardHTML('rem',o) }
   /* a lesson that has question cards (press a card to show its answer) and true/false rows sets  var WSCARDS=true  in src/pages.js: they print too, and the lead-in questions and the enrichment get their own groups */
   var GROUPS=[['intro','أسئلة التمهيد'],['act','الأنشطة'],['ask','التدريبات والتمارين'],['eou','أسئلة نهاية الوحدة'],['exam','أسئلة الامتحانات'],['exit','تذاكر الخروج'],['extra','إثراء (لا يدخل الاختبار)'],['hw','الواجب']];
   var MODE='s', SEL=null, LIST=null;   /* s = student's copy, t = teacher's copy */
+  var CREDIT='إعداد: أ. علي الهنداسي  ©  جميع الحقوق محفوظة';
 
   function plain(h){ return String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim() }
   function groupOf(s){
@@ -4162,6 +4167,8 @@ function remHTML(o){ return cardHTML('rem',o) }
     return d;
   }
   function pickedIds(){ return SEL }
+  /* the teacher's credit (his own request, December 2026): printed on every worksheet, student's copy and teacher's copy, at the foot of every A4 page */
+  function creditEl(){ var f=document.createElement('footer'); f.className='wscr'; f.textContent=CREDIT; return f }
   function sheetHTML(){
     var L=collect(), teacher=(MODE==='t'), box=document.createElement('div'), n=0;
     box.className='wsbox';
@@ -4183,6 +4190,7 @@ function remHTML(o){ return cardHTML('rem',o) }
       });
     });
     if(!n){ var e=document.createElement('p'); e.className='wsnone'; e.textContent='اختر من الأعلى ما تريد طباعته.'; box.appendChild(e) }
+    else box.appendChild(creditEl());   /* the teacher's credit: the last line of the sheet on the screen, the foot of every A4 page on paper */
     return box;
   }
   /* a slide keeps some things hidden until the student answers (the worked calculation of a row, the next part of a question).
