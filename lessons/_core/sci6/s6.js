@@ -177,7 +177,8 @@ var S6=(function(){
       var bl=o.blocks.map(function(b){ var ln=''; for(var i=0;i<b.n;i++) ln+='<div class="wl"></div>'; return '<div class="wb"><b>'+b.h+'</b>'+ln+'</div>' }).join('');
       return '<div class="wsbox"><header><div><div class="wh1">'+o.title+'</div><div class="wh2">'+o.sub+'</div></div><div class="wfig">'+(o.figure||'')+'</div></header>'+
         '<div class="wname">الاسم: ............................................ الصف والشعبة: ................</div>'+
-        '<table class="wt"><thead><tr>'+th+'</tr></thead><tbody>'+tr+'</tbody></table>'+bl+'</div>';
+        '<table class="wt"><thead><tr>'+th+'</tr></thead><tbody>'+tr+'</tbody></table>'+bl+
+        '<div class="wcr">إعداد: أ. علي الهنداسي  ©  جميع الحقوق محفوظة</div></div>';   /* the teacher's credit (his own request, December 2026) */
     }
     function open(){
       var ov=document.getElementById('wsov');

@@ -216,6 +216,7 @@ body{background:var(--c-bg); color:var(--ink)}
 .wt td{height:62px} .wt td.w1{font-weight:800; width:24%; text-align:start}
 .wb b{display:block; font:800 18px Cairo,sans-serif; margin-bottom:2px}
 .wl{height:34px; border-bottom:1.6px solid #7a6a5a}
+.wcr{margin-top:16px; padding-top:7px; border-top:1.5px solid #7a6a5a; text-align:center; white-space:pre; font:700 14px Cairo,Tajawal,sans-serif; color:#555}
 @media print{
   html.ws-open body>*:not(#wsov){display:none!important}
   html.ws-open,html.ws-open body{background:#fff!important}

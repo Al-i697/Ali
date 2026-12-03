@@ -17,6 +17,7 @@
   /* a lesson that has question cards (press a card to show its answer) and true/false rows sets  var WSCARDS=true  in src/pages.js: they print too, and the lead-in questions and the enrichment get their own groups */
   var GROUPS=[['intro','أسئلة التمهيد'],['act','الأنشطة'],['ask','التدريبات والتمارين'],['eou','أسئلة نهاية الوحدة'],['exam','أسئلة الامتحانات'],['exit','تذاكر الخروج'],['extra','إثراء (لا يدخل الاختبار)'],['hw','الواجب']];
   var MODE='s', SEL=null, LIST=null;   /* s = student's copy, t = teacher's copy */
+  var CREDIT='إعداد: أ. علي الهنداسي  ©  جميع الحقوق محفوظة';
 
   function plain(h){ return String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim() }
   function groupOf(s){
@@ -102,6 +103,8 @@
     return d;
   }
   function pickedIds(){ return SEL }
+  /* the teacher's credit (his own request, December 2026): printed on every worksheet, student's copy and teacher's copy, at the foot of every A4 page */
+  function creditEl(){ var f=document.createElement('footer'); f.className='wscr'; f.textContent=CREDIT; return f }
   function sheetHTML(){
     var L=collect(), teacher=(MODE==='t'), box=document.createElement('div'), n=0;
     box.className='wsbox';
@@ -123,6 +126,7 @@
       });
     });
     if(!n){ var e=document.createElement('p'); e.className='wsnone'; e.textContent='اختر من الأعلى ما تريد طباعته.'; box.appendChild(e) }
+    else box.appendChild(creditEl());   /* the teacher's credit: the last line of the sheet on the screen, the foot of every A4 page on paper */
     return box;
   }
   /* a slide keeps some things hidden until the student answers (the worked calculation of a row, the next part of a question).
