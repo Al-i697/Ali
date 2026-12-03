@@ -11,7 +11,15 @@ var BG=(function(){
   function hx(s){return [parseInt(s.substr(1,2),16)/255,parseInt(s.substr(3,2),16)/255,parseInt(s.substr(5,2),16)/255]}
   /* shader shape per scene, colours per palette */
   var SCN={atomic:[2.0,.040,1.7],reactions:[2.4,.055,2.0],periodic:[1.7,.030,1.2],bonds:[2.2,.045,1.8],organic:[2.0,.038,1.5],bubbles:[2.2,.050,1.9],doodles:[1.5,.028,1.1],waves:[2.0,.040,1.6],hexes:[1.8,.035,1.3]};
-  var PAL={
+  /* the light look (a lesson built with light=True sets data-look="light" on <html>): same five palettes, pale grounds, deep strokes */
+  var LIGHT=document.documentElement.getAttribute('data-look')==='light';
+  var PAL=LIGHT?{
+    emerald:{a:'#eaf7f1',b:'#d3efe3',c:'#b4e3cf',m:'14,120,90',s:'20,110,86',s2:'18,130,120'},
+    navy:   {a:'#ebf3fd',b:'#d6e6fa',c:'#b6d2f3',m:'30,90,180',s:'40,90,170',s2:'30,120,190'},
+    ember:  {a:'#fdf1e6',b:'#fbe0c9',c:'#f5c49d',m:'190,90,20',s:'176,86,24',s2:'190,120,30'},
+    gold:   {a:'#f6f4ea',b:'#ece8d6',c:'#ddd5b2',m:'110,100,60',s:'100,96,70',s2:'150,110,20'},
+    violet: {a:'#f1ecfc',b:'#e2d8f8',c:'#c9b8f0',m:'100,60,190',s:'96,60,170',s2:'110,70,200'}
+  }:{
     emerald:{a:'#032419',b:'#08563f',c:'#1bab82',m:'90,240,190',s:'190,255,230',s2:'120,235,225'},
     navy:   {a:'#030c20',b:'#0a2a5c',c:'#1d62bd',m:'96,190,255',s:'190,225,255',s2:'130,210,255'},
     ember:  {a:'#0d0603',b:'#3a1606',c:'#b95a1b',m:'255,150,70',s:'255,214,180',s2:'255,190,110'},
@@ -424,7 +432,7 @@ var BG=(function(){
   ' vec3 c=mix(uA,uB,smoothstep(.15,.7,f));\n'+
   ' c=mix(c,uC,pow(smoothstep(.35,.9,f),2.)*.7);\n'+
   ' float g=smoothstep(.60,.64,f)*smoothstep(.70,.64,f);c+=vec3(.9,.72,.28)*g*.07;\n'+
-  ' float r=length((v-.5)*vec2(asp*.55,1.));c*=1.-.42*smoothstep(.3,.95,r);\n'+
+  ' float r=length((v-.5)*vec2(asp*.55,1.));c*=1.-'+(LIGHT?'.08':'.42')+'*smoothstep(.3,.95,r);\n'+
   ' c+=(h(gl_FragCoord.xy+uT)-.5)/255.*1.6;gl_FragColor=vec4(c,1.);}';
   function initGL(){
     try{gl=glc.getContext('webgl',{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'low-power'})}catch(e){gl=null}
@@ -456,7 +464,7 @@ var BG=(function(){
 
   /* ---- 2D layer ---- */
   function draw2D(dt,m){
-    ctx.setTransform(S,0,0,S,0,0);ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+    ctx.setTransform(S,0,0,S,0,0);ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation=LIGHT?'source-over':'lighter';
     if(prev){sa=1-m;PC=PAL[prevPal];SC[prev].step(dt);SC[prev].draw()}
     sa=prev?m:1;PC=PAL[curPal];SC[cur].step(dt);SC[cur].draw();
     ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;sa=1;
@@ -534,7 +542,7 @@ var BG=(function(){
     if(tier>0)vx=(dir||1)*-240;
   }
   /* extension point: other files add their own scenes (for example the 3D molecule scenes in mol3d.js) */
-  var API={ctx:function(){return ctx},W:function(){return W},H:function(){return H},U:function(){return U},T:function(){return T},ox:function(){return ox},oy:function(){return oy},sa:function(){return sa},pal:function(){return PC},tier:function(){return tier},rng:rng,glow:glow,mkDust:mkDust,redraw:function(){if(tier===0||!raf)still()}};
+  var API={light:LIGHT,ctx:function(){return ctx},W:function(){return W},H:function(){return H},U:function(){return U},T:function(){return T},ox:function(){return ox},oy:function(){return oy},sa:function(){return sa},pal:function(){return PC},tier:function(){return tier},rng:rng,glow:glow,mkDust:mkDust,redraw:function(){if(tier===0||!raf)still()}};
   function register(name,mk,shape){SCN[name]=shape||SCN.organic;SC[name]=mk(API)}
   return {mount:mount,go:go,register:register,setTier:function(t){setTier(t,false)},cycle:function(){setTier(tier===0?2:tier-1,false)},
           tier:function(){return tier},stats:function(){return {ema:st.ema,frames:st.frames,gl:st.gl,tier:tier,W:W,H:H,S:S}},

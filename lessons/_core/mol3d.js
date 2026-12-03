@@ -5,6 +5,7 @@
    x, y are fractions of the stage; s scales the model; spin is radians per second. */
 var MOL3D=(function(){
   var EL={C:{r:.60,c:[118,132,158]},H:{r:.36,c:[244,247,252]},O:{r:.56,c:[240,72,64]},Br:{r:.76,c:[196,96,38]},N:{r:.56,c:[84,126,245]},Cl:{r:.68,c:[70,204,104]},M:{r:.62,c:[205,176,122]},E:{r:.17,c:[110,205,255]}};   /* M: a metal cation (bronze), E: a free electron */
+  if(document.documentElement.getAttribute('data-look')==='light') EL.H.c=[168,188,220];   /* light look: hydrogen a pale steel blue, so it does not melt into the pale ground */
   function add(a,b){return[a[0]+b[0],a[1]+b[1],a[2]+b[2]]}
   function sub(a,b){return[a[0]-b[0],a[1]-b[1],a[2]-b[2]]}
   function mul(a,k){return[a[0]*k,a[1]*k,a[2]*k]}
@@ -173,7 +174,13 @@ var MOL3D=(function(){
     var px=(W-iw)/2+ox*.1+Math.sin(T*.045+(spec.ph||0))*W*.011, py=(H-ih)/2+oy*.05+Math.cos(T*.037)*H*.009;
     px=Math.max(W-iw,Math.min(0,px)); py=Math.max(H-ih,Math.min(0,py));
     ctx.globalAlpha=sa; ctx.drawImage(im,px,py,iw,ih);
-    ctx.fillStyle='rgba(2,9,16,'+(spec.dim==null?.4:spec.dim)+')'; ctx.fillRect(0,0,W,H);
+    var dim=spec.dim==null?.4:spec.dim;
+    if(A.light){   /* light look: the photograph is veiled in white instead of dark, so it reads as a pastel picture */
+      ctx.fillStyle='rgba(248,251,255,'+Math.min(.86,.46+dim*.8).toFixed(3)+')'; ctx.fillRect(0,0,W,H);
+      var gl2=ctx.createRadialGradient(W/2,H/2,H*.34,W/2,H/2,W*.66); gl2.addColorStop(0,'rgba(255,255,255,0)'); gl2.addColorStop(1,'rgba(226,236,248,.34)'); ctx.fillStyle=gl2; ctx.fillRect(0,0,W,H);
+      return;
+    }
+    ctx.fillStyle='rgba(2,9,16,'+dim+')'; ctx.fillRect(0,0,W,H);
     var g=ctx.createRadialGradient(W/2,H/2,H*.34,W/2,H/2,W*.66); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,.36)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
   }
   function scene(spec){
@@ -193,11 +200,11 @@ var MOL3D=(function(){
         for(i=0;i<dust.length;i++){
           var d=dust[i],px=(d.x*1.1-.05)*W+ox*(.25/d.z)*.3,py=d.y*H+oy*.04,rad=(d.z<.5?46:d.z<1?26:14)*U*(.6+.5/d.z);
           ctx.globalAlpha=sa*(d.z<.5?.09:d.z<1?.14:.24)*(.6+.4*Math.sin(T*.6+d.ph));
-          ctx.drawImage(A.glow(d.g?'255,214,150':PC.s),px-rad,py-rad,rad*2,rad*2);
+          ctx.drawImage(A.glow(A.light?'255,255,255':(d.g?'255,214,150':PC.s)),px-rad,py-rad,rad*2,rad*2);
         }
         /* a soft halo under the models so they sit in the light */
-        ctx.globalCompositeOperation='lighter';
-        for(k=0;k<MV.length;k++){var m2=MV[k].m,hr=(MV[k].b.R*(m2.px||DEFPX[m2.m]||90)*(m2.s||1)*U)*1.15;ctx.globalAlpha=sa*.16;ctx.drawImage(A.glow(PC.m),(m2.x==null?.5:m2.x)*W+ox*.12-hr,(m2.y==null?.5:m2.y)*H-hr,hr*2,hr*2)}
+        ctx.globalCompositeOperation=A.light?'source-over':'lighter';
+        for(k=0;k<MV.length;k++){var m2=MV[k].m,hr=(MV[k].b.R*(m2.px||DEFPX[m2.m]||90)*(m2.s||1)*U)*1.15;ctx.globalAlpha=sa*(A.light?.55:.16);ctx.drawImage(A.glow(A.light?'255,255,255':PC.m),(m2.x==null?.5:m2.x)*W+ox*.12-hr,(m2.y==null?.5:m2.y)*H-hr,hr*2,hr*2)}
         ctx.globalCompositeOperation='source-over';
         items.length=0;
         for(k=0;k<MV.length;k++){
