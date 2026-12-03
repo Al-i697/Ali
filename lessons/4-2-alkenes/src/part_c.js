@@ -50,11 +50,11 @@ slide({id:'lab',ch:4,title:'نشاط ٤-١: اختبار الهيدروكربو�
 
 /* 14 the activity questions as a ticket */
 ticketSlide({id:'labq',ch:4,title:'أسئلة النشاط ٤-١',tag:'تذكرة',items:[
- {q:'<b>١)</b> ما الاختلاف الذي لاحظته في النشاط الكيميائي؟',opts:[{t:'الهكسين والهكسين الحلقي أزالا لون ماء البروم، والهكسان والهكسان الحلقي لم يغيّراه',ok:true,why:'غير المشبعة فقط (التي فيها C=C) تتفاعل مع البروم'},{t:'كل العينات الأربع أزالت لون ماء البروم بالسرعة نفسها تقريباً بعد الرج',why:'المشبعة (الألكانات) لا تتفاعل مع ماء البروم'},{t:'لم تتغير أي عينة من العينات فبقي لون ماء البروم برتقالياً في الأنابيب كلها',why:'العينتان B وD أزالتا اللون'}]},
- {q:'<b>٢)</b> إلى أي سلسلتين متجانستين ينتمي الهكسان والهكسين؟',opts:[{t:'الألكانات والألكينات',ok:true,why:'الهكسان ألكان (مشبع)، والهكسين ألكين (غير مشبع)'},{t:'الألكينات والكحولات',why:'الهكسان ليس ألكيناً'},{t:'الألكانات والكحولات',why:'الهكسين ليس كحولاً'}]},
- {type:'num',q:'<b>٣أ)</b> للهكسان والهكسين ٦ ذرات كربون. كم ذرة هيدروجين في الهكسان (ألكان)؟',unit:'ذرة',ans:14,tol:.01,why:'2×6 + 2 = 14: C₆H₁₄',hint:'الألكان: 2n + 2'},
- {type:'num',q:'<b>٣ب)</b> وكم ذرة هيدروجين في الهكسين (ألكين)؟',unit:'ذرة',ans:12,tol:.01,why:'2×6 = 12: C₆H₁₂',hint:'الألكين: 2n'},
- {q:'<b>٤ب)</b> المعادلة الرمزية الموزونة لتفاعل الهكسين مع البروم:',opts:[{t:'<span class="num lbl">C<sub>6</sub>H<sub>12</sub> + Br<sub>2</sub> → C<sub>6</sub>H<sub>12</sub>Br<sub>2</sub></span>',ok:true,why:'تفاعل إضافة: ذرتا بروم تُضافان إلى C=C'},{t:'<span class="num lbl">C<sub>6</sub>H<sub>14</sub> + Br<sub>2</sub> → C<sub>6</sub>H<sub>14</sub>Br<sub>2</sub></span>',why:'هذه صيغة الهكسان (ألكان) لا الهكسين'},{t:'<span class="num lbl">C<sub>6</sub>H<sub>12</sub> + Br<sub>2</sub> → C<sub>6</sub>H<sub>12</sub>Br</span>',why:'ذرتا بروم تُضافان: الناتج C₆H₁₂Br₂'}]}
+ {q:'<b>١</b> استخلص النتائج من جدول بياناتك واشرح الاختلافات التي لاحظتها في النشاط الكيميائي.',opts:[{t:'الهكسين والهكسين الحلقي أزالا لون ماء البروم، والهكسان والهكسان الحلقي لم يغيّراه',ok:true,why:'غير المشبعة فقط (التي فيها C=C) تتفاعل مع البروم'},{t:'كل العينات الأربع أزالت لون ماء البروم بالسرعة نفسها تقريباً بعد الرج',why:'المشبعة (الألكانات) لا تتفاعل مع ماء البروم'},{t:'لم تتغير أي عينة من العينات فبقي لون ماء البروم برتقالياً في الأنابيب كلها',why:'العينتان B وD أزالتا اللون'}]},
+ {q:'<b>٢</b> حدِّد السلسلتَين المُتجانِستَين المختلفتَين اللتَين ينتمي إليهما كلا الهكسان والهكسين.',opts:[{t:'الألكانات والألكينات',ok:true,why:'الهكسان ألكان (مشبع)، والهكسين ألكين (غير مشبع)'},{t:'الألكينات والكحولات',why:'الهكسان ليس ألكيناً'},{t:'الألكانات والكحولات',why:'الهكسين ليس كحولاً'}]},
+ {type:'num',q:'<b>٣</b> يحتوي كل من الهكسان والهكسين على ستّ ذرّات من الكربون. توقَّع الصيغة الجُزيئية لكلا الهيدروكربونين.<br><span class="sm muted">كم ذرة هيدروجين في الهكسان (ألكان)؟</span>',unit:'ذرة',ans:14,tol:.01,why:'2×6 + 2 = 14: C₆H₁₄',hint:'الألكان: 2n + 2'},
+ {type:'num',q:'<b>٣</b> يحتوي كل من الهكسان والهكسين على ستّ ذرّات من الكربون. توقَّع الصيغة الجُزيئية لكلا الهيدروكربونين.<br><span class="sm muted">وكم ذرة هيدروجين في الهكسين (ألكين)؟</span>',unit:'ذرة',ans:12,tol:.01,why:'2×6 = 12: C₆H₁₂',hint:'الألكين: 2n'},
+ {q:'<b>٤</b> بالنسبة لتفاعُل الهكسين مع البروم:<br><b>ب.</b> اكتب المعادلة الرمزية الموزونة، مستخدمًا الصيَغ الجُزيئية.<br><span class="sm muted">اختر المعادلة الصحيحة:</span>',opts:[{t:'<span class="num lbl">C<sub>6</sub>H<sub>12</sub> + Br<sub>2</sub> → C<sub>6</sub>H<sub>12</sub>Br<sub>2</sub></span>',ok:true,why:'تفاعل إضافة: ذرتا بروم تُضافان إلى C=C'},{t:'<span class="num lbl">C<sub>6</sub>H<sub>14</sub> + Br<sub>2</sub> → C<sub>6</sub>H<sub>14</sub>Br<sub>2</sub></span>',why:'هذه صيغة الهكسان (ألكان) لا الهكسين'},{t:'<span class="num lbl">C<sub>6</sub>H<sub>12</sub> + Br<sub>2</sub> → C<sub>6</sub>H<sub>12</sub>Br</span>',why:'ذرتا بروم تُضافان: الناتج C₆H₁₂Br₂'}]}
  ],
  note:'<ul><li>أسئلة نشاط ٤-١ (كتاب الطالب ص٨٩): ١) استخلص النتائج واشرح الاختلافات، ٢) السلسلتان المتجانستان للهكسان والهكسين، ٣) توقّع الصيغة الجزيئية لكل منهما (ست ذرات كربون)، ٤) تفاعل الهكسين مع البروم: (أ) المعادلة اللفظية: هكسين + بروم ← ١،٢-ثنائي برومو هكسان، (ب) الرمزية الموزونة، (ج) رسم الصيغة البنائية للناتج.</li><li>الإجابات: الهكسان C₆H₁₄ والهكسين C₆H₁₂؛ C₆H₁₂ + Br₂ → C₆H₁₂Br₂.</li></ul>'});
 
@@ -69,13 +69,13 @@ slide({id:'br',ch:4,title:'إضافة البروم: لماذا يختفي الل
     <div class="frm brk" style="padding:10px 16px;gap:4px;align-items:center"><div style="font-size:22px;font-weight:800;text-align:center;line-height:1.4">إيثين + بروم ← ١،٢-ثنائي برومو إيثان</div>
      <div class="eqrow" style="font-size:26px"><span class="num lbl">C<sub>2</sub>H<sub>4</sub>(g)</span><span class="pl">+</span><span class="num lbl">Br<sub>2</sub>(aq)</span><span style="font-size:34px">→</span><span class="num lbl">C<sub>2</sub>H<sub>4</sub>Br<sub>2</sub>(l)</span></div>
      <div style="display:flex;gap:18px;font-size:19px;font-weight:700"><span><span class="dotc" style="background:#E8751A"></span>برتقالي مائل إلى البني</span><span>←</span><span><span class="dotc" style="background:#cfe;border:2px solid #9fb4b8"></span>عديم اللون</span></div></div>
-    <div class="panel compact" id="qp" style="padding:10px 16px;gap:6px"><div style="font-size:21px;font-weight:800">سؤال ٤-١٣ · لماذا يفقد ماء البروم لونه مع الإيثين؟</div>
-     ${optsHTML([{t:'يتفاعل البروم مع الإيثين ويتكوّن ناتج عديم اللون'},{t:'يتبخّر البروم عند الرج القوي فيخرج من الأنبوبة كله'},{t:'يذوب الإيثين في ماء البروم فيخفف لونه حتى يختفي تماماً'}])}<div class="fb" style="min-height:24px"></div></div>
+    <div class="panel compact" id="qp" style="padding:10px 16px;gap:6px"><div style="font-size:21px;font-weight:800"><b>٤-١٣</b> ماذا ينتج عند ضخ غاز الإيثين في ماء البروم؟</div>
+     ${optsHTML([{t:'يتكوّن ١،٢-ثنائي برومو إيثان عديم اللون فيزول اللون البرتقالي'},{t:'لا ينتج شيء: يبقى ماء البروم برتقالياً كما هو'},{t:'يتكوّن راسب أسود في قاع الأنبوبة بعد الرج'}])}<div class="fb" style="min-height:24px"></div></div>
     <div class="gbar hide" id="gb" style="font-size:21px">يُستخدم هذا التفاعل <b>كاختبار كيميائي</b> للتمييز بين الهيدروكربونات غير المشبعة والمشبعة.</div></div></div>`;},
  init:function(el){
   var a=false,q=false; function chk(){ if(a&&q) unhide(el) }
   bindAnim(el,'an','Br','Br',['جزيء الإيثين <b class="num">C=C</b> وجزيء البروم <b class="num">Br–Br</b> (برتقالي) يقتربان.','تنكسر إحدى الرابطتين في C=C، وتنكسر الرابطة Br–Br.','ذرتا البروم ارتبطتا بالكربونين: ١،٢-ثنائي برومو إيثان <b>عديم اللون</b>.'],function(){a=true; chk()},400);
-  bindMcq($('#qp',el),[{t:'',ok:true,why:'صح: البروم يُزاح من المحلول فيتكوّن مركّب عديم اللون'},{t:'',why:'البروم يتفاعل ولا يتبخر هنا'},{t:'',why:'اللون يختفي لأن البروم يتفاعل مع المركّب غير المشبع'}],$('.fb',el),function(){q=true; chk()});
+  bindMcq($('#qp',el),[{t:'',ok:true,why:'صح: البروم يُزاح من المحلول فيتكوّن مركّب عديم اللون'},{t:'',why:'الإيثين غير مشبع فيتفاعل مع البروم ويزول اللون'},{t:'',why:'لا يتكوّن راسب: الناتج سائل عديم اللون'}],$('.fb',el),function(){q=true; chk()});
  },
  note:'<ul><li>كتاب الطالب ص٨٧–٨٨ (إضافة البروم): «تتفاعل الألكينات بسهولة مع البروم عند درجة حرارة الغرفة والضغط القياسي. تنكسر الرابطة الثنائية وتكوّن رابطتين أحاديتين جديدتين مع ذرتي بروم». المعادلة: إيثين + بروم ← ١،٢-ثنائي برومو إيثان؛ <span class="num">C₂H₄(g) + Br₂(aq) → C₂H₄Br₂(l)</span>.</li><li>«يُستخدم هذا التفاعل الخاص كاختبار كيميائي للتمييز بين الهيدروكربونات غير المشبعة والمشبعة»: ماء البروم برتقالي مائل إلى البني ← عديم اللون. الصورة ٤-٢ في الكتاب: أنبوبتان: (أ) ألكان لا يتفاعل، و(ب) ألكين ويصبح عديم اللون.</li></ul>'});
 
@@ -91,7 +91,7 @@ slide({id:'eqBr',ch:5,title:'اكتب معادلة إضافة البروم',tag:
      <div class="eqrow"><div class="mslot" data-k="a"><span class="ph">؟</span></div><span class="pl">+</span><div class="mslot" data-k="b"><span class="ph">؟</span></div><span style="font-size:34px">→</span><div class="mslot" data-k="c"><span class="ph">؟</span></div></div>
      <div id="tray" class="tray" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"></div><div class="fb" style="min-height:22px;text-align:center"></div></div></div>
    <div class="col" style="width:420px;flex:none;gap:10px;justify-content:center">
-    <div class="panel compact" id="qp" style="padding:10px 16px;gap:6px"><div style="font-size:21px;font-weight:800">سؤال ٤-١٤ · البروبين مع ماء البروم، الناتج:</div>
+    <div class="panel compact" id="qp" style="padding:10px 16px;gap:6px"><div style="font-size:19px;font-weight:800;line-height:1.45"><b>٤-١٤</b> اكتب المعادلة الرمزية الموزونة، مع رموز الحالة الفيزيائية، للتفاعُل بين البروبين وماء البروم.<br><span class="sm muted">اختر ناتج التفاعل:</span></div>
      ${optsHTML([{t:'<span class="num lbl">C<sub>3</sub>H<sub>6</sub>Br<sub>2</sub>(l)</span>'},{t:'<span class="num lbl">C<sub>3</sub>H<sub>6</sub>Br(l)</span>'},{t:'<span class="num lbl">C<sub>3</sub>H<sub>8</sub>Br<sub>2</sub>(l)</span>'}])}<div class="fb" style="min-height:24px"></div></div>
     ${remHTML({xs:true,body:'<div style="display:flex;flex-direction:column;align-items:center;gap:2px">'+chainSVG(3,{b:[2,1],u:['H','H','H'],d:['H',null,'H'],l:null,r:'H',w:104})+'<p class="dx" style="text-align:center;font-size:18px">تُضاف ذرتا البروم إلى <b>ذرتي الكربون المرتبطتين بـ C=C</b>، وليس إلى طرفي السلسلة.</p></div>'})}
     <div class="gbar hide" id="gb" style="font-size:21px">إضافة البروم: ألكين + Br<sub>2</sub> ← ناتج واحد فيه ذرتا بروم على كربونين متجاورين.</div></div></div>`;},
@@ -114,7 +114,7 @@ slide({id:'hyd',ch:5,title:'إضافة الهيدروجين: الهدرجة',tag
     <div class="frm brk" style="padding:12px 16px;gap:6px;align-items:center"><div class="sm" style="font-size:20px;text-align:center">هيدروجين + إيثين ← إيثان</div>
      <div class="eqrow" style="font-size:26px"><span class="num lbl">C<sub>2</sub>H<sub>4</sub>(g) + H<sub>2</sub>(g)</span>${arr('العامل الحفّاز: النيكل','150–300 °C')}<span class="num lbl">C<sub>2</sub>H<sub>6</sub>(g)</span></div>
      <div class="sm" style="font-size:19px;text-align:center">يتفاعل الإيثين مع الهيدروجين عند تمرير الغازين الساخنين معاً فوق عامل حفّاز ساخن</div></div>
-    <div class="panel compact" id="qp" style="padding:10px 16px;gap:6px"><div style="font-size:21px;font-weight:800">سؤال ٤-١٧ · ما العامل الحفّاز ومدى درجات الحرارة في الهدرجة؟</div>
+    <div class="panel compact" id="qp" style="padding:10px 16px;gap:6px"><div style="font-size:21px;font-weight:800"><b>٤-١٧</b> ما العامل الحفّاز ومدى (نطاق) درجات الحرارة المستخدمان في تفاعُلات الهدرجة؟</div>
      ${optsHTML([{t:'النيكل، من 150 إلى 300 °C'},{t:'حمض الفوسفوريك، 300 °C'},{t:'الزيوليت، حوالي 500 °C'}])}<div class="fb" style="min-height:24px"></div></div>
     <div class="gbar hide" id="gb" style="font-size:18px">الهدرجة: ألكين + H<sub>2</sub> ← ألكان (نيكل، 150–300 °C). وبها يُصنع السمن من الزيوت النباتية.</div></div></div>`;},
  init:function(el){
@@ -134,7 +134,7 @@ slide({id:'hydr',ch:5,title:'إضافة بخار الماء: الإماهة',tag
    <div class="col" style="flex:1;min-width:0;gap:10px;justify-content:center">
     <div class="frm brk" style="padding:12px 16px;gap:6px;align-items:center"><div class="sm" style="font-size:20px;text-align:center">بخار الماء + إيثين ← إيثانول</div>
      <div class="eqrow" style="font-size:24px"><span class="num lbl">C<sub>2</sub>H<sub>4</sub>(g) + H<sub>2</sub>O(g)</span>${arr('العامل الحفّاز: حمض الفوسفوريك','300 °C ، 60 atm')}<span class="num lbl">C<sub>2</sub>H<sub>5</sub>OH(g)</span></div></div>
-    <div class="panel compact" id="qp" style="padding:10px 16px;gap:6px"><div style="font-size:21px;font-weight:800">سؤال ٤-١٩ · ظروف تفاعل إماهة الإيثين:</div>
+    <div class="panel compact" id="qp" style="padding:10px 16px;gap:6px"><div style="font-size:21px;font-weight:800"><b>٤-١٩</b> ما العامل الحفّاز ودرجة الحرارة والضغط المستخدمة في تفاعُل تميُّه الإيثين؟</div>
      ${optsHTML([{t:'حمض الفوسفوريك، 300 °C، ضغط 60 atm'},{t:'النيكل، 150–300 °C، ضغط عادي'},{t:'درجة حرارة الغرفة بلا عامل حفّاز'}])}<div class="fb" style="min-height:24px"></div></div>
     <div class="gbar hide" id="gb" style="font-size:20px">الإماهة: ألكين + بخار الماء ← كحول، بحمض الفوسفوريك عند 300 °C وضغط 60 atm. والإيثانول مادة صناعية مهمة ومذيب مهم.</div></div></div>`;},
  init:function(el){
@@ -164,11 +164,11 @@ slide({id:'conds',ch:5,title:'تفاعلات الإضافة الثلاثة',tag:
 
 /* 20 question 4-20: structural formulas of the products */
 ticketSlide({cls:'tightq',id:'q20',ch:5,title:'سؤال ٤-٢٠: الصيغ البنائية للنواتج',tag:'تذكرة',items:[
- {q:'<b>٤-٢٠ (أ)</b> ما الصيغة البنائية للناتج عند تفاعل البروبين مع بخار الماء؟ (الإماهة)',opts:[
-   {t:sfe(chainSVG(3,{u:['H','H','H'],d:['H','H','H'],l:'H',r:'OH',w:150})),ok:true,why:'بروبانول: أُضيفت H وOH إلى ذرتي الكربون المرتبطتين بالرابطة الثنائية'},
-   {t:sfe(chainSVG(3,{u:['H','OH','H'],d:['H','H','H'],l:'H',r:'H',w:150})),ok:true,why:'بروبانول أيضاً (OH على الكربون الوسطى): يُقبل لأن OH أُضيفت إلى إحدى ذرتي الكربون C=C'},
-   {t:sfe(chainSVG(3,{u:['H','H','H'],d:['H','H','H'],l:'H',r:'H',w:150})),why:'هذا البروبان: ناتج الهدرجة وليس الإماهة'}]},
- {q:'<b>٤-٢٠ (ب)</b> ما الصيغة البنائية للناتج عند تفاعل البيوتين مع البروم؟',opts:[
+ {q:'<span style="font-size:23px;line-height:1.4"><b>٤-٢٠</b> تشارك الهيدروكربونات غير المُشبَعة في تفاعُلات الإضافة.<br><b>أ.</b> باستخدام الصيَغ البنائية، اكتب معادلة للتفاعُل الذي يحدث بين البروبين وبخار الماء.</span><br><span class="sm muted">اختر الصيغة البنائية للناتج (الإماهة):</span>',opts:[
+   {t:sfe(chainSVG(3,{u:['H','H','H'],d:['H','H','H'],l:'H',r:'OH',w:128})),ok:true,why:'بروبانول: أُضيفت H وOH إلى ذرتي الكربون المرتبطتين بالرابطة الثنائية'},
+   {t:sfe(chainSVG(3,{u:['H','OH','H'],d:['H','H','H'],l:'H',r:'H',w:128})),ok:true,why:'بروبانول أيضاً (OH على الكربون الوسطى): يُقبل لأن OH أُضيفت إلى إحدى ذرتي الكربون C=C'},
+   {t:sfe(chainSVG(3,{u:['H','H','H'],d:['H','H','H'],l:'H',r:'H',w:128})),why:'هذا البروبان: ناتج الهدرجة وليس الإماهة'}]},
+ {q:'<b>٤-٢٠</b> <b>ب.</b> باستخدام الصيَغ البنائية، اكتب معادلة للتفاعُل الذي يحدث بين البيوتين والبروم.<br><span class="sm muted">اختر الصيغة البنائية للناتج:</span>',opts:[
    {t:sfe(chainSVG(4,{u:['H','H','H','H'],d:['Br','Br','H','H'],l:'H',r:'H',w:160})),ok:true,why:'١،٢-ثنائي برومو بيوتان: ذرتا البروم على ذرتي الكربون C=C'},
    {t:sfe(chainSVG(4,{u:['H','H','H','H'],d:['Br','H','H','Br'],l:'H',r:'H',w:160})),why:'البروم يُضاف إلى ذرتي كربون الرابطة الثنائية وليس إلى طرفي السلسلة'},
    {t:sfe(chainSVG(4,{u:['H','H','H','H'],d:['H','H','H','H'],l:'H',r:'H',w:160})),why:'هذا البيوتان (ناتج الهدرجة)'}]}

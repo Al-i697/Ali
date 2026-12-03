@@ -65,7 +65,8 @@ slide({id:'bondE',ch:1,title:'الرابطة الثنائية: إلكترونا�
   P.forEach(function(p,i){ s+='<g class="arm" data-i="'+i+'" style="cursor:pointer"><g class="hh"><text x="'+(p[0]-8)+'" y="'+(p[1]+6)+'" text-anchor="middle" font-size="22" font-weight="800" fill="#E4BC4B">●</text><text x="'+(p[0]+9)+'" y="'+(p[1]+7)+'" text-anchor="middle" font-size="24" font-weight="800" fill="#7fd6ee">×</text></g><circle class="dot" cx="'+p[0]+'" cy="'+p[1]+'" r="17" fill="rgba(228,188,75,.10)" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="5 5"/></g>' });
   return `<div style="display:flex;gap:22px;flex:1;align-items:stretch">
    <div class="col" style="flex:1;min-width:0;gap:10px;align-items:center;justify-content:center">
-    <div style="font-size:23px;font-weight:800;color:var(--cyan)">اضغط على كل مكان متقطع لتُظهر زوج الإلكترونات المشترك:</div>
+    <div style="font-size:21px;font-weight:800;line-height:1.45;text-align:center"><b>٤-١٥</b> ارسم مُخطّطًا يبيّن ترتيب الإلكترونات في روابط الإيثين. بيّن الإلكترونات الخارجية فقط.</div>
+    <div style="font-size:20px;font-weight:800;color:var(--cyan)">اضغط على كل مكان متقطع لتُظهر زوج الإلكترونات المشترك:</div>
     <div class="panel" style="padding:6px 16px;align-items:center"><svg viewBox="0 0 420 260" width="470" style="direction:ltr;overflow:visible" aria-hidden="true">${s}</svg></div>
     <div style="display:flex;align-items:center;gap:14px"><span style="font-size:24px;font-weight:800">أزواج الإلكترونات المشتركة:</span><b class="num" id="cnt" style="font-size:40px;color:var(--gold)">0</b><span class="num" style="font-size:30px;font-weight:800">/ 6</span></div>
     <div class="gbar hide" id="gb" style="font-size:21px">بين الكربونين <b>زوجان</b> مشتركان (٤ إلكترونات) = <b>رابطة ثنائية</b>، ولكل هيدروجين زوج مشترك مع الكربون.</div></div>
@@ -116,8 +117,9 @@ slide({id:'names',ch:1,title:'اسم الألكين وصيغته',tag:'طابق 
     ${rows.map(function(r){return '<div style="display:grid;grid-template-columns:1fr 240px;gap:12px;align-items:center"><div class="panel" style="padding:6px 12px;align-items:center">'+eneSVG(r[0],{w:Math.round((108+58*(r[0]-1))*.62)})+'</div><div class="mslot" data-k="'+r[0]+'" style="min-height:70px"><span class="ph">ضع الاسم والصيغة</span></div></div>'}).join('')}
     <div class="fb" style="min-height:26px;text-align:center"></div></div>
    <div class="col" style="width:400px;flex:none;gap:10px;justify-content:center">
+    <div style="font-size:21px;font-weight:800;line-height:1.45"><b>٤-١١</b> اكتب أسماء أوّل ثلاثة ألكينات وصيَغها الجُزيئية.</div>
     <div class="panel" style="padding:12px 16px;gap:4px"><div style="font-size:22px;font-weight:800">كيف نسمّي الألكين؟</div><div style="font-size:21px;line-height:1.55"><b style="color:var(--gold)">بادئة</b> تدل على عدد ذرات الكربون + <b style="color:var(--gold)">لاحقة «ين»</b><br><span class="sm" style="font-size:19px">إيث (٢) · بروب (٣) · بيوت (٤) · بنت (٥) · هكس (٦)</span></div></div>
-    <div style="font-size:22px;font-weight:800;color:var(--cyan)">اسحب البطاقة إلى الرسم المناسب (أو اضغط ثم اضغط المكان):</div>
+    <div style="font-size:20px;font-weight:800;color:var(--cyan)">اسحب البطاقة إلى الرسم المناسب (أو اضغط ثم اضغط المكان):</div>
     <div id="tray" class="tray" style="display:flex;flex-direction:column;gap:8px"></div>
     <div class="gbar hide" id="gb" style="font-size:21px">إيثين C₂H₄، بروبين C₃H₆، بيوتين C₄H₈: أول ثلاثة ألكينات.</div></div></div>`;},
  init:function(el){
@@ -135,6 +137,7 @@ slide({id:'draw',ch:1,title:'أكمل الصيغة البنائية',tag:'ارس
     <div style="display:flex;align-items:center;gap:14px"><span style="font-size:23px;font-weight:800">عدد الهيدروجين:</span><b class="num" id="hc" style="font-size:38px;color:var(--gold)">0</b><span class="num" style="font-size:26px;font-weight:800" id="hm"></span></div>
     <div class="fb" style="min-height:26px;text-align:center"></div></div>
    <div class="col" style="width:350px;flex:none;gap:10px;justify-content:center">
+    <div style="font-size:21px;font-weight:800;line-height:1.45;color:var(--cyan)"><b>٤-١٢</b> ارسم الصيَغ البنائية لكل من الإيثين والبيوتين.</div>
     ${remHTML({sm:true,items:['الرابطة الثنائية بين أول ذرتي كربون، ارسمها <b>خطين</b>.','حول كل كربون <b>٤ روابط</b>: الخطان المزدوجان يُحسبان اثنتين.','عدد H = 2n']})}
     <div class="gbar hide" id="gb" style="font-size:21px">أنجزت الثلاثة: لكل كربون ٤ روابط، وعدد H = 2n.</div></div></div>`;},
  init:function(el){

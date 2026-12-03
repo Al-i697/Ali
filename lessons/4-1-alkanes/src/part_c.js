@@ -46,8 +46,8 @@ slide({id:'plot',ch:3,title:'التمثيل البياني لدرجات الغل
     <div class="panel" style="padding:10px 16px;align-items:center"><div id="pl"></div></div>
     <div style="display:flex;gap:12px;align-items:center"><button type="button" class="btn acc" id="nx">ارسم النقطة التالية ▸</button><span class="sm" id="pn" style="font-size:20px"></span></div>
     <div class="gbar hide" id="gb" style="font-size:21px">كلما ازداد عدد ذرات الكربون في السلسلة ارتفعت درجة الغليان، لأن الجزيئات تصير أكبر.</div></div>
-   <div class="col" style="width:420px;flex:none;gap:10px;justify-content:center">
-    <div class="panel" id="qp" style="padding:14px 18px;gap:8px"><div style="font-size:23px;font-weight:800">سؤال ٤-٧ ← ماذا تلاحظ؟</div>
+   <div class="col" style="width:470px;flex:none;gap:10px;justify-content:center">
+    <style>.slide[data-id=plot] #qp .opt{font-size:22px;min-height:52px;padding:6px 14px}</style><div class="panel" id="qp" style="padding:12px 16px;gap:10px"><div style="font-size:19px;font-weight:800;line-height:1.45;margin-bottom:10px"><b>٤-٧</b> ارسم تمثيلا بيانيًا لدرجات غليان أوّل ستّة ألكانات مُقابل عدد ذرّات الكربون في الجُزيئات مُستخدمًا بيانات الجدول ٤-٣. علِّق على الشكل والنمط المُوضّحَين في التمثيل البياني.</div>
      ${optsHTML([{t:'ترتفع درجة الغليان تدريجياً بزيادة عدد ذرات الكربون'},{t:'تنخفض درجة الغليان بزيادة عدد ذرات الكربون'},{t:'تبقى درجة الغليان ثابتة بزيادة عدد ذرات الكربون'}])}<div class="fb" style="min-height:24px"></div></div></div></div>`;},
  init:function(el){
   var k=0, pts=ALK.map(function(a){return [a.n,a.bp]}), ready=false, ok=false;
@@ -184,8 +184,8 @@ slide({id:'uses2',ch:4,title:'استخدامات الألكانات',tag:'اكت
 (function(){
   var items=[
    {q:'<b>٤-٨</b> ما المصدر الطبيعي الرئيسي للميثان؟',opts:[{t:'الغاز الطبيعي',ok:true,why:'الميثان هو المكوّن الرئيسي للغاز الطبيعي'},{t:'الفحم الحجري',why:'الفحم وقود صلب ومحتواه عالٍ بالكربون'},{t:'الأسفلت',why:'الأسفلت من مشتقات النفط الثقيلة'}]},
-   {q:'<b>٤-٩ (أ)</b> المعادلة اللفظية لاحتراق البروبان في فائض من الأكسجين:',opts:[{t:'بروبان + أكسجين ← ثاني أكسيد الكربون + ماء',ok:true,why:'ألكان + أكسجين ← ثاني أكسيد الكربون + ماء'},{t:'بروبان + هيدروجين ← ماء + حرارة',why:'لا يتفاعل البروبان مع الهيدروجين، والاحتراق يحتاج الأكسجين'},{t:'بروبان + أكسجين ← كربون + هيدروجين + حرارة',why:'الاحتراق الكامل ينتج ثاني أكسيد الكربون والماء'}]},
-   {q:'<b>٤-٩ (ب)</b> المعادلة الرمزية الموزونة:',opts:[{t:'<span class="num lbl">C<sub>3</sub>H<sub>8</sub>(g) + 3O<sub>2</sub>(g) → 3CO<sub>2</sub>(g) + 4H<sub>2</sub>O(g)</span>',why:'غير موزونة: الأكسجين 6 ← 10 (3 + 3 + 4)'},{t:'<span class="num lbl">C<sub>3</sub>H<sub>8</sub>(g) + 5O<sub>2</sub>(g) → 3CO<sub>2</sub>(g) + 4H<sub>2</sub>O(g)</span>',ok:true,why:'موزونة: C = 3، H = 8، O = 10 على الطرفين'},{t:'<span class="num lbl">C<sub>3</sub>H<sub>8</sub>(g) + O<sub>2</sub>(g) → CO<sub>2</sub>(g) + H<sub>2</sub>O(g)</span>',why:'غير موزونة'}]}
+   {q:'<b>٤-٩</b> يحترق البروبان في فائض من الأكسجين، اكتب:<br><b>أ.</b> المعادلة اللفظية.',opts:[{t:'بروبان + أكسجين ← ثاني أكسيد الكربون + ماء',ok:true,why:'ألكان + أكسجين ← ثاني أكسيد الكربون + ماء'},{t:'بروبان + هيدروجين ← ماء + حرارة',why:'لا يتفاعل البروبان مع الهيدروجين، والاحتراق يحتاج الأكسجين'},{t:'بروبان + أكسجين ← كربون + هيدروجين + حرارة',why:'الاحتراق الكامل ينتج ثاني أكسيد الكربون والماء'}]},
+   {q:'<b>٤-٩</b> يحترق البروبان في فائض من الأكسجين، اكتب:<br><b>ب.</b> المعادلة الكيميائية الرمزية الموزونة.',opts:[{t:'<span class="num lbl">C<sub>3</sub>H<sub>8</sub>(g) + 3O<sub>2</sub>(g) → 3CO<sub>2</sub>(g) + 4H<sub>2</sub>O(g)</span>',why:'غير موزونة: الأكسجين 6 ← 10 (3 + 3 + 4)'},{t:'<span class="num lbl">C<sub>3</sub>H<sub>8</sub>(g) + 5O<sub>2</sub>(g) → 3CO<sub>2</sub>(g) + 4H<sub>2</sub>O(g)</span>',ok:true,why:'موزونة: C = 3، H = 8، O = 10 على الطرفين'},{t:'<span class="num lbl">C<sub>3</sub>H<sub>8</sub>(g) + O<sub>2</sub>(g) → CO<sub>2</sub>(g) + H<sub>2</sub>O(g)</span>',why:'غير موزونة'}]}
   ];
   slide({id:'q89',ch:4,title:'أسئلة ٤-٨ و٤-٩',tag:'تذكرة',
    html:function(){return ticketHTML(items)},
@@ -202,7 +202,7 @@ slide({id:'dots',ch:4,title:'المخطط النقطي للميثان والإي
     <div class="panel" style="padding:6px 10px;align-items:center;width:100%"><div id="dg"></div></div>
     <div class="fb" style="min-height:26px;text-align:center"></div></div>
    <div class="col" style="width:360px;flex:none;gap:10px;justify-content:center">
-    <div class="panel" style="padding:14px 18px;gap:8px"><div style="font-size:23px;font-weight:800">اضغط على كل رابطة لتظهر الإلكترونات المشتركة</div><div style="font-size:20px;line-height:1.5"><span style="color:#ff9d8a;font-weight:800">×</span> إلكترونات الكربون، <span style="font-weight:800">•</span> إلكترونات الهيدروجين.</div></div>
+    <div class="panel" style="padding:12px 16px;gap:8px"><div style="font-size:20px;font-weight:800;line-height:1.45"><b>٤-١٠</b> ارسم مُخطّطًا لترتيب الإلكترونات في روابط الميثان يوضّح الإلكترونات الخارجية فقط.</div><div style="font-size:20px;font-weight:700;color:var(--cyan)">اضغط على كل رابطة لتظهر الإلكترونات المشتركة</div><div style="font-size:20px;line-height:1.5"><span style="color:#ff9d8a;font-weight:800">×</span> إلكترونات الكربون، <span style="font-weight:800">•</span> إلكترونات الهيدروجين.</div></div>
     <div class="gbar hide" id="gb" style="font-size:21px">في الجزيء: كل <b>H</b> يشارك بإلكترون فيصير حوله <b>2</b>، وكل <b>C</b> يصير حوله <b>8</b> إلكترونات.</div></div></div>`;},
  init:function(el){
   var done={}, fb=$('.fb',el);

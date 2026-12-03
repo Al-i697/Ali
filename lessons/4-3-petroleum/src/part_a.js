@@ -33,7 +33,7 @@ slide({id:'types',ch:0,title:'أنواع الوقود الأحفوري',tag:'ا�
   return `<div style="display:flex;gap:22px;flex:1;align-items:stretch">
    <div class="col" style="width:440px;flex:none;gap:12px;justify-content:center">
     ${dfcHTML({sm:true,t:'الوقود الأحفوري',en:'Fossil fuel',h:'وقود كربوني تكوَّن تحت الأرض نتيجة تحلُّل مواد عضوية لبقايا كائنات حية، بتأثير درجة الحرارة والضغط المرتفعين، وبغياب الأكسجين على مدى أطوار (أزمنة) جيولوجية.'})}
-    <div class="panel compact" id="qp" style="padding:10px 16px"><div style="font-size:21px;font-weight:800;margin-bottom:2px">٤-٢١ سمِّ ثلاثة أنواع من الوقود الأحفوري:</div>
+    <div class="panel compact" id="qp" style="padding:10px 16px"><div style="font-size:21px;font-weight:800;margin-bottom:2px"><b>٤-٢١</b> سمِّ <b>ثلاثة</b> أنواع من الوقود الأحفوري.<br><span class="sm muted">اختر الإجابة الصحيحة:</span></div>
      ${optsHTML([{t:'الفحم والنفط والغاز الطبيعي'},{t:'الفحم والحطب والغاز الطبيعي'},{t:'النفط والفحم النباتي والهيدروجين'}])}<div class="fb" style="min-height:24px"></div></div></div>
    <div class="col" style="flex:1;min-width:0;gap:12px;justify-content:center">
     <div style="font-size:22px;font-weight:800;color:var(--cyan)">اضغط على كل بطاقة لتظهر:</div>${cardsHTML(items)}

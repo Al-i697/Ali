@@ -81,7 +81,8 @@ slide({id:'order',ch:2,title:'رتّب المشتقات بحسب درجة الغ
     ${[1,2,3,4,5].map(function(n){return '<div style="display:grid;grid-template-columns:60px 1fr;gap:12px;align-items:center"><span class="rn" style="width:48px;height:48px;font-size:26px">'+ar(n)+'</span><div class="mslot" data-k="'+n+'" style="min-height:58px"><span class="ph">ضع المشتق هنا</span></div></div>'}).join('')}
     <div class="fb" style="min-height:26px;text-align:center"></div></div>
    <div class="col" style="width:400px;flex:none;gap:10px;justify-content:center">
-    <div style="font-size:22px;font-weight:800;color:var(--cyan)">اسحب (أو اضغط ثم اضغط المكان):</div>
+    <div style="font-size:21px;font-weight:800;line-height:1.45"><b>٤-٢٢</b> رتّب المشتقّات الآتية وفقًا لارتفاع درجات غليانها: زيت الديزل، الجازولين، غازات مصافي التكرير، الأسفلت، النفثا.</div>
+    <div style="font-size:20px;font-weight:800;color:var(--cyan)">اسحب (أو اضغط ثم اضغط المكان):</div>
     <div id="tray" class="tray" style="display:flex;flex-direction:column;gap:8px"></div>
     <div class="gbar hide" id="gb" style="font-size:20px">غازات المصافي ← الجازولين ← النفثا ← زيت الديزل ← الأسفلت: كلما نزلنا ارتفعت درجة الغليان.</div></div></div>`;},
  init:function(el){
@@ -97,7 +98,8 @@ slide({id:'uses',ch:2,title:'استخدامات المشتقات النفطية'
     ${FR.map(function(f,i){return '<div style="display:grid;grid-template-columns:230px 1fr;gap:10px;align-items:center"><b style="font-size:20px;color:'+lighten(LVC[i],.55)+';line-height:1.2">'+f.n+'</b><div class="mslot" data-k="'+f.k+'" style="min-height:42px;font-size:18px"><span class="ph" style="font-size:16px">الاستخدام</span></div></div>'}).join('')}
     <div class="fb" style="min-height:24px;text-align:center"></div></div>
    <div class="col" style="width:400px;flex:none;gap:8px;justify-content:center">
-    <div style="font-size:21px;font-weight:800;color:var(--cyan)">اسحب كل استخدام إلى مشتقه (أو اضغط ثم اضغط المكان):</div>
+    <div style="font-size:20px;font-weight:800;line-height:1.4"><b>٤-٢٣</b> اذكر استخدامًا واحدًا للمشتقّات الآتية الناتجة عن تقطير البترول: الأسفلت، زيت الديزل، الجازولين، النفثا.</div>
+    <div style="font-size:18px;font-weight:800;color:var(--cyan)">اسحب كل استخدام إلى مشتقه (أو اضغط ثم اضغط المكان):</div>
     <div id="tray" class="tray" style="display:flex;flex-wrap:wrap;gap:7px"></div>
     <div class="gbar hide" id="gb" style="font-size:20px">لكل مشتق استخدام يناسب خصائصه: الجازولين وقود سيارات لأنه يسيل ويشتعل بسهولة، والأسفلت لزج لتعبيد الطرق.</div></div></div>`;},
  init:function(el){

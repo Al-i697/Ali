@@ -102,6 +102,7 @@ slide({id:'draw',ch:2,title:'أكمل الصيغة البنائية',tag:'ارس
     <div style="display:flex;align-items:center;gap:14px"><span style="font-size:23px;font-weight:800">عدد الهيدروجين:</span><b class="num" id="hc" style="font-size:38px;color:var(--gold)">0</b><span class="num" style="font-size:26px;font-weight:800" id="hm"></span></div>
     <div class="fb" style="min-height:26px;text-align:center"></div></div>
    <div class="col" style="width:350px;flex:none;gap:10px;justify-content:center">
+    <div style="font-size:21px;font-weight:800;line-height:1.45;color:var(--cyan)"><b>٤-٦</b> ارسم الصيغة البنائية لكل من: الميثان والبيوتان.</div>
     ${remHTML({sm:true,items:['أظهر كل الذرات وكل الروابط.','عدّ الروابط حول كل كربون: يجب أن تكون <b>أربعاً</b> فقط.','الصيغة الجزيئية تبيّن العدد الفعلي للذرات، والبنائية تبيّن كيف ترتبط.']})}
     <div class="gbar hide" id="gb" style="font-size:21px">أنجزت الأربعة: كل كربون له 4 روابط، وعدد H = 2n + 2.</div></div></div>`;},
  init:function(el){
@@ -128,7 +129,8 @@ slide({id:'names2',ch:2,title:'اسم الألكان وصيغته',tag:'طابق
     ${[1,2,3,4].map(function(n){return '<div style="display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:12px;align-items:center"><div style="background:rgba(var(--d2),.5);border-radius:14px;padding:4px 8px;display:flex;justify-content:center">'+alkSVG(n,{w:Math.round((108+58*(n-1))*.75)})+'</div><div class="mslot" data-k="'+n+'" style="min-height:70px"><span class="ph">الاسم والصيغة</span></div></div>'}).join('')}
     <div class="fb" style="min-height:26px;text-align:center"></div></div>
    <div class="col" style="width:330px;flex:none;gap:10px;justify-content:center">
-    <div style="font-size:22px;font-weight:800;color:var(--cyan)">اسحب الاسم إلى صيغته (أو اضغط ثم اضغط المكان):</div>
+    <div style="font-size:21px;font-weight:800;line-height:1.45"><b>٤-٥</b> اكتب أسماء أوّل أربعة ألكانات وصيَغها الجُزيئية.</div>
+    <div style="font-size:20px;font-weight:700;color:var(--cyan)">اسحب الاسم إلى صيغته (أو اضغط ثم اضغط المكان):</div>
     <div id="tray" class="tray" style="display:flex;flex-direction:column;gap:8px"></div>
     <div class="gbar hide" id="gb" style="font-size:21px">ميثان، إيثان، بروبان، بيوتان: C<sub>n</sub>H<sub>2n+2</sub> بـ n = 1 إلى 4.</div></div></div>`;},
  init:function(el){ bindMatch(el,[1,2,3,4].map(function(n){return [String(n),'<b>'+ALK[n-1].name+'</b> '+ff(ALK[n-1].f)]}).sort(function(a,b){return (a[0]*7%5)-(b[0]*7%5)}),{css:'font-size:22px;padding:10px 14px',done:'ممتاز: الأربعة صحيحة',bad:'عدّ ذرات الكربون في الرسم'}) },
