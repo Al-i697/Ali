@@ -18,6 +18,8 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
  // Escape closes, S reopens
  await p.keyboard.press('Escape'); await p.waitForTimeout(250); let on=await p.evaluate(()=>document.querySelector('#sumov').classList.contains('on')); if(on) bad.push('Escape did not close the sheet');
  await p.keyboard.press('KeyS'); await p.waitForTimeout(300); on=await p.evaluate(()=>document.querySelector('#sumov').classList.contains('on')); if(!on) bad.push('key S did not open the sheet');
+const m=await p.evaluate(()=>{const v=[];[...document.styleSheets].forEach(ss=>{try{[...ss.cssRules].forEach(r=>{if(r.type===6) v.push(r.style.margin||'')})}catch(e){}});return v});
+ if(!m.length||m.some(x=>!/^0(px)?$/.test(x.trim()))) bad.push('the @page margin must be 0 (a page margin makes the browser print its own header and footer: the file address, date and page number): '+JSON.stringify(m));
  // printed: one A4 page
  await p.emulateMedia({media:'print'}); const pdf=await p.pdf({format:'A4',printBackground:true,preferCSSPageSize:true});
  const pages=(pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g)||[]).length;

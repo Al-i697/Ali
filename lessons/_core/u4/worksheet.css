@@ -78,13 +78,14 @@
 @media (max-width:760px){ .wsheet .wsbox{padding:16px 14px} }
 @media print{
   /* on paper the credit sits at the foot of every page */
-  html.ws-open .wsheet .wscr{position:fixed; left:0; right:0; bottom:0; margin:0; padding:3px 0 0; background:#fff; z-index:5}
+  html.ws-open .wsheet .wscr{position:fixed; left:10mm; right:10mm; bottom:5mm; margin:0; padding:3px 0 0; background:#fff; z-index:5}
   html.ws-open body>*:not(#wsov){display:none!important}
   html.ws-open,html.ws-open body{background:#fff!important; height:auto!important; overflow:visible!important; position:static!important}
   html.ws-open .wsov{position:static; display:block; padding:0; background:#fff; overflow:visible}
   html.ws-open .wsov .wsbar{display:none}
   html.ws-open .wsheet{width:100%; box-shadow:none; border-radius:0}
-  html.ws-open .wsheet .wsbox{padding:0 0 9mm; -webkit-box-decoration-break:clone; box-decoration-break:clone}   /* the padding repeats at the foot of every page: a band kept free for the credit */
+  html.ws-open .wsheet .wsbox{padding:10mm 10mm 17mm; -webkit-box-decoration-break:clone; box-decoration-break:clone}   /* the page margin lives here (the padding repeats on every page; the foot band is kept free for the credit) */
   .wsheet *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
 }
-@page{size:A4; margin:10mm}
+/* the page has NO margin of its own: with a margin the browser prints its own header and footer in it (the file's address, the date, the page number: the teacher's computer path ended up on the students' sheets). The margin is padding inside the sheet instead. */
+@page{size:A4; margin:0}

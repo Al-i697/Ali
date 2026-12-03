@@ -26,14 +26,15 @@
 .sheet2 footer{margin-top:auto; padding-top:8px; border-top:1.5px dashed #9aa7b0; font-size:14px; color:#37464f}
 .sheet2 b{font-weight:800}
 @media (max-width:760px){ .sheet2 .sg{grid-template-columns:1fr} .sheet2 .sbox{padding:18px 16px} }
-@page{size:A4; margin:10mm}
+/* no page margin, so the browser prints no header or footer of its own (see worksheet.css); the margin is the sheet's padding */
+@page{size:A4; margin:0}
 @media print{
   html.sum-open body>*:not(#sumov){display:none!important}
   html.sum-open,html.sum-open body{background:#fff!important}
   html.sum-open .sumov{position:static; display:block; padding:0; background:#fff; overflow:visible}
   html.sum-open .sumov .sbar{display:none}
   html.sum-open .sheet2{width:100%; box-shadow:none; border-radius:0}
-  html.sum-open .sheet2 .sbox{padding:0; gap:8px}
+  html.sum-open .sheet2 .sbox{padding:10mm; gap:8px}
   html.sum-open .sheet2 .ss ul{font-size:13.5px; line-height:1.45}
   html.sum-open .sheet2 .sc{font-size:13px; line-height:1.42; padding:4px 9px 5px}
   html.sum-open .sheet2 .sc .se{font-size:17px}

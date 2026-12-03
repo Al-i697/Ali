@@ -43,6 +43,8 @@ const {chromium}=require('playwright');const path=require('path'),fs=require('fs
  }
  // in print only the worksheet shows
  await p.emulateMedia({media:'print'}); const vis=await p.evaluate(()=>[...document.body.children].filter(e=>e.id!=='wsov'&&getComputedStyle(e).display!=='none').map(e=>e.tagName+'#'+e.id)); await p.emulateMedia({media:'screen'});
+const m=await p.evaluate(()=>{const v=[];[...document.styleSheets].forEach(ss=>{try{[...ss.cssRules].forEach(r=>{if(r.type===6) v.push(r.style.margin||'')})}catch(e){}});return v});
+ if(!m.length||m.some(x=>!/^0(px)?$/.test(x.trim()))) bad.push('the @page margin must be 0 (a page margin makes the browser print its own header and footer: the file address, date and page number): '+JSON.stringify(m));
  if(vis.length) bad.push('in print these stay visible: '+vis.join(', '));
  console.log('printable slides',info.n,'· groups',info.groups.join(','),'· student blocks',res.s.blocks,'· answer lines',res.s.lines,'· pages (student/teacher)',res.s.pages+'/'+res.t.pages,'· teacher answers filled',res.t.filled+'/'+res.t.lines,'· question cards',res.s.cards,'(teacher answers '+res.t.cardAns+')','· true/false rows',res.s.tf);
  console.log(bad.length?bad.join('\n'):'worksheets ok'); console.log('errors',errs.length?errs.slice(0,3):'none');
