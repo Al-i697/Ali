@@ -1612,11 +1612,183 @@ body.tl-laser .view, body.tl-laser .view *{cursor:none!important}
 @media (max-width:760px){.tdock{width:56px}.tdock .tb{width:46px}.ttmr{left:70px}}
 @media print{.tdock,.ttmr,.tlaser,.ttoast,.tblank,.tcv{display:none!important}}
 
+/* ===== the light look: the SAME design (living background, photographs, 3D molecules, solid cards, click-by-click points) in pale colours.
+   Loaded last by a lesson built with light=True; only colours change here, no sizes, positions or fonts. =====
+   The background engine reads <html data-look="light"> (bg.js, mol3d.js) and draws on a pale ground. */
+
+:root{
+  --ink:#14222b; --field-ink:#14222b; --c-bar-ink:#14222b;
+  --gold:#7d5400; --accent-soft:rgba(228,188,75,.3);
+  --ok:#0c7a3c; --ok-bg:rgba(12,122,60,.13); --bad:#b5301e; --bad-bg:rgba(181,48,30,.11);
+  color-scheme:light;
+}
+
+/* ---- the five palettes, pale: grounds and cards tinted, strokes and lines deep enough to read ---- */
+:root,[data-pal="emerald"]{--t1:14,128,96; --t2:18,112,88; --d1:240,250,245; --d2:226,244,236; --p1:224,245,236; --p2:206,237,224; --cyan:#0b7f61; --muted:#38544a; --ground:#e8f6f0; --field:#ffffff;
+  --c-bg:#e9f6f0; --c-bar:#f5fbf8; --c-bar-2:#d3ebe1; --c-muted:#4a6a5e; --f1:#d6efe4; --f2:#c6e7d8; --f3:#e4f4ec; --f4:#f1faf5;
+  --cardA:#edf9f3; --cardB:#d4efe2; --edge:rgba(14,118,90,.5)}
+[data-pal="navy"]{--t1:36,96,190; --t2:40,92,172; --d1:240,246,254; --d2:226,238,252; --p1:226,238,252; --p2:208,226,248; --cyan:#1d5fb4; --muted:#3a4f6e; --ground:#e8f1fc; --field:#ffffff;
+  --c-bg:#eaf2fc; --c-bar:#f5f9fe; --c-bar-2:#d6e5f8; --c-muted:#4d6690; --f1:#d4e4f8; --f2:#c4d9f3; --f3:#e3eefb; --f4:#f1f6fd;
+  --cardA:#eaf3fd; --cardB:#cfe1f7; --edge:rgba(36,96,186,.5)}
+[data-pal="ember"]{--t1:190,86,18; --t2:170,84,26; --d1:254,246,238; --d2:252,238,224; --p1:253,238,224; --p2:250,222,198; --cyan:#b4520f; --muted:#6a4a33; --ground:#fdf1e5; --field:#ffffff; --bad:#b5301e; --bad-bg:rgba(181,48,30,.11);
+  --c-bg:#fdf1e6; --c-bar:#fef8f1; --c-bar-2:#f8dfc8; --c-muted:#8a5e40; --f1:#f9dcc2; --f2:#f4cba5; --f3:#fbe8d6; --f4:#fef4ea;
+  --cardA:#fdf0e3; --cardB:#f9d9bb; --edge:rgba(184,88,24,.55)}
+[data-pal="gold"]{--t1:120,104,40; --t2:112,100,56; --d1:250,248,238; --d2:243,240,224; --p1:245,242,226; --p2:236,231,206; --cyan:#7b6310; --muted:#53503a; --ground:#f5f2e6; --field:#ffffff;
+  --c-bg:#f6f4ea; --c-bar:#fbfaf3; --c-bar-2:#e9e4cc; --c-muted:#6d6a4e; --f1:#e9e4cc; --f2:#ddd6b4; --f3:#f0ecd9; --f4:#f8f6ec;
+  --cardA:#f8f4e4; --cardB:#ebe3bd; --edge:rgba(138,108,24,.55)}
+[data-pal="violet"]{--t1:100,60,190; --t2:96,64,170; --d1:246,242,254; --d2:236,230,251; --p1:238,232,252; --p2:224,214,248; --cyan:#5b35b0; --muted:#4a4068; --ground:#f1ecfc; --field:#ffffff;
+  --c-bg:#f1ecfc; --c-bar:#f8f5fe; --c-bar-2:#e2d9f7; --c-muted:#62589a; --f1:#e0d6f7; --f2:#d3c6f1; --f3:#ebe4fa; --f4:#f6f2fd;
+  --cardA:#f1ecfc; --cardB:#dccff6; --edge:rgba(98,58,184,.5)}
+:root,[data-pal]{--paper:rgba(var(--t2),.10); --surface:rgba(var(--t2),.16); --panel-line:rgba(var(--t2),.42); --line:rgba(var(--t2),.36)}
+
+/* ---- text on the page ---- */
+body{background:var(--c-bg); color:var(--ink)}
+.hd h2{color:var(--ink); text-shadow:none}
+.hd h2,.lead,.big,.sm,.muted,.fb{text-shadow:none}
+.app .hd h2 .tp{background:rgba(var(--d1),.82); box-shadow:0 0 0 9px rgba(var(--d1),.82); text-shadow:none}
+.app .onpic{background:rgba(var(--d1),.84); box-shadow:0 0 0 6px rgba(var(--d1),.84)}
+.hd::after{box-shadow:none}
+.note h4,.arside h4,.lwork .say b{color:var(--gold)}
+.note b{color:var(--ink)}
+
+/* ---- the bars ---- */
+.top,.bot{background-color:var(--c-bar); color:var(--c-bar-ink); box-shadow:0 1px 0 rgba(var(--t2),.22)}
+.prog .seg:hover{background:rgba(var(--t1),.5)}
+.nav.prev,.tbtn{background:var(--c-bar-2); color:var(--c-bar-ink)}
+
+/* ---- the background engine's own layers: a lighter scrim keeps the pastel scene calm ---- */
+.bgscrim,.app .bgscrim{background:radial-gradient(ellipse 62% 68% at 50% 54%,rgba(var(--d1),.40) 0%,rgba(var(--d1),.2) 58%,rgba(var(--d1),0) 100%),radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(255,255,255,.28) 100%)}
+.bgl::before,.bgl::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),rgba(var(--t2),.05),transparent)}
+.bgwipe{background:linear-gradient(100deg,transparent 36%,rgba(255,255,255,.08) 43%,rgba(255,255,255,.4) 50%,rgba(var(--t2),.10) 57%,transparent 64%)}
+.pbg{background:linear-gradient(160deg,var(--f3),var(--ground) 55%,var(--f4))}
+
+/* ---- solid cards: pale tinted cards with deep text ---- */
+.app .panel,.app .frm,.app .mod,.app .qd,.app .rc,.app .mrc,.app .pq,.app .goal,.app .tq,.app .sent,.app .stp,.app .rcard,.app .panel:not(.dark){
+  background:linear-gradient(160deg,var(--cardA),var(--cardB))!important; color:var(--ink);
+  border:1.5px solid var(--edge);
+  box-shadow:0 10px 26px rgba(40,60,90,.16), inset 0 1px 0 rgba(255,255,255,.85)}
+.app .rcard{border:0; box-shadow:inset 0 0 0 2px var(--edge), 0 8px 20px rgba(40,60,90,.14)}
+.app .rcard:hover{box-shadow:inset 0 0 0 2px #C9971A, 0 8px 20px rgba(40,60,90,.14)}
+.app .rcard.on{background:linear-gradient(160deg,#dcf5e4,#bfeccf)!important; box-shadow:inset 0 0 0 2px rgba(12,122,60,.75), 0 8px 20px rgba(40,60,90,.14)}
+.app .panel .panel,.app .panel .frm,.app .frm .panel,.app .frm .frm,.app .qd .panel,.app .mod .panel,.app .panel:not(.dark) .panel:not(.dark){background:rgba(255,255,255,.62)!important; border-color:rgba(var(--t2),.3); box-shadow:none}
+.app .panel.dark,.app .frm.gold,.app .stp.final,.app .team.b,.app .score{background:linear-gradient(160deg,#fbf0c6,#f2dc8c)!important; border-color:rgba(160,112,10,.7); color:#2a1c00}
+.panel.dark h3{color:#7a4f00!important}
+.app .frm>.fh{background:#F6C945; color:#241800}
+.app .frm.gold>.fh{background:#FFD968}
+.frm>.fh{background:linear-gradient(90deg,rgba(var(--t1),.2),rgba(var(--t1),.06))}
+.app .frm>.fh{background:#F6C945}
+.gbar{background:linear-gradient(90deg,rgba(228,188,75,.55),rgba(228,188,75,.22)); text-shadow:none; color:var(--ink)}
+
+/* ---- options, answer buttons, pills, small plates ---- */
+.app .opt,.app .pr,.app .pill{background:rgba(255,255,255,.7); border:1.5px solid rgba(var(--t2),.42); color:var(--ink); box-shadow:none}
+.app .opt:hover{background:rgba(255,255,255,.95)}
+.app .opt .ix,.app .pr .t .ix{background:rgba(var(--t1),.2); color:var(--ink)}
+.app .opt.solo{background:linear-gradient(160deg,var(--cardA),var(--cardB))!important; border:1.5px solid var(--edge); box-shadow:0 8px 20px rgba(40,60,90,.14)}
+.app .lstep,.app .tile,.app .pf,.app .qr:not(.ok),.app .cls,.app .tray,.app .mtray,.app .mslot,.app .zone{background:rgba(var(--d2),.94)!important}
+.app .tile{background:linear-gradient(160deg,var(--cardA),var(--cardB))!important; border:1.5px solid var(--edge)}
+.app .mchip{background:rgba(255,255,255,.7)!important}
+.app input{background:rgba(255,255,255,.95); color:var(--field-ink)}
+.app .lstep[style*=".42"]{background:rgba(var(--d2),.96)!important; color:rgba(20,34,43,.6)}
+.app .btn:not(.acc):not(.tab),.app button.bot{background:rgba(255,255,255,.88); box-shadow:inset 0 0 0 1.5px rgba(var(--t1),.45); color:var(--ink)}
+.btn.tab{background:rgba(255,255,255,.9); color:var(--ink)}
+button.bot{border-color:rgba(var(--t2),.3)}
+.ls{background:rgba(var(--d2),.9); color:var(--ink)}
+.ls i{color:var(--ink); background:rgba(var(--t1),.22)}
+.ls.cur{background:#f6e2a0}
+.rd{color:var(--ink); background:rgba(var(--d2),.9)}
+.rd.cur{color:#fff; background:rgba(var(--t1),.9)}
+.qr.ok,.mtab tr.ok td{background:rgba(12,122,60,.12)}
+
+/* ---- small badges above the title (page of the book, kind of slide, lab chip) ---- */
+.hd .pgb{background:rgba(255,255,255,.92); color:var(--ink); border-color:var(--cyan)}
+.hd .kd{background:rgba(255,255,255,.94); color:var(--ink); border-color:color-mix(in srgb,var(--k) 55%,#14222b)}
+.hd .pdc{background:rgba(255,255,255,.94); color:var(--ink)}
+.dfc{background:linear-gradient(135deg,rgba(228,188,75,.34),rgba(228,188,75,.14)),linear-gradient(rgba(255,252,240,.96),rgba(255,252,240,.96)); box-shadow:0 6px 18px rgba(120,90,10,.16)}
+.dfc .dn{color:#7a4f00}
+
+/* ---- stickers: a softer shadow on a pale ground ---- */
+.stk .in{filter:drop-shadow(0 6px 8px rgba(40,60,90,.22))}
+
+/* ---- colours that were written straight into the lesson's own styles (light text on dark): deep versions on the pale ground ---- */
+div[style*="var(--cyan)"]{background:rgba(255,255,255,.9); color:var(--cyan)!important; box-shadow:inset 0 0 0 1.5px rgba(var(--t2),.35)}
+.rcard .rq{color:var(--muted)}
+.rbx.red,.cnt3 .no-t{color:#b5301e}
+.rarr i{color:#7a4f00}
+.tile.gas{background:linear-gradient(160deg,rgba(120,210,235,.42),rgba(255,255,255,.7)); box-shadow:inset 0 0 0 2px #3fa6c4}
+.tile.liq{background:linear-gradient(160deg,rgba(80,130,220,.34),rgba(255,255,255,.7)); box-shadow:inset 0 0 0 2px #3f6fc4}
+.tile.gas .st{color:#0a6683} .tile.liq .st{color:#1b4aa3}
+.lstep.done .sn{color:#fff}
+.dfc .dt{background:#E4BC4B}
+.rd.cur{background:rgb(var(--t1)); color:#fff}
+.twcol{border-color:#7f969c; background:rgba(255,255,255,.4)}
+.lbub{fill:rgba(255,255,255,.55)}
+.mtab td,.qr{color:var(--ink)}
+.mtab .hid{color:var(--muted)}
+
+/* ---- the teacher's notes drawer ---- */
+.note{background:var(--c-bar); color:var(--ink); border-inline-end:1.5px solid var(--cyan); box-shadow:0 0 30px rgba(40,60,90,.25)}
+.note b{color:var(--ink)}
+.note h4{color:var(--gold)}
+
+/* ---- definition / law / warning / reminder boxes: a white card with a coloured edge ---- */
+.dfc.law{background:linear-gradient(135deg,rgba(80,200,240,.30),rgba(80,200,240,.10)),linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.95)); box-shadow:0 6px 18px rgba(30,90,130,.16)}
+.dfc.law .dt{background:var(--cyan); color:#fff} .dfc.law .dn{color:var(--cyan)}
+.dfc.warn{border-color:#d9692a; background:linear-gradient(135deg,rgba(255,155,90,.34),rgba(255,155,90,.12)),linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.95)); box-shadow:0 6px 18px rgba(150,70,10,.16)}
+.dfc.warn .dt{background:#E8803A; color:#1f0e00} .dfc.warn .dn{color:#a3470f}
+.dfc.rem{border-color:#7c5cd6; background:linear-gradient(135deg,rgba(183,156,255,.34),rgba(183,156,255,.12)),linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.95)); box-shadow:0 6px 18px rgba(80,50,160,.16)}
+.dfc.rem .dt{background:#B79CFF; color:#150a2e} .dfc.rem .dn{color:#5b35b0}
+.dfc.pred{border-color:#1f9c8a; background:linear-gradient(135deg,rgba(53,208,186,.30),rgba(53,208,186,.10)),linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.95)); box-shadow:0 6px 18px rgba(20,110,100,.16)}
+.dfc.pred .dn{color:#0b6f60}
+.how .hs{background:rgba(255,255,255,.8)}
+.how .hs i{color:#fff}
+
+/* ---- drawings written with light colours for a dark ground (the graph, the dot diagram): the same shapes in deep colours ---- */
+svg text[fill="#cfe"]{fill:#38544a}
+svg text[fill="#e8f"]{fill:var(--ink)}
+svg line[stroke="rgba(255,255,255,.12)"]{stroke:rgba(var(--t2),.22)}
+svg line[stroke="#9fb4b8"]{stroke:#6a8087}
+svg polyline[stroke="#E4BC4B"]{stroke:#b98a14}
+svg circle[stroke="#E4BC4B"][fill="#fff"]{stroke:#b98a14}
+svg circle[fill="rgba(58,63,69,.55)"]{fill:#3a3f45}
+svg circle[fill="rgba(238,244,244,.14)"]{fill:rgba(255,255,255,.9)}
+svg text[fill="#EEF4F4"]{fill:#1b2b34}
+svg g.pair text[fill="#fff"]{fill:#14222b}
+svg g.pair text[fill="#ff9d8a"]{fill:#c0392b}
+.mslot .ph{color:var(--muted)}
+
+/* ---- the lesson index (drawer) ---- */
+.idx{background:rgba(220,232,242,.78)}
+.idx .sheet{background:var(--c-bar); border:1.5px solid var(--cyan); color:var(--ink); box-shadow:0 18px 50px rgba(40,60,90,.28)}
+.idx h3,.idx button.it{color:var(--ink)}
+.idx button.it:hover{background:rgba(var(--t1),.12)}
+.idx button.it i{background:rgba(var(--t1),.16); color:var(--cyan)}
+.idx button.it.cur i{background:var(--accent); color:#171100}
+.idx .grp{color:var(--cyan)}
+.kkey span,.idx .it .kl{color:var(--ink); border-color:color-mix(in srgb,var(--k) 60%,#14222b)}
+
+/* ---- the teacher's tools (pen, highlighter, laser, timer) ---- */
+.tdock{background:rgba(255,255,255,.95); border-color:rgba(var(--t2),.35); box-shadow:0 10px 28px rgba(40,60,90,.24)}
+.tdock hr{border-top-color:rgba(var(--t2),.25)}
+.tdock .tb{color:var(--ink)}
+.tdock .tb:hover{background:rgba(var(--t1),.12)}
+.tdock .tb.act{background:var(--accent); color:var(--accent-ink)}
+.tdock .sw{border-color:rgba(20,34,43,.45)}
+.tdock .sw.act{box-shadow:0 0 0 3px var(--ink)}
+.ttoast{background:rgba(255,255,255,.97); color:var(--ink); box-shadow:0 6px 18px rgba(40,60,90,.22)}
+.ttmr{background:rgba(255,255,255,.97); border-color:rgba(var(--t2),.35); box-shadow:0 10px 28px rgba(40,60,90,.24); color:var(--ink)}
+.ttmr button{background:rgba(var(--t1),.14); color:var(--ink)}
+.ttmr button:hover{background:rgba(var(--t1),.26)}
+.ttmr .go{background:var(--accent); color:var(--accent-ink)}
+.ttmr .tp small{color:var(--muted)}
+.ttmr.low .tt{color:#b5600a}
+.ttmr.over{border-color:#c0392b} .ttmr.over .tt,.ttmr.over .tl{color:#c0392b}
+@keyframes tmrFlash{50%{background:rgba(255,205,200,.98)}}
+
 
 </style>
 <script src="shared/stickers_assets.js"></script>
 <script>
-document.documentElement.lang="ar";document.documentElement.dir="rtl";
+document.documentElement.lang="ar";document.documentElement.dir="rtl";document.documentElement.setAttribute("data-look","light");
 (function(){
 'use strict';
 /* ---------- lesson settings: chapters, a background scene and a colour palette for each chapter or slide ---------- */
@@ -2002,7 +2174,15 @@ var BG=(function(){
   function hx(s){return [parseInt(s.substr(1,2),16)/255,parseInt(s.substr(3,2),16)/255,parseInt(s.substr(5,2),16)/255]}
   /* shader shape per scene, colours per palette */
   var SCN={atomic:[2.0,.040,1.7],reactions:[2.4,.055,2.0],periodic:[1.7,.030,1.2],bonds:[2.2,.045,1.8],organic:[2.0,.038,1.5],bubbles:[2.2,.050,1.9],doodles:[1.5,.028,1.1],waves:[2.0,.040,1.6],hexes:[1.8,.035,1.3]};
-  var PAL={
+  /* the light look (a lesson built with light=True sets data-look="light" on <html>): same five palettes, pale grounds, deep strokes */
+  var LIGHT=document.documentElement.getAttribute('data-look')==='light';
+  var PAL=LIGHT?{
+    emerald:{a:'#eaf7f1',b:'#d3efe3',c:'#b4e3cf',m:'14,120,90',s:'20,110,86',s2:'18,130,120'},
+    navy:   {a:'#ebf3fd',b:'#d6e6fa',c:'#b6d2f3',m:'30,90,180',s:'40,90,170',s2:'30,120,190'},
+    ember:  {a:'#fdf1e6',b:'#fbe0c9',c:'#f5c49d',m:'190,90,20',s:'176,86,24',s2:'190,120,30'},
+    gold:   {a:'#f6f4ea',b:'#ece8d6',c:'#ddd5b2',m:'110,100,60',s:'100,96,70',s2:'150,110,20'},
+    violet: {a:'#f1ecfc',b:'#e2d8f8',c:'#c9b8f0',m:'100,60,190',s:'96,60,170',s2:'110,70,200'}
+  }:{
     emerald:{a:'#032419',b:'#08563f',c:'#1bab82',m:'90,240,190',s:'190,255,230',s2:'120,235,225'},
     navy:   {a:'#030c20',b:'#0a2a5c',c:'#1d62bd',m:'96,190,255',s:'190,225,255',s2:'130,210,255'},
     ember:  {a:'#0d0603',b:'#3a1606',c:'#b95a1b',m:'255,150,70',s:'255,214,180',s2:'255,190,110'},
@@ -2415,7 +2595,7 @@ var BG=(function(){
   ' vec3 c=mix(uA,uB,smoothstep(.15,.7,f));\n'+
   ' c=mix(c,uC,pow(smoothstep(.35,.9,f),2.)*.7);\n'+
   ' float g=smoothstep(.60,.64,f)*smoothstep(.70,.64,f);c+=vec3(.9,.72,.28)*g*.07;\n'+
-  ' float r=length((v-.5)*vec2(asp*.55,1.));c*=1.-.42*smoothstep(.3,.95,r);\n'+
+  ' float r=length((v-.5)*vec2(asp*.55,1.));c*=1.-'+(LIGHT?'.08':'.42')+'*smoothstep(.3,.95,r);\n'+
   ' c+=(h(gl_FragCoord.xy+uT)-.5)/255.*1.6;gl_FragColor=vec4(c,1.);}';
   function initGL(){
     try{gl=glc.getContext('webgl',{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'low-power'})}catch(e){gl=null}
@@ -2447,7 +2627,7 @@ var BG=(function(){
 
   /* ---- 2D layer ---- */
   function draw2D(dt,m){
-    ctx.setTransform(S,0,0,S,0,0);ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+    ctx.setTransform(S,0,0,S,0,0);ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation=LIGHT?'source-over':'lighter';
     if(prev){sa=1-m;PC=PAL[prevPal];SC[prev].step(dt);SC[prev].draw()}
     sa=prev?m:1;PC=PAL[curPal];SC[cur].step(dt);SC[cur].draw();
     ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;sa=1;
@@ -2525,7 +2705,7 @@ var BG=(function(){
     if(tier>0)vx=(dir||1)*-240;
   }
   /* extension point: other files add their own scenes (for example the 3D molecule scenes in mol3d.js) */
-  var API={ctx:function(){return ctx},W:function(){return W},H:function(){return H},U:function(){return U},T:function(){return T},ox:function(){return ox},oy:function(){return oy},sa:function(){return sa},pal:function(){return PC},tier:function(){return tier},rng:rng,glow:glow,mkDust:mkDust,redraw:function(){if(tier===0||!raf)still()}};
+  var API={light:LIGHT,ctx:function(){return ctx},W:function(){return W},H:function(){return H},U:function(){return U},T:function(){return T},ox:function(){return ox},oy:function(){return oy},sa:function(){return sa},pal:function(){return PC},tier:function(){return tier},rng:rng,glow:glow,mkDust:mkDust,redraw:function(){if(tier===0||!raf)still()}};
   function register(name,mk,shape){SCN[name]=shape||SCN.organic;SC[name]=mk(API)}
   return {mount:mount,go:go,register:register,setTier:function(t){setTier(t,false)},cycle:function(){setTier(tier===0?2:tier-1,false)},
           tier:function(){return tier},stats:function(){return {ema:st.ema,frames:st.frames,gl:st.gl,tier:tier,W:W,H:H,S:S}},
@@ -2541,6 +2721,7 @@ var BGIMG={"nb_leaf": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA
    x, y are fractions of the stage; s scales the model; spin is radians per second. */
 var MOL3D=(function(){
   var EL={C:{r:.60,c:[118,132,158]},H:{r:.36,c:[244,247,252]},O:{r:.56,c:[240,72,64]},Br:{r:.76,c:[196,96,38]},N:{r:.56,c:[84,126,245]},Cl:{r:.68,c:[70,204,104]},M:{r:.62,c:[205,176,122]},E:{r:.17,c:[110,205,255]}};   /* M: a metal cation (bronze), E: a free electron */
+  if(document.documentElement.getAttribute('data-look')==='light') EL.H.c=[168,188,220];   /* light look: hydrogen a pale steel blue, so it does not melt into the pale ground */
   function add(a,b){return[a[0]+b[0],a[1]+b[1],a[2]+b[2]]}
   function sub(a,b){return[a[0]-b[0],a[1]-b[1],a[2]-b[2]]}
   function mul(a,k){return[a[0]*k,a[1]*k,a[2]*k]}
@@ -2709,7 +2890,13 @@ var MOL3D=(function(){
     var px=(W-iw)/2+ox*.1+Math.sin(T*.045+(spec.ph||0))*W*.011, py=(H-ih)/2+oy*.05+Math.cos(T*.037)*H*.009;
     px=Math.max(W-iw,Math.min(0,px)); py=Math.max(H-ih,Math.min(0,py));
     ctx.globalAlpha=sa; ctx.drawImage(im,px,py,iw,ih);
-    ctx.fillStyle='rgba(2,9,16,'+(spec.dim==null?.4:spec.dim)+')'; ctx.fillRect(0,0,W,H);
+    var dim=spec.dim==null?.4:spec.dim;
+    if(A.light){   /* light look: the photograph is veiled in white instead of dark, so it reads as a pastel picture */
+      ctx.fillStyle='rgba(248,251,255,'+Math.min(.86,.46+dim*.8).toFixed(3)+')'; ctx.fillRect(0,0,W,H);
+      var gl2=ctx.createRadialGradient(W/2,H/2,H*.34,W/2,H/2,W*.66); gl2.addColorStop(0,'rgba(255,255,255,0)'); gl2.addColorStop(1,'rgba(226,236,248,.34)'); ctx.fillStyle=gl2; ctx.fillRect(0,0,W,H);
+      return;
+    }
+    ctx.fillStyle='rgba(2,9,16,'+dim+')'; ctx.fillRect(0,0,W,H);
     var g=ctx.createRadialGradient(W/2,H/2,H*.34,W/2,H/2,W*.66); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,.36)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
   }
   function scene(spec){
@@ -2729,11 +2916,11 @@ var MOL3D=(function(){
         for(i=0;i<dust.length;i++){
           var d=dust[i],px=(d.x*1.1-.05)*W+ox*(.25/d.z)*.3,py=d.y*H+oy*.04,rad=(d.z<.5?46:d.z<1?26:14)*U*(.6+.5/d.z);
           ctx.globalAlpha=sa*(d.z<.5?.09:d.z<1?.14:.24)*(.6+.4*Math.sin(T*.6+d.ph));
-          ctx.drawImage(A.glow(d.g?'255,214,150':PC.s),px-rad,py-rad,rad*2,rad*2);
+          ctx.drawImage(A.glow(A.light?'255,255,255':(d.g?'255,214,150':PC.s)),px-rad,py-rad,rad*2,rad*2);
         }
         /* a soft halo under the models so they sit in the light */
-        ctx.globalCompositeOperation='lighter';
-        for(k=0;k<MV.length;k++){var m2=MV[k].m,hr=(MV[k].b.R*(m2.px||DEFPX[m2.m]||90)*(m2.s||1)*U)*1.15;ctx.globalAlpha=sa*.16;ctx.drawImage(A.glow(PC.m),(m2.x==null?.5:m2.x)*W+ox*.12-hr,(m2.y==null?.5:m2.y)*H-hr,hr*2,hr*2)}
+        ctx.globalCompositeOperation=A.light?'source-over':'lighter';
+        for(k=0;k<MV.length;k++){var m2=MV[k].m,hr=(MV[k].b.R*(m2.px||DEFPX[m2.m]||90)*(m2.s||1)*U)*1.15;ctx.globalAlpha=sa*(A.light?.55:.16);ctx.drawImage(A.glow(A.light?'255,255,255':PC.m),(m2.x==null?.5:m2.x)*W+ox*.12-hr,(m2.y==null?.5:m2.y)*H-hr,hr*2,hr*2)}
         ctx.globalCompositeOperation='source-over';
         items.length=0;
         for(k=0;k<MV.length;k++){
