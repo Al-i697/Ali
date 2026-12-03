@@ -45,6 +45,7 @@
 .wsheet .wsbody .panel,.wsheet .wsbody .pq,.wsheet .wsbody .frm,.wsheet .wsbody .dfc,.wsheet .wsbody .chip,.wsheet .wsbody .pill{border:1.5px solid #8a96a0!important; border-radius:10px}
 .wsheet .wsbody .pgrid{display:grid!important; grid-template-columns:1fr!important; gap:10px}
 .wsheet .wsbody .pq,.wsheet .wsbody .qr,.wsheet .wsbody .tq,.wsheet .wsbody .panel{break-inside:avoid}
+.wsheet .wsbody .col>*{break-inside:avoid}   /* a block of the slide's column (a formula with its rows, a table) is never cut between two pages */
 .wsheet .wsbody .tq{display:block!important; margin:0 0 12px}
 .wsheet .wsbody .qr{margin:8px 0}
 /* question cards (a question with empty lines; the teacher's copy shows the model answer) */
