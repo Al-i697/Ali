@@ -1,0 +1,76 @@
+/* ===== ionisation-energy lesson: components that only this lesson uses ===== */
+.qa{display:flex; flex-direction:column; gap:10px; flex:1; justify-content:center; min-height:0}
+.qi{display:none; flex-direction:column; gap:10px; background:var(--paper); border-radius:20px; padding:16px 24px}
+.qi.cur{display:flex; animation:up 300ms var(--ease-out) both}
+.qcols{display:flex; gap:22px; align-items:center}
+.qcols .qq{flex:1; min-width:0; font-size:24px; font-weight:700; line-height:1.5}
+.qcols.two .qq{flex:1.1}
+.qcols .qfig{flex:1; min-width:0; display:flex; justify-content:center; align-items:center}
+.qq b{color:var(--gold)}
+.qact{display:flex; justify-content:center}
+.qans{display:flex; flex-direction:column; gap:8px}
+.qam{font-size:21px; font-weight:600; line-height:1.5; background:rgba(var(--d2),.55); border-radius:14px; padding:10px 16px; box-shadow:inset 0 0 0 2px var(--ok)}
+.qmh{font-size:18px; font-weight:800; color:var(--cyan)}
+.qmk .gl{display:grid; grid-template-columns:1fr 1fr; gap:5px 10px; margin-top:4px}
+.qmk .gi{font-size:17px; line-height:1.35; padding:3px 8px; gap:10px; align-items:center}
+.qmk .gi .ck{width:26px; height:26px; font-size:16px; border-radius:6px}
+/* once the model answer is shown the question and its figure shrink so everything fits the stage */
+.qi:has(.qans:not(.hide)) .qcols .qq{font-size:19px; line-height:1.4}
+.qi:has(.qans:not(.hide)) .qfig{zoom:.75}
+.qi:has(.qans:not(.hide)) .qfig.wide{zoom:.64}
+.qi:has(.qans:not(.hide)){gap:6px; padding:10px 20px}
+.qi:has(.qans:not(.hide)) .qam{font-size:19px; line-height:1.4; padding:7px 14px}
+.qi:has(.qans:not(.hide)) .qmh{font-size:16px}
+.tbl{border-collapse:separate; border-spacing:0; font-size:19px; font-weight:700}
+.tbl th.num,.tbl td.num{display:table-cell}
+.tbl th,.tbl td{padding:4px 10px; text-align:center; border:1px solid rgba(var(--t2),.35)}
+.tbl th{background:rgba(var(--t2),.16); color:var(--ink)}
+.tbl td{background:rgba(var(--d2),.45)}
+.tbl td.hl{background:rgba(228,188,75,.32); box-shadow:inset 0 0 0 2px var(--gold)}
+.tbl td.sel{box-shadow:inset 0 0 0 3px var(--cyan)}
+.tbl tr.pick{cursor:pointer}
+.tbl tr.pick:hover td{background:rgba(var(--t1),.2)}
+.orb{display:flex; flex-direction:column; gap:6px; direction:ltr; font-weight:700}
+.orb .orow{display:flex; align-items:center; gap:4px}
+.orb .olb{width:34px; font-size:19px; text-align:right; padding-inline-end:6px; color:var(--muted)}
+.obx{width:44px; height:40px; border:2px solid var(--ink); border-radius:3px; display:inline-flex; align-items:center; justify-content:center; gap:2px; font-size:26px; line-height:1; background:rgba(var(--d2),.3)}
+.obx i{font-style:normal; color:#1f6fd6; font-weight:800}
+.obx.pair{box-shadow:0 0 0 3px rgba(214,69,58,.55)}
+.obx.pair i.dn{color:#d6453a}
+.sw{display:inline-block; width:14px; height:14px; border-radius:50%; vertical-align:middle; margin-inline:4px}
+.gauge{height:22px; border-radius:11px; background:rgba(var(--t2),.18); overflow:hidden; box-shadow:inset 0 0 0 2px rgba(var(--t2),.4)}
+.gauge i{display:block; height:100%; background:linear-gradient(90deg,var(--gold),#d6453a); transition:width 300ms var(--ease-out)}
+.chipr{display:flex; flex-wrap:wrap; gap:8px}
+.chipr button{min-width:58px; height:46px; border-radius:12px; border:0; background:rgba(var(--t1),.16); font-weight:800; font-size:22px; box-shadow:inset 0 0 0 2px var(--line)}
+.chipr button.on{background:var(--accent); color:var(--accent-ink)}
+.blank{display:inline-block; min-width:96px; height:34px; border-bottom:3px dashed var(--gold); vertical-align:middle; margin:0 4px; text-align:center; font-weight:800; color:var(--gold); cursor:pointer}
+.blank.ok{border-bottom-style:solid; color:var(--ok); border-color:var(--ok)}
+.blank.hot{background:rgba(228,188,75,.25)}
+.wchip{display:inline-block; padding:5px 14px; margin:3px; border-radius:12px; background:rgba(var(--t1),.18); font-weight:800; font-size:21px; cursor:pointer; box-shadow:inset 0 0 0 2px var(--line)}
+.wchip.sel{background:var(--accent); color:var(--accent-ink)}
+.wchip.used{opacity:.3; pointer-events:none}
+svg .pt.pk{cursor:pointer}
+svg .pt.pk:hover{stroke:var(--gold); stroke-width:3}
+svg .pt.sel{stroke:var(--cyan); stroke-width:4}
+svg .pt.good{stroke:var(--ok); stroke-width:4}
+svg .pt.bad{stroke:var(--bad); stroke-width:4}
+.bar2{display:flex; align-items:center; gap:10px; font-size:20px; font-weight:700}
+.bar2 .b{height:20px; border-radius:6px; background:linear-gradient(90deg,var(--gold),#d6453a); transition:width 300ms var(--ease-out)}
+.bar2 .t{min-width:62px; text-align:end}
+.qfig.wide{display:flex; justify-content:center; overflow:hidden}
+.gopts{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.gopts .opt{min-height:140px; justify-content:center; flex-direction:row-reverse}
+.gopts .opt .ix{position:absolute; top:6px; inset-inline-start:8px}
+.gopts .opt{position:relative}
+.pbtns{display:flex; gap:10px; flex-wrap:wrap}
+
+/* compact multiple-choice panels (long options) */
+.cmpct .opt{font-size:19px; padding:6px 14px; line-height:1.3}
+.cmpct .opt .ix{width:32px; height:32px; font-size:19px}
+.cmpct .fb{font-size:18px!important; min-height:36px!important}
+
+.hint{background:rgba(var(--d2),.45); border-radius:16px; padding:8px 16px; box-shadow:inset 0 0 0 2px var(--line)}
+.hint b{font-size:19px; color:var(--cyan)}
+.hint ul{margin:2px 0 0; padding-inline-start:22px; font-size:17px; line-height:1.4; font-weight:600}
+
+.tbl14 th,.tbl14 td{padding:2px 8px}
