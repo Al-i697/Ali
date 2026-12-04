@@ -16,7 +16,7 @@ const URL='file://'+process.cwd()+'/lesson115.html';
   const dis=await p.evaluate(()=>[document.querySelector('#bPrev').disabled,document.querySelector('#bNext').disabled]);
   ck('buttons enabled in the middle',!dis[0]&&!dis[1],JSON.stringify(dis));
   /* last slide: Next stays enabled while points remain */
-  await p.evaluate(()=>{location.hash='#s44'}); await p.reload(); await p.waitForTimeout(1800); s=await st();
+  await p.evaluate(()=>{location.hash='#s47'}); await p.reload(); await p.waitForTimeout(1800); s=await st();
   const nd=await p.evaluate(()=>document.querySelector('#bNext').disabled); ck('hw: Next enabled while points remain',s.id==='hw'&&s.n===5&&s.hid===5&&nd===false,JSON.stringify(s));
   for(let i=0;i<5;i++){ await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(120) }
   s=await st(); ck('hw: all points shown',s.hid===0&&s.id==='hw',JSON.stringify(s));

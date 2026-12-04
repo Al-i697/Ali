@@ -1,7 +1,7 @@
 /* Interaction tests for lesson 1-5 (ionisation energy): every slide is driven the way a student would use it. Run from the lesson folder: node tools/test.js  [id1,id2 to run only those slides] */
 const {chromium}=require('playwright');
 const URL='file://'+process.cwd()+'/lesson115.html';
-const IDS=['goals','hook','tf','def','eqspot','ca','eqb','q12','fac4','sim','shield','facq','succ','tbl14','na','na16','ex3','grp','q13','q14','act16','per','perwhy','cloze','bbe','no','hinge','group','act15','q15','q16','q17','q18','eou4','eou5','eou7','eou8','ab3','ab4','ab5','nm1','nm2','final','hw','enr1','enr2'];
+const IDS=['goals','hook','tf','def','eqspot','ca','eqb','q12','fac4','sim','shield','facq','succ','tbl14','na','na16','ex3','grp','q13','q14','act16','per','perwhy','cloze','bbe','no','hinge','group','act15','q15','q16','q17','q18','eou4','eou5','eou7','eou8','ab3','ab4','ab5','pe1','pe2','pe3','nm1','nm2','final','hw','enr1','enr2'];
 const ONLY=process.argv[2]?process.argv[2].split(','):null;
 const results=[]; const errs=[];
 (async()=>{
@@ -98,7 +98,7 @@ const results=[]; const errs=[];
   await T('q15',qa);
   await T('q16',async(p,sl)=>{ await sl.locator('#gp .opt[data-i="3"]').click(); await p.waitForTimeout(250); const ok=await cnt(sl.locator('#gp .opt.ok-b'))||await cnt(sl.locator('.fb.ok')); return ok>=1 });
   await T('q17',qa); await T('q18',qa);
-  await T('eou4',qa); await T('eou5',qa); await T('eou7',qa); await T('eou8',qa); await T('ab3',qa); await T('ab4',qa); await T('ab5',qa);
+  await T('eou4',qa); await T('eou5',qa); await T('eou7',qa); await T('eou8',qa); await T('ab3',qa); await T('ab4',qa); await T('ab5',qa); await T('pe1',qa); await T('pe2',qa); await T('pe3',qa);
   await T('nm1',async(p,sl)=>ticket(p,sl,[0,0,0,0,0])); await T('nm2',qa);
   await T('final',async(p,sl)=>ticket(p,sl,[0,0,1,0,0]));
   await T('hw',async(p,sl)=>{ await sl.locator('.stp').first().click(); return (await sl.locator('.stp .sn').first().textContent()).trim()==='✓' });

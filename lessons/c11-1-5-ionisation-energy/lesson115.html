@@ -1859,6 +1859,40 @@ svg .pt.bad{stroke:var(--bad); stroke-width:4}
 
 .tbl14 th,.tbl14 td{padding:2px 8px}
 
+/* past-exam questions: the source tag, the marks, the printed answer boxes */
+.src{display:block; width:fit-content; font-size:15px; font-weight:800; color:var(--cyan); background:rgba(var(--d2),.55); border-radius:999px; padding:1px 14px; margin-bottom:5px; box-shadow:inset 0 0 0 1.5px var(--line)}
+.mk{font-size:.8em; color:var(--muted); font-weight:700; white-space:nowrap}
+.bx{display:inline-block; width:.8em; height:.8em; border:2px solid var(--ink); border-radius:4px; vertical-align:-.08em; margin-inline:.2em; position:relative; background:var(--paper)}
+.cap{font-size:15px; color:var(--muted); font-weight:700; margin-top:2px; text-align:center}
+.xopts{display:grid; grid-template-columns:1fr 1fr; gap:8px; direction:ltr}
+.xo{position:relative; border-radius:12px; padding:2px; box-shadow:inset 0 0 0 2px var(--line); display:flex; justify-content:center}
+.xo .bx{position:absolute; top:6px; right:6px; width:22px; height:22px; margin:0}
+.xrow{display:flex; gap:22px; justify-content:center; margin-top:4px; font-size:21px; font-weight:800}
+.xo2{display:inline-flex; align-items:center; gap:6px}
+.xo2 .bx{width:24px; height:24px; margin:0}
+.bxs{display:flex; align-items:center; gap:12px; justify-content:center}
+.bxs span{border:2.5px solid var(--ink); border-radius:12px; padding:6px 22px; font-size:24px; font-weight:800; background:var(--paper)}
+.bxs i{font-style:normal; font-size:26px; color:var(--ink)}
+/* the right choice gets a tick once the model answer is open */
+.qi:has(.qans:not(.hide)) .xo.ok{box-shadow:inset 0 0 0 3px var(--ok)}
+.qi:has(.qans:not(.hide)) .ok>.bx{border-color:var(--ok); background:var(--ok)}
+.qi:has(.qans:not(.hide)) .ok>.bx::after{content:'\2713'; position:absolute; inset:0; color:#fff; font-size:16px; line-height:18px; text-align:center; font-weight:900}
+
+/* past-exam slides: longer printed questions, so everything is a little tighter and starts from the top */
+.pex .qa{justify-content:flex-start; gap:6px}
+.pex .qn{min-height:42px; padding:0 22px; font-size:18px}
+.pex .qi{padding:10px 22px}
+.pex .qmk .gi{font-size:16px; line-height:1.3; padding:2px 8px}
+.pex .qmk .gi .ck{width:24px; height:24px; font-size:15px}
+.pex .qmk .gl{gap:4px 10px; margin-top:2px}
+.pex .qi:has(.qans:not(.hide)) .qam{font-size:18px; line-height:1.4; padding:5px 12px}
+.qcols.nar .qq{flex:2.3}
+.qcols.nar .qfig{flex:1}
+/* the next-question button sits in the top bar of the card (left), where the hint was, once the model answer is open */
+.pex .qa{position:relative}
+.pex .qnav{position:absolute; top:-1px; left:0; z-index:2}
+.pex:has(.qans:not(.hide)) .tkbar .sm{visibility:hidden}
+
 
 </style>
 <script>
@@ -1876,11 +1910,11 @@ var LESSON={
         fac4:'p_plain_b',sim:'p_atom_bubbles',shield:'p_plain_c',facq:'p_plain_d',
         succ:'p_atom_formulas',tbl14:'p_plain_a',na:'p_blue_lab',na16:'p_plain_b',ex3:'p_plain_c',grp:'p_plain_d',q13:'p_plain_a',q14:'p_plain_b',act16:'p_plain_c',
         per:'p_periodic_neon',perwhy:'p_plain_d',cloze:'p_plain_a',bbe:'p_plain_b',no:'p_plain_c',hinge:'p_plain_d',group:'p_periodic_purple',act15:'p_plain_a',q15:'p_plain_b',q16:'p_plain_c',q17:'p_plain_d',q18:'p_plain_a',
-        eou4:'p_plain_b',eou5:'p_plain_c',eou7:'p_plain_d',eou8:'p_plain_a',ab3:'p_plain_b',ab4:'p_plain_c',ab5:'p_plain_d',nm1:'p_plain_a',nm2:'p_plain_b',final:'p_blue_lab',hw:'p_atom_bubbles',enr1:'p_periodic_purple',enr2:'p_plain_a'},
+        eou4:'p_plain_b',eou5:'p_plain_c',eou7:'p_plain_d',eou8:'p_plain_a',ab3:'p_plain_b',ab4:'p_plain_c',ab5:'p_plain_d',pe1:'p_plain_a',pe2:'p_plain_b',pe3:'p_plain_c',nm1:'p_plain_a',nm2:'p_plain_b',final:'p_blue_lab',hw:'p_atom_bubbles',enr1:'p_periodic_purple',enr2:'p_plain_a'},
   palId:{goals:'violet',hook:'ember',tf:'gold',def:'navy',eqspot:'gold',ca:'emerald',eqb:'violet',q12:'navy',fac4:'emerald',sim:'ember',shield:'violet',facq:'gold',
          succ:'gold',tbl14:'navy',na:'emerald',na16:'violet',ex3:'ember',grp:'navy',q13:'gold',q14:'navy',act16:'ember',
          per:'ember',perwhy:'navy',cloze:'gold',bbe:'emerald',no:'violet',hinge:'gold',group:'emerald',act15:'navy',q15:'gold',q16:'navy',q17:'ember',q18:'violet',
-         eou4:'gold',eou5:'navy',eou7:'gold',eou8:'navy',ab3:'gold',ab4:'navy',ab5:'gold',nm1:'ember',nm2:'ember',final:'ember',hw:'violet',enr1:'violet',enr2:'gold'},
+         eou4:'gold',eou5:'navy',eou7:'gold',eou8:'navy',ab3:'gold',ab4:'navy',ab5:'gold',pe1:'navy',pe2:'gold',pe3:'navy',nm1:'ember',nm2:'ember',final:'ember',hw:'violet',enr1:'violet',enr2:'gold'},
   /* points that appear one click at a time (slide id: selector) */
   pts:{goals:'.gi', hw:'.panel.dark li'},
   stk:{
@@ -4288,12 +4322,12 @@ var BOOKPG={
   eou4:'كتاب الطالب ص47', eou5:'كتاب الطالب ص47–48', eou7:'كتاب الطالب ص48', eou8:'كتاب الطالب ص49',
   ab3:'كتاب النشاط ص30', ab4:'كتاب النشاط ص31', ab5:'كتاب النشاط ص32', enr2:'دليل المعلم ص69'
 };
-/* slides whose title says exercise/question but which come from past exams or the teacher's own deck (no page): checked by book_check.js */
-var BOOKPG_OWN=['nm1','nm2'];
+/* slides whose title says exercise/question but which come from past exams (pe1-pe3) or are written for this lesson (nm1, nm2): no book page, checked by book_check.js */
+var BOOKPG_OWN=['pe1','pe2','pe3','nm1','nm2'];
 /* the kind of a slide when the title alone does not say it (see _core/u4/kinds.js): intro تمهيد · learn شرح · ex مثال · act نشاط · ask تدريب · exam امتحان · exit تذكرة خروج · hw الواجب */
 var KINDS={def:'learn',ca:'learn',eqb:'learn',fac4:'learn',shield:'learn',succ:'learn',tbl14:'learn',na:'learn',na16:'learn',per:'learn',perwhy:'learn',bbe:'learn',no:'learn',group:'learn',
   eqspot:'ask',q12:'ask',q13:'ask',q14:'ask',grp:'act',hinge:'ask',q15:'ask',q16:'ask',q17:'ask',q18:'ask',act15:'act',act16:'act',cloze:'act',
-  eou4:'exam',eou5:'exam',eou7:'exam',eou8:'exam',ab3:'exam',ab4:'exam',ab5:'exam',nm1:'exam',nm2:'exam',enr1:'ex',enr2:'ex',sim:'act',facq:'ask',tf:'intro',hook:'intro'};
+  eou4:'exam',eou5:'exam',eou7:'exam',eou8:'exam',ab3:'exam',ab4:'exam',ab5:'exam',pe1:'exam',pe2:'exam',pe3:'exam',nm1:'exam',nm2:'exam',enr1:'ex',enr2:'ex',sim:'act',facq:'ask',tf:'intro',hook:'intro'};
 var FILL={};
 
 /* ---------- helpers for the ionisation-energy lesson: the book's data, atom and graph drawings, equations, orbital boxes, and the question card with marking points ---------- */
@@ -4370,7 +4404,7 @@ function qaHTML(items,o){
   o=o||{};
   return '<div class="qa"><div class="tkbar"><div class="rounds">'+items.map(function(_,i){return '<span class="rd">'+ar(i+1)+'</span>'}).join('')+'</div><span class="sm muted">'+(o.hint||'أجب في دفترك أولاً، ثم اعرض نموذج الإجابة وصحّح بنفسك')+'</span></div>'+
    items.map(function(it,i){
-    return '<div class="qi" data-i="'+i+'"><div class="qcols'+(it.fig&&!it.wide?' two':'')+'"><div class="qq">'+it.q+'</div>'+(it.fig&&!it.wide?'<div class="qfig">'+it.fig+'</div>':'')+'</div>'+(it.fig&&it.wide?'<div class="qfig wide">'+it.fig+'</div>':'')+
+    return '<div class="qi" data-i="'+i+'"><div class="qcols'+(it.fig&&!it.wide?' two':'')+(it.nar?' nar':'')+'"><div class="qq">'+it.q+'</div>'+(it.fig&&!it.wide?'<div class="qfig">'+it.fig+'</div>':'')+'</div>'+(it.fig&&it.wide?'<div class="qfig wide">'+it.fig+'</div>':'')+
      '<div class="qact"><button type="button" class="btn acc qshow">اعرض نموذج الإجابة</button></div>'+
      '<div class="qans hide"><div class="qam">'+it.ans+'</div>'+
      (it.marks&&it.marks.length?'<div class="qmk"><span class="qmh">نقاط التصحيح: اضغط على كل نقطة غطّتها إجابتك</span><div class="gl">'+it.marks.map(function(m){return '<button type="button" class="gi"><span class="ck">✓</span><span>'+m+'</span></button>'}).join('')+'</div></div>':'')+'</div></div>'}).join('')+
@@ -5143,6 +5177,104 @@ qaSlide({id:'ab5',ch:5,title:'كتاب النشاط: أسئلة نهاية ال�
    marks:['هـ: قيمة بين 9000 و11000','هـ: التبرير: العنصر في المجموعة I وطاقاته من الثانية إلى الخامسة تتزايد بشكل مطرد (8 إلكترونات على الأقل في المستوى)','و٢: V⁺(g) → V²⁺(g) + e⁻']}],
  note:'<ul><li>كتاب النشاط ص٣٢ (أسئلة نهاية الوحدة، السؤال ٥) بنصّه. دليل المعلم ص٦٥ يحدّد الأجزاء أ–هـ والجزء (و ٢). الإجابات من دليل المعلم ص٨٠.</li><li>الجدول في الكتاب: A 578، 1817، 2745، 11578، 14831؛ B 496، 4563، 6913، 9544، 13352؛ C 419، 3051، 4412، 5877، 7975؛ D 590، 1145، 4912، 6474، 8144.</li><li>الفقرة (و ١) توزيع الفاناديوم الإلكتروني: من موضوع التوزيع الإلكتروني فلم تُدرج هنا.</li></ul>'});
 
+/* ---------- past-exam questions: the first-semester final exams of grade 11 (2022/2023 to 2025/2026), word for word as printed, with the model answers and the marks of the marking schemes ---------- */
+(function(){
+  var S={A:'الدور الأول · 2025/2026',B:'الدور الثاني · 2025/2026',D:'الدور الأول · 2024/2025',E:'الدور الثاني · 2024/2025',F:'الدور الأول · 2023/2024',G:'الدور الثاني · 2023/2024',H:'الدور الأول · 2022/2023',J:'الدور الثاني · 2022/2023'};
+  function src(k){return '<span class="src">'+S[k]+'</span>'}
+  function mk(n){return '<span class="mk">['+n+']</span>'}
+  function bx(){return '<i class="bx"></i>'}
+  function lab(l,h){return '<div style="display:flex;gap:8px;align-items:baseline"><span>'+l+'</span><div>'+h+'</div></div>'}
+  function cap(t){return '<div class="cap">'+t+'</div>'}
+  function eqv(sym,n,v){return '<div dir="ltr" style="text-align:left;margin:2px 0">'+ieEq(sym,n)+'&nbsp;&nbsp;<span class="num lbl">IE<sub>'+n+'</sub> = '+v+' kJ/mol</span></div>'}
+  var HINT='امتحانات الصف الحادي عشر بنصّها: أجب في دفترك، ثم اعرض نموذج الإجابة وصحّح';
+  /* a table: the first cell of every row is a label, the others numbers */
+  function tb(head,rows,fs){return '<table class="tbl" style="font-size:'+(fs||19)+'px"><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(c,i){return i===0?'<td dir="ltr" style="font-weight:800">'+c+'</td>':'<td class="num">'+c+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
+  function nums(head,vals,fs){return '<table class="tbl" style="font-size:'+(fs||19)+'px"><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr><tr>'+vals.map(function(v){return '<td class="num">'+v+'</td>'}).join('')+'</tr></table>'}
+
+  /* ===== slide 1: graphs ===== */
+  /* the four small graphs of the first question, drawn like the printed ones (no numbers on the axes) */
+  function mini(p){return chart({w:300,h:200,l:40,r:12,t:12,b:40,fs:13,x0:-.12,x1:1.12,y0:-.15,y1:1.2,xt:[],yt:[],xl:'العدد الذري',yl:'طاقة التأيّن',pw:230,series:[{p:p,r:5.5,c:'var(--ink)',f:'var(--paper)',k:'var(--ink)',sw:2.2}]})}
+  var G3=[[[0,0],[.37,1],[.65,0],[1,.85]],[[0,.1],[.53,.3],[1,.55],[1,1]],[[0,.43],[.27,.68],[.51,1],[1,0]],[[0,0],[.34,.49],[.69,1],[1,.51]]];
+  var fA3='<div class="xopts">'+G3.map(function(g,i){return '<div class="xo'+(i===2?' ok':'')+'">'+mini(g)+bx()+'</div>'}).join('')+'</div>';
+  var gB=chart({w:360,h:230,l:46,r:14,t:12,b:58,fs:15,x0:.4,x1:4.6,y0:0,y1:1,xt:[[1,'A'],[2,'B'],[3,'C'],[4,'D']],yt:[],xl:'العناصر الافتراضية',yl:'طاقة التأيّن',series:[{p:[[1,.67],[2,.18],[3,.39],[4,.27]],r:5,c:'var(--ink)'}]});
+  var fB3='<div style="text-align:center">'+gB+cap('الشكل 1-3')+'<div class="xrow" dir="ltr">'+['A','B','C','D'].map(function(l){return '<span class="xo2'+(l==='B'?' ok':'')+'">'+l+bx()+'</span>'}).join('')+'</div></div>';
+  var F4=[[1,.28],[2,.51],[3,.88],[4,.10],[5,.35],[6,.47],[7,.69]];
+  var gF=chart({w:470,h:250,l:44,r:16,t:14,b:54,fs:15,x0:.4,x1:7.6,y0:0,y1:1,xt:[],yt:[[.1,''],[.3,''],[.5,''],[.7,''],[.9,'']],xl:'العدد الذري Z',yl:'طاقة التأيّن',series:[{p:F4,r:5,c:'var(--ink)',lab:['R','G','X','','M','Z','Y'],dy:-12},{p:[F4[3]],r:5,c:'var(--ink)',line:false,lab:['D'],dy:24}]});
+  var gE=chart({w:430,h:250,l:70,r:14,t:14,b:54,fs:14,x0:.4,x1:7.6,y0:0,y1:25000,xt:numTicks(1,7,1),yt:numTicks(0,25000,5000),xl:'عدد الإلكترونات التي تم نزعها',yl:'طاقة التأيّن (kJ/mol)',series:[{p:ALIE.slice(0,7).map(function(v,i){return [i+1,v]}),r:5,c:'var(--ink)',lab:['','','','Y'],dx:-16,dy:-10}]});
+  var fE6='<div style="text-align:center">'+gE+cap('التمثيل البياني (1-6)')+'<div class="xrow" dir="ltr">'+[4,3,2,1].map(function(n){return '<span class="xo2'+(n===4?' ok':'')+'" dir="ltr">Al<sup>'+chg(n)+'</sup>'+bx()+'</span>'}).join('')+'</div></div>';
+
+  qaSlide({id:'pe1',ch:5,cls:'pex',title:'أسئلة من امتحانات سابقة (١): الرسوم البيانية',tag:'امتحان سابق',hint:HINT,
+   items:[
+    {q:src('A')+'<b>٣</b> أي المخططات الآتية، يُمثل رسمًا بيانيًا لقيم طاقات التأيّن الأولى لسلسلة من العناصر المتتالية في أعدادها الذرية والتي تبدأ بعنصر <b>المجموعة 16 (VI)</b>؟<br>(ظلّل الشكل '+bx()+' المقترن بالإجابة الصحيحة) '+mk(1),fig:fA3,
+     ans:'الشكل الذي ترتفع فيه النقاط الثلاث الأولى ثم تهبط النقطة الرابعة هبوطًا حادًا إلى أدنى قيمة (الشكل أسفل جهة اليسار): O ← F ← Ne ثم Na في بداية دورة جديدة.',
+     marks:['الشكل الصحيح: ارتفاع ثلاث نقاط ثم هبوط حاد (O وF وNe ثم Na)']},
+    {q:src('B')+'<b>٣</b> يُمثّل <b>الشكل 1-3</b> قيم طاقات التأيّن لعدة عناصر افتراضية متتالية من <b>الدورة الثانية والثالثة</b>، ما رمز العنصر الذي ينتمي <b>للمجموعة الأولى</b>؟<br>(ظلّل الشكل '+bx()+' المقترن بالإجابة الصحيحة) '+mk(1),fig:fB3,
+     ans:'B. عنصر المجموعة الأولى له أقل طاقة تأيّن أولى في دورته: انخفاض حاد من A إلى B (بداية الدورة الثالثة).',
+     marks:['B (أدنى طاقة تأيّن: بداية الدورة)']},
+    {q:src('F')+'<b>٤</b> المخطط (1-4) يوضح طاقة التأين الأولى لرموز افتراضية لعناصر متتالية من الدورة الثانية والثالثة.<br>- اكتب اسم العنصر الذي يمثله الرمز:<br><span dir="ltr">X : ____________</span> '+mk(1)+'&nbsp;&nbsp;&nbsp;<span dir="ltr">D : ____________</span> '+mk(1),fig:'<div style="text-align:center">'+gF+cap('المخطط (1-4)')+'</div>',
+     ans:'X: النيون (Ne) — أعلى طاقة تأيّن في الدورة الثانية.<br>D: الصوديوم (Na) — أقل طاقة تأيّن، في بداية الدورة الثالثة.',
+     marks:['X: النيون (Ne)','D: الصوديوم (Na)']},
+    {q:src('E')+'<b>٦</b> يوضح التمثيل البياني (1-6) طاقات التأين المتتالية لعنصر الألمونيوم (Al):<br>ما صيغة الأيون المتكون عند النقطة Y؟<br>(ظلّل الشكل '+bx()+' المقترن أمام الاجابة الصحيحة) '+mk(1),fig:fE6,
+     ans:'<span class="num lbl">Al<sup>4+</sup></span> — النقطة Y تمثّل نزع الإلكترون الرابع، فيتكوّن الأيون <span class="num lbl">Al<sup>4+</sup></span>.',
+     marks:['Al⁴⁺']}],
+   note:'<ul><li>أربعة أسئلة من الامتحانات السابقة للفصل الأول (الصف الحادي عشر) بنصّها كما طُبعت: السؤال ٣ من الدور الأول 2025/2026، والسؤال ٣ من الدور الثاني 2025/2026، والسؤال ٤ من الدور الأول 2023/2024، والسؤال ٦ من الدور الثاني 2024/2025. الإجابات من نماذج الإجابة المرفقة بكل امتحان (ملف «تجميع لامتحانات 11 النهائية»).</li><li>الرسوم مرسومة على شكل المطبوع بقيم تقريبية قُرئت من الصورة (المطبوع بلا أرقام على المحورين في الأسئلة ٣ و٤)، أما رسم Al في السؤال ٦ فبقيم الألومنيوم الحقيقية (السؤال ١٣). الشكل الصحيح في الدور الأول 2025/2026 هو الذي ترتفع فيه ثلاث نقاط ثم تهبط بحدّة.</li></ul>'});
+
+  /* ===== slide 2: equations and explanations ===== */
+  qaSlide({id:'pe2',ch:5,cls:'pex',title:'أسئلة من امتحانات سابقة (٢): المعادلات والتفسير',tag:'امتحان سابق',hint:HINT,
+   items:[
+    {q:src('B')+'<b>٢</b> يوجد عنصر المغنيسيوم (Mg) في المجموعة الثانية من الجدول الدوري وله طاقة تأيّن أولى تساوي 737kJ/mol.<br><b>أ.</b> اكتب التوزيع الإلكتروني لذرة المغنيسيوم. '+mk(1)+'<br><b>ب.</b> لماذا تعتبر ذرة <b>Mg</b> أكبر حجمًا من أيونه (Mg<sup>2+</sup>)؟ '+mk(1)+'<br><b>ج.</b> اكتب المعادلة التي تمثل طاقة التأيّن الأولى لعنصر المغنيسيوم. '+mk(1),
+     ans:'أ. 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup><br>ب. لأنها فقدت إلكترونين من مستوى الطاقة الرئيسي الخارجي، وبالتالي يقل نصف القطر الأيوني.<br>'+lab('ج.',eqv('Mg',1,737)),
+     marks:['أ: 1s² 2s² 2p⁶ 3s²','ب: فقدت إلكترونين من مستوى الطاقة الرئيسي الخارجي فيقل نصف القطر الأيوني','ج: Mg(g) → Mg⁺(g) + e⁻  IE₁ = 737 kJ/mol']},
+    {q:src('F')+'<b>٥</b> اذكر المصطلح الذي يطلق على التسلسل والاستمرار في نزع الالكترونات من الذرة إلى أن تبقى نواتها فقط؟ '+mk(1)+'<br><b>٦</b> الشكل (1-6) يوضح طاقات التأين الثلاث الأولى بوحدة kJ/mol لعنصر الليثيوم <b>Li</b> .<br>استخدم المعلومات لكتابة معادلات طاقات التأين <b>الثلاث</b> الأولى للعنصر. '+mk(3),
+     fig:'<div style="text-align:center"><div class="bxs" dir="ltr"><span>519</span><i>➜</i><span>7300</span><i>➜</i><span>11800</span></div>'+cap('الشكل (1-6)')+'</div>',
+     ans:'٥. طاقات التأيّن المتتالية.<br>'+lab('٦.',eqv('Li',1,519)+eqv('Li',2,7300)+eqv('Li',3,11800)+'<span class="sm" style="font-size:16px">(تُشترط رموز الحالة (g) وقيم طاقات التأيّن الصحيحة)</span>'),
+     marks:['٥: طاقات التأيّن المتتالية','٦: Li(g) → Li⁺(g) + e⁻  IE₁ = 519 kJ/mol','٦: Li⁺(g) → Li²⁺(g) + e⁻  IE₂ = 7300 kJ/mol','٦: Li²⁺(g) → Li³⁺(g) + e⁻  IE₃ = 11800 kJ/mol']},
+    {q:src('D')+'<b>٤</b> في ما يلي طاقات التأين المتتالية الثلاث الأولى لعنصر الألمنيوم (Al) بوحدة kJ /mol .<br><b>اشرح سبب</b> تزايد قيم طاقات التأين المتتالية للعنصر ( Al ) مُضمنًا إجابتك ما يلي:<br>- معادلة طاقة التأين الثانية.<br>- معادلة طاقة التأين الثالثة. '+mk(4),
+     fig:nums(['IE<sub>1</sub>','IE<sub>2</sub>','IE<sub>3</sub>'],[577,1815,2740],21),
+     ans:'١- عملية نزع الإلكترون الأول من الذرة أكثر سهولة نظرًا لبعده عن النواة ومحجوب بشكل كامل عن الشحنة النووية.<br>٢- تزداد طاقة التأين عند نزع الإلكترون الثاني والثالث لأن محصلة الشحنة الموجبة على الأيون تصبح أكبر.'+eqv('Al',2,1815)+eqv('Al',3,2740),
+     marks:['نزع الإلكترون الأول أسهل: أبعد عن النواة ومحجوب بشكل كامل عن الشحنة النووية','تزداد طاقة التأين عند نزع الثاني والثالث لأن محصلة الشحنة الموجبة على الأيون تصبح أكبر','Al⁺(g) → Al²⁺(g) + e⁻  IE₂ = 1815 kJ/mol','Al²⁺(g) → Al³⁺(g) + e⁻  IE₃ = 2740 kJ/mol']},
+    {q:src('H')+'<b>٤</b> معادلة طاقة التأين الأولى للبريليوم هي:<br><span dir="ltr" class="num">Be<sub>(g)</sub> → Be<sup>+</sup><sub>(g)</sub> + e<sup>−</sup> , IE<sub>1</sub> = 900 KJ/mol</span><br>وطاقة التأين الثالثة له هي (IE3 = 14850 KJ\\mol) .<br>- اكتب معادلة طاقة التأين الثالثة له.<br>- فسر سبب الفرق الكبير بين قيمة طاقة (IE3) للبريليوم عن قيمة (IE1) له. '+mk(3),
+     ans:eqv('Be',3,14850)+'بسبب أن محصلة الشحنة الموجبة على الأيون تصبح أكبر مع نزع كل الكترون، حيث عند نزع كل الكترون تكون قوى جذب أكبر بين البروتونات ذات الشحنة الموجبة والالكترونات المتبقية ذات الشحنة السالبة، أو أن الإلكترون الثالث يقع في مستوى الطاقة الأقرب للنواة وبالتالي قوة جذب النواة له كبيرة فتزداد طاقة التأين.',
+     marks:['Be²⁺(g) → Be³⁺(g) + e⁻  IE₃ = 14850 kJ/mol','محصلة الشحنة الموجبة على الأيون تصبح أكبر مع نزع كل إلكترون','قوى جذب أكبر بين البروتونات والإلكترونات المتبقية، أو: الإلكترون الثالث في مستوى الطاقة الأقرب للنواة']},
+    {q:src('G')+'<div style="font-size:.9em"><b>٥</b> الجدول (1-5) يوضح طاقات التأين بوحدة kJ/mol لعدد من العناصر في نفس المجموعة.<br>استعن بالبيانات في كتابة المعادلات الصحيحة لكل من:<br>- طاقة التأين الاولى للعنصر A.<br>- طاقة التأين الثانية للعنصر B.<br>- طاقة التأين الثالثة للعنصر C.<br>مضمنا اجابتك :<br>- مفهوم طاقة التأين.<br>- تحديد المجموعة التي تنتمي اليها العناصر. '+mk(5)+'</div>',
+     nar:true,fig:'<div style="text-align:center">'+tb(['العنصر','EI<sub>1</sub>','EI<sub>2</sub>','EI<sub>3</sub>'],[['A',900,1760,14850],['B',736,1451,7733],['C',590,1150,4940]],20)+cap('الجدول (1-5)')+'</div>',
+     ans:eqv('A',1,900)+eqv('B',2,1451)+eqv('C',3,4940)+'مفهوم طاقة التأين: الطاقة اللازمة لتكوين أيون بنزع إلكترون أو أكثر من الذرة المفردة في الحالة الغازية.<br>المجموعة: الثانية (توضيح: قفزة كبيرة بعد الإلكترون الثاني في كل صف).',
+     marks:['A(g) → A⁺(g) + e⁻  IE₁ = 900 kJ/mol','B⁺(g) → B²⁺(g) + e⁻  IE₂ = 1451 kJ/mol','C²⁺(g) → C³⁺(g) + e⁻  IE₃ = 4940 kJ/mol','مفهوم طاقة التأين: الطاقة اللازمة لتكوين أيون بنزع إلكترون أو أكثر من الذرة','المجموعة: الثانية']}],
+   note:'<ul><li>أسئلة بنصّها من الامتحانات السابقة للفصل الأول (الصف الحادي عشر): الدور الثاني 2025/2026 (٢)، والدور الأول 2023/2024 (٥ و٦)، والدور الأول 2024/2025 (٤)، والدور الأول 2022/2023 (٤)، والدور الثاني 2023/2024 (٥). الإجابات من نماذج الإجابة المرفقة. في نموذج إجابة الدور الثاني 2023/2024 كُتب IE₂ سهوًا للعنصرين A وC (المقصود IE₁ وIE₃).</li><li>شروط التصحيح في النماذج: لا تُقبل المعادلة بلا رمز الحالة الفيزيائية، ولا قيمة طاقة تأيّن خاطئة، ولا معادلة أيونية بصورة خاطئة. في السؤال ٤ من الدور الأول 2024/2025 تُقبل المعادلة بلا قيمة طاقة التأيّن.</li><li>الطبع في ورقة الدور الأول 2022/2023: «KJ\\mol» كما هي.</li></ul>'});
+
+  /* ===== slide 3: tables ===== */
+  var tB7='<table class="tbl" style="font-size:18px"><tr><th rowspan="7" style="writing-mode:vertical-rl;transform:rotate(180deg)">طاقة التأيّن (kJ/mol)</th><th rowspan="2"></th><th colspan="5">العنصر</th></tr><tr>'+['A','B','C','D','E'].map(function(e){return '<th dir="ltr">'+e+'</th>'}).join('')+'</tr>'+
+   [['الأولى',786,598,496,1087,578],['الثانية',1577,1145,4562,2353,1817],['الثالثة',3231,4912,6910,4621,2744],['الرابعة',4355,6491,9543,6223,11577],['الخامسة',16091,8153,13354,37831,14842]].map(function(r){return '<tr><th>'+r[0]+'</th>'+r.slice(1).map(function(v){return '<td class="num">'+v+'</td>'}).join('')+'</tr>'}).join('')+'</table>';
+  var fE3='<div style="text-align:center"><table class="tbl" style="font-size:19px"><tr><th colspan="4">طاقات التأين المتتالية للعنصر (M) بوحدة (kJ/mol)</th></tr><tr><th>الأولى</th><th>الثانية</th><th>الثالثة</th><th>الرابعة</th></tr><tr><td class="num">494</td><td class="num">4560</td><td class="num">6940</td><td class="num">9540</td></tr></table>'+cap('الجدول (1-3)')+'<div class="xrow">'+['I','II','III','IV'].map(function(l){return '<span class="xo2'+(l==='I'?' ok':'')+'" dir="ltr">'+l+bx()+'</span>'}).join('')+'</div></div>';
+  var tD6=tb(['','IE<sub>1</sub>','IE<sub>2</sub>','IE<sub>3</sub>','IE<sub>4</sub>','IE<sub>5</sub>','IE<sub>6</sub>'],[['A',589,1145,4900,6500,8100,11000],['B',1310,3390,5320,7450,11000,13300],['C',1400,2860,4580,7480,9450,53300],['D',1090,2350,4620,6220,37800,47300]],19);
+
+  qaSlide({id:'pe3',ch:5,cls:'pex',title:'أسئلة من امتحانات سابقة (٣): جداول طاقات التأيّن',tag:'امتحان سابق',hint:HINT,
+   items:[
+    {q:src('A')+'<b>٤</b> يوضّح <b>الجدول 1-4</b> قيم طاقة التأيّن الأولى والثانية، لبعض العناصر الافتراضية المتتالية التي تنتمي <b>لنفس الدورة</b>.<br><b>أ.</b> اكتب معادلة التأيّن الأولى للعنصر <b>A</b>. '+mk(1)+'<br><b>ب.</b> ما رمز العنصر الافتراضي الذي يمتلك التوزيع الإلكتروني ( 1s<sup>2</sup>2s<sup>1</sup> )؟ '+mk(1)+'<br><b>ج.</b> ما سبب الارتفاع في قيمة طاقة التأيّن الأولى بين العنصر <b>A</b> والعنصر <b>B</b>؟ '+mk(1),
+     fig:'<div style="text-align:center">'+tb(['رمز العنصر','طاقة التأيّن الأولى (kJ/mol)','طاقة التأيّن الثانية (kJ/mol)'],[['A',519,7300],['B',900,1760],['C',799,2420],['D',1090,2350]],19)+cap('الجدول 1-4')+'</div>',
+     ans:lab('أ.',eqv('A',1,519))+'ب. A<br>ج. بسبب زيادة الشحنة النووية، والالكترونات المضافة تشغل المستوى الخارجي نفسه، أو بسبب زيادة الشحنة النووية، مع بقاء درجة الحجب من قبل الكترونات مستويات الطاقة الرئيسية الداخلية ثابتًا.',
+     marks:['أ: A(g) → A⁺(g) + e⁻  IE₁ = 519 kJ/mol','ب: A','ج: زيادة الشحنة النووية والإلكترونات المضافة تشغل المستوى الخارجي نفسه (الحجب ثابت)']},
+    {q:src('A')+'<b>٥</b> ما تأثير بُعد الإلكترونات الخارجية عن النواة على طاقة التأيّن؟ '+mk(1),
+     ans:'تقل طاقة التأيّن كلما كانت الإلكترونات أبعد عن النواة. (يُقبل الشرح العكسي.)',
+     marks:['تقل طاقة التأيّن كلما كانت الإلكترونات الخارجية أبعد عن النواة']},
+    {q:src('E')+'<b>٣</b> يوضح الجدول (1-3) بيانات طاقات التأين المتتالية للعنصر الافتراضي <b>M</b>.<br>ما رقم المجموعة التي ينتمي إليها العنصر M؟<br>(ظلّل الشكل '+bx()+' المقترن أمام الاجابة الصحيحة) '+mk(1),fig:fE3,
+     ans:'I (المجموعة الأولى): قفزة كبيرة بعد الإلكترون الأول (494 ← 4560)، أي إلكترون واحد في المستوى الخارجي.',
+     marks:['I (قفزة كبيرة بعد IE₁)']},
+    {q:src('D')+'<b>٦</b> يوضح الجدول (1-6) قيم طاقات التأين المتتالية لعدد من العناصر الافتراضية بوحدة (kJ/mol):<br><b>أ.</b> حدِّد العنصر الذي سيكوِّن أيون شحنته 2+ عندما يتفاعل <b>مع التفسير</b>. '+mk(2)+'<br><b>ب.</b> استنتج العنصر الذي يكون توزيعه الإلكتروني (2,4). '+mk(1),
+     fig:'<div style="text-align:center">'+tD6+cap('الجدول (1-6)')+'</div>',wide:true,
+     ans:'أ. العنصر A، بسبب القفزة الكبيرة في قيمة طاقة التأيّن عند نزع الإلكترون الثالث (1145 ← 4900)، مما يعني أن العنصر A يمتلك 2e<sup>−</sup> في مستوى الطاقة الخارجي.<br>ب. العنصر D (القفزة الكبيرة بعد IE<sub>4</sub>: 4 إلكترونات في المستوى الخارجي).',
+     marks:['أ: العنصر A','أ: التفسير: قفزة كبيرة عند نزع الإلكترون الثالث، أي إلكترونان في المستوى الخارجي','ب: العنصر D']},
+    {q:src('B')+'<b>٧</b> يوضّح <b>الجدول 1-7</b> طاقات التأيّن المتتالية بوحدة (KJ/mol) لخمسة عناصر افتراضية هي: A، B، C، D، E:<br><b>أ.</b> حدّد <b>رمز عنصرين</b> ينتميان إلى المجموعة الرابعة عشر (IV) من الجدول الدوري. '+mk(2)+'<br><b>ب.</b> ما المجموعة التي ينتمي إليها العنصر الافتراضي E؟ فسّر إجابتك. '+mk(2),
+     fig:'<div style="text-align:center">'+tB7+cap('الجدول 1-7')+'</div>',wide:true,
+     ans:'أ. A و D.<br>ب. الثالثة (المجموعة 13). التفسير: يوجد ارتفاع كبير بين طاقة التأيّن الثالثة والرابعة (2744 ← 11577).',
+     marks:['أ: A','أ: D','ب: الثالثة (المجموعة 13)','ب: ارتفاع كبير بين طاقة التأيّن الثالثة والرابعة']},
+    {q:src('J')+'<b>٢</b> يوضح الجدول أدناه قيم طاقات التأين الست الأولى للعنصر (X) بوحدة (KJ/mol).<br><b>أ)</b> ضع علامة (√) في دائرة المجموعة التي ينتمي إليها العنصر (X). &nbsp;○ الثالثة &nbsp;○ الرابعة &nbsp;○ الخامسة &nbsp;○ السادسة '+mk(1)+'<br><b>ب)</b> اكتب معادلة طاقة التأين السابعة للعنصر (X)، مضمنا المعادلة قيمة طاقة التأين السابعة (IE<sub>7</sub>) المتوقعة. '+mk(3),
+     fig:nums(['IE<sub>1</sub>','IE<sub>2</sub>','IE<sub>3</sub>','IE<sub>4</sub>','IE<sub>5</sub>','IE<sub>6</sub>'],[1400,2860,4580,7480,9450,53300],19),wide:true,
+     ans:'أ) الخامسة (قفزة كبيرة بعد IE<sub>5</sub>: 9450 ← 53300).<br>'+lab('ب)',eqv('X',7,64400)+'<span class="sm" style="font-size:16px">(تُقبل أي قيمة أكبر من 64400)</span>'),
+     marks:['أ: الخامسة','ب: المعادلة <span dir="ltr">X⁶⁺(g) → X⁷⁺(g) + e⁻</span> مع رموز الحالة','ب: كتابة قيمة طاقة التأين السابعة بوحدة kJ/mol','ب: القيمة 64400 أو أي قيمة أكبر منها']}],
+   note:'<ul><li>أسئلة بنصّها من الامتحانات السابقة للفصل الأول (الصف الحادي عشر): الدور الأول 2025/2026 (٤ و٥)، والدور الثاني 2024/2025 (٣)، والدور الأول 2024/2025 (٦)، والدور الثاني 2025/2026 (٧)، والدور الثاني 2022/2023 (٢). الإجابات من نماذج الإجابة المرفقة.</li><li>الأرقام في هذه الأسئلة هي أرقام الجدول ١-٤ في كتاب الطالب نفسها: A في السؤال ٦ تقارب الكالسيوم، وB الأكسجين، وC النيتروجين، وD الكربون؛ والعنصر X في السؤال ٢ هو النيتروجين. وجدول السؤال ٧ هو جدول السؤال ٨ في نهاية الوحدة (كتاب الطالب ص٤٩).</li><li>امتحان الدور الثاني الشامل 2025/2026 أعاد السؤال ٧ نفسه (برقم ٣)، ونموذج إجابته طبع «A وB» والصحيح «A وD» كما في نموذج الدور الثاني.</li><li>الدور الأول (الفترة المسائية) 2022/2023 فيه سؤال مماثل (العنصر X وطاقاته 799، 2420، 3660، 25000) ولم يُدرج لأن نموذج إجابته المطبوع كتب معادلة IE₅ بشحنات ورقم خاطئين (X⁵⁺ ← X⁶⁺ وIE₃)؛ وسؤال الدور الأول 2022/2023 (الصباحي) عن مجموعة العنصر X من جدول طاقات التأيّن مكرّر في السؤال ٣ من الدور الثاني 2024/2025.</li></ul>'});
+})();
+
 /* 41 exam-style multiple choice (written for this lesson; the objectives of 1-16 to 1-23) */
 (function(){
   var items=[
@@ -5153,7 +5285,7 @@ qaSlide({id:'ab5',ch:5,title:'كتاب النشاط: أسئلة نهاية ال�
    {q:'<b>على نمط الامتحان:</b> كم إلكتروناً في المستوى الخارجي لعنصر طاقاته المتتالية (kJ/mol): 578، 1817، 2745، 11578، 14831؟',opts:[{t:'3',ok:true,why:'القفزة الكبيرة بعد الإلكترون الثالث'},{t:'1',why:'لو كان 1 لظهرت القفزة بعد IE₁'},{t:'4',why:'القفزة تأتي بعد الثالث لا بعد الرابع'},{t:'5',why:'لا قفزة بعد الخامس في القيم المعطاة'}]}
   ];
   ticketSlide({id:'nm1',ch:5,cls:'tightq',title:'أسئلة على نمط الامتحان: اختيار من متعدد',tag:'على نمط الامتحان',items:items,
-   note:'<ul><li>أسئلة كتبتُها على نمط أسئلة الامتحان (وليست من الكتاب ولا من امتحان سابق) وهي مبنية على الأهداف ١-١٦ إلى ١-٢٣. الإجابات: Mg⁺(g) → Mg²⁺(g) + e⁻، المجموعة 2، Li، إلكترون 2p الأبعد والأكثر حجباً، 3.</li><li>عندما يصل ملف الامتحانات السابقة ستُضاف أسئلته بنصّها مع السنة في شريحة منفصلة.</li></ul>'});
+   note:'<ul><li>أسئلة كتبتُها على نمط أسئلة الامتحان (وليست من الكتاب ولا من امتحان سابق) وهي مبنية على الأهداف ١-١٦ إلى ١-٢٣. الإجابات: Mg⁺(g) → Mg²⁺(g) + e⁻، المجموعة 2، Li، إلكترون 2p الأبعد والأكثر حجباً، 3.</li><li>أسئلة الامتحانات السابقة بنصّها (مع السنة والدور) في الشرائح الثلاث السابقة «أسئلة من امتحانات سابقة».</li></ul>'});
 })();
 
 /* 42 exam-style structured questions (written for this lesson), with the marks of each part */

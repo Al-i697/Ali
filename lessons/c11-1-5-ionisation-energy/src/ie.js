@@ -72,7 +72,7 @@ function qaHTML(items,o){
   o=o||{};
   return '<div class="qa"><div class="tkbar"><div class="rounds">'+items.map(function(_,i){return '<span class="rd">'+ar(i+1)+'</span>'}).join('')+'</div><span class="sm muted">'+(o.hint||'أجب في دفترك أولاً، ثم اعرض نموذج الإجابة وصحّح بنفسك')+'</span></div>'+
    items.map(function(it,i){
-    return '<div class="qi" data-i="'+i+'"><div class="qcols'+(it.fig&&!it.wide?' two':'')+'"><div class="qq">'+it.q+'</div>'+(it.fig&&!it.wide?'<div class="qfig">'+it.fig+'</div>':'')+'</div>'+(it.fig&&it.wide?'<div class="qfig wide">'+it.fig+'</div>':'')+
+    return '<div class="qi" data-i="'+i+'"><div class="qcols'+(it.fig&&!it.wide?' two':'')+(it.nar?' nar':'')+'"><div class="qq">'+it.q+'</div>'+(it.fig&&!it.wide?'<div class="qfig">'+it.fig+'</div>':'')+'</div>'+(it.fig&&it.wide?'<div class="qfig wide">'+it.fig+'</div>':'')+
      '<div class="qact"><button type="button" class="btn acc qshow">اعرض نموذج الإجابة</button></div>'+
      '<div class="qans hide"><div class="qam">'+it.ans+'</div>'+
      (it.marks&&it.marks.length?'<div class="qmk"><span class="qmh">نقاط التصحيح: اضغط على كل نقطة غطّتها إجابتك</span><div class="gl">'+it.marks.map(function(m){return '<button type="button" class="gi"><span class="ck">✓</span><span>'+m+'</span></button>'}).join('')+'</div></div>':'')+'</div></div>'}).join('')+
