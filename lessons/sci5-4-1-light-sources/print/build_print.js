@@ -1,11 +1,13 @@
-/* Builds the two printable sheets of lesson 4-1 (A4, PDF): the student's copy (questions only) and the teacher's copy (the same questions with the full model answers).
-   usage:  node build_print.js            → out/sci5-4-1_student.pdf  and  out/sci5-4-1_teacher.pdf  (+ img/*.png, 300 dpi)
+/* Builds the two printable sheets of a lesson (4-1 or 4-2; A4, PDF): the student's copy (questions only) and the teacher's copy (the same questions with the full model answers).
+   usage:  node build_print.js [4-1|4-2]  → out/sci5-<lesson>_student.pdf  and  out/sci5-<lesson>_teacher.pdf  (+ img/*.png, 300 dpi)
    Needs playwright (Chromium). Fonts are in ./fonts. */
 'use strict';
 const path = require('path'), fs = require('fs');
 const { chromium } = require('playwright');
-const { renderAll, LIST } = require('./render_figs.js');
-const C = require('./content.js');
+const { renderAll, LISTS } = require('./render_figs.js');
+const LESSON = process.argv[2] || '4-1';
+const C = require(LESSON === '4-1' ? './content.js' : './content' + LESSON.replace('-', '') + '.js');
+const LIST = LISTS[LESSON];
 
 const FIGMM = {}; LIST.forEach(l => FIGMM[l[0]] = l[3]);
 const OUT = path.join(__dirname, 'out'), IMG = path.join(__dirname, 'img');
@@ -79,6 +81,19 @@ table.tf{width:100%;border-collapse:separate;border-spacing:0;margin-top:1.5mm;b
 .tf td.s{border-right:1.4px solid #d9cff3;border-left:1.4px solid #d9cff3}
 .tf .why{display:block;color:var(--grn);font-weight:700;font-size:10pt;line-height:1.35;margin-top:.4mm}
 .tf tr.bad .why{color:var(--grn)}
+.tf td.m{width:24mm;text-align:center;font-weight:800;font-size:17pt;color:var(--grn)}
+.tf td.m+td.m{border-right:1.4px solid #d9cff3}
+/* a wide figure under the question, or a row of figures */
+.q.stack{display:block}
+.q.stack .fig{margin:2mm auto 3mm}
+.figrow{display:flex;gap:6mm;justify-content:center;align-items:flex-end;margin:2mm 0 3mm}
+.figrow .fig{margin:0}
+.fcap{text-align:center;font-weight:800;font-size:10pt;color:var(--pur);margin-top:1mm}
+/* ordering the steps */
+.ords{margin:1mm 0 2mm}
+.ord{display:flex;align-items:flex-start;gap:3.5mm;margin:0 0 2.2mm;font-weight:600}
+.ord .bx{flex:none;width:8.5mm;height:8.5mm;border:1.8px solid var(--pur);border-radius:2mm;text-align:center;font-weight:800;font-size:14pt;line-height:6.9mm;color:var(--grn);background:#fff}
+.ord .tx{padding-top:.6mm}
 `;
 
 const esc = s => String(s);
@@ -87,6 +102,10 @@ function figHTML(c, teacher) {
   const name = teacher ? c.fig[1] : c.fig[0], mm = FIGMM[name];
   const cap = (teacher && c.legend) ? '<div class="cap"><span><i style="background:#e8590c"></i>الشعاع الساقط</span><span><i style="background:#1c7ed6"></i>الشعاع المنعكس</span></div>' : '';
   return `<div class="fig" style="width:${mm}mm"><img src="../img/${name}.png" alt="">${cap}</div>`;
+}
+function figsHTML(c, teacher) {
+  return '<div class="figrow">' + c.figs.map(f => { const name = teacher ? f[1] : f[0], mm = FIGMM[name];
+    return `<div><div class="fig" style="width:${mm}mm"><img src="../img/${name}.png" alt=""></div><div class="fcap">${f[2]}</div></div>`; }).join('') + '</div>';
 }
 function partHTML(p, teacher) {
   let h = '';
@@ -98,6 +117,7 @@ function partHTML(p, teacher) {
     h += `<p class="part">${p.t}</p>`;
   }
   if (p.chips) h += '<div class="chips">' + p.chips.map(x => `<span class="chip">${x}</span>`).join('') + '</div>';
+  if (p.order) h += '<div class="ords">' + p.order.map(o => `<div class="ord"><span class="bx">${teacher ? o[1] : ''}</span><span class="tx">${o[0]}</span></div>`).join('') + '</div>';
   if (p.opts) h += `<div class="mcq${p.row ? ' row' : ''}">` + p.opts.map((o, i) => `<div class="opt${teacher && i === p.ok ? ' ok' : ''}"><i></i><span>${o}</span></div>`).join('') + '</div>';
   if (teacher) {
     const same = p.opts && p.ans && p.opts.indexOf(p.ans[0]) >= 0;
@@ -112,12 +132,19 @@ function partHTML(p, teacher) {
 function actHTML(c, i, teacher) {
   let body = `<p class="stem"><span class="qn">س${i + 1}:</span> ${c.stem}</p>`;
   if (c.chips) body += '<div class="chips">' + c.chips.map(x => `<span class="chip">${x}</span>`).join('') + '</div>';
+  if (c.stack) body += c.figs ? figsHTML(c, teacher) : figHTML(c, teacher);
   body += c.parts.map(p => partHTML(p, teacher)).join('');
-  return `<section class="q" data-id="${c.id}"><div class="txt">${body}</div>${figHTML(c, teacher)}</section>`;
+  return `<section class="q${c.stack ? ' stack' : ''}" data-id="${c.id}"><div class="txt">${body}</div>${c.stack ? '' : figHTML(c, teacher)}</section>`;
 }
 function tfHTML(c, i, teacher) {
+  const lead = c.nonum ? '' : `<span class="qn">س${i + 1}:</span> `;
+  if (c.two) {
+    const r2 = c.rows.map((r, k) => `<tr><td class="n">${k + 1}</td><td class="s">${r.s}${teacher ? `<span class="why">${r.why}</span>` : ''}</td><td class="m">${teacher && r.ok ? '√' : ''}</td><td class="m">${teacher && !r.ok ? '√' : ''}</td></tr>`).join('');
+    return `<section class="q full" data-id="${c.id}"><div class="txt"><p class="stem">${lead}${c.stem}</p>
+    <table class="tf"><thead><tr><th>م</th><th>العبارة</th><th>صواب</th><th>خطأ</th></tr></thead><tbody>${r2}</tbody></table></div></section>`;
+  }
   const rows = c.rows.map((r, k) => `<tr><td class="n">${k + 1}</td><td class="s">${r.s}${teacher ? `<span class="why">${r.why}</span>` : ''}</td><td class="a">${teacher ? (r.ok ? '√' : '×') : ''}</td></tr>`).join('');
-  return `<section class="q full" data-id="${c.id}"><div class="txt"><p class="stem"><span class="qn">س${i + 1}:</span> ${c.stem}</p>
+  return `<section class="q full" data-id="${c.id}"><div class="txt"><p class="stem">${lead}${c.stem}</p>
     <table class="tf"><thead><tr><th>م</th><th>العبارة</th><th>الإجابة</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
 }
 function build(teacher) {
@@ -125,10 +152,11 @@ function build(teacher) {
   items.push({ k: 'hdr', h: `<div class="hdr"><div class="row1"><div><div class="meta">${C.grade} · ${C.subject} · ${C.unit}</div>
     <h1>${C.title} ${C.code}</h1><div class="topic">${C.topic}</div></div>${teacher ? '<div><span class="tbadge">نموذج الإجابة · نسخة المعلم</span><div class="tkey">الإجابات <b class="g">بالأخضر</b> · ملاحظات التصحيح <b class="r">بالأحمر</b></div></div>' : ''}</div>
     ${teacher ? '' : '<div class="fields"><span>الاسم: </span><span class="s">الشعبة: </span><span class="s">التاريخ:&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;/</span></div>'}</div>` });
-  items.push({ k: 'sec', h: '<h2 class="sec"><span>أنشطة صفية</span></h2>' });
-  C.act.forEach((c, i) => items.push({ k: 'q', h: actHTML(c, i, teacher) }));
-  items.push({ k: 'sec', h: '<h2 class="sec"><span>أنشطة التحدّي</span></h2>' });
-  C.chal.forEach((c, i) => items.push({ k: 'q', h: c.table ? tfHTML(c, i, teacher) : actHTML(c, i, teacher) }));
+  const SECS = [['أنشطة صفية', C.act], ['أنشطة التحدّي', C.chal]].concat(C.hw ? [['الواجب المنزلي', C.hw]] : []);
+  SECS.forEach(([title, list]) => {
+    items.push({ k: 'sec', h: `<h2 class="sec"><span>${title}</span></h2>` });
+    list.forEach((c, i) => items.push({ k: 'q', h: c.table ? tfHTML(c, i, teacher) : actHTML(c, i, teacher) }));
+  });
   return items;
 }
 
@@ -158,7 +186,7 @@ const PAGER = `
 async function makePDF(browser, teacher) {
   const items = build(teacher);
   const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${C.title} ${C.code} · ${teacher ? 'نسخة المعلم' : 'ورقة الطالب'}</title><style>${CSS}</style></head><body><div id="src">${items.map(x => `<div data-k="${x.k}">${x.h}</div>`).join('')}</div><script>window.addEventListener('load',function(){document.fonts.ready.then(function(){${PAGER}})})</script></body></html>`;
-  const name = teacher ? 'sci5-4-1_teacher' : 'sci5-4-1_student';
+  const name = 'sci5-' + LESSON + (teacher ? '_teacher' : '_student');
   const htmlPath = path.join(OUT, name + '.html');
   fs.writeFileSync(htmlPath, html);
   const page = await browser.newPage();
@@ -173,7 +201,7 @@ async function makePDF(browser, teacher) {
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  const figs = await renderAll(IMG);
+  const figs = await renderAll(IMG, LESSON);
   const low = Object.entries(figs).filter(([n, f]) => f.pxW / (f.mm / 25.4) < 299);
   if (low.length) console.log('LOW RES', low.map(x => x[0]));
   const browser = await chromium.launch();

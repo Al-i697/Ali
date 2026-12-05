@@ -268,4 +268,4 @@ function boxes(o) {
   return wrap(w, h, '#f1f6ff', i, defs);
 }
 
-module.exports = { reading: reading, sunrise: sunrise, palm: palm, lampBox: lampBox, positions: positions, boxes: boxes, OR: OR, BL: BL, GREEN: GREEN, PURPLE: PURPLE, INK: INK };
+module.exports = { H: { wrap: wrap, st: st, arrow: arrow, labelBox: labelBox, badge: badge, ring: ring, girl: girl, man: man, boy: boy, pendant: pendant, glowDefs: glowDefs, INK: INK, OR: OR, BL: BL, GREEN: GREEN, PURPLE: PURPLE, LILAC: LILAC, SKIN: SKIN, SKIN2: SKIN2, HAIR: HAIR, FONT: FONT }, reading: reading, sunrise: sunrise, palm: palm, lampBox: lampBox, positions: positions, boxes: boxes, OR: OR, BL: BL, GREEN: GREEN, PURPLE: PURPLE, INK: INK };
