@@ -13,3 +13,6 @@ var BOOKPG_OWN=[];
 var KINDS={carbon:'learn', bonds:'learn', hydro:'learn', alk:'learn', names:'learn', formula:'learn', q1to4:'ask', draw:'ask', names2:'ask', q89:'ask'};
 /* slides whose content is small for the stage: enlarged with CSS zoom by the factor that still fits everything that appears later (made by _core/tools/fill_tune.js, applied by _core/u4/fill.js) */
 var FILL={};
+
+/* printable worksheets (_core/u4/worksheet.js): question cards and true/false rows print too */
+var WSCARDS=true;

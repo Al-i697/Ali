@@ -1642,6 +1642,12 @@ button.bot b{font-size:30px;font-family:var(--font-display);color:var(--gold)} b
 .wsheet .wsbody .wsc.ok{color:#0a6b2c!important}
 /* the teacher's credit: the last line of the sheet on the screen */
 .wsheet .wscr{margin-top:18px; padding-top:7px; border-top:1.5px solid #9aa7b0; text-align:center; white-space:pre; font:700 14px Cairo,Tajawal,sans-serif; color:#37464f}
+/* an editable practical sheet (WSEXTRA): a bar above it on the screen only */
+.wsheet .wsedbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 8px; padding:6px 10px; border:1.5px dashed #1b6a8a; border-radius:8px; background:#f2f8fb; font:600 14px Cairo,Tajawal,sans-serif; color:#1b6a8a}
+.wsheet .wsedbar .wsrst{margin-inline-start:auto; height:30px; padding:0 14px; border-radius:15px; border:1.5px solid #1b6a8a; background:#fff; color:#1b6a8a; font:700 14px Cairo,Tajawal,sans-serif; cursor:pointer}
+.wsheet .wspr .pr-body{outline:none; border-radius:4px}
+.wsheet .wspr .pr-body:hover{box-shadow:0 0 0 2px #cfe3ec}
+.wsheet .wspr .pr-body:focus{box-shadow:0 0 0 2px #7fb5cc}
 @media (max-width:760px){ .wsheet .wsbox{padding:16px 14px} }
 @media print{
   /* on paper the credit sits at the foot of every page */
@@ -1652,6 +1658,8 @@ button.bot b{font-size:30px;font-family:var(--font-display);color:var(--gold)} b
   html.ws-open .wsov .wsbar{display:none}
   html.ws-open .wsheet{width:100%; box-shadow:none; border-radius:0}
   html.ws-open .wsheet .wsbox{padding:10mm 10mm 17mm; -webkit-box-decoration-break:clone; box-decoration-break:clone}   /* the page margin lives here (the padding repeats on every page; the foot band is kept free for the credit) */
+  .wsheet .wsedbar{display:none}
+  .wsheet .wspr .pr-body{box-shadow:none!important}
   .wsheet *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
 }
 /* the page has NO margin of its own: with a margin the browser prints its own header and footer in it (the file's address, the date, the page number: the teacher's computer path ended up on the students' sheets). The margin is padding inside the sheet instead. */
@@ -1905,6 +1913,68 @@ text.hl{fill:var(--gold)!important}
 /* question 5 of the unit: the printed questions are long, so the tool buttons and the step rows are compact */
 .slide[data-id=q5] .pqx .sel button{min-height:32px; font-size:17px; padding:0 12px}
 .slide[data-id=q5] .pqx{gap:3px}
+
+/* printable practical sheets of activity 3-4 (src/practical.js, listed by u4/worksheet.js through WSEXTRA). Everything is scoped under .wspr so no other sheet changes. */
+.wsheet .wspr{font-family:Cairo,Tajawal,sans-serif; color:#14202b; font-size:11pt; line-height:1.5; direction:rtl; text-align:right}
+.wsheet .wspr *{box-sizing:border-box}
+.wsheet .wspr:not(:first-child){break-before:page}
+.wsheet .wspr .pr-pg{margin:0 0 18px; padding-bottom:14px; border-bottom:1.5px dashed #b9c4cb}
+.wsheet .wspr .pr-pg:last-child{border-bottom:0}
+.wsheet .wspr .pr-l{direction:ltr; unicode-bidi:isolate; display:inline-block}
+.wsheet .wspr .pr-ltr{direction:ltr; unicode-bidi:isolate; display:inline-block}
+.wsheet .wspr .pr-top{display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid #1b6a8a; padding-bottom:2mm}
+.wsheet .wspr .pr-t1{font-size:20pt; font-weight:800; color:#1b6a8a; line-height:1.25}
+.wsheet .wspr .pr-t2{font-size:12pt; font-weight:700}
+.wsheet .wspr .pr-meta{font-size:9.5pt; font-weight:600; color:#37464f; text-align:left; line-height:1.4}
+.wsheet .wspr .pr-badge{margin-top:1.5mm; font-size:10pt; font-weight:800; color:#0a6b2c}
+.wsheet .wspr .pr-fields{display:flex; gap:6mm; margin:3mm 0 1mm; font-weight:700; font-size:10.5pt}
+.wsheet .wspr .pr-fields span{flex:1; border-bottom:1.5px dotted #6b7780; white-space:nowrap}
+.wsheet .wspr .pr-fields span.s{flex:.6}
+.wsheet .wspr .pr-h{margin:2.6mm 0 1.2mm; padding:.4mm 3mm; background:#e8f1f6; border-inline-start:5px solid #1b6a8a; font-size:12pt; font-weight:800; break-after:avoid}
+.wsheet .wspr .pr-aim{border:1.5px solid #14202b; border-radius:8px; padding:2mm 4mm}
+.wsheet .wspr .pr-eq{direction:ltr; text-align:center; font-size:12.5pt; font-weight:700; margin-top:1mm}
+.wsheet .wspr .pr-giv{border:1.5px solid #14202b; border-radius:8px; padding:2mm 4mm; margin-bottom:2mm; font-size:10.5pt; line-height:1.5}
+.wsheet .wspr .pr-two{display:flex; gap:6mm; align-items:flex-start; break-inside:avoid}
+.wsheet .wspr .pr-two .pr-a{flex:1; min-width:0}
+.wsheet .wspr .pr-two .pr-b{width:52mm; flex:none}
+.wsheet .wspr ul.pr-ap{list-style:none; margin:0; padding:0; font-size:10pt; line-height:1.45}
+.wsheet .wspr ul.pr-ap li{margin-bottom:.6mm}
+.wsheet .wspr ul.pr-ap li:before{content:"☐"; margin-inline-end:2mm}
+.wsheet .wspr ul.pr-sf{margin:0; padding-inline-start:6mm; font-size:10pt; line-height:1.45}
+.wsheet .wspr ol.pr-st{margin:0; padding:0; list-style:none; counter-reset:s; font-size:10pt; line-height:1.42}
+.wsheet .wspr ol.pr-st li{counter-increment:s; display:flex; gap:2.5mm; margin:.8mm 0; break-inside:avoid}
+.wsheet .wspr ol.pr-st li:before{content:counter(s); flex:none; width:6mm; height:6mm; line-height:6mm; text-align:center; border:1.5px solid #14202b; border-radius:50%; font-weight:800; font-size:9.5pt; margin-top:.6mm}
+.wsheet .wspr .pr-fig{border:1.5px solid #b9c4cb; border-radius:8px; padding:1.5mm; text-align:center}
+.wsheet .wspr .pr-fig svg{display:block; margin:0 auto; max-width:100%}
+.wsheet .wspr .pr-cap{font-size:9.5pt; font-weight:700; margin-top:.5mm}
+.wsheet .wspr .pr-nm{display:flex; gap:2mm; align-items:flex-end; font-size:9pt; font-weight:700; margin-top:1mm; min-height:5.5mm}
+.wsheet .wspr .pr-nm b{flex:none; width:5mm; height:5mm; line-height:4.4mm; text-align:center; border:1.5px solid #14202b; border-radius:50%; font-size:8.5pt}
+.wsheet .wspr .pr-nm span{flex:1; border-bottom:1.5px dotted #6b7780; min-height:5.5mm; line-height:1.25}
+.wsheet .wspr .pr-ln{border-bottom:1.5px dotted #6b7780; min-height:6.6mm; font-size:10pt; line-height:1.4; padding-top:.4mm; break-inside:avoid}
+.wsheet .wspr .pr-ln.kl{min-height:0}
+.wsheet .wspr table.pr-rs{width:100%; border-collapse:collapse; font-size:10.5pt; font-weight:700; break-inside:avoid}
+.wsheet .wspr table.pr-rs th,.wsheet .wspr table.pr-rs td{border:1.5px solid #14202b; padding:1mm 2mm; text-align:center}
+.wsheet .wspr table.pr-rs th{background:#e8f1f6; font-weight:800}
+.wsheet .wspr table.pr-rs td{height:10.5mm}
+.wsheet .wspr table.pr-rs td.l{background:#f6f9fb; font-weight:800}
+.wsheet .wspr table.pr-rs,.wsheet .wspr table.pr-rs *{color:#14202b!important}   /* the lesson's own table colours are for the dark screen */
+.wsheet .wspr table.pr-rs .pr-key,.wsheet .wspr table.pr-rs .pr-key *{color:#0a6b2c!important}
+.wsheet .wspr .pr-row{display:flex; gap:3mm; align-items:flex-end; margin:2mm 0; font-weight:700; font-size:10.5pt; flex-wrap:wrap}
+.wsheet .wspr .pr-f{flex:1; min-width:24mm; border-bottom:1.5px dotted #6b7780; min-height:6mm; text-align:center}
+.wsheet .wspr .pr-f.sm{flex:.5}
+.wsheet .wspr .pr-q{margin:2.2mm 0 1mm; font-size:11pt; font-weight:800; display:flex; gap:2.5mm; break-after:avoid}
+.wsheet .wspr .pr-q i{font-style:normal; flex:none; min-width:6.5mm; height:6.5mm; line-height:6.5mm; text-align:center; border:1.5px solid #14202b; border-radius:50%; font-size:9.5pt}
+.wsheet .wspr .pr-work{border:1.5px solid #14202b; border-radius:8px; min-height:80mm; padding:1.5mm 3mm; font-size:10pt; font-weight:600; color:#6b7780}
+.wsheet .wspr .pr-work.sm{min-height:40mm}
+.wsheet .wspr .pr-ans{display:flex; align-items:flex-end; gap:3mm; margin-top:2mm; font-weight:800; font-size:11pt}
+.wsheet .wspr .pr-ans .pr-f{flex:none; width:46mm; border-bottom:2px solid #14202b; min-height:7mm}
+.wsheet .wspr .pr-note{margin:1mm 0; font-size:9.5pt}
+.wsheet .wspr .pr-key,.wsheet .wspr .pr-key *{color:#0a6b2c; font-weight:700}
+.wsheet .wspr .pr-fl{direction:ltr; text-align:center; font-size:10.5pt}
+@media print{
+  .wsheet .wspr .pr-pg{margin:0; padding:0; border:0; break-after:page}
+  .wsheet .wspr .pr-pg:last-child{break-after:auto}
+}
 
 
 </style>
@@ -4296,9 +4366,18 @@ function remHTML(o){ return cardHTML('rem',o) }
 
   function cards(){ return typeof WSCARDS!=='undefined'&&WSCARDS }   /* (read when needed: the lesson's src/pages.js is loaded after this file) */
   /* a lesson that has question cards (press a card to show its answer) and true/false rows sets  var WSCARDS=true  in src/pages.js: they print too, and the lead-in questions and the enrichment get their own groups */
-  var GROUPS=[['intro','أسئلة التمهيد'],['act','الأنشطة'],['ask','التدريبات والتمارين'],['eou','أسئلة نهاية الوحدة'],['exam','أسئلة الامتحانات'],['exit','تذاكر الخروج'],['extra','إثراء (لا يدخل الاختبار)'],['hw','الواجب']];
+  var GROUPS=[['intro','أسئلة التمهيد'],['act','الأنشطة'],['ask','التدريبات والتمارين'],['eou','أسئلة نهاية الوحدة'],['exam','أسئلة الامتحانات'],['exit','تذاكر الخروج'],['extra','إثراء (لا يدخل الاختبار)'],['hw','الواجب'],['prac','النشاط العملي (ورقة جاهزة للطباعة)']];
   var MODE='s', SEL=null, LIST=null;   /* s = student's copy, t = teacher's copy */
   var CREDIT='إعداد: أ. علي الهنداسي  ©  جميع الحقوق محفوظة';
+
+  /* the practical sheets of a lesson (WSEXTRA) can be edited in the preview, and the edit stays in this browser (localStorage) until «استرجاع الأصل».
+     Typing in a sheet must not trigger the lesson's one-key shortcuts (space and arrows turn slides, P H E L T B C are the teacher's tools, W S open pages), so keys typed in a sheet stop here, in the first listener of the page. */
+  function edKey(id,m){ return 'wsedit:'+String((typeof LESSON!=='undefined'&&(LESSON.short||LESSON.brand))||document.title)+':'+id+':'+m }
+  function edGet(id,m){ try{ return localStorage.getItem(edKey(id,m)) }catch(e){ return null } }
+  function edSet(id,m,v){ try{ if(v==null) localStorage.removeItem(edKey(id,m)); else localStorage.setItem(edKey(id,m),v) }catch(e){} }
+  ['keydown','keyup','keypress'].forEach(function(ev){ window.addEventListener(ev,function(e){
+    var t=e.target; if(t&&t.isContentEditable&&t.closest&&t.closest('.wspr')&&e.key!=='Escape') e.stopImmediatePropagation()
+  },true) });
 
   function plain(h){ return String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim() }
   function groupOf(s){
@@ -4326,6 +4405,8 @@ function remHTML(o){ return cardHTML('rem',o) }
       }
       LIST.push({i:i,id:s.id,g:g,title:plain(s.title)});
     });
+    /* a lesson with printed practical sheets lists them in  var WSEXTRA=[{id,title,s:'<html>',t:'<html>'}]  (s = student's copy, t = teacher's copy): A4 pages of their own, off by default */
+    if(typeof WSEXTRA!=='undefined') WSEXTRA.forEach(function(x){ LIST.push({i:-1,id:x.id,g:'prac',title:x.title,x:x}) });
     return LIST;
   }
   function fmtAns(a){ var n=+Number(a).toPrecision(6); return String(n) }
@@ -4375,6 +4456,11 @@ function remHTML(o){ return cardHTML('rem',o) }
     if(!teacher) [].slice.call(c.querySelectorAll('.dfc.rem')).forEach(function(e){ e.parentNode&&e.parentNode.removeChild(e) });   /* the reminder cards check the working: not on the student's copy */
     [].slice.call(c.querySelectorAll('.hide')).forEach(function(e){ if(e.querySelector('.wsa,.wsl,.wso,.wsc')) e.classList.remove('hide'); else e.parentNode&&e.parentNode.removeChild(e) });
     [].slice.call(c.querySelectorAll('.pt-h,.ptn,.lock,.cur,.fx')).forEach(function(e){ e.classList.remove('pt-h','ptn','lock','cur','fx') });
+    /* the on-screen instruction of the book-question slides («…ثم اضغط على السؤال لتظهر الإجابة النموذجية») means nothing on paper */
+    [].slice.call(c.querySelectorAll('div,p,span,b')).forEach(function(e){
+      if(e.children.length===0&&/أجب في دفترك ثم اضغط على السؤال لتظهر الإجابة النموذجية/.test(e.textContent))
+        e.textContent=e.textContent.replace(/أجب في دفترك ثم اضغط على السؤال لتظهر الإجابة النموذجية/,teacher?'الإجابات النموذجية بالأخضر':'أجب في الأسطر الفارغة تحت كل سؤال');
+    });
     var pg=(typeof BOOKPG!=='undefined'&&BOOKPG[s.id])?'<span class="wspg">'+plain(BOOKPG[s.id])+'</span>':'';
     var d=document.createElement('section'); d.className='wsq'; d.setAttribute('data-id',s.id);
     d.innerHTML='<h3><span>'+plain(s.title)+'</span>'+pg+'</h3><div class="wsbody"></div>';
@@ -4389,15 +4475,21 @@ function remHTML(o){ return cardHTML('rem',o) }
   function sheetHTML(){
     var L=collect(), teacher=(MODE==='t'), box=document.createElement('div'), n=0;
     box.className='wsbox';
+    var onlyPrac=L.some(function(x){return SEL[x.id]})&&L.every(function(x){return !SEL[x.id]||x.g==='prac'});   /* the practical sheets carry their own title and name line */
     var head=document.createElement('header');
     head.innerHTML='<div class="wsh1">'+(teacher?'نسخة المعلم (بالإجابات)':'ورقة عمل')+'</div><div class="wsh2">'+(LESSON.brand||LESSON.short||'')+'</div>'+
       (teacher?'':'<div class="wsname">الاسم: ................................................ الصف / الشعبة: ................ التاريخ: ................</div>');
-    box.appendChild(head);
+    if(!onlyPrac) box.appendChild(head);
     GROUPS.forEach(function(G){
       var items=L.filter(function(x){return x.g===G[0]&&SEL[x.id]});
       if(!items.length) return;
-      var h=document.createElement('h2'); h.className='wsg'; h.textContent=G[1]; box.appendChild(h);
+      if(G[0]!=='prac'){ var h=document.createElement('h2'); h.className='wsg'; h.textContent=G[1]; box.appendChild(h) }
       items.forEach(function(x){
+        if(x.g==='prac'){ var pr=document.createElement('section'); pr.className='wspr'; pr.setAttribute('data-id',x.id); pr.setAttribute('data-m',MODE);
+          var bar=document.createElement('div'); bar.className='wsedbar'; bar.setAttribute('contenteditable','false');
+          bar.innerHTML='<span>✎ اضغط على أي نص في الورقة لتعدّله قبل الطباعة (يُحفظ التعديل في هذا المتصفح)</span><button type="button" class="wsrst">استرجاع الأصل</button>';
+          var bd=document.createElement('div'); bd.className='pr-body'; bd.setAttribute('contenteditable','true'); bd.setAttribute('spellcheck','false'); bd.innerHTML=edGet(x.id,MODE)||(teacher?x.x.t:x.x.s);
+          pr.appendChild(bar); pr.appendChild(bd); box.appendChild(pr); n++; return }
         if(x.g==='hw'){
           var el=build(x.i), pl=el.querySelectorAll('.panel'), t=document.createElement('section'); t.className='wsq';
           var li=[].slice.call(el.querySelectorAll('.stp')).map(function(p){ var sp=p.querySelectorAll('span'); return '<li>'+(sp[sp.length-1]||p).innerHTML+'</li>' }).join('');
@@ -4435,7 +4527,7 @@ function remHTML(o){ return cardHTML('rem',o) }
   }
   function open(){
     var L=collect();
-    if(!SEL){ SEL={}; L.forEach(function(x){ SEL[x.id]=(x.g!=='hw'&&x.g!=='extra') }) }
+    if(!SEL){ SEL={}; L.forEach(function(x){ SEL[x.id]=(x.g!=='hw'&&x.g!=='extra'&&x.g!=='prac') }) }
     var ov=document.getElementById('wsov');
     if(!ov){
       ov=document.createElement('div'); ov.id='wsov'; ov.className='wsov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','أوراق الطلاب للطباعة');
@@ -4451,6 +4543,10 @@ function remHTML(o){ return cardHTML('rem',o) }
         '<span class="wscount"></span><button type="button" class="wsprint">طباعة</button><button type="button" class="wsclose">إغلاق</button></div>'+
         '<div class="wsrow wsgroups">'+gb+'</div><details class="wsdet"><summary>اختيار شرائح بعينها</summary><div class="wsones">'+one+'</div></details></div><div class="wsheet"></div>';
       document.body.appendChild(ov);
+      var shEl=ov.querySelector('.wsheet');
+      shEl.addEventListener('input',function(e){ var b=e.target.closest&&e.target.closest('.pr-body'); if(b){ var w=b.closest('.wspr'); edSet(w.getAttribute('data-id'),w.getAttribute('data-m'),b.innerHTML) } });
+      shEl.addEventListener('click',function(e){ var r=e.target.closest&&e.target.closest('.wsrst'); if(r){ var w=r.closest('.wspr'); edSet(w.getAttribute('data-id'),w.getAttribute('data-m'),null); refresh() } });
+      shEl.addEventListener('paste',function(e){ if(e.target.closest&&e.target.closest('.pr-body')){ e.preventDefault(); var t=(e.clipboardData||window.clipboardData).getData('text/plain'); document.execCommand('insertText',false,t) } });
       ov.querySelector('.wsclose').addEventListener('click',close);
       ov.querySelector('.wsprint').addEventListener('click',function(){ try{ window.print() }catch(e){} });
       ov.addEventListener('click',function(e){ if(e.target===ov) close() });
@@ -5611,6 +5707,116 @@ slide({id:'race',ch:6,title:'سباق الفصل: محاليل ومعايرة',t
    html:function(){return grid(P2,'<div class="sm" style="text-align:center;font-size:18px;color:var(--muted)">هذه الأسئلة مكتوبة على نمط أسئلة الامتحانات (وليست منقولة منها حرفياً).</div>')},
    init:function(el){bindCards(el,P2)},
    note:'<ul><li>الإجابات: ١٠ g/L؛ ٢ g؛ ٠٫٠٨ mol/L؛ الماصة والسحاحة؛ ٤٠ mL؛ تغير لون الكاشف وتكافؤ المولات.</li><li>أسئلة بنمط الامتحان من إعدادي (ليست من ملف الامتحانات الأصلي).</li></ul>'});
+})();
+
+/* ---------- Printable practical sheets for activity 3-4 (titration of HCl with NaOH), teacher's request, December 2026.
+   Not slides: they are listed by u4/worksheet.js (the «النشاط العملي» group of «أوراق الطلاب للطباعة») through  var WSEXTRA  and printed as A4 pages, student's copy and teacher's copy (answers in green).
+   Two sheets:
+     prac34a  ورقة التنفيذ: everything is written for the student (aim, apparatus, safety, steps); the student labels the apparatus, records his own readings and calculates.
+     prac34b  الاختبار العملي: like a practical exam. The student writes the apparatus, the safety precautions and the steps himself; the readings are given and he answers the questions from them.
+   The wording of the method is rebuilt from the lesson slides (tsteps, lab0) and the teacher's guide notes, not copied from the student book p74-75: compare with the book before handing out (see README).
+   The given readings of the exam sheet are invented for the sheet (not measured): 25.6 mL (rough run), 24.8 mL and 24.9 mL -> mean 24.85 mL -> C(HCl) = 0.1 x 25 / 24.85 = 0.1006 mol/L.
+   Styles: src/practical.css (everything under .wspr). ---------- */
+var WSEXTRA=(function(){
+  var INK='#14202b', GL='#eef4f8', ST='#8a96a0';
+  function L(t){ return '<span class="pr-l">'+t+'</span>' }
+  function ticks(){ var t='',y,i; for(i=0;i<=50;i++){ y=(52+i*4.6).toFixed(1);
+    t+='<line x1="170" y1="'+y+'" x2="'+(i%10===0?154:(i%5===0?160:165))+'" y2="'+y+'" stroke="'+INK+'" stroke-width="'+(i%10===0?2:1)+'"/>'+(i%10===0?'<text x="148" y="'+(+y+5).toFixed(1)+'" text-anchor="end" font-size="14" font-weight="700" fill="'+INK+'">'+i+'</text>':'') } return t }
+  function tag(c,cx,cy,x1,y1,x2,y2){ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+INK+'" stroke-width="2"/><circle cx="'+cx+'" cy="'+cy+'" r="15" fill="#fff" stroke="'+INK+'" stroke-width="2.4"/><text x="'+cx+'" y="'+(cy+6)+'" text-anchor="middle" font-size="18" font-weight="800" fill="'+INK+'">'+c+'</text>' }
+  /* the titration rig (stand, burette A, conical flask B, pipette C, indicator bottle D): same geometry as the lesson's own drawing (part_d.js, titrSVG) */
+  var SVG='<svg viewBox="0 0 460 460" width="100%" style="max-height:62mm" aria-hidden="true">'+
+    '<rect x="24" y="446" width="270" height="10" rx="4" fill="'+ST+'"/><rect x="44" y="34" width="10" height="414" rx="3" fill="'+ST+'"/><rect x="52" y="112" width="124" height="8" rx="3" fill="'+ST+'"/>'+
+    '<rect x="170" y="40" width="40" height="262" rx="6" fill="'+GL+'" stroke="'+INK+'" stroke-width="3.2"/>'+ticks()+
+    '<path d="M170 296V304L186 318H194L210 304V296" fill="'+GL+'" stroke="'+INK+'" stroke-width="3.2" stroke-linejoin="round"/>'+
+    '<rect x="186" y="314" width="8" height="26" fill="'+ST+'"/><rect x="156" y="322" width="68" height="9" rx="4" fill="#fff" stroke="'+INK+'" stroke-width="2.2"/><path d="M186 340L190 362L194 340Z" fill="'+ST+'"/>'+
+    '<path d="M168 384H212V404L262 440Q266 446 258 446H122Q114 446 118 440L168 404Z" fill="'+GL+'" stroke="'+INK+'" stroke-width="3.2" stroke-linejoin="round"/>'+
+    '<ellipse cx="356" cy="146" rx="19" ry="28" fill="'+GL+'" stroke="'+INK+'" stroke-width="3"/><rect x="351" y="172" width="10" height="180" fill="'+GL+'" stroke="'+INK+'" stroke-width="3"/><line x1="346" y1="222" x2="366" y2="222" stroke="'+INK+'" stroke-width="3"/><path d="M351 352L356 376L361 352Z" fill="'+ST+'"/>'+
+    '<rect x="384" y="424" width="40" height="30" rx="6" fill="'+GL+'" stroke="'+INK+'" stroke-width="3"/><rect x="396" y="404" width="16" height="20" rx="3" fill="'+ST+'" stroke="'+INK+'" stroke-width="2"/>'+
+    tag('A',262,128,247,128,212,128)+tag('B',300,418,285,424,258,430)+tag('C',432,128,417,132,378,142)+tag('D',404,372,404,387,404,403)+'</svg>';
+
+  /* a writing line; the teacher's copy writes the answer on it (green) */
+  function ln(T,txt){ return '<div class="pr-ln'+(T&&txt?' kl':'')+'">'+(T&&txt?'<span class="pr-key">'+txt+'</span>':'')+'</div>' }
+  function lines(T,arr,n){ var h='',i; for(i=0;i<n;i++) h+=ln(T,arr&&arr[i]); return h }
+  function fl(t){ return '<div class="pr-fl">'+t+'</div>' }
+  function key(T,txt){ return T?'<span class="pr-key">'+txt+'</span>':'' }
+  function inl(T,txt){ return '<span class="pr-f">'+key(T,txt)+'</span>' }   /* an inline blank */
+  function head(T,t1,t2){
+    return '<div class="pr-top"><div><div class="pr-t1">'+t1+'</div><div class="pr-t2">'+t2+'</div></div>'+
+      '<div class="pr-meta">الصف العاشر · الكيمياء<br>الوحدة '+L('3')+': الكيمياء الكمية<br>الدرس '+L('3-5')+': حسابات تتضمن محاليل متفاعلة</div></div>'+
+      (T?'<div class="pr-badge">نسخة المعلم: الإجابات النموذجية بالأخضر</div>':'');
+  }
+  function fields(){ return '<div class="pr-fields"><span>الاسم: </span><span class="s">الصف / الشعبة: </span><span class="s">التاريخ: </span><span class="s">الدرجة: &nbsp;&nbsp;&nbsp;&nbsp;/</span></div>' }
+  function h2(t){ return '<h4 class="pr-h">'+t+'</h4>' }
+  function q(n,t){ return '<div class="pr-q"><i>'+n+'</i><span>'+t+'</span></div>' }
+  var EQ='NaOH(aq) + HCl(aq) → NaCl(aq) + H<sub>2</sub>O(l)';
+  var EQW='هيدروكسيد الصوديوم + حمض الهيدروكلوريك ← كلوريد الصوديوم + ماء';
+  var APP=['سحّاحة ('+L('50 mL')+')','ماصّة ('+L('25 mL')+')','قمع ترشيح صغير','دوارق مخروطية ('+L('250 mL')+')','لوحة خزفية بيضاء','حامل','ماء مقطّر','ماصّة قطّارة',
+    'محلول حمض الهيدروكلوريك المخفّف '+L('HCl')+' (تركيزه غير معروف)','محلول هيدروكسيد الصوديوم '+L('NaOH')+' (تركيزه '+L('0.1 mol/L')+')','كاشف الميثيل البرتقالي'];
+  var SAFE=['ارتدِ نظارة واقية ومعطف المختبر، وقفازين واقيين عند الضرورة.','المحلولان (الحمض والقاعدة) مهيِّجان للجلد: تعامل معهما بحذر، واغسل يديك بعد انتهاء التجربة.','تعامل مع الأدوات الزجاجية بعناية.','لا تشفط المحاليل بالماصّة بالفم أبداً؛ استخدم ماصّة مزوّدة بمنفاخ.','امسح أي انسكاب فوراً.'];
+  var STEPS=['اغسل الماصّة والسحّاحة، ثم ثبّت السحّاحة في الحامل.',
+    'استعمل القمع الصغير لتملأ السحّاحة بمحلول حمض '+L('HCl')+'، وأزل فقاعات الهواء، ثم سجّل القراءة الابتدائية عند أسفل السطح الهلالي للسائل (وعينك في مستواه).',
+    'انقل بالماصّة '+L('25 mL')+' من محلول '+L('NaOH')+' ('+L('0.1 mol/L')+') إلى دورق مخروطي، وأضف إليه بضع قطرات من الميثيل البرتقالي بالماصّة القطّارة.',
+    'ضع الدورق تحت السحّاحة فوق اللوحة الخزفية البيضاء.',
+    'أضف الحمض من السحّاحة بالتنقيط (قطرةً قطرةً عند اقتراب نقطة النهاية) مع تحريك الدورق دائرياً برفق، حتى يتغيّر لون الكاشف من الأصفر إلى البرتقالي: هذه نقطة النهاية.',
+    'سجّل القراءة النهائية، واحسب حجم الحمض المستهلك = القراءة النهائية − القراءة الابتدائية.',
+    'نظّف الدورق والمعدّات، وكرّر المعايرة حتى تحصل على نتيجتين متقاربتين (الفرق بينهما لا يزيد على '+L('0.1 mL')+')، ثم احسب متوسطهما.'];
+  var NAMES=['السحّاحة','الدورق المخروطي','الماصّة','قارورة الكاشف (الميثيل البرتقالي)'];
+  function nm(T){ return ['A','B','C','D'].map(function(c,i){ return '<div class="pr-nm"><b>'+c+'</b><span>'+key(T,NAMES[i])+'</span></div>' }).join('') }
+  function steps(T){ return STEPS.map(function(s,i){ return ln(T,L(String(i+1))+'. '+s) }).join('') }
+
+  /* ===== A: the performing sheet ===== */
+  function sheetA(T){
+    var p1=head(T,'النشاط العملي '+L('3-4')+': المعايرة','تحديد تركيز محلول حمض الهيدروكلوريك '+L('HCl')+' بالمعايرة')+fields()+
+      h2('المطلوب')+'<div class="pr-aim">تحديد تركيز محلول حمض الهيدروكلوريك '+L('HCl')+' (غير معروف التركيز) بمعايرته بمحلول هيدروكسيد الصوديوم '+L('NaOH')+' تركيزه '+L('0.1 mol/L')+'.<div class="pr-eq">'+EQ+'</div></div>'+
+      '<div class="pr-two"><div class="pr-a">'+h2('الأدوات والمواد')+'<ul class="pr-ap">'+APP.map(function(a){ return '<li>'+a+'</li>' }).join('')+'</ul></div>'+
+      '<div class="pr-b"><div class="pr-fig">'+SVG+'<div class="pr-cap">جهاز المعايرة</div></div>'+nm(T)+'</div></div>'+
+      h2('احتياطات الأمن والسلامة')+'<ul class="pr-sf">'+SAFE.map(function(a){ return '<li>'+a+'</li>' }).join('')+'</ul>'+
+      h2('الخطوات')+'<ol class="pr-st">'+STEPS.map(function(a){ return '<li><span>'+a+'</span></li>' }).join('')+'</ol>';
+    var p2=head(T,'النتائج والتحليل','النشاط العملي '+L('3-4')+': معايرة '+L('HCl')+' بمحلول '+L('NaOH'))+
+      h2('الملاحظات')+'<div class="pr-row"><span>لون الكاشف في الدورق قبل إضافة الحمض:</span>'+inl(T,'أصفر')+'<span>وعند نقطة النهاية:</span>'+inl(T,'برتقالي')+'</div>'+
+      h2('جدول النتائج')+'<table class="pr-rs"><thead><tr><th>المعايرة</th><th>القراءة الابتدائية للسحّاحة ('+L('mL')+')</th><th>القراءة النهائية للسحّاحة ('+L('mL')+')</th><th>حجم '+L('HCl')+' المستهلك ('+L('mL')+')</th></tr></thead><tbody>'+
+        [1,2,3].map(function(n){ return '<tr><td class="l">'+n+'</td><td></td><td></td><td></td></tr>' }).join('')+'</tbody></table>'+
+      (T?'<div class="pr-note"><span class="pr-key">تُسجَّل قراءات الطالب نفسه: الحجم المستهلك = القراءة النهائية − الابتدائية، ويُقبل أخذ متوسط نتيجتين متقاربتين (الفرق ≤ '+L('0.1 mL')+').</span></div>':'')+
+      '<div class="pr-row"><span>النتيجتان المتقاربتان (الفرق ≤ '+L('0.1 mL')+'):</span><span class="pr-f sm"></span>'+L('mL')+'<span>و</span><span class="pr-f sm"></span>'+L('mL')+'</div>'+
+      '<div class="pr-row"><span>متوسط حجم '+L('HCl')+' المستهلك =</span><span class="pr-f sm"></span>'+L('mL')+'</div>'+
+      h2('الأسئلة')+q(1,'اكتب المعادلة اللفظية والمعادلة الكيميائية الرمزية الموزونة للتفاعُل.')+
+      '<div class="pr-row"><span>المعادلة اللفظية:</span>'+inl(T,EQW)+'</div><div class="pr-row"><span>المعادلة الرمزية الموزونة:</span><span class="pr-f">'+(T?'<span class="pr-key pr-ltr">'+EQ+'</span>':'')+'</span></div>'+
+      q(2,'احسب القيمة الدقيقة للتركيز المولي بالـ '+L('mol/L')+' للحمض الذي استخدمته.')+
+      '<div class="pr-work">'+(T?'<div class="pr-key">'+fl('n(NaOH) = C × V = 0.1 × 0.025 = 0.0025 mol')+fl('n(HCl) = n(NaOH) = 0.0025 mol')+'<div>(النسبة المولية '+L('1 : 1')+')</div>'+fl('C(HCl) = n ÷ V = 0.0025 ÷ (V ÷ 1000)')+'<div>حيث '+L('V')+' = متوسط حجم '+L('HCl')+' بالـ '+L('mL')+' (يُقسم على '+L('1000')+' للتحويل إلى '+L('L')+'). تُعوَّض قراءات الطالب نفسه فتختلف النتيجة بحسب الحمض المحضَّر، ويُصحَّح الحل بالقانون والتعويض والوحدة.</div></div>':'الحل: اكتب القانون المستخدم، والتعويض، والناتج مع الوحدة.')+'</div>'+
+      '<div class="pr-ans"><span>تركيز '+L('HCl')+' =</span><span class="pr-f">'+key(T,'حسب قراءات الطالب')+'</span>'+L('mol/L')+'</div>';
+    return '<div class="pr-pg">'+p1+'</div><div class="pr-pg">'+p2+'</div>';
+  }
+
+  /* ===== B: the practical exam ===== */
+  function sheetB(T){
+    var p1=head(T,'النشاط العملي '+L('3-4')+': المعايرة (اختبار عملي)','تحديد تركيز محلول حمض الهيدروكلوريك '+L('HCl')+' بالمعايرة')+fields()+
+      h2('المطلوب')+'<div class="pr-aim">تحديد تركيز محلول حمض الهيدروكلوريك '+L('HCl')+' (غير معروف التركيز) بمعايرته بمحلول هيدروكسيد الصوديوم '+L('NaOH')+' تركيزه '+L('0.1 mol/L')+'.</div>'+
+      '<div class="pr-two"><div class="pr-a">'+h2('اكتب الأدوات والمواد')+lines(T,APP,11)+'</div>'+
+      '<div class="pr-b"><div class="pr-fig">'+SVG+'<div class="pr-cap">سمِّ الأجزاء: '+L('A')+' – '+L('D')+'</div></div>'+nm(T)+'</div></div>'+
+      h2('اكتب احتياطات الأمن والسلامة')+lines(T,SAFE,5)+
+      h2('اكتب خطوات تنفيذ التجربة')+(T?steps(T):lines(false,null,11));
+    var rows=[[1,'0.0','25.6','25.6'],[2,'0.4','25.2','24.8'],[3,'0.2','25.1','24.9']];
+    var p2=head(T,'النتائج والتحليل','النشاط العملي '+L('3-4')+': معايرة '+L('HCl')+' بمحلول '+L('NaOH'))+
+      h2('نتائج الاستقصاء (معطاة)')+
+      '<div class="pr-giv">في الدورق المخروطي '+L('25 mL')+' من محلول '+L('NaOH')+' تركيزه '+L('0.100 mol/L')+' مع الميثيل البرتقالي (لونه أصفر)، وفي السحّاحة محلول '+L('HCl')+' غير معروف التركيز. تغيّر لون الكاشف إلى البرتقالي عند نقطة النهاية. وهذه قراءات السحّاحة في ثلاث معايرات:</div>'+
+      '<table class="pr-rs"><thead><tr><th>المعايرة</th><th>القراءة الابتدائية ('+L('mL')+')</th><th>القراءة النهائية ('+L('mL')+')</th><th>حجم '+L('HCl')+' المستهلك ('+L('mL')+')</th></tr></thead><tbody>'+
+        rows.map(function(r){ return '<tr><td class="l">'+r[0]+'</td><td>'+L(r[1])+'</td><td>'+L(r[2])+'</td><td>'+(T?'<span class="pr-key">'+L(r[3])+'</span>':'')+'</td></tr>' }).join('')+'</tbody></table>'+
+      h2('الأسئلة')+
+      q(1,'اكتب المعادلة اللفظية والمعادلة الكيميائية الرمزية الموزونة للتفاعُل.')+
+      '<div class="pr-row"><span>المعادلة اللفظية:</span>'+inl(T,EQW)+'</div><div class="pr-row"><span>المعادلة الرمزية الموزونة:</span><span class="pr-f">'+(T?'<span class="pr-key pr-ltr">'+EQ+'</span>':'')+'</span></div>'+
+      q(2,'احسب حجم '+L('HCl')+' المستهلك في كل معايرة وأكمل الجدول، ثم حدّد المعايرتين المتقاربتين (الفرق لا يزيد على '+L('0.1 mL')+') واحسب متوسط حجم '+L('HCl')+'.')+
+      '<div class="pr-row"><span>المعايرتان المتقاربتان: رقم</span>'+inl(T,'2')+'<span>و رقم</span>'+inl(T,'3')+'<span>، متوسط الحجم =</span>'+inl(T,L('24.85'))+L('mL')+'</div>'+(T?'<div class="pr-note"><span class="pr-key">'+L('(24.8 + 24.9) ÷ 2 = 24.85 mL')+' (المعايرة 1 تُستبعد: بعيدة عن الباقيتين)</span></div>':'')+
+      q(3,'احسب التركيز المولي لمحلول حمض '+L('HCl')+' بالـ '+L('mol/L')+'.')+
+      '<div class="pr-work sm">'+(T?'<div class="pr-key">'+fl('n(NaOH) = C × V = 0.100 × 0.0250 = 0.00250 mol')+fl('n(HCl) = n(NaOH) = 0.00250 mol')+'<div>(النسبة المولية '+L('1 : 1')+')</div>'+fl('C(HCl) = n ÷ V = 0.00250 ÷ 0.02485 = 0.1006 ≈ 0.101 mol/L')+'</div>':'الحل: اكتب القانون المستخدم، والتعويض، والناتج مع الوحدة.')+'</div>'+
+      '<div class="pr-ans"><span>تركيز '+L('HCl')+' =</span><span class="pr-f">'+key(T,L('0.101'))+'</span>'+L('mol/L')+'</div>'+
+      q(4,'ما فائدة إضافة الميثيل البرتقالي في المعايرة؟')+lines(T,['يُبيِّن نقطة نهاية المعايرة بتغيّر لونه (من الأصفر إلى البرتقالي).'],2)+
+      q(5,'لماذا نكرّر المعايرة ونأخذ المتوسط؟')+lines(T,['لتقليل الأخطاء العشوائية وزيادة دقة النتيجة، فنأخذ متوسط نتيجتين متقاربتين.'],2);
+    return '<div class="pr-pg">'+p1+'</div><div class="pr-pg">'+p2+'</div>';
+  }
+  return [
+    {id:'prac34a', title:'النشاط العملي ٣-٤: ورقة التنفيذ (التجربة والنتائج)', s:sheetA(false), t:sheetA(true)},
+    {id:'prac34b', title:'النشاط العملي ٣-٤: اختبار عملي (الأدوات والخطوات يكتبها الطالب، والنتائج معطاة)', s:sheetB(false), t:sheetB(true)}
+  ];
 })();
 
 /* ---------- final ticket, summary and homework, then start ---------- */

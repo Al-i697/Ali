@@ -1562,6 +1562,99 @@ button.bot b{font-size:30px;font-family:var(--font-display);color:var(--gold)} b
 .sumbtn kbd{font:700 14px Cairo,sans-serif; padding:0 7px; border-radius:6px; border:1.5px solid currentColor; opacity:.8}
 .sumbtn:hover,.sumbtn:focus-visible{background:rgba(255,215,107,.25); outline:none}
 
+/* the printable worksheets (u4/worksheet.js): a preview on screen, A4 pages on paper */
+.wsov{position:fixed; inset:0; z-index:200; display:none; flex-direction:column; align-items:center; gap:12px; padding:12px 12px 22px; background:rgba(4,8,18,.92); overflow:auto; font-family:Tajawal,Cairo,sans-serif}
+.wsov.on{display:flex}
+.wsbar{width:min(794px,100%); display:flex; flex-direction:column; gap:9px; color:#fff}
+.wsrow{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.wsmode{display:inline-flex; border:2px solid #ffd76b; border-radius:21px; overflow:hidden}
+.wsmode button{height:40px; padding:0 18px; border:0; background:transparent; color:#fff; font:700 17px Cairo,Tajawal,sans-serif; cursor:pointer}
+.wsmode button.on{background:#ffd76b; color:#1b1400}
+.wscount{margin-inline-start:auto; font:600 15px Cairo,sans-serif; opacity:.85}
+.wsbar .wsprint,.wsbar .wsclose{height:40px; padding:0 22px; border-radius:21px; border:2px solid #ffd76b; background:transparent; color:#fff; font:700 17px Cairo,Tajawal,sans-serif; cursor:pointer}
+.wsbar .wsprint{background:#ffd76b; color:#1b1400}
+.wsgroups{gap:8px}
+.wsgb{height:36px; padding:0 14px; border-radius:18px; border:2px solid rgba(255,255,255,.35); background:transparent; color:#fff; font:700 15px Cairo,Tajawal,sans-serif; cursor:pointer}
+.wsgb i{font-style:normal; opacity:.7; margin-inline-start:4px}
+.wsgb.on{background:#2fb673; border-color:#2fb673; color:#04200f}
+.wsgb.part{border-color:#2fb673; background:rgba(47,182,115,.22)}
+.wsdet{font:600 15px Cairo,sans-serif}
+.wsdet summary{cursor:pointer; opacity:.85}
+.wsones{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:4px 14px; padding:8px 2px}
+.wsgrp{display:contents}
+.wsgrp>b{grid-column:1/-1; margin-top:6px; color:#ffd76b}
+.wsone{display:flex; gap:7px; align-items:flex-start; font-weight:500; cursor:pointer}
+.wsone input{margin-top:5px}
+
+/* the sheet: white, black on white, one column */
+.wsheet{width:min(794px,100%); background:#fff; color:#14202b; border-radius:6px; box-shadow:0 10px 40px rgba(0,0,0,.5); direction:rtl; text-align:right}
+.wsheet .wsbox{padding:26px 30px 24px}
+.wsheet header{padding-bottom:8px; margin-bottom:6px; border-bottom:3px solid #1b6a8a}
+.wsheet .wsh1{font:800 26px Cairo,sans-serif; color:#1b6a8a}
+.wsheet .wsh2{font:700 17px Cairo,sans-serif; color:#37464f}
+.wsheet .wsname{margin-top:8px; font:600 15px Cairo,sans-serif; color:#14202b}
+.wsheet .wsg{margin:16px 0 6px; padding:3px 12px; background:#e8f1f6; border-inline-start:6px solid #1b6a8a; font:800 19px Cairo,sans-serif; color:#14202b; break-after:avoid}
+.wsheet .wsq{margin:10px 0 14px}
+.wsheet .wsq>h3{display:flex; align-items:baseline; gap:12px; margin:0 0 6px; padding-bottom:3px; border-bottom:1.5px solid #9aa7b0; font:800 17px Cairo,sans-serif; color:#14202b; break-after:avoid}
+.wsheet .wspg{margin-inline-start:auto; font:600 13px Cairo,sans-serif; color:#4b5a64}
+.wsheet .wsnone{padding:40px 0; text-align:center; font:600 18px Cairo,sans-serif; color:#4b5a64}
+.wsheet .wshw{margin:0; padding-inline-start:24px; font-size:16px; line-height:1.7}
+/* the slide's own content, scaled to the page and stripped of the dark look */
+.wsheet .wsbody{zoom:.74; font-size:20px; line-height:1.5}
+.wsheet:not(.wsraw) .wsbody *{color:#14202b!important; background:none!important; box-shadow:none!important; text-shadow:none!important; animation:none!important; transition:none!important; transform:none!important; filter:none!important; backdrop-filter:none!important; text-align:inherit}
+.wsheet .wsq .slide{position:static!important; display:block!important; inset:auto!important; width:auto!important; height:auto!important; min-height:0!important; padding:0!important; margin:0!important; overflow:visible!important; opacity:1!important; visibility:visible!important; transform:none!important; pointer-events:auto!important; background:none!important}
+.wsheet .wsbody .body{position:static!important; inset:auto!important; width:auto!important; height:auto!important; max-height:none!important; overflow:visible!important}
+.wsheet .wsbody .col,.wsheet .wsbody .grow{max-height:none!important; overflow:visible!important}
+.wsheet .wsbody img,.wsheet .wsbody svg{max-width:100%}
+.wsheet .wsbody .panel,.wsheet .wsbody .pq,.wsheet .wsbody .frm,.wsheet .wsbody .dfc,.wsheet .wsbody .chip,.wsheet .wsbody .pill{border:1.5px solid #8a96a0!important; border-radius:10px}
+.wsheet .wsbody .pgrid{display:grid!important; grid-template-columns:1fr!important; gap:10px}
+.wsheet .wsbody .pq,.wsheet .wsbody .qr,.wsheet .wsbody .tq,.wsheet .wsbody .panel{break-inside:avoid}
+.wsheet .wsbody .col>*{break-inside:avoid}   /* a block of the slide's column (a formula with its rows, a table) is never cut between two pages */
+.wsheet .wsbody .tq{display:block!important; margin:0 0 12px}
+.wsheet .wsbody .qr{margin:8px 0}
+/* question cards (a question with empty lines; the teacher's copy shows the model answer) */
+.wsheet .wscard{margin:0 0 10px; break-inside:avoid}
+.wsheet .wscq{display:flex; gap:10px; align-items:baseline; font-weight:700}
+.wsheet .wscn{flex:none; min-width:1.6em; height:1.6em; line-height:1.6em; text-align:center; border:1.5px solid #14202b; border-radius:50%; font-size:.85em}
+.wsheet .wscl{height:1.9em; border-bottom:1.5px solid #14202b; margin-inline-start:2.6em}
+.wsheet .wsca{margin:4px 2.6em 0 0; padding:4px 10px; border:1.5px solid #0a6b2c; border-radius:8px; font-weight:600}
+.wsheet .wsbody .wsca,.wsheet .wsbody .wsca *{color:#0a6b2c!important}
+.wsheet .wsbody .cls{display:grid!important; grid-template-columns:1fr auto!important; gap:12px; align-items:center; margin:6px 0; padding:2px 8px; border:1.5px solid #8a96a0!important; border-radius:8px}
+/* answer lines, choices */
+.wsheet .xcnt:empty,.wsheet .xv:empty{border-bottom:1.5px solid #14202b; min-height:1.4em}
+.wsheet .wsa{display:inline-flex; align-items:flex-end; gap:6px; vertical-align:bottom}
+.wsheet .wsl{display:inline-block; min-width:110px; min-height:1.5em; padding:0 6px; border-bottom:2px solid #14202b; text-align:center; font-weight:700}
+.wsheet .wsl.cin{min-width:48px}
+.wsheet .wsl.key{border-bottom-color:#0a6b2c}
+.wsheet .wsbody .wsl.key{color:#0a6b2c!important}
+.wsheet .wsu{font-weight:600; font-size:.9em}
+.wsheet .wso{display:flex; gap:10px; align-items:baseline; margin:4px 0; padding:3px 8px; border:1.5px solid #8a96a0; border-radius:8px}
+.wsheet .wso:before{content:"☐"; font-size:1.1em}
+.wsheet .wso.ok{border-color:#0a6b2c; font-weight:800}
+.wsheet .wso.ok:before{content:"☑"}
+.wsheet .wsbody .wso.ok,.wsheet .wsbody .wso.ok *{color:#0a6b2c!important}
+.wsheet .wsel{display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:6px}
+.wsheet .wsc:before{content:"☐ "}
+.wsheet .wsc.ok{font-weight:800}
+.wsheet .wsc.ok:before{content:"☑ "}
+.wsheet .wsbody .wsc.ok{color:#0a6b2c!important}
+/* the teacher's credit: the last line of the sheet on the screen */
+.wsheet .wscr{margin-top:18px; padding-top:7px; border-top:1.5px solid #9aa7b0; text-align:center; white-space:pre; font:700 14px Cairo,Tajawal,sans-serif; color:#37464f}
+@media (max-width:760px){ .wsheet .wsbox{padding:16px 14px} }
+@media print{
+  /* on paper the credit sits at the foot of every page */
+  html.ws-open .wsheet .wscr{position:fixed; left:10mm; right:10mm; bottom:5mm; margin:0; padding:3px 0 0; background:#fff; z-index:5}
+  html.ws-open body>*:not(#wsov){display:none!important}
+  html.ws-open,html.ws-open body{background:#fff!important; height:auto!important; overflow:visible!important; position:static!important}
+  html.ws-open .wsov{position:static; display:block; padding:0; background:#fff; overflow:visible}
+  html.ws-open .wsov .wsbar{display:none}
+  html.ws-open .wsheet{width:100%; box-shadow:none; border-radius:0}
+  html.ws-open .wsheet .wsbox{padding:10mm 10mm 17mm; -webkit-box-decoration-break:clone; box-decoration-break:clone}   /* the page margin lives here (the padding repeats on every page; the foot band is kept free for the credit) */
+  .wsheet *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+}
+/* the page has NO margin of its own: with a margin the browser prints its own header and footer in it (the file's address, the date, the page number: the teacher's computer path ended up on the students' sheets). The margin is padding inside the sheet instead. */
+@page{size:A4; margin:0}
+
 /* ===== teacher tools (u4/tools.js): dock, drawing layer, laser pointer, timer, blank screen ===== */
 .view{position:relative}
 .tcv{position:absolute; left:0; top:0; width:1280px; height:720px; z-index:50; pointer-events:none; touch-action:none}
@@ -4001,6 +4094,214 @@ function remHTML(o){ return cardHTML('rem',o) }
   window.SUMMARY={html:html,open:open,close:close,collect:collect};
 })();
 
+/* Printable worksheets for the students (teacher's request, November 2026).
+   A «أوراق الطلاب للطباعة» button in the lesson index (or the key W) opens a page where the teacher chooses what to print:
+   the activities, the exercises, the end-of-unit questions, the past-exam questions, the exit tickets and the homework of the lesson.
+   Nothing is written twice: each sheet is made from the slide itself — its question text and figures — with every answer box turned into an empty line (with its unit),
+   every choice into a tick box, and the feedback, hints, buttons and stickers removed.
+   «نسخة المعلم» prints the same sheets with the answers written in green: numbers come from the answer boxes (bindNum), the right choice from bindMcq,
+   and a choice button marked data-ok="1" (the past-exam cards) is ticked.
+   Slides that cannot be answered on paper (drag and drop, the virtual labs) are left out.
+   Shared by every lesson: build(..., worksheet=True) in _core/tools/u4build.py adds this file and u4/worksheet.css. */
+(function(){
+  var NUMS=new WeakMap(), MCQS=[];
+  /* remember each answer box's exact answer and each choice group's right choice, for the teacher's copy */
+  var _bn=bindNum; bindNum=function(box,ans){ try{ NUMS.set(box,ans) }catch(e){} return _bn.apply(this,arguments) };
+  var _bm=bindMcq; bindMcq=function(root,opts){ MCQS.push({root:root,opts:opts}); return _bm.apply(this,arguments) };
+
+  function cards(){ return typeof WSCARDS!=='undefined'&&WSCARDS }   /* (read when needed: the lesson's src/pages.js is loaded after this file) */
+  /* a lesson that has question cards (press a card to show its answer) and true/false rows sets  var WSCARDS=true  in src/pages.js: they print too, and the lead-in questions and the enrichment get their own groups */
+  var GROUPS=[['intro','أسئلة التمهيد'],['act','الأنشطة'],['ask','التدريبات والتمارين'],['eou','أسئلة نهاية الوحدة'],['exam','أسئلة الامتحانات'],['exit','تذاكر الخروج'],['extra','إثراء (لا يدخل الاختبار)'],['hw','الواجب']];
+  var MODE='s', SEL=null, LIST=null;   /* s = student's copy, t = teacher's copy */
+  var CREDIT='إعداد: أ. علي الهنداسي  ©  جميع الحقوق محفوظة';
+
+  function plain(h){ return String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim() }
+  function groupOf(s){
+    if(s.kind==='hw') return 'hw';
+    if(cards()&&s.kind==='intro') return 'intro';
+    if(cards()&&s.kind==='extra') return 'extra';
+    if(s.kind==='exam') return 'exam';
+    if(s.kind==='exit') return 'exit';
+    if(/نهاية الوحدة/.test(plain(s.title))) return 'eou';
+    if(s.kind==='act'||s.kind==='ask') return s.kind;
+    return null;
+  }
+  /* the slides that can be printed: a question or an activity with something to answer, no drag and drop, no virtual lab */
+  function collect(){
+    if(LIST) return LIST;
+    LIST=[];
+    SLIDES.forEach(function(s,i){
+      var g=groupOf(s); if(!g) return;
+      if(g!=='hw'){
+        var el=build(i);
+        if(!el.querySelector('input,.opts,.sel')&&!(cards()&&el.querySelector('.rcard,.cls'))) return;
+        if(el.querySelector('.mslot,.mchip')) return;
+        if(/^lab\d*$/.test(s.id)) return;
+        if(typeof WSNO!=='undefined'&&WSNO.indexOf(s.id)>=0) return;   /* slides a lesson lists in src/pages.js  var WSNO=[...]  because they can only be answered on screen */
+      }
+      LIST.push({i:i,id:s.id,g:g,title:plain(s.title)});
+    });
+    return LIST;
+  }
+  function fmtAns(a){ var n=+Number(a).toPrecision(6); return String(n) }
+
+  /* the slide's content as a sheet block */
+  function block(i,teacher){
+    var s=SLIDES[i], el=build(i), body=el.querySelector('.body')||el, c=body.cloneNode(true), k;
+    var oN=[].slice.call(body.querySelectorAll('.nin')), cN=[].slice.call(c.querySelectorAll('.nin'));
+    cN.forEach(function(n,j){
+      var u=n.querySelector('.u'), a=NUMS.get(oN[j]), sp=document.createElement('span');
+      if(a==null&&oN[j].getAttribute('data-a')!=null) a=+oN[j].getAttribute('data-a');   /* an answer known only later (it depends on the student's choice) is carried as data-a */
+      sp.className='wsa'; sp.innerHTML='<span class="wsl'+(teacher&&a!=null?' key':'')+'">'+(teacher&&a!=null?fmtAns(a):'')+'</span>'+(u?'<span class="wsu">'+u.innerHTML+'</span>':'');
+      n.parentNode.replaceChild(sp,n);
+    });
+    [].slice.call(c.querySelectorAll('input')).forEach(function(n){
+      var sp=document.createElement('span'); sp.className='wsl cin'; n.parentNode.replaceChild(sp,n);
+    });
+    /* choices: the buttons of a question, in the order shown (data-i is the original index when the lesson shuffles them) */
+    var oO=[].slice.call(body.querySelectorAll('.opt')), cO=[].slice.call(c.querySelectorAll('.opt'));
+    cO.forEach(function(b,j){
+      var d=document.createElement('div'), ok=false, o=oO[j], di=o&&+o.getAttribute('data-i');
+      var found=false;
+      for(k=MCQS.length-1;k>=0&&o;k--) if(MCQS[k].root.contains(o)&&MCQS[k].opts[di]){ ok=!!MCQS[k].opts[di].ok; found=true; break }
+      if(!found&&o) ok=o.getAttribute('data-ok')==='1';   /* a choice list built by the slide itself marks the right ones with data-ok */
+      d.className='wso'+(teacher&&ok?' ok':''); d.innerHTML=b.innerHTML; b.parentNode.replaceChild(d,b);
+    });
+    if(cards()){
+      [].slice.call(c.querySelectorAll('.rcard')).forEach(function(b){
+        var q=b.querySelector('.rt>b'), x=b.querySelector('.rx'), n=b.querySelector('.rn'), d=document.createElement('div'); d.className='wscard';
+        d.innerHTML='<div class="wscq"><span class="wscn">'+(n?n.innerHTML:'')+'</span><span>'+(q?q.innerHTML:'')+'</span></div>'+(teacher?'<div class="wsca">'+(x?x.innerHTML:'')+'</div>':'<div class="wscl"></div><div class="wscl"></div>');
+        b.parentNode.replaceChild(d,b);
+      });
+      [].slice.call(c.querySelectorAll('.cls')).forEach(function(r){
+        var a=r.getAttribute('data-a'), box=document.createElement('span'); box.className='wsel';
+        [].slice.call(r.querySelectorAll('button')).forEach(function(b){ var d=document.createElement('span'); d.className='wsc'+(teacher&&b.getAttribute('data-v')===a?' ok':''); d.textContent=b.textContent.trim(); box.appendChild(d); b.parentNode.removeChild(b) });
+        r.appendChild(box);
+      });
+    }
+    var oS=[].slice.call(body.querySelectorAll('.sel button')), cS=[].slice.call(c.querySelectorAll('.sel button'));
+    cS.forEach(function(b,j){
+      var d=document.createElement('span'), ok=oS[j]&&oS[j].getAttribute('data-ok')==='1';
+      d.className='wsc'+(teacher&&ok?' ok':''); d.innerHTML=b.innerHTML; b.parentNode.replaceChild(d,b);
+    });
+    [].slice.call(c.querySelectorAll('.sel')).forEach(function(e){ e.className='wsel' });
+    /* what a sheet does not need: feedback, hints, buttons, stickers, reading plates, answer reveals */
+    [].slice.call(c.querySelectorAll('.fb,.fbg,.go,button,.hint,.stk,.tkbar,.score,.kd,.ck,.up.sm.muted,.teams')).forEach(function(e){ e.parentNode&&e.parentNode.removeChild(e) });
+    if(!teacher) [].slice.call(c.querySelectorAll('.dfc.rem')).forEach(function(e){ e.parentNode&&e.parentNode.removeChild(e) });   /* the reminder cards check the working: not on the student's copy */
+    [].slice.call(c.querySelectorAll('.hide')).forEach(function(e){ if(e.querySelector('.wsa,.wsl,.wso,.wsc')) e.classList.remove('hide'); else e.parentNode&&e.parentNode.removeChild(e) });
+    [].slice.call(c.querySelectorAll('.pt-h,.ptn,.lock,.cur,.fx')).forEach(function(e){ e.classList.remove('pt-h','ptn','lock','cur','fx') });
+    /* the on-screen instruction of the book-question slides («…ثم اضغط على السؤال لتظهر الإجابة النموذجية») means nothing on paper */
+    [].slice.call(c.querySelectorAll('div,p,span,b')).forEach(function(e){
+      if(e.children.length===0&&/أجب في دفترك ثم اضغط على السؤال لتظهر الإجابة النموذجية/.test(e.textContent))
+        e.textContent=e.textContent.replace(/أجب في دفترك ثم اضغط على السؤال لتظهر الإجابة النموذجية/,teacher?'الإجابات النموذجية بالأخضر':'أجب في الأسطر الفارغة تحت كل سؤال');
+    });
+    var pg=(typeof BOOKPG!=='undefined'&&BOOKPG[s.id])?'<span class="wspg">'+plain(BOOKPG[s.id])+'</span>':'';
+    var d=document.createElement('section'); d.className='wsq'; d.setAttribute('data-id',s.id);
+    d.innerHTML='<h3><span>'+plain(s.title)+'</span>'+pg+'</h3><div class="wsbody"></div>';
+    /* the slide's own selectors (.slide[data-id=…] …, the palette tokens) must still match, so the content sits in a plain .slide shell */
+    var w=document.createElement('div'); w.className='slide'+(s.cls?' '+s.cls:''); w.setAttribute('data-id',s.id); w.setAttribute('data-pal',el.getAttribute('data-pal')||'emerald');
+    w.appendChild(c); d.querySelector('.wsbody').appendChild(w);
+    return d;
+  }
+  function pickedIds(){ return SEL }
+  /* the teacher's credit (his own request, December 2026): printed on every worksheet, student's copy and teacher's copy, at the foot of every A4 page */
+  function creditEl(){ var f=document.createElement('footer'); f.className='wscr'; f.textContent=CREDIT; return f }
+  function sheetHTML(){
+    var L=collect(), teacher=(MODE==='t'), box=document.createElement('div'), n=0;
+    box.className='wsbox';
+    var head=document.createElement('header');
+    head.innerHTML='<div class="wsh1">'+(teacher?'نسخة المعلم (بالإجابات)':'ورقة عمل')+'</div><div class="wsh2">'+(LESSON.brand||LESSON.short||'')+'</div>'+
+      (teacher?'':'<div class="wsname">الاسم: ................................................ الصف / الشعبة: ................ التاريخ: ................</div>');
+    box.appendChild(head);
+    GROUPS.forEach(function(G){
+      var items=L.filter(function(x){return x.g===G[0]&&SEL[x.id]});
+      if(!items.length) return;
+      var h=document.createElement('h2'); h.className='wsg'; h.textContent=G[1]; box.appendChild(h);
+      items.forEach(function(x){
+        if(x.g==='hw'){
+          var el=build(x.i), pl=el.querySelectorAll('.panel'), t=document.createElement('section'); t.className='wsq';
+          var li=[].slice.call(el.querySelectorAll('.stp')).map(function(p){ var sp=p.querySelectorAll('span'); return '<li>'+(sp[sp.length-1]||p).innerHTML+'</li>' }).join('');
+          t.innerHTML='<h3><span>'+x.title+'</span></h3><div class="wsbody"><ul class="wshw">'+li+'</ul></div>'; box.appendChild(t); n++; return;
+        }
+        box.appendChild(block(x.i,teacher)); n++;
+      });
+    });
+    if(!n){ var e=document.createElement('p'); e.className='wsnone'; e.textContent='اختر من الأعلى ما تريد طباعته.'; box.appendChild(e) }
+    else box.appendChild(creditEl());   /* the teacher's credit: the last line of the sheet on the screen, the foot of every A4 page on paper */
+    return box;
+  }
+  /* a slide keeps some things hidden until the student answers (the worked calculation of a row, the next part of a question).
+     They must not print on the student's copy, so every element that is hidden by the slide's own state (invisible, fully transparent, or collapsed to nothing) is removed.
+     This runs while the sheet still shows the slide's own styles (class wsraw); the print look is applied afterwards. */
+  function prune(sh){
+    [].slice.call(sh.querySelectorAll('.wsbody *')).forEach(function(e){
+      if(!e.parentNode||e.closest('svg')&&e.tagName.toLowerCase()!=='svg') return;
+      var t=e.tagName; if(/^(BR|WBR|STYLE|SCRIPT|INPUT)$/.test(t)) return;
+      var cs=getComputedStyle(e); if(cs.display==='none'||cs.display==='contents') return;
+      var r=e.getBoundingClientRect();
+      if(cs.opacity==='0'||cs.visibility==='hidden'||((r.width===0||r.height===0)&&/\S/.test(e.textContent))) e.parentNode.removeChild(e);
+    });
+  }
+  function refresh(){
+    var ov=document.getElementById('wsov'); if(!ov) return;
+    var sh=ov.querySelector('.wsheet'); sh.innerHTML=''; sh.classList.add('wsraw'); sh.appendChild(sheetHTML()); prune(sh); sh.classList.remove('wsraw');
+    ov.querySelectorAll('.wsmode button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-m')===MODE) });
+    var cnt=Object.keys(SEL).filter(function(k){return SEL[k]}).length; ov.querySelector('.wscount').textContent=cnt+' من '+LIST.length+' شريحة';
+    GROUPS.forEach(function(G){
+      var ids=LIST.filter(function(x){return x.g===G[0]}), on=ids.filter(function(x){return SEL[x.id]}).length, b=ov.querySelector('.wsgb[data-g="'+G[0]+'"]');
+      if(b){ b.classList.toggle('on',on>0&&on===ids.length); b.classList.toggle('part',on>0&&on<ids.length) }
+    });
+    ov.querySelectorAll('.wsone input').forEach(function(i){ i.checked=!!SEL[i.getAttribute('data-id')] });
+  }
+  function open(){
+    var L=collect();
+    if(!SEL){ SEL={}; L.forEach(function(x){ SEL[x.id]=(x.g!=='hw'&&x.g!=='extra') }) }
+    var ov=document.getElementById('wsov');
+    if(!ov){
+      ov=document.createElement('div'); ov.id='wsov'; ov.className='wsov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','أوراق الطلاب للطباعة');
+      var gb=GROUPS.filter(function(G){return L.some(function(x){return x.g===G[0]})}).map(function(G){
+        var n=L.filter(function(x){return x.g===G[0]}).length;
+        return '<button type="button" class="wsgb" data-g="'+G[0]+'">'+G[1]+' <i>'+n+'</i></button>';
+      }).join('');
+      var one=GROUPS.map(function(G){
+        var items=L.filter(function(x){return x.g===G[0]}); if(!items.length) return '';
+        return '<div class="wsgrp"><b>'+G[1]+'</b>'+items.map(function(x){ return '<label class="wsone"><input type="checkbox" data-id="'+x.id+'"><span>'+x.title+'</span></label>' }).join('')+'</div>';
+      }).join('');
+      ov.innerHTML='<div class="wsbar"><div class="wsrow"><div class="wsmode" role="group"><button type="button" data-m="s">نسخة الطالب</button><button type="button" data-m="t">نسخة المعلم (بالإجابات)</button></div>'+
+        '<span class="wscount"></span><button type="button" class="wsprint">طباعة</button><button type="button" class="wsclose">إغلاق</button></div>'+
+        '<div class="wsrow wsgroups">'+gb+'</div><details class="wsdet"><summary>اختيار شرائح بعينها</summary><div class="wsones">'+one+'</div></details></div><div class="wsheet"></div>';
+      document.body.appendChild(ov);
+      ov.querySelector('.wsclose').addEventListener('click',close);
+      ov.querySelector('.wsprint').addEventListener('click',function(){ try{ window.print() }catch(e){} });
+      ov.addEventListener('click',function(e){ if(e.target===ov) close() });
+      ov.querySelectorAll('.wsmode button').forEach(function(b){ b.addEventListener('click',function(){ MODE=b.getAttribute('data-m'); refresh() }) });
+      ov.querySelectorAll('.wsgb').forEach(function(b){ b.addEventListener('click',function(){
+        var g=b.getAttribute('data-g'), ids=LIST.filter(function(x){return x.g===g}), all=ids.every(function(x){return SEL[x.id]});
+        ids.forEach(function(x){ SEL[x.id]=!all }); refresh() }) });
+      ov.querySelectorAll('.wsone input').forEach(function(i){ i.addEventListener('change',function(){ SEL[i.getAttribute('data-id')]=i.checked; refresh() }) });
+    }
+    ov.classList.add('on'); document.documentElement.classList.add('ws-open'); refresh();
+  }
+  function close(){ var ov=document.getElementById('wsov'); if(ov) ov.classList.remove('on'); document.documentElement.classList.remove('ws-open') }
+  var _boot=boot;
+  boot=function(){
+    _boot.apply(this,arguments);
+    var sh=document.querySelector('#idx .sheet'), h3=sh&&sh.querySelector('h3');
+    if(h3){
+      var anchor=document.getElementById('bSum')||h3;
+      anchor.insertAdjacentHTML('afterend','<button class="sumbtn wsbtn" id="bWs" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>أوراق الطلاب للطباعة <kbd>W</kbd></button>');
+      document.getElementById('bWs').addEventListener('click',function(){ var i=document.getElementById('idx'); if(i) i.classList.remove('on'); open() });
+    }
+    document.addEventListener('keydown',function(e){
+      var t=e.target&&e.target.tagName; if(t==='INPUT'||t==='TEXTAREA') return;
+      if(e.ctrlKey||e.metaKey||e.altKey) return;
+      if(e.code==='KeyW'){ var ov=document.getElementById('wsov'); if(ov&&ov.classList.contains('on')) close(); else open() }
+      else if(e.key==='Escape') close();
+    });
+  };
+  window.WORKSHEET={open:open,close:close,collect:collect,block:block,sheet:sheetHTML,setMode:function(m){MODE=m},select:function(f){ SEL={}; collect().forEach(function(x){ SEL[x.id]=!!f(x) }) }};
+})();
+
 /* ---------- teacher tools in the player (teacher's request, November 2026): pen, highlighter, eraser, laser pointer, timer, blank screen.
    The «أدوات» button in the top bar opens a small dock on the left edge of the slide; every tool also has a key (physical keys, so the Arabic layout works too):
      P pen · H highlighter · E eraser · L laser · T timer · B blank screen · C clear the slide's drawing · Ctrl+Z undo · Esc leave the tool
@@ -4227,6 +4528,9 @@ var BOOKPG_OWN=[];
 var KINDS={carbon:'learn', bonds:'learn', hydro:'learn', alk:'learn', names:'learn', formula:'learn', q1to4:'ask', draw:'ask', names2:'ask', q89:'ask'};
 /* slides whose content is small for the stage: enlarged with CSS zoom by the factor that still fits everything that appears later (made by _core/tools/fill_tune.js, applied by _core/u4/fill.js) */
 var FILL={};
+
+/* printable worksheets (_core/u4/worksheet.js): question cards and true/false rows print too */
+var WSCARDS=true;
 
 /* ---------- helpers for the alkanes lesson: alkane data, structural-formula drawings, small widgets ---------- */
 var ALK=[

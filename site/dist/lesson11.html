@@ -1509,6 +1509,233 @@ button.bot b{font-size:30px;font-family:var(--font-display);color:var(--gold)} b
 .slide[data-id=ladder4] .eqx-p{margin:1px 0 4px}
 .slide[data-id=ladder4] .eqx-ionrow{padding:2px}
 
+/* slide kinds: one fixed colour per kind (see u4/kinds.js) */
+[data-k=intro]{--k:#5BC0EB; --kb:#1d374d}
+[data-k=learn]{--k:#9AA9FF; --kb:#2a3251}
+[data-k=ex]{--k:#35D0BA; --kb:#143a42}
+[data-k=act]{--k:#82DB6E; --kb:#253d31}
+[data-k=ask]{--k:#F2C14E; --kb:#3e372a}
+[data-k=exam]{--k:#FF7C98; --kb:#41283a}
+[data-k=exit]{--k:#FFA35A; --kb:#41302d}
+[data-k=hw]{--k:#CBC5E8; --kb:#35384c}
+[data-k=extra]{--k:#B4C0CC; --kb:#2c3440}
+/* the pill above the title, opposite corner to the page badge */
+.hd .kd{position:absolute; right:0; top:-34px; height:28px; display:inline-flex; align-items:center; gap:8px; padding:0 15px 0 13px; border-radius:15px; background:var(--kb,#161b2c); border:2px solid var(--k); color:#fff; font-weight:800; font-size:16px; line-height:1; white-space:nowrap; z-index:2}
+.hd .kd i{width:11px; height:11px; border-radius:50%; background:var(--k); flex:0 0 auto}
+/* a coloured line under every segment of the progress bar */
+.prog .seg[data-k]::before{content:""; position:absolute; inset-inline:16%; bottom:-7px; height:4px; border-radius:2px; background:var(--k); opacity:1; pointer-events:none}
+/* the lesson index: colour key + a small tag on every row */
+.kkey{display:flex; flex-wrap:wrap; gap:8px 10px; margin:2px 0 14px}
+.kkey span{display:inline-flex; align-items:center; gap:7px; padding:3px 11px 3px 10px; border-radius:13px; border:1.5px solid var(--k); font-size:14px; font-weight:700; line-height:1.4}
+.kkey span i{width:9px; height:9px; border-radius:50%; background:var(--k)}
+.idx .it[data-k]{border-inline-start:4px solid var(--k)}
+.idx .it .kl{margin-inline-start:auto; padding:1px 9px; border-radius:11px; border:1.5px solid var(--k); font-size:12.5px; font-weight:700; line-height:1.5; flex:0 0 auto}
+@media (max-width:760px){ .hd .kd{height:23px; font-size:13px; padding:0 10px} }
+.kkey+.ktot{margin:-6px 0 14px; font-size:14.5px; opacity:.85}
+.note .tmin{margin:0 0 8px; font-size:15px; opacity:.9}
+.note .tmin small{opacity:.8}
+/* the footer line is now longer (the kind word comes first): it must never push the Next button out of the screen */
+.where{min-width:0; overflow:hidden}
+.where small{display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+
+/* the student's one-page summary (u4/summary.js): a preview on screen, one A4 sheet on paper */
+.sumov{position:fixed; inset:0; z-index:200; display:none; flex-direction:column; align-items:center; gap:12px; padding:14px 12px 20px; background:rgba(4,8,18,.9); overflow:auto}
+.sumov.on{display:flex}
+.sumov .sbar{display:flex; gap:12px}
+.sumov .sbar button{height:42px; padding:0 26px; border-radius:21px; border:2px solid #ffd76b; background:transparent; color:#fff; font:700 19px Cairo,Tajawal,sans-serif; cursor:pointer}
+.sumov .sbar .sprint{background:#ffd76b; color:#1b1400}
+.sheet2{width:min(794px,100%); background:#fff; color:#17202a; border-radius:6px; box-shadow:0 10px 40px rgba(0,0,0,.5); font-family:Tajawal,Cairo,sans-serif}
+.sheet2 .sbox{padding:26px 30px 22px; display:flex; flex-direction:column; gap:12px}
+.sheet2 header{display:flex; align-items:baseline; justify-content:space-between; gap:14px; padding-bottom:8px; border-bottom:3px solid #1b6a8a}
+.sheet2 .sh1{font:800 26px Cairo,sans-serif; color:#1b6a8a}
+.sheet2 .sh2{font:700 18px Cairo,sans-serif; color:#37464f}
+.sheet2 .ss h3{margin:0 0 5px; padding-inline-start:9px; border-inline-start:5px solid #c99a16; font:800 17px Cairo,sans-serif; color:#17202a}
+.sheet2 .ss ul{margin:0; padding-inline-start:22px; font-size:15px; line-height:1.55}
+.sheet2 .ss li{margin:1px 0; break-inside:avoid}
+.sheet2 .ss.goals ul,.sheet2 .ss.bul ul{columns:2; column-gap:26px}
+.sheet2 .sg{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.sheet2 .sc{border:1.6px solid #c99a16; border-inline-start-width:6px; border-radius:8px; padding:6px 10px 7px; font-size:14.5px; line-height:1.5; break-inside:avoid; background:#fffaf0}
+.sheet2 .sc.law{border-color:#1b8aa6; background:#f0fafd}
+.sheet2 .sc.warn{border-color:#e07a30; background:#fff5ed}
+.sheet2 .sc.rem{border-color:#7c5cd6; background:#f5f1ff}
+.sheet2 .sc .st{display:block; font:800 15.5px Cairo,sans-serif; margin-bottom:2px}
+.sheet2 .sc .st i{font-weight:600; font-size:.9em; color:#4b5a64}
+.sheet2 .sc .se{font:700 19px "STIX Two Text",Cairo,serif; text-align:center; padding:2px 0; color:#7a5a00}
+.sheet2 .sc p{margin:2px 0}
+.sheet2 .spg{margin:5px 0 0; font-weight:700; font-size:14.5px; color:#1b6a8a}
+.sheet2 footer{margin-top:auto; padding-top:8px; border-top:1.5px dashed #9aa7b0; font-size:14px; color:#37464f}
+.sheet2 b{font-weight:800}
+@media (max-width:760px){ .sheet2 .sg{grid-template-columns:1fr} .sheet2 .sbox{padding:18px 16px} }
+/* no page margin, so the browser prints no header or footer of its own (see worksheet.css); the margin is the sheet's padding */
+@page{size:A4; margin:0}
+@media print{
+  html.sum-open body>*:not(#sumov){display:none!important}
+  html.sum-open,html.sum-open body{background:#fff!important}
+  html.sum-open .sumov{position:static; display:block; padding:0; background:#fff; overflow:visible}
+  html.sum-open .sumov .sbar{display:none}
+  html.sum-open .sheet2{width:100%; box-shadow:none; border-radius:0}
+  html.sum-open .sheet2 .sbox{padding:10mm; gap:8px}
+  html.sum-open .sheet2 .ss ul{font-size:13.5px; line-height:1.45}
+  html.sum-open .sheet2 .sc{font-size:13px; line-height:1.42; padding:4px 9px 5px}
+  html.sum-open .sheet2 .sc .se{font-size:17px}
+  html.sum-open .sheet2 .sh1{font-size:23px}
+  .sheet2 *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+}
+/* the button in the lesson index */
+.sumbtn{display:inline-flex; align-items:center; gap:9px; margin:2px 0 12px; height:40px; padding:0 18px 0 14px; border-radius:20px; border:2px solid #ffd76b; background:rgba(255,215,107,.12); color:inherit; font:700 17px Cairo,Tajawal,sans-serif; cursor:pointer}
+.sumbtn svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; stroke-linecap:round}
+.sumbtn kbd{font:700 14px Cairo,sans-serif; padding:0 7px; border-radius:6px; border:1.5px solid currentColor; opacity:.8}
+.sumbtn:hover,.sumbtn:focus-visible{background:rgba(255,215,107,.25); outline:none}
+
+/* the printable worksheets (u4/worksheet.js): a preview on screen, A4 pages on paper */
+.wsov{position:fixed; inset:0; z-index:200; display:none; flex-direction:column; align-items:center; gap:12px; padding:12px 12px 22px; background:rgba(4,8,18,.92); overflow:auto; font-family:Tajawal,Cairo,sans-serif}
+.wsov.on{display:flex}
+.wsbar{width:min(794px,100%); display:flex; flex-direction:column; gap:9px; color:#fff}
+.wsrow{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.wsmode{display:inline-flex; border:2px solid #ffd76b; border-radius:21px; overflow:hidden}
+.wsmode button{height:40px; padding:0 18px; border:0; background:transparent; color:#fff; font:700 17px Cairo,Tajawal,sans-serif; cursor:pointer}
+.wsmode button.on{background:#ffd76b; color:#1b1400}
+.wscount{margin-inline-start:auto; font:600 15px Cairo,sans-serif; opacity:.85}
+.wsbar .wsprint,.wsbar .wsclose{height:40px; padding:0 22px; border-radius:21px; border:2px solid #ffd76b; background:transparent; color:#fff; font:700 17px Cairo,Tajawal,sans-serif; cursor:pointer}
+.wsbar .wsprint{background:#ffd76b; color:#1b1400}
+.wsgroups{gap:8px}
+.wsgb{height:36px; padding:0 14px; border-radius:18px; border:2px solid rgba(255,255,255,.35); background:transparent; color:#fff; font:700 15px Cairo,Tajawal,sans-serif; cursor:pointer}
+.wsgb i{font-style:normal; opacity:.7; margin-inline-start:4px}
+.wsgb.on{background:#2fb673; border-color:#2fb673; color:#04200f}
+.wsgb.part{border-color:#2fb673; background:rgba(47,182,115,.22)}
+.wsdet{font:600 15px Cairo,sans-serif}
+.wsdet summary{cursor:pointer; opacity:.85}
+.wsones{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:4px 14px; padding:8px 2px}
+.wsgrp{display:contents}
+.wsgrp>b{grid-column:1/-1; margin-top:6px; color:#ffd76b}
+.wsone{display:flex; gap:7px; align-items:flex-start; font-weight:500; cursor:pointer}
+.wsone input{margin-top:5px}
+
+/* the sheet: white, black on white, one column */
+.wsheet{width:min(794px,100%); background:#fff; color:#14202b; border-radius:6px; box-shadow:0 10px 40px rgba(0,0,0,.5); direction:rtl; text-align:right}
+.wsheet .wsbox{padding:26px 30px 24px}
+.wsheet header{padding-bottom:8px; margin-bottom:6px; border-bottom:3px solid #1b6a8a}
+.wsheet .wsh1{font:800 26px Cairo,sans-serif; color:#1b6a8a}
+.wsheet .wsh2{font:700 17px Cairo,sans-serif; color:#37464f}
+.wsheet .wsname{margin-top:8px; font:600 15px Cairo,sans-serif; color:#14202b}
+.wsheet .wsg{margin:16px 0 6px; padding:3px 12px; background:#e8f1f6; border-inline-start:6px solid #1b6a8a; font:800 19px Cairo,sans-serif; color:#14202b; break-after:avoid}
+.wsheet .wsq{margin:10px 0 14px}
+.wsheet .wsq>h3{display:flex; align-items:baseline; gap:12px; margin:0 0 6px; padding-bottom:3px; border-bottom:1.5px solid #9aa7b0; font:800 17px Cairo,sans-serif; color:#14202b; break-after:avoid}
+.wsheet .wspg{margin-inline-start:auto; font:600 13px Cairo,sans-serif; color:#4b5a64}
+.wsheet .wsnone{padding:40px 0; text-align:center; font:600 18px Cairo,sans-serif; color:#4b5a64}
+.wsheet .wshw{margin:0; padding-inline-start:24px; font-size:16px; line-height:1.7}
+/* the slide's own content, scaled to the page and stripped of the dark look */
+.wsheet .wsbody{zoom:.74; font-size:20px; line-height:1.5}
+.wsheet:not(.wsraw) .wsbody *{color:#14202b!important; background:none!important; box-shadow:none!important; text-shadow:none!important; animation:none!important; transition:none!important; transform:none!important; filter:none!important; backdrop-filter:none!important; text-align:inherit}
+.wsheet .wsq .slide{position:static!important; display:block!important; inset:auto!important; width:auto!important; height:auto!important; min-height:0!important; padding:0!important; margin:0!important; overflow:visible!important; opacity:1!important; visibility:visible!important; transform:none!important; pointer-events:auto!important; background:none!important}
+.wsheet .wsbody .body{position:static!important; inset:auto!important; width:auto!important; height:auto!important; max-height:none!important; overflow:visible!important}
+.wsheet .wsbody .col,.wsheet .wsbody .grow{max-height:none!important; overflow:visible!important}
+.wsheet .wsbody img,.wsheet .wsbody svg{max-width:100%}
+.wsheet .wsbody .panel,.wsheet .wsbody .pq,.wsheet .wsbody .frm,.wsheet .wsbody .dfc,.wsheet .wsbody .chip,.wsheet .wsbody .pill{border:1.5px solid #8a96a0!important; border-radius:10px}
+.wsheet .wsbody .pgrid{display:grid!important; grid-template-columns:1fr!important; gap:10px}
+.wsheet .wsbody .pq,.wsheet .wsbody .qr,.wsheet .wsbody .tq,.wsheet .wsbody .panel{break-inside:avoid}
+.wsheet .wsbody .col>*{break-inside:avoid}   /* a block of the slide's column (a formula with its rows, a table) is never cut between two pages */
+.wsheet .wsbody .tq{display:block!important; margin:0 0 12px}
+.wsheet .wsbody .qr{margin:8px 0}
+/* question cards (a question with empty lines; the teacher's copy shows the model answer) */
+.wsheet .wscard{margin:0 0 10px; break-inside:avoid}
+.wsheet .wscq{display:flex; gap:10px; align-items:baseline; font-weight:700}
+.wsheet .wscn{flex:none; min-width:1.6em; height:1.6em; line-height:1.6em; text-align:center; border:1.5px solid #14202b; border-radius:50%; font-size:.85em}
+.wsheet .wscl{height:1.9em; border-bottom:1.5px solid #14202b; margin-inline-start:2.6em}
+.wsheet .wsca{margin:4px 2.6em 0 0; padding:4px 10px; border:1.5px solid #0a6b2c; border-radius:8px; font-weight:600}
+.wsheet .wsbody .wsca,.wsheet .wsbody .wsca *{color:#0a6b2c!important}
+.wsheet .wsbody .cls{display:grid!important; grid-template-columns:1fr auto!important; gap:12px; align-items:center; margin:6px 0; padding:2px 8px; border:1.5px solid #8a96a0!important; border-radius:8px}
+/* answer lines, choices */
+.wsheet .xcnt:empty,.wsheet .xv:empty{border-bottom:1.5px solid #14202b; min-height:1.4em}
+.wsheet .wsa{display:inline-flex; align-items:flex-end; gap:6px; vertical-align:bottom}
+.wsheet .wsl{display:inline-block; min-width:110px; min-height:1.5em; padding:0 6px; border-bottom:2px solid #14202b; text-align:center; font-weight:700}
+.wsheet .wsl.cin{min-width:48px}
+.wsheet .wsl.key{border-bottom-color:#0a6b2c}
+.wsheet .wsbody .wsl.key{color:#0a6b2c!important}
+.wsheet .wsu{font-weight:600; font-size:.9em}
+.wsheet .wso{display:flex; gap:10px; align-items:baseline; margin:4px 0; padding:3px 8px; border:1.5px solid #8a96a0; border-radius:8px}
+.wsheet .wso:before{content:"☐"; font-size:1.1em}
+.wsheet .wso.ok{border-color:#0a6b2c; font-weight:800}
+.wsheet .wso.ok:before{content:"☑"}
+.wsheet .wsbody .wso.ok,.wsheet .wsbody .wso.ok *{color:#0a6b2c!important}
+.wsheet .wsel{display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:6px}
+.wsheet .wsc:before{content:"☐ "}
+.wsheet .wsc.ok{font-weight:800}
+.wsheet .wsc.ok:before{content:"☑ "}
+.wsheet .wsbody .wsc.ok{color:#0a6b2c!important}
+/* the teacher's credit: the last line of the sheet on the screen */
+.wsheet .wscr{margin-top:18px; padding-top:7px; border-top:1.5px solid #9aa7b0; text-align:center; white-space:pre; font:700 14px Cairo,Tajawal,sans-serif; color:#37464f}
+/* an editable practical sheet (WSEXTRA): a bar above it on the screen only */
+.wsheet .wsedbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 8px; padding:6px 10px; border:1.5px dashed #1b6a8a; border-radius:8px; background:#f2f8fb; font:600 14px Cairo,Tajawal,sans-serif; color:#1b6a8a}
+.wsheet .wsedbar .wsrst{margin-inline-start:auto; height:30px; padding:0 14px; border-radius:15px; border:1.5px solid #1b6a8a; background:#fff; color:#1b6a8a; font:700 14px Cairo,Tajawal,sans-serif; cursor:pointer}
+.wsheet .wspr .pr-body{outline:none; border-radius:4px}
+.wsheet .wspr .pr-body:hover{box-shadow:0 0 0 2px #cfe3ec}
+.wsheet .wspr .pr-body:focus{box-shadow:0 0 0 2px #7fb5cc}
+@media (max-width:760px){ .wsheet .wsbox{padding:16px 14px} }
+@media print{
+  /* on paper the credit sits at the foot of every page */
+  html.ws-open .wsheet .wscr{position:fixed; left:10mm; right:10mm; bottom:5mm; margin:0; padding:3px 0 0; background:#fff; z-index:5}
+  html.ws-open body>*:not(#wsov){display:none!important}
+  html.ws-open,html.ws-open body{background:#fff!important; height:auto!important; overflow:visible!important; position:static!important}
+  html.ws-open .wsov{position:static; display:block; padding:0; background:#fff; overflow:visible}
+  html.ws-open .wsov .wsbar{display:none}
+  html.ws-open .wsheet{width:100%; box-shadow:none; border-radius:0}
+  html.ws-open .wsheet .wsbox{padding:10mm 10mm 17mm; -webkit-box-decoration-break:clone; box-decoration-break:clone}   /* the page margin lives here (the padding repeats on every page; the foot band is kept free for the credit) */
+  .wsheet .wsedbar{display:none}
+  .wsheet .wspr .pr-body{box-shadow:none!important}
+  .wsheet *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+}
+/* the page has NO margin of its own: with a margin the browser prints its own header and footer in it (the file's address, the date, the page number: the teacher's computer path ended up on the students' sheets). The margin is padding inside the sheet instead. */
+@page{size:A4; margin:0}
+
+/* ===== teacher tools (u4/tools.js): dock, drawing layer, laser pointer, timer, blank screen ===== */
+.view{position:relative}
+.tcv{position:absolute; left:0; top:0; width:1280px; height:720px; z-index:50; pointer-events:none; touch-action:none}
+.tcv.on{pointer-events:auto}
+.tcv[data-tool=pen]{cursor:crosshair}
+.tcv[data-tool=hl]{cursor:cell}
+.tcv[data-tool=er]{cursor:not-allowed}
+body.tl-laser .view, body.tl-laser .view *{cursor:none!important}
+.tlaser{position:absolute; left:-14px; top:-14px; width:28px; height:28px; border-radius:50%; pointer-events:none; z-index:90; opacity:0; transition:opacity 120ms; background:radial-gradient(circle,#fff 0 18%,#ff3b30 34%,rgba(255,59,48,.55) 62%,rgba(255,59,48,0) 100%); box-shadow:0 0 22px 8px rgba(255,59,48,.55)}
+.tlaser.on{opacity:1}
+
+.tdock{position:absolute; left:8px; top:50%; transform:translateY(-50%); z-index:70; width:62px; padding:8px 5px; display:flex; flex-direction:column; align-items:center; gap:5px; border-radius:18px; background:rgba(6,12,26,.86); border:1.5px solid rgba(255,255,255,.22); box-shadow:0 10px 30px rgba(0,0,0,.45); backdrop-filter:blur(6px)}
+.tdock[hidden],.ttmr[hidden],.tblank[hidden]{display:none}
+.tdock hr{width:80%; margin:2px 0; border:0; border-top:1.5px solid rgba(255,255,255,.2)}
+.tdock .tb{width:52px; min-height:50px; padding:5px 0 3px; border:0; border-radius:12px; background:transparent; color:#fff; display:flex; flex-direction:column; align-items:center; gap:2px; cursor:pointer; font-family:inherit}
+.tdock .tb svg{width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+.tdock .tb span{font-size:13px; font-weight:700; line-height:1}
+.tdock .tb:hover{background:rgba(255,255,255,.12)}
+.tdock .tb.act{background:var(--accent); color:var(--accent-ink)}
+.tdock .tb:disabled{opacity:.35; cursor:default}
+.tdock .sws{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; padding:4px 2px; width:100%}
+.tdock .sw{width:20px; height:20px; border-radius:50%; border:2px solid rgba(255,255,255,.55); background:var(--c); cursor:pointer; padding:0}
+.tdock .sw.act{box-shadow:0 0 0 3px #fff; transform:scale(1.12)}
+.tdock button:focus-visible,.ttmr button:focus-visible{outline:3px solid var(--accent); outline-offset:1px}
+
+.ttoast{position:absolute; left:50%; bottom:16px; transform:translate(-50%,10px); z-index:95; max-width:80%; padding:8px 20px; border-radius:999px; background:rgba(6,12,26,.9); border:1.5px solid var(--accent); color:#fff; font-size:20px; font-weight:700; opacity:0; pointer-events:none; transition:opacity 200ms, transform 200ms; text-align:center}
+.ttoast.on{opacity:1; transform:translate(-50%,0)}
+
+.ttmr{position:absolute; left:84px; bottom:14px; z-index:70; padding:8px 14px 9px; border-radius:18px; background:rgba(6,12,26,.9); border:1.5px solid rgba(255,255,255,.28); box-shadow:0 10px 30px rgba(0,0,0,.45); color:#fff; display:flex; flex-direction:column; align-items:center; gap:4px; cursor:grab; user-select:none; touch-action:none}
+.ttmr .tl{font-size:15px; font-weight:700; color:var(--cyan)}
+.ttmr .tt{font-family:var(--font-display); font-weight:800; font-size:54px; line-height:1; font-variant-numeric:tabular-nums; direction:ltr}
+.ttmr.low .tt{color:#ffb347}
+.ttmr.over{border-color:#ff5a4e; animation:tmrFlash 700ms steps(2,jump-none) 8}
+.ttmr.over .tt,.ttmr.over .tl{color:#ff5a4e}
+@keyframes tmrFlash{50%{background:rgba(120,20,16,.95)}}
+.ttmr .tr,.ttmr .tp{display:flex; align-items:center; gap:6px}
+.ttmr button{min-width:38px; height:36px; border:0; border-radius:10px; background:rgba(255,255,255,.14); color:#fff; font-size:20px; font-weight:800; cursor:pointer; font-family:inherit; padding:0 8px}
+.ttmr button:hover{background:rgba(255,255,255,.26)}
+.ttmr .go{background:var(--accent); color:var(--accent-ink); min-width:48px}
+.ttmr .go svg{width:20px; height:20px; fill:currentColor; stroke:currentColor; stroke-width:2.4; stroke-linejoin:round; stroke-linecap:round}
+.ttmr .tp button{min-width:34px; height:30px; font-size:17px}
+.ttmr .tp small{font-size:14px; color:rgba(255,255,255,.7)}
+
+.tblank{position:absolute; inset:0; z-index:100; background:#000; display:flex; align-items:flex-end; justify-content:center; cursor:pointer}
+.tblank span{margin-bottom:22px; font-size:20px; color:rgba(255,255,255,.28); font-weight:700}
+@media (max-width:760px){.tdock{width:56px}.tdock .tb{width:46px}.ttmr{left:70px}}
+@media print{.tdock,.ttmr,.tlaser,.ttoast,.tblank,.tcv{display:none!important}}
+
 /* ===== lesson 1-1: components that only this lesson uses ===== */
 .ok-t{color:var(--ok); font-weight:800} .no-t{color:var(--bad); font-weight:800}
 
@@ -3878,6 +4105,644 @@ var SKIN=(function(){
   }
   return {slide:slide};
 })();
+
+/* the kind of every slide, shown with one fixed colour and one fixed word (teacher's request, November 2026):
+   تمهيد (lead-in) · شرح (explanation) · مثال (worked example) · نشاط (activity or lab) · تدريب (questions to answer) · امتحان (past exams) · تذكرة خروج · الواجب · إثراء (extra: what is outside the exam, e.g. the case studies of the environmental-science lessons, placed last; adds no minutes to the lesson).
+   Where it shows: a pill above the title (opposite corner to the page badge), a coloured line under each segment of the progress bar,
+   the word in the footer, and a colour key plus a small tag on every row of the lesson index.
+   The kind is worked out from the slide's id, title and tag; a lesson can override any slide with  var KINDS={slideId:'act',...}  in src/pages.js.
+   Shared by every lesson: build(..., kinds=True) in _core/tools/u4build.py adds this file and u4/kinds.css. */
+(function(){
+  var K={
+    intro:['تمهيد'],
+    learn:['شرح'],
+    ex:['مثال'],
+    act:['نشاط'],
+    ask:['تدريب'],
+    exam:['امتحان'],
+    exit:['تذكرة خروج'],
+    hw:['الواجب'],
+    extra:['إثراء']
+  };
+  var ORDER=['intro','learn','ex','act','ask','exam','exit','hw','extra'];
+  /* suggested minutes for a slide of each kind (used in the teacher notes) */
+  var MIN={intro:3,learn:4,ex:6,act:10,ask:6,exam:6,exit:3,hw:1,extra:0};
+  function kindOf(o){
+    var id=o.id||'', t=o.title||'', tg=o.tag||'';
+    if(typeof KINDS!=='undefined'&&KINDS[id]) return KINDS[id];
+    if(id==='goals') return 'intro';
+    if(id==='hw') return 'hw';
+    if(/^(tk\d*|final)$/.test(id)||/^تذكرة/.test(t)) return 'exit';
+    if(/^(past|exq|noo)/.test(id)||/امتحان/.test(t)||/امتحان/.test(tg)) return 'exam';
+    if(/^lab/.test(id)||/^(نشاط|المختبر)/.test(t)||/سباق|مسابقة/.test(t+' '+tg)) return 'act';
+    if(/^مثال/.test(t)) return 'ex';
+    if(/^(سؤال|أسئلة|السؤال|السؤالان|تمرين|ورقة العمل|كتاب النشاط|كتاب الطالب)/.test(t)||/^eou/.test(id)) return 'ask';
+    return o.ch===0?'intro':'learn';
+  }
+  var _s=slide;
+  slide=function(o){
+    var k=kindOf(o); o.kind=k;
+    var oi=o.init;
+    o.init=function(el){
+      var hd=el.querySelector('.hd');
+      if(hd&&!hd.querySelector('.kd')){
+        var b=document.createElement('span'); b.className='kd'; b.setAttribute('data-k',k); b.setAttribute('data-kd',K[k][0]);
+        b.innerHTML='<i></i><span>'+K[k][0]+'</span>'; hd.appendChild(b);
+      }
+      if(oi) return oi.apply(this,arguments);
+    };
+    _s(o);
+  };
+  /* the bar, the footer and the index (built by boot) */
+  var _boot=boot;
+  boot=function(){
+    _boot.apply(this,arguments);
+    $$('.seg',PROG).forEach(function(b,j){ var s=SLIDES[j]; if(s&&s.kind){ b.setAttribute('data-k',s.kind); b.title=(s.title||'الغلاف')+' · '+K[s.kind][0] } });
+    var sh=$('.sheet',IDX);
+    if(sh){
+      var used={}; SLIDES.forEach(function(s){ if(s.kind) used[s.kind]=1 });
+      var key='<div class="kkey" aria-label="ألوان أنواع الشرائح">'+ORDER.filter(function(k){return used[k]}).map(function(k){return '<span data-k="'+k+'"><i></i>'+K[k][0]+'</span>'}).join('')+'</div>';
+      var tot=0; SLIDES.forEach(function(s){ if(s.kind) tot+=MIN[s.kind]||0 });
+      key+='<p class="ktot">الزمن المقترح للدرس كاملاً نحو <b>'+ar(tot)+'</b> دقيقة (تقريبي، يكفي أكثر من حصة: اختر منه ما يناسب حصتك).</p>';
+      var h3=$('h3',sh); if(h3) h3.insertAdjacentHTML('afterend',key);
+      $$('.it',sh).forEach(function(b){ var s=SLIDES[+b.getAttribute('data-i')]; if(s&&s.kind){ b.setAttribute('data-k',s.kind); b.insertAdjacentHTML('beforeend','<b class="kl">'+K[s.kind][0]+'</b>') } });
+    }
+    paintChrome();
+  };
+  var _pc=paintChrome;
+  paintChrome=function(){
+    _pc.apply(this,arguments);
+    var s=SLIDES[CUR], sm=WHERE&&WHERE.querySelector('small');
+    if(s&&s.kind&&sm&&!/^\s*(تمهيد|شرح|مثال|نشاط|تدريب|امتحان|تذكرة خروج|الواجب|إثراء) ·/.test(sm.textContent)) sm.textContent=K[s.kind][0]+' · '+sm.textContent;
+    /* the suggested time for a slide of this kind, at the top of the teacher note (a rough guide) */
+    var h4=NOTE&&NOTE.querySelector('h4'); if(s&&s.kind&&MIN[s.kind]&&h4&&!NOTE.querySelector('.tmin')) h4.insertAdjacentHTML('afterend','<p class="tmin">⏱ الزمن المقترح: <b>'+mins(MIN[s.kind])+'</b> <small>(تقريبي)</small></p>');
+  };
+  function mins(m){ return m===1?'دقيقة':(m===2?'دقيقتان':ar(m)+(m<=10?' دقائق':' دقيقة')) }
+  window.SLIDEKIND={K:K,ORDER:ORDER,MIN:MIN,of:kindOf};
+})();
+
+/* A few slides leave a lot of empty stage around small content (found by measuring every slide at its fullest, with the hidden bars and feedback lines shown).
+   Their content is enlarged with CSS zoom, by a factor chosen per slide so that it still fits, including everything that appears later:
+     var FILL={slideId:1.18,…}   in src/pages.js  (made by _core/tools/fill_tune.js, which measures each slide and finds the largest factor that fits)
+   Only the body of the slide is zoomed; the header, the badges and the stickers are not.
+   Shared by every lesson: build(..., fill=True) in _core/tools/u4build.py adds this file. */
+(function(){
+  var _s=slide;
+  slide=function(o){
+    var z=(typeof FILL!=='undefined')&&FILL[o.id];
+    if(z){
+      var oi=o.init;
+      o.init=function(el){ var b=el.querySelector('.body'); if(b) b.style.zoom=z; return oi?oi.apply(this,arguments):undefined };
+    }
+    _s(o);
+  };
+})();
+
+/* The student's one-page summary of the lesson, printable (teacher's request, November 2026).
+   A «ملخص الطالب للطباعة» button in the lesson index (or the key S) opens the page; «طباعة» prints it on one A4 sheet.
+   Nothing is written twice: the page is assembled from what the lesson already says —
+     the goals (the goals slide; a goal button may carry data-short="…", a shorter wording for the one page), the lesson's own summary bullets («خلاصة الدرس» on the last slide), the definition / law / warning / reminder cards of the slides,
+     the homework (last slide) and the pages of the books used (BOOKPG).
+   Laws that appear only as a clickable triangle (no static card) are listed in src/pages.js:  var SUMLAWS=[['قانون المول','n = m ÷ M','…'],…]
+   Shared by every lesson: build(..., summary=True) in _core/tools/u4build.py adds this file and u4/summary.css (it needs book=True for the cards). */
+(function(){
+  function parse(s){ var t=document.createElement('div'); try{ t.innerHTML=(typeof s.html==='function')?s.html():'' }catch(e){} return t }
+  function clean(h){ return h.replace(/\sstyle="[^"]*"/g,'').replace(/\sclass="(ptn|num|fx[^"]*)"/g,'').replace(/<(button|span class="ck")[^>]*>/g,'').replace(/<\/button>/g,'') }
+  function cardsOf(root,kind){
+    var out=[]; root.querySelectorAll('.dfc.'+kind).forEach(function(c){
+      var n=c.querySelector('.dn'), en=c.querySelector('.de'), eq=c.querySelector('.eqx'), xs=c.querySelectorAll('.dx'), tag=c.querySelector('.dt');
+      if(!n&&!eq&&!xs.length) return;
+      var items=[]; xs.forEach(function(x){ if(x.tagName==='UL') x.querySelectorAll('li').forEach(function(l){items.push(l.innerHTML)}); else items.push(x.innerHTML.replace(/<span class="eg">[\s\S]*?<\/span>/g,'')) });
+      if(kind==='law'&&!eq&&!items.length) return;
+      if(items.length===1&&/^\s*؟?\s*$/.test(items[0].replace(/<[^>]+>/g,''))) return;
+      out.push({t:n?n.innerHTML:'',en:en?en.textContent:'',eq:eq?eq.innerHTML:'',items:items,tag:tag?tag.textContent.trim():''});
+    });
+    return out;
+  }
+  function collect(){
+    var D={goals:[],bul:[],defs:[],laws:[],warn:[],rem:[],hw:[],pages:{sb:[],ab:[]}}, seen={};
+    SLIDES.forEach(function(s){
+      var r=parse(s), id=s.id;
+      if(id==='goals'||/^goals[A-Z0-9]/.test(id)) r.querySelectorAll('.gi').forEach(function(g){ var sp=g.querySelectorAll('span'); D.goals.push(g.getAttribute('data-short')||clean((sp[sp.length-1]||g).innerHTML)) });
+      if(id==='hw'){
+        var pl=r.querySelectorAll('.panel'); if(pl[0]) pl[0].querySelectorAll('li').forEach(function(l){ D.bul.push(clean(l.innerHTML)) });
+        r.querySelectorAll('.stp').forEach(function(p){ var sp=p.querySelectorAll('span'); D.hw.push(clean((sp[sp.length-1]||p).innerHTML)) });
+      }
+      [['def','defs'],['law','laws'],['warn','warn'],['rem','rem']].forEach(function(k){
+        var cs=(k[0]==='def')?cardsOf(r,'dfc').filter(function(c){return c.tag==='تعريف'}):cardsOf(r,k[0]);
+        cs.forEach(function(c){ var key=k[0]+'|'+c.t+'|'+c.eq+'|'+c.items.join('|'); if(!seen[key]){ seen[key]=1; D[k[1]].push(c) } });
+      });
+    });
+    if(typeof SUMLAWS!=='undefined') SUMLAWS.forEach(function(l){ D.laws.push({t:l[0],en:'',eq:l[1],items:l[2]?[l[2]]:[],tag:'قانون'}) });
+    if(typeof BOOKPG!=='undefined'){
+      var set={sb:{},ab:{}};
+      Object.keys(BOOKPG).forEach(function(k){
+        var m=/(الطالب|النشاط)\s*ص\s*(\d+)(?:\s*[–-]\s*(\d+))?/.exec(BOOKPG[k].replace(/<[^>]+>/g,'')); if(!m) return;
+        var t=set[m[1]==='الطالب'?'sb':'ab'], a=+m[2], b=+(m[3]||m[2]); for(var i=a;i<=b;i++) t[i]=1;
+      });
+      /* the pages used, merged into ranges: 62, 63, 64, 65 -> 62–65 */
+      ['sb','ab'].forEach(function(w){
+        var ps=Object.keys(set[w]).map(Number).sort(function(x,y){return x-y}), out=[], i=0;
+        while(i<ps.length){ var j=i; while(j+1<ps.length&&ps[j+1]===ps[j]+1) j++; out.push(ps[i]===ps[j]?String(ps[i]):ps[i]+'–'+ps[j]); i=j+1 }
+        D.pages[w]=out;
+      });
+    }
+    return D;
+  }
+  function sec(title,cls,inner){ return inner?'<section class="ss '+cls+'"><h3>'+title+'</h3>'+inner+'</section>':'' }
+  function cardHTML(c,kind){
+    return '<div class="sc '+kind+'">'+(c.t?'<b class="st">'+c.t+(c.en?' <i dir="ltr">'+c.en+'</i>':'')+'</b>':'')+(c.eq?'<div class="se" dir="ltr">'+c.eq+'</div>':'')+c.items.map(function(x){return '<p>'+x+'</p>'}).join('')+'</div>';
+  }
+  function html(){
+    var D=collect(), pg=function(a){ return a.map(function(x){return '<bdi dir="ltr">'+x+'</bdi>'}).join('، ') };
+    var s='<div class="sbox"><header><div class="sh1">ملخص الطالب</div><div class="sh2">'+(LESSON.brand||LESSON.short||'')+'</div></header>';
+    s+=sec('ماذا سأتعلّم؟','goals','<ul>'+D.goals.map(function(g){return '<li>'+g+'</li>'}).join('')+'</ul>');
+    s+=sec('الخلاصة','bul','<ul>'+D.bul.map(function(g){return '<li>'+g+'</li>'}).join('')+'</ul>');
+    s+=sec('التعريفات','defs','<div class="sg">'+D.defs.map(function(c){return cardHTML(c,'def')}).join('')+'</div>');
+    s+=sec('القوانين','laws','<div class="sg">'+D.laws.map(function(c){return cardHTML(c,'law')}).join('')+'</div>');
+    s+=sec('انتبه وتذكّر','tips','<div class="sg">'+D.warn.map(function(c){return cardHTML(c,'warn')}).join('')+D.rem.map(function(c){return cardHTML(c,'rem')}).join('')+'</div>');
+    s+=sec('للتدرّب','prac','<ul>'+D.hw.map(function(g){return '<li>'+g+'</li>'}).join('')+'</ul>'+((D.pages.sb.length||D.pages.ab.length)?'<p class="spg">'+(D.pages.sb.length?'كتاب الطالب ص'+pg(D.pages.sb):'')+(D.pages.sb.length&&D.pages.ab.length?' · ':'')+(D.pages.ab.length?'كتاب النشاط ص'+pg(D.pages.ab):'')+'</p>':''));
+    s+='<footer>الاسم: ................................. الشعبة: ........</footer></div>';
+    return s;
+  }
+  function open(){
+    var ov=document.getElementById('sumov');
+    if(!ov){
+      ov=document.createElement('div'); ov.id='sumov'; ov.className='sumov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','ملخص الطالب');
+      ov.innerHTML='<div class="sbar"><button type="button" class="sprint">طباعة</button><button type="button" class="sclose">إغلاق</button></div><div class="sheet2"></div>';
+      document.body.appendChild(ov);
+      ov.querySelector('.sclose').addEventListener('click',close);
+      ov.querySelector('.sprint').addEventListener('click',function(){ try{ window.print() }catch(e){} });
+      ov.addEventListener('click',function(e){ if(e.target===ov) close() });
+    }
+    ov.querySelector('.sheet2').innerHTML=html(); ov.classList.add('on'); document.documentElement.classList.add('sum-open');
+  }
+  function close(){ var ov=document.getElementById('sumov'); if(ov) ov.classList.remove('on'); document.documentElement.classList.remove('sum-open') }
+  var _boot=boot;
+  boot=function(){
+    _boot.apply(this,arguments);
+    /* the button is in the lesson index (the top bar has no room left at the width the platform gives a lesson beside the class drawer) and on the key S */
+    var sh=document.querySelector('#idx .sheet'), h3=sh&&sh.querySelector('h3');
+    if(h3){ h3.insertAdjacentHTML('afterend','<button class="sumbtn" id="bSum" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg>ملخص الطالب للطباعة <kbd>S</kbd></button>'); document.getElementById('bSum').addEventListener('click',function(){ var ix=document.getElementById('idx'); if(ix) ix.classList.remove('open'); open() }) }
+    document.addEventListener('keydown',function(e){
+      var t=e.target&&e.target.tagName; if(t==='INPUT'||t==='TEXTAREA') return;
+      if(e.ctrlKey||e.metaKey||e.altKey) return;
+      if(e.code==='KeyS'){ var ov=document.getElementById('sumov'); if(ov&&ov.classList.contains('on')) close(); else open() }
+      else if(e.key==='Escape') close();
+    });
+  };
+  window.SUMMARY={html:html,open:open,close:close,collect:collect};
+})();
+
+/* Printable worksheets for the students (teacher's request, November 2026).
+   A «أوراق الطلاب للطباعة» button in the lesson index (or the key W) opens a page where the teacher chooses what to print:
+   the activities, the exercises, the end-of-unit questions, the past-exam questions, the exit tickets and the homework of the lesson.
+   Nothing is written twice: each sheet is made from the slide itself — its question text and figures — with every answer box turned into an empty line (with its unit),
+   every choice into a tick box, and the feedback, hints, buttons and stickers removed.
+   «نسخة المعلم» prints the same sheets with the answers written in green: numbers come from the answer boxes (bindNum), the right choice from bindMcq,
+   and a choice button marked data-ok="1" (the past-exam cards) is ticked.
+   Slides that cannot be answered on paper (drag and drop, the virtual labs) are left out.
+   Shared by every lesson: build(..., worksheet=True) in _core/tools/u4build.py adds this file and u4/worksheet.css. */
+(function(){
+  var NUMS=new WeakMap(), MCQS=[];
+  /* remember each answer box's exact answer and each choice group's right choice, for the teacher's copy */
+  var _bn=bindNum; bindNum=function(box,ans){ try{ NUMS.set(box,ans) }catch(e){} return _bn.apply(this,arguments) };
+  var _bm=bindMcq; bindMcq=function(root,opts){ MCQS.push({root:root,opts:opts}); return _bm.apply(this,arguments) };
+
+  function cards(){ return typeof WSCARDS!=='undefined'&&WSCARDS }   /* (read when needed: the lesson's src/pages.js is loaded after this file) */
+  /* a lesson that has question cards (press a card to show its answer) and true/false rows sets  var WSCARDS=true  in src/pages.js: they print too, and the lead-in questions and the enrichment get their own groups */
+  var GROUPS=[['intro','أسئلة التمهيد'],['act','الأنشطة'],['ask','التدريبات والتمارين'],['eou','أسئلة نهاية الوحدة'],['exam','أسئلة الامتحانات'],['exit','تذاكر الخروج'],['extra','إثراء (لا يدخل الاختبار)'],['hw','الواجب'],['prac','النشاط العملي (ورقة جاهزة للطباعة)']];
+  var MODE='s', SEL=null, LIST=null;   /* s = student's copy, t = teacher's copy */
+  var CREDIT='إعداد: أ. علي الهنداسي  ©  جميع الحقوق محفوظة';
+
+  /* the practical sheets of a lesson (WSEXTRA) can be edited in the preview, and the edit stays in this browser (localStorage) until «استرجاع الأصل».
+     Typing in a sheet must not trigger the lesson's one-key shortcuts (space and arrows turn slides, P H E L T B C are the teacher's tools, W S open pages), so keys typed in a sheet stop here, in the first listener of the page. */
+  function edKey(id,m){ return 'wsedit:'+String((typeof LESSON!=='undefined'&&(LESSON.short||LESSON.brand))||document.title)+':'+id+':'+m }
+  function edGet(id,m){ try{ return localStorage.getItem(edKey(id,m)) }catch(e){ return null } }
+  function edSet(id,m,v){ try{ if(v==null) localStorage.removeItem(edKey(id,m)); else localStorage.setItem(edKey(id,m),v) }catch(e){} }
+  ['keydown','keyup','keypress'].forEach(function(ev){ window.addEventListener(ev,function(e){
+    var t=e.target; if(t&&t.isContentEditable&&t.closest&&t.closest('.wspr')&&e.key!=='Escape') e.stopImmediatePropagation()
+  },true) });
+
+  function plain(h){ return String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim() }
+  function groupOf(s){
+    if(s.kind==='hw') return 'hw';
+    if(cards()&&s.kind==='intro') return 'intro';
+    if(cards()&&s.kind==='extra') return 'extra';
+    if(s.kind==='exam') return 'exam';
+    if(s.kind==='exit') return 'exit';
+    if(/نهاية الوحدة/.test(plain(s.title))) return 'eou';
+    if(s.kind==='act'||s.kind==='ask') return s.kind;
+    return null;
+  }
+  /* the slides that can be printed: a question or an activity with something to answer, no drag and drop, no virtual lab */
+  function collect(){
+    if(LIST) return LIST;
+    LIST=[];
+    SLIDES.forEach(function(s,i){
+      var g=groupOf(s); if(!g) return;
+      if(g!=='hw'){
+        var el=build(i);
+        if(!el.querySelector('input,.opts,.sel')&&!(cards()&&el.querySelector('.rcard,.cls'))) return;
+        if(el.querySelector('.mslot,.mchip')) return;
+        if(/^lab\d*$/.test(s.id)) return;
+        if(typeof WSNO!=='undefined'&&WSNO.indexOf(s.id)>=0) return;   /* slides a lesson lists in src/pages.js  var WSNO=[...]  because they can only be answered on screen */
+      }
+      LIST.push({i:i,id:s.id,g:g,title:plain(s.title)});
+    });
+    /* a lesson with printed practical sheets lists them in  var WSEXTRA=[{id,title,s:'<html>',t:'<html>'}]  (s = student's copy, t = teacher's copy): A4 pages of their own, off by default */
+    if(typeof WSEXTRA!=='undefined') WSEXTRA.forEach(function(x){ LIST.push({i:-1,id:x.id,g:'prac',title:x.title,x:x}) });
+    return LIST;
+  }
+  function fmtAns(a){ var n=+Number(a).toPrecision(6); return String(n) }
+
+  /* the slide's content as a sheet block */
+  function block(i,teacher){
+    var s=SLIDES[i], el=build(i), body=el.querySelector('.body')||el, c=body.cloneNode(true), k;
+    var oN=[].slice.call(body.querySelectorAll('.nin')), cN=[].slice.call(c.querySelectorAll('.nin'));
+    cN.forEach(function(n,j){
+      var u=n.querySelector('.u'), a=NUMS.get(oN[j]), sp=document.createElement('span');
+      if(a==null&&oN[j].getAttribute('data-a')!=null) a=+oN[j].getAttribute('data-a');   /* an answer known only later (it depends on the student's choice) is carried as data-a */
+      sp.className='wsa'; sp.innerHTML='<span class="wsl'+(teacher&&a!=null?' key':'')+'">'+(teacher&&a!=null?fmtAns(a):'')+'</span>'+(u?'<span class="wsu">'+u.innerHTML+'</span>':'');
+      n.parentNode.replaceChild(sp,n);
+    });
+    [].slice.call(c.querySelectorAll('input')).forEach(function(n){
+      var sp=document.createElement('span'); sp.className='wsl cin'; n.parentNode.replaceChild(sp,n);
+    });
+    /* choices: the buttons of a question, in the order shown (data-i is the original index when the lesson shuffles them) */
+    var oO=[].slice.call(body.querySelectorAll('.opt')), cO=[].slice.call(c.querySelectorAll('.opt'));
+    cO.forEach(function(b,j){
+      var d=document.createElement('div'), ok=false, o=oO[j], di=o&&+o.getAttribute('data-i');
+      var found=false;
+      for(k=MCQS.length-1;k>=0&&o;k--) if(MCQS[k].root.contains(o)&&MCQS[k].opts[di]){ ok=!!MCQS[k].opts[di].ok; found=true; break }
+      if(!found&&o) ok=o.getAttribute('data-ok')==='1';   /* a choice list built by the slide itself marks the right ones with data-ok */
+      d.className='wso'+(teacher&&ok?' ok':''); d.innerHTML=b.innerHTML; b.parentNode.replaceChild(d,b);
+    });
+    if(cards()){
+      [].slice.call(c.querySelectorAll('.rcard')).forEach(function(b){
+        var q=b.querySelector('.rt>b'), x=b.querySelector('.rx'), n=b.querySelector('.rn'), d=document.createElement('div'); d.className='wscard';
+        d.innerHTML='<div class="wscq"><span class="wscn">'+(n?n.innerHTML:'')+'</span><span>'+(q?q.innerHTML:'')+'</span></div>'+(teacher?'<div class="wsca">'+(x?x.innerHTML:'')+'</div>':'<div class="wscl"></div><div class="wscl"></div>');
+        b.parentNode.replaceChild(d,b);
+      });
+      [].slice.call(c.querySelectorAll('.cls')).forEach(function(r){
+        var a=r.getAttribute('data-a'), box=document.createElement('span'); box.className='wsel';
+        [].slice.call(r.querySelectorAll('button')).forEach(function(b){ var d=document.createElement('span'); d.className='wsc'+(teacher&&b.getAttribute('data-v')===a?' ok':''); d.textContent=b.textContent.trim(); box.appendChild(d); b.parentNode.removeChild(b) });
+        r.appendChild(box);
+      });
+    }
+    var oS=[].slice.call(body.querySelectorAll('.sel button')), cS=[].slice.call(c.querySelectorAll('.sel button'));
+    cS.forEach(function(b,j){
+      var d=document.createElement('span'), ok=oS[j]&&oS[j].getAttribute('data-ok')==='1';
+      d.className='wsc'+(teacher&&ok?' ok':''); d.innerHTML=b.innerHTML; b.parentNode.replaceChild(d,b);
+    });
+    [].slice.call(c.querySelectorAll('.sel')).forEach(function(e){ e.className='wsel' });
+    /* what a sheet does not need: feedback, hints, buttons, stickers, reading plates, answer reveals */
+    [].slice.call(c.querySelectorAll('.fb,.fbg,.go,button,.hint,.stk,.tkbar,.score,.kd,.ck,.up.sm.muted,.teams')).forEach(function(e){ e.parentNode&&e.parentNode.removeChild(e) });
+    if(!teacher) [].slice.call(c.querySelectorAll('.dfc.rem')).forEach(function(e){ e.parentNode&&e.parentNode.removeChild(e) });   /* the reminder cards check the working: not on the student's copy */
+    [].slice.call(c.querySelectorAll('.hide')).forEach(function(e){ if(e.querySelector('.wsa,.wsl,.wso,.wsc')) e.classList.remove('hide'); else e.parentNode&&e.parentNode.removeChild(e) });
+    [].slice.call(c.querySelectorAll('.pt-h,.ptn,.lock,.cur,.fx')).forEach(function(e){ e.classList.remove('pt-h','ptn','lock','cur','fx') });
+    /* the on-screen instruction of the book-question slides («…ثم اضغط على السؤال لتظهر الإجابة النموذجية») means nothing on paper */
+    [].slice.call(c.querySelectorAll('div,p,span,b')).forEach(function(e){
+      if(e.children.length===0&&/أجب في دفترك ثم اضغط على السؤال لتظهر الإجابة النموذجية/.test(e.textContent))
+        e.textContent=e.textContent.replace(/أجب في دفترك ثم اضغط على السؤال لتظهر الإجابة النموذجية/,teacher?'الإجابات النموذجية بالأخضر':'أجب في الأسطر الفارغة تحت كل سؤال');
+    });
+    var pg=(typeof BOOKPG!=='undefined'&&BOOKPG[s.id])?'<span class="wspg">'+plain(BOOKPG[s.id])+'</span>':'';
+    var d=document.createElement('section'); d.className='wsq'; d.setAttribute('data-id',s.id);
+    d.innerHTML='<h3><span>'+plain(s.title)+'</span>'+pg+'</h3><div class="wsbody"></div>';
+    /* the slide's own selectors (.slide[data-id=…] …, the palette tokens) must still match, so the content sits in a plain .slide shell */
+    var w=document.createElement('div'); w.className='slide'+(s.cls?' '+s.cls:''); w.setAttribute('data-id',s.id); w.setAttribute('data-pal',el.getAttribute('data-pal')||'emerald');
+    w.appendChild(c); d.querySelector('.wsbody').appendChild(w);
+    return d;
+  }
+  function pickedIds(){ return SEL }
+  /* the teacher's credit (his own request, December 2026): printed on every worksheet, student's copy and teacher's copy, at the foot of every A4 page */
+  function creditEl(){ var f=document.createElement('footer'); f.className='wscr'; f.textContent=CREDIT; return f }
+  function sheetHTML(){
+    var L=collect(), teacher=(MODE==='t'), box=document.createElement('div'), n=0;
+    box.className='wsbox';
+    var onlyPrac=L.some(function(x){return SEL[x.id]})&&L.every(function(x){return !SEL[x.id]||x.g==='prac'});   /* the practical sheets carry their own title and name line */
+    var head=document.createElement('header');
+    head.innerHTML='<div class="wsh1">'+(teacher?'نسخة المعلم (بالإجابات)':'ورقة عمل')+'</div><div class="wsh2">'+(LESSON.brand||LESSON.short||'')+'</div>'+
+      (teacher?'':'<div class="wsname">الاسم: ................................................ الصف / الشعبة: ................ التاريخ: ................</div>');
+    if(!onlyPrac) box.appendChild(head);
+    GROUPS.forEach(function(G){
+      var items=L.filter(function(x){return x.g===G[0]&&SEL[x.id]});
+      if(!items.length) return;
+      if(G[0]!=='prac'){ var h=document.createElement('h2'); h.className='wsg'; h.textContent=G[1]; box.appendChild(h) }
+      items.forEach(function(x){
+        if(x.g==='prac'){ var pr=document.createElement('section'); pr.className='wspr'; pr.setAttribute('data-id',x.id); pr.setAttribute('data-m',MODE);
+          var bar=document.createElement('div'); bar.className='wsedbar'; bar.setAttribute('contenteditable','false');
+          bar.innerHTML='<span>✎ اضغط على أي نص في الورقة لتعدّله قبل الطباعة (يُحفظ التعديل في هذا المتصفح)</span><button type="button" class="wsrst">استرجاع الأصل</button>';
+          var bd=document.createElement('div'); bd.className='pr-body'; bd.setAttribute('contenteditable','true'); bd.setAttribute('spellcheck','false'); bd.innerHTML=edGet(x.id,MODE)||(teacher?x.x.t:x.x.s);
+          pr.appendChild(bar); pr.appendChild(bd); box.appendChild(pr); n++; return }
+        if(x.g==='hw'){
+          var el=build(x.i), pl=el.querySelectorAll('.panel'), t=document.createElement('section'); t.className='wsq';
+          var li=[].slice.call(el.querySelectorAll('.stp')).map(function(p){ var sp=p.querySelectorAll('span'); return '<li>'+(sp[sp.length-1]||p).innerHTML+'</li>' }).join('');
+          t.innerHTML='<h3><span>'+x.title+'</span></h3><div class="wsbody"><ul class="wshw">'+li+'</ul></div>'; box.appendChild(t); n++; return;
+        }
+        box.appendChild(block(x.i,teacher)); n++;
+      });
+    });
+    if(!n){ var e=document.createElement('p'); e.className='wsnone'; e.textContent='اختر من الأعلى ما تريد طباعته.'; box.appendChild(e) }
+    else box.appendChild(creditEl());   /* the teacher's credit: the last line of the sheet on the screen, the foot of every A4 page on paper */
+    return box;
+  }
+  /* a slide keeps some things hidden until the student answers (the worked calculation of a row, the next part of a question).
+     They must not print on the student's copy, so every element that is hidden by the slide's own state (invisible, fully transparent, or collapsed to nothing) is removed.
+     This runs while the sheet still shows the slide's own styles (class wsraw); the print look is applied afterwards. */
+  function prune(sh){
+    [].slice.call(sh.querySelectorAll('.wsbody *')).forEach(function(e){
+      if(!e.parentNode||e.closest('svg')&&e.tagName.toLowerCase()!=='svg') return;
+      var t=e.tagName; if(/^(BR|WBR|STYLE|SCRIPT|INPUT)$/.test(t)) return;
+      var cs=getComputedStyle(e); if(cs.display==='none'||cs.display==='contents') return;
+      var r=e.getBoundingClientRect();
+      if(cs.opacity==='0'||cs.visibility==='hidden'||((r.width===0||r.height===0)&&/\S/.test(e.textContent))) e.parentNode.removeChild(e);
+    });
+  }
+  function refresh(){
+    var ov=document.getElementById('wsov'); if(!ov) return;
+    var sh=ov.querySelector('.wsheet'); sh.innerHTML=''; sh.classList.add('wsraw'); sh.appendChild(sheetHTML()); prune(sh); sh.classList.remove('wsraw');
+    ov.querySelectorAll('.wsmode button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-m')===MODE) });
+    var cnt=Object.keys(SEL).filter(function(k){return SEL[k]}).length; ov.querySelector('.wscount').textContent=cnt+' من '+LIST.length+' شريحة';
+    GROUPS.forEach(function(G){
+      var ids=LIST.filter(function(x){return x.g===G[0]}), on=ids.filter(function(x){return SEL[x.id]}).length, b=ov.querySelector('.wsgb[data-g="'+G[0]+'"]');
+      if(b){ b.classList.toggle('on',on>0&&on===ids.length); b.classList.toggle('part',on>0&&on<ids.length) }
+    });
+    ov.querySelectorAll('.wsone input').forEach(function(i){ i.checked=!!SEL[i.getAttribute('data-id')] });
+  }
+  function open(){
+    var L=collect();
+    if(!SEL){ SEL={}; L.forEach(function(x){ SEL[x.id]=(x.g!=='hw'&&x.g!=='extra'&&x.g!=='prac') }) }
+    var ov=document.getElementById('wsov');
+    if(!ov){
+      ov=document.createElement('div'); ov.id='wsov'; ov.className='wsov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','أوراق الطلاب للطباعة');
+      var gb=GROUPS.filter(function(G){return L.some(function(x){return x.g===G[0]})}).map(function(G){
+        var n=L.filter(function(x){return x.g===G[0]}).length;
+        return '<button type="button" class="wsgb" data-g="'+G[0]+'">'+G[1]+' <i>'+n+'</i></button>';
+      }).join('');
+      var one=GROUPS.map(function(G){
+        var items=L.filter(function(x){return x.g===G[0]}); if(!items.length) return '';
+        return '<div class="wsgrp"><b>'+G[1]+'</b>'+items.map(function(x){ return '<label class="wsone"><input type="checkbox" data-id="'+x.id+'"><span>'+x.title+'</span></label>' }).join('')+'</div>';
+      }).join('');
+      ov.innerHTML='<div class="wsbar"><div class="wsrow"><div class="wsmode" role="group"><button type="button" data-m="s">نسخة الطالب</button><button type="button" data-m="t">نسخة المعلم (بالإجابات)</button></div>'+
+        '<span class="wscount"></span><button type="button" class="wsprint">طباعة</button><button type="button" class="wsclose">إغلاق</button></div>'+
+        '<div class="wsrow wsgroups">'+gb+'</div><details class="wsdet"><summary>اختيار شرائح بعينها</summary><div class="wsones">'+one+'</div></details></div><div class="wsheet"></div>';
+      document.body.appendChild(ov);
+      var shEl=ov.querySelector('.wsheet');
+      shEl.addEventListener('input',function(e){ var b=e.target.closest&&e.target.closest('.pr-body'); if(b){ var w=b.closest('.wspr'); edSet(w.getAttribute('data-id'),w.getAttribute('data-m'),b.innerHTML) } });
+      shEl.addEventListener('click',function(e){ var r=e.target.closest&&e.target.closest('.wsrst'); if(r){ var w=r.closest('.wspr'); edSet(w.getAttribute('data-id'),w.getAttribute('data-m'),null); refresh() } });
+      shEl.addEventListener('paste',function(e){ if(e.target.closest&&e.target.closest('.pr-body')){ e.preventDefault(); var t=(e.clipboardData||window.clipboardData).getData('text/plain'); document.execCommand('insertText',false,t) } });
+      ov.querySelector('.wsclose').addEventListener('click',close);
+      ov.querySelector('.wsprint').addEventListener('click',function(){ try{ window.print() }catch(e){} });
+      ov.addEventListener('click',function(e){ if(e.target===ov) close() });
+      ov.querySelectorAll('.wsmode button').forEach(function(b){ b.addEventListener('click',function(){ MODE=b.getAttribute('data-m'); refresh() }) });
+      ov.querySelectorAll('.wsgb').forEach(function(b){ b.addEventListener('click',function(){
+        var g=b.getAttribute('data-g'), ids=LIST.filter(function(x){return x.g===g}), all=ids.every(function(x){return SEL[x.id]});
+        ids.forEach(function(x){ SEL[x.id]=!all }); refresh() }) });
+      ov.querySelectorAll('.wsone input').forEach(function(i){ i.addEventListener('change',function(){ SEL[i.getAttribute('data-id')]=i.checked; refresh() }) });
+    }
+    ov.classList.add('on'); document.documentElement.classList.add('ws-open'); refresh();
+  }
+  function close(){ var ov=document.getElementById('wsov'); if(ov) ov.classList.remove('on'); document.documentElement.classList.remove('ws-open') }
+  var _boot=boot;
+  boot=function(){
+    _boot.apply(this,arguments);
+    var sh=document.querySelector('#idx .sheet'), h3=sh&&sh.querySelector('h3');
+    if(h3){
+      var anchor=document.getElementById('bSum')||h3;
+      anchor.insertAdjacentHTML('afterend','<button class="sumbtn wsbtn" id="bWs" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>أوراق الطلاب للطباعة <kbd>W</kbd></button>');
+      document.getElementById('bWs').addEventListener('click',function(){ var i=document.getElementById('idx'); if(i) i.classList.remove('on'); open() });
+    }
+    document.addEventListener('keydown',function(e){
+      var t=e.target&&e.target.tagName; if(t==='INPUT'||t==='TEXTAREA') return;
+      if(e.ctrlKey||e.metaKey||e.altKey) return;
+      if(e.code==='KeyW'){ var ov=document.getElementById('wsov'); if(ov&&ov.classList.contains('on')) close(); else open() }
+      else if(e.key==='Escape') close();
+    });
+  };
+  window.WORKSHEET={open:open,close:close,collect:collect,block:block,sheet:sheetHTML,setMode:function(m){MODE=m},select:function(f){ SEL={}; collect().forEach(function(x){ SEL[x.id]=!!f(x) }) }};
+})();
+
+/* ---------- teacher tools in the player (teacher's request, November 2026): pen, highlighter, eraser, laser pointer, timer, blank screen.
+   The «أدوات» button in the top bar opens a small dock on the left edge of the slide; every tool also has a key (physical keys, so the Arabic layout works too):
+     P pen · H highlighter · E eraser · L laser · T timer · B blank screen · C clear the slide's drawing · Ctrl+Z undo · Esc leave the tool
+   Drawings belong to the slide they were made on (kept in memory until the page is closed) and are stored in stage coordinates (1280×720), so they scale with the stage.
+   While the pen, highlighter or eraser is on, the slide itself is not clickable; press Esc or the same tool again to go back to the slide. The laser and the timer never block the slide. ---------- */
+var TOOLS=(function(){
+  var COLS=['#FFD54A','#FF5A4E','#4DD0FF','#6BE58A','#FFFFFF'], COLN=['أصفر','أحمر','أزرق','أخضر','أبيض'];
+  var S={tool:'',col:0,open:false}, strokes={}, undone={}, cv,cx,dock,dot,tmr,blank,toast,btn, cur=0, live=null, tt=0;
+  var T={total:180,left:180,end:0,iv:0,run:false,over:false};
+  var NAMES={pen:'القلم',hl:'التظليل',er:'الممحاة',laser:'المؤشر الليزري'};
+  var IC={
+    pen:'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/>',
+    hl:'<path d="M9 15l7.5-7.5 3 3L12 18H9z"/><path d="M5 21h7"/>',
+    er:'<path d="M7 18l-3-3 9.5-9.5 6 6L12 18z"/><path d="M12 18h8"/>',
+    laser:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',
+    undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h9a6 6 0 0 1 0 12h-3"/>',
+    clear:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',
+    timer:'<circle cx="12" cy="13.5" r="7"/><path d="M12 9.5v4l2.6 2M9 3h6"/>',
+    blank:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    tools:'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/>'
+  };
+  function svg(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>'}
+  function el(h){var d=document.createElement('div'); d.innerHTML=h; return d.firstElementChild}
+  function pad(n){return (n<10?'0':'')+n}
+  function say(t){ toast.textContent=t; toast.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){toast.classList.remove('on')},2600) }
+
+  /* ----- drawing ----- */
+  function list(){return strokes[cur]||(strokes[cur]=[])}
+  function paint(){
+    cx.clearRect(0,0,1280,720);
+    var all=list().concat(live&&!live.er?[live]:[]);
+    all.forEach(function(s){
+      if(!s.p.length) return;
+      cx.save(); cx.lineCap='round'; cx.lineJoin='round'; cx.strokeStyle=s.c; cx.lineWidth=s.w; cx.globalAlpha=s.h?0.38:1;
+      cx.beginPath(); cx.moveTo(s.p[0][0],s.p[0][1]);
+      if(s.p.length===1) cx.lineTo(s.p[0][0]+0.01,s.p[0][1]);
+      for(var i=1;i<s.p.length-1;i++){ var a=s.p[i], b=s.p[i+1]; cx.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2) }
+      if(s.p.length>1){ var z=s.p[s.p.length-1]; cx.lineTo(z[0],z[1]) }
+      cx.stroke(); cx.restore();
+    });
+  }
+  function pt(e){var r=cv.getBoundingClientRect(); return [(e.clientX-r.left)*1280/r.width,(e.clientY-r.top)*720/r.height]}
+  function down(e){
+    if(!S.tool||S.tool==='laser'||e.button>0) return;
+    e.preventDefault(); try{cv.setPointerCapture(e.pointerId)}catch(x){}
+    var p=pt(e);
+    if(S.tool==='er'){ live={er:true}; erase(p); return }
+    live={c:COLS[S.col],w:S.tool==='hl'?30:5,h:S.tool==='hl',p:[p]}; paint();
+  }
+  function move(e){
+    if(!live) return;
+    var p=pt(e);
+    if(live.er){ erase(p); return }
+    var q=live.p[live.p.length-1]; if(Math.abs(p[0]-q[0])+Math.abs(p[1]-q[1])<1.5) return;
+    live.p.push(p); paint();
+  }
+  function up(){
+    if(!live) return;
+    if(!live.er) list().push(live);
+    live=null; paint(); syncBtns();
+  }
+  function erase(p){
+    var l=list(), n=l.length;
+    strokes[cur]=l.filter(function(s){ return !s.p.some(function(q){var dx=q[0]-p[0], dy=q[1]-p[1]; return dx*dx+dy*dy<(s.h?24*24:16*16)}) });
+    if(strokes[cur].length!==n){ paint(); syncBtns() }
+  }
+  function undo(){
+    var l=list();
+    if(l.length){ l.pop(); paint() }
+    else if(undone[cur]&&undone[cur].cleared){ strokes[cur]=undone[cur].cleared; undone[cur]=null; paint() }
+    syncBtns();
+  }
+  function clearAll(){
+    var l=list(); if(!l.length) return;
+    undone[cur]={cleared:l.slice()}; strokes[cur]=[]; paint(); syncBtns(); say('تم مسح الرسم · Ctrl+Z للتراجع');
+  }
+
+  /* ----- tools on / off ----- */
+  function setTool(t){
+    if(S.tool===t) t='';
+    S.tool=t; live=null;
+    var draw=t==='pen'||t==='hl'||t==='er';
+    cv.classList.toggle('on',draw); cv.setAttribute('data-tool',t);
+    document.body.classList.toggle('tl-laser',t==='laser'); document.body.classList.toggle('tl-draw',draw);
+    dot.classList.remove('on');
+    if(t&&!S.open) openDock(true);
+    if(t) say(NAMES[t]+(t==='laser'?' · حرّك المؤشر فوق الشريحة':' · اضغط Esc أو الأداة نفسها للرجوع إلى الشريحة'));
+    syncBtns();
+  }
+  function openDock(on){
+    S.open=on; dock.hidden=!on; btn.setAttribute('aria-pressed',on?'true':'false'); btn.classList.toggle('acc',on);
+    if(!on&&S.tool) setTool(S.tool);
+  }
+  function syncBtns(){
+    ['pen','hl','er','laser'].forEach(function(k){var b=dock.querySelector('[data-t="'+k+'"]'); b.classList.toggle('act',S.tool===k); b.setAttribute('aria-pressed',S.tool===k?'true':'false')});
+    dock.querySelector('[data-t="undo"]').disabled=!(list().length||(undone[cur]&&undone[cur].cleared));
+    dock.querySelector('[data-t="clear"]').disabled=!list().length;
+    dock.querySelector('[data-t="timer"]').classList.toggle('act',!tmr.hidden);
+    dock.querySelectorAll('.sw').forEach(function(s,i){s.classList.toggle('act',i===S.col)});
+  }
+
+  /* ----- laser ----- */
+  function laserMove(e){
+    if(S.tool!=='laser') return;
+    var r=dot.parentNode.getBoundingClientRect();
+    dot.style.transform='translate('+(e.clientX-r.left)+'px,'+(e.clientY-r.top)+'px)'; dot.classList.add('on');
+  }
+
+  /* ----- timer ----- */
+  function showT(){
+    var m=Math.floor(T.left/60), s=T.left%60;
+    tmr.querySelector('.tt').textContent=pad(m)+':'+pad(s);
+    tmr.classList.toggle('low',T.left<=10&&T.left>0&&T.run); tmr.classList.toggle('over',T.over);
+    tmr.querySelector('[data-a="go"]').innerHTML=svgPlay(T.run);
+    tmr.querySelector('.tl').textContent=T.over?'انتهى الوقت':(T.run?'جارٍ العدّ':'المؤقت');
+  }
+  function svgPlay(run){return run?'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>'}
+  function tick(){
+    var left=Math.max(0,Math.ceil((T.end-Date.now())/1000));
+    if(left!==T.left){ T.left=left; showT() }
+    if(left<=0){ stopT(); T.over=true; showT(); beep() }
+  }
+  function startT(){
+    if(T.left<=0){ T.left=T.total } T.over=false; T.end=Date.now()+T.left*1000; T.run=true; clearInterval(T.iv); T.iv=setInterval(tick,200); showT();
+  }
+  function stopT(){ T.run=false; clearInterval(T.iv); showT() }
+  function setT(sec){ stopT(); T.total=T.left=sec; T.over=false; showT() }
+  function beep(){
+    try{
+      var A=window.AudioContext||window.webkitAudioContext; if(!A) return; var c=new A();
+      [0,0.38,0.76].forEach(function(d){var o=c.createOscillator(), g=c.createGain(); o.type='sine'; o.frequency.value=880; o.connect(g); g.connect(c.destination); g.gain.setValueAtTime(0.0001,c.currentTime+d); g.gain.exponentialRampToValueAtTime(0.35,c.currentTime+d+0.03); g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+d+0.3); o.start(c.currentTime+d); o.stop(c.currentTime+d+0.32)});
+      setTimeout(function(){try{c.close()}catch(x){}},1600);
+    }catch(x){}
+  }
+  function toggleTimer(){
+    tmr.hidden=!tmr.hidden; if(tmr.hidden){ stopT() } else { showT(); if(!S.open) openDock(true) }
+    syncBtns();
+  }
+  function dragTimer(e){
+    if(e.target.closest('button')) return;
+    var r=tmr.getBoundingClientRect(), pr=tmr.parentNode.getBoundingClientRect(), ox=e.clientX-r.left, oy=e.clientY-r.top;
+    tmr.setPointerCapture(e.pointerId);
+    function mv(ev){ tmr.style.left=Math.max(0,Math.min(pr.width-r.width,ev.clientX-pr.left-ox))+'px'; tmr.style.top=Math.max(0,Math.min(pr.height-r.height,ev.clientY-pr.top-oy))+'px'; tmr.style.bottom='auto' }
+    function en(){ tmr.removeEventListener('pointermove',mv); tmr.removeEventListener('pointerup',en) }
+    tmr.addEventListener('pointermove',mv); tmr.addEventListener('pointerup',en);
+  }
+
+  /* ----- blank screen ----- */
+  function setBlank(on){ blank.hidden=!on; document.body.classList.toggle('tl-blank',on) }
+
+  /* ----- keys: physical keys, in the capture phase so the player's own handler does not also act on them ----- */
+  function key(e){
+    var t=e.target&&e.target.tagName; if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT') return;
+    if(e.altKey||e.metaKey) return;
+    if(!blank.hidden){ if(/^(Shift|Control|Alt|Meta|CapsLock)/.test(e.key)) return; e.preventDefault(); e.stopImmediatePropagation(); setBlank(false); return }
+    var c=e.code, hit=true;
+    if(e.ctrlKey){ if(c==='KeyZ'){ e.preventDefault(); e.stopImmediatePropagation(); undo() } return }
+    if(c==='KeyP') setTool('pen'); else if(c==='KeyH') setTool('hl'); else if(c==='KeyE') setTool('er'); else if(c==='KeyL') setTool('laser');
+    else if(c==='KeyT') toggleTimer(); else if(c==='KeyB') setBlank(true); else if(c==='KeyC') clearAll();
+    else if(c==='Escape'&&S.tool) setTool(S.tool); else hit=false;
+    if(hit){ e.preventDefault(); e.stopImmediatePropagation() }
+  }
+
+  /* ----- build ----- */
+  function init(){
+    var view=document.getElementById('view'), stage=document.getElementById('stage'); if(!view||!stage) return;
+    cv=el('<canvas class="tcv" width="2560" height="1440" aria-hidden="true"></canvas>'); cx=cv.getContext('2d'); cx.scale(2,2); stage.appendChild(cv);
+    dot=el('<div class="tlaser" aria-hidden="true"></div>'); view.appendChild(dot);
+    toast=el('<div class="ttoast" role="status" aria-live="polite"></div>'); view.appendChild(toast);
+    blank=el('<div class="tblank" hidden><span>اضغط أي مفتاح أو انقر للعودة</span></div>'); view.appendChild(blank);
+    var tb=function(k,lab,key){return '<button type="button" class="tb" data-t="'+k+'" title="'+lab+(key?' ('+key+')':'')+'" aria-label="'+lab+'">'+svg(k)+'<span>'+lab+'</span></button>'};
+    dock=el('<div class="tdock" hidden role="toolbar" aria-label="أدوات المعلم">'+tb('pen','قلم','P')+tb('hl','تظليل','H')+tb('er','ممحاة','E')+tb('laser','ليزر','L')+
+      '<div class="sws" role="group" aria-label="اللون">'+COLS.map(function(c,i){return '<button type="button" class="sw" data-c="'+i+'" style="--c:'+c+'" title="'+COLN[i]+'" aria-label="'+COLN[i]+'"></button>'}).join('')+'</div>'+
+      tb('undo','تراجع','Ctrl+Z')+tb('clear','مسح','C')+'<hr>'+tb('timer','مؤقت','T')+tb('blank','فارغة','B')+'</div>'); view.appendChild(dock);
+    tmr=el('<div class="ttmr" hidden role="timer" aria-label="مؤقت"><div class="tl">المؤقت</div><div class="tt" dir="ltr">03:00</div>'+
+      '<div class="tr"><button type="button" data-a="m" title="دقيقة أقل" aria-label="دقيقة أقل">−</button><button type="button" data-a="go" class="go" aria-label="ابدأ أو أوقف"></button><button type="button" data-a="p" title="دقيقة أكثر" aria-label="دقيقة أكثر">+</button><button type="button" data-a="rs" title="إعادة" aria-label="إعادة">↺</button><button type="button" data-a="x" title="إغلاق" aria-label="إغلاق">×</button></div>'+
+      '<div class="tp">'+[1,3,5,10].map(function(m){return '<button type="button" data-m="'+m+'">'+m+'</button>'}).join('')+'<small>دقائق</small></div></div>'); view.appendChild(tmr);
+    btn=el('<button class="tbtn" id="bTools" type="button" aria-label="أدوات المعلم" aria-pressed="false">'+svg('tools')+'<span>أدوات</span></button>');
+    var nb=document.getElementById('bNote'); nb.parentNode.insertBefore(btn,nb);
+    btn.addEventListener('click',function(){openDock(!S.open)});
+    dock.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      if(b.classList.contains('sw')){ S.col=+b.getAttribute('data-c'); if(S.tool==='er'||!S.tool) setTool('pen'); syncBtns(); return }
+      var t=b.getAttribute('data-t');
+      if(t==='pen'||t==='hl'||t==='er'||t==='laser') setTool(t); else if(t==='undo') undo(); else if(t==='clear') clearAll(); else if(t==='timer') toggleTimer(); else if(t==='blank') setBlank(true);
+    });
+    tmr.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      var a=b.getAttribute('data-a'), m=b.getAttribute('data-m');
+      if(m) setT(+m*60);
+      else if(a==='go'){ if(T.run) stopT(); else startT() }
+      else if(a==='p') setT(Math.min(99*60,T.total+60)); else if(a==='m') setT(Math.max(60,T.total-60));
+      else if(a==='rs') setT(T.total); else if(a==='x') toggleTimer();
+    });
+    tmr.addEventListener('pointerdown',dragTimer);
+    blank.addEventListener('click',function(){setBlank(false)});
+    cv.addEventListener('pointerdown',down); cv.addEventListener('pointermove',move); cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+    view.addEventListener('pointermove',laserMove); view.addEventListener('pointerleave',function(){dot.classList.remove('on')});
+    window.addEventListener('keydown',key,true);
+    showT(); syncBtns();
+  }
+  function slideChanged(i){ cur=i; if(cv){ live=null; paint(); syncBtns() } }
+  return {init:init, slide:slideChanged, state:S};
+})();
+/* hooks: build the tools after the player is built, and swap the drawing whenever the slide changes */
+(function(){
+  var _b=boot, _p=paintChrome;
+  boot=function(){ _b(); TOOLS.init(); TOOLS.slide(CUR) };
+  paintChrome=function(){ _p(); TOOLS.slide(CUR) };
+})();
+
+/* ---------- the kind of a slide when its id and title do not say it (see _core/u4/kinds.js): intro تمهيد · learn شرح · ex مثال · act نشاط · ask تدريب · exam امتحان · exit تذكرة خروج · hw الواجب · extra إثراء.
+   The enrichment slides are the ones the README of this lesson marks as supplementary (they can be skipped without losing an objective). ---------- */
+var KINDS={myth:'ask', why:'ask', dens:'extra', formula:'extra'};
+/* slides whose content is small for the stage: enlarged with CSS zoom (made by _core/tools/fill_tune.js, applied by _core/u4/fill.js) */
+var FILL={};
+/* slides that cannot be answered on paper (drag, click, virtual lab): left out of the printable worksheets (_core/u4/worksheet.js) */
+var WSNO=['samples'];
+/* question cards (press to see the answer) and true / false rows are printed too, with the lead-in and enrichment groups (see _core/u4/worksheet.js) */
+var WSCARDS=true;
 
 /* ---------- helpers of lesson 1-1: the drawings of a metal (positive ions in a sea of electrons), blanks to fill, small utilities ---------- */
 
