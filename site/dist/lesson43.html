@@ -4306,7 +4306,7 @@ function remHTML(o){ return cardHTML('rem',o) }
    A lesson's src/practical.js calls  PRAC.kit({unit,unitName,lesson,lessonName})  and composes its sheets from the returned helpers; the sheets are handed to
    u4/worksheet.js through  var WSEXTRA=[{id,title,s,t}]  (the «النشاط العملي» group of «أوراق الطلاب للطباعة»), student's copy (s) and teacher's copy (t, answers in green).
    Every helper takes T (true = teacher's copy) where an answer may appear. The styles are in u4/pracsheet.css (everything under .wsheet .wspr).
-   Lesson 3-5 has its own earlier copy of the same helpers (src/practical.js + practical.css); the look is the same. ---------- */
+   Used by the lessons 3-5 (activity 3-4), 4-2 and 4-3 (activities 4-1 to 4-3). ---------- */
 var PRAC=(function(){
   var INK='#14202b', GL='#eef4f8', ST='#8a96a0';
   function L(t){ return '<span class="pr-l">'+t+'</span>' }                 /* a left-to-right run: numbers, units, formulas */
