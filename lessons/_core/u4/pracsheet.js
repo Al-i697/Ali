@@ -1,8 +1,8 @@
 /* ---------- u4/pracsheet.js: building blocks of the printable PRACTICAL sheets (December 2026).
-   A lesson's src/practical.js calls  PRAC.kit({unit,unitName,lesson,lessonName})  and composes its sheets from the returned helpers; the sheets are handed to
+   A lesson's src/practical.js calls  PRAC.kit({unit,unitName,lesson,lessonName[,grade,subject]})  and composes its sheets from the returned helpers; the sheets are handed to
    u4/worksheet.js through  var WSEXTRA=[{id,title,s,t}]  (the «النشاط العملي» group of «أوراق الطلاب للطباعة»), student's copy (s) and teacher's copy (t, answers in green).
    Every helper takes T (true = teacher's copy) where an answer may appear. The styles are in u4/pracsheet.css (everything under .wsheet .wspr).
-   Used by the lessons 3-5 (activity 3-4), 4-2 and 4-3 (activities 4-1 to 4-3). ---------- */
+   Used by the lessons 3-5 (activity 3-4), 4-2 and 4-3 (activities 4-1 to 4-3) and the environmental-science lesson e4-1 (grade and subject are passed to the kit; the defaults are grade 10 chemistry). ---------- */
 var PRAC=(function(){
   var INK='#14202b', GL='#eef4f8', ST='#8a96a0';
   function L(t){ return '<span class="pr-l">'+t+'</span>' }                 /* a left-to-right run: numbers, units, formulas */
@@ -23,7 +23,7 @@ var PRAC=(function(){
     function sub(t){ return '<div class="pr-sq">'+t+'</div>' }                  /* a lettered part of a question */
     function head(T,t1,t2){
       return '<div class="pr-top"><div><div class="pr-t1">'+t1+'</div><div class="pr-t2">'+t2+'</div></div>'+
-        '<div class="pr-meta">الصف العاشر · الكيمياء<br>الوحدة '+L(M.unit)+': '+M.unitName+'<br>الدرس '+L(M.lesson)+': '+M.lessonName+'</div></div>'+
+        '<div class="pr-meta">'+(M.grade||'الصف العاشر')+' · '+(M.subject||'الكيمياء')+'<br>الوحدة '+L(M.unit)+': '+M.unitName+'<br>الدرس '+L(M.lesson)+': '+M.lessonName+'</div></div>'+
         (T?'<div class="pr-badge">نسخة المعلم: الإجابات النموذجية بالأخضر</div>':'');
     }
     function fields(){ return '<div class="pr-fields"><span>الاسم: </span><span class="s">الصف / الشعبة: </span><span class="s">التاريخ: </span><span class="s">الدرجة: &nbsp;&nbsp;&nbsp;&nbsp;/</span></div>' }

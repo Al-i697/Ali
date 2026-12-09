@@ -1640,6 +1640,12 @@ button.bot b{font-size:30px;font-family:var(--font-display);color:var(--gold)} b
 .wsheet .wsbody .wsc.ok{color:#0a6b2c!important}
 /* the teacher's credit: the last line of the sheet on the screen */
 .wsheet .wscr{margin-top:18px; padding-top:7px; border-top:1.5px solid #9aa7b0; text-align:center; white-space:pre; font:700 14px Cairo,Tajawal,sans-serif; color:#37464f}
+/* an editable practical sheet (WSEXTRA): a bar above it on the screen only */
+.wsheet .wsedbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 8px; padding:6px 10px; border:1.5px dashed #1b6a8a; border-radius:8px; background:#f2f8fb; font:600 14px Cairo,Tajawal,sans-serif; color:#1b6a8a}
+.wsheet .wsedbar .wsrst{margin-inline-start:auto; height:30px; padding:0 14px; border-radius:15px; border:1.5px solid #1b6a8a; background:#fff; color:#1b6a8a; font:700 14px Cairo,Tajawal,sans-serif; cursor:pointer}
+.wsheet .wspr .pr-body{outline:none; border-radius:4px}
+.wsheet .wspr .pr-body:hover{box-shadow:0 0 0 2px #cfe3ec}
+.wsheet .wspr .pr-body:focus{box-shadow:0 0 0 2px #7fb5cc}
 @media (max-width:760px){ .wsheet .wsbox{padding:16px 14px} }
 @media print{
   /* on paper the credit sits at the foot of every page */
@@ -1650,10 +1656,83 @@ button.bot b{font-size:30px;font-family:var(--font-display);color:var(--gold)} b
   html.ws-open .wsov .wsbar{display:none}
   html.ws-open .wsheet{width:100%; box-shadow:none; border-radius:0}
   html.ws-open .wsheet .wsbox{padding:10mm 10mm 17mm; -webkit-box-decoration-break:clone; box-decoration-break:clone}   /* the page margin lives here (the padding repeats on every page; the foot band is kept free for the credit) */
+  .wsheet .wsedbar{display:none}
+  .wsheet .wspr .pr-body{box-shadow:none!important}
   .wsheet *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
 }
 /* the page has NO margin of its own: with a margin the browser prints its own header and footer in it (the file's address, the date, the page number: the teacher's computer path ended up on the students' sheets). The margin is padding inside the sheet instead. */
 @page{size:A4; margin:0}
+
+/* printable practical sheets (u4/pracsheet.js; a lesson's src/practical.js lists them in u4/worksheet.js through WSEXTRA). Everything is scoped under .wspr so no other sheet changes. */
+.wsheet .wspr{font-family:Cairo,Tajawal,sans-serif; color:#14202b; font-size:11pt; line-height:1.5; direction:rtl; text-align:right}
+.wsheet .wspr *{box-sizing:border-box}
+.wsheet .wspr:not(:first-child){break-before:page}
+.wsheet .wspr .pr-pg{margin:0 0 18px; padding-bottom:14px; border-bottom:1.5px dashed #b9c4cb}
+.wsheet .wspr .pr-pg:last-child{border-bottom:0}
+.wsheet .wspr .pr-l{direction:ltr; unicode-bidi:isolate; display:inline-block}
+.wsheet .wspr .pr-ltr{direction:ltr; unicode-bidi:isolate; display:inline-block}
+.wsheet .wspr .pr-top{display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid #1b6a8a; padding-bottom:2mm}
+.wsheet .wspr .pr-t1{font-size:20pt; font-weight:800; color:#1b6a8a; line-height:1.25}
+.wsheet .wspr .pr-t2{font-size:12pt; font-weight:700}
+.wsheet .wspr .pr-meta{font-size:9.5pt; font-weight:600; color:#37464f; text-align:left; line-height:1.4}
+.wsheet .wspr .pr-badge{margin-top:1.5mm; font-size:10pt; font-weight:800; color:#0a6b2c}
+.wsheet .wspr .pr-fields{display:flex; gap:6mm; margin:3mm 0 1mm; font-weight:700; font-size:10.5pt}
+.wsheet .wspr .pr-fields span{flex:1; border-bottom:1.5px dotted #6b7780; white-space:nowrap}
+.wsheet .wspr .pr-fields span.s{flex:.6}
+.wsheet .wspr .pr-h{margin:2.6mm 0 1.2mm; padding:.4mm 3mm; background:#e8f1f6; border-inline-start:5px solid #1b6a8a; font-size:12pt; font-weight:800; break-after:avoid}
+.wsheet .wspr .pr-aim{border:1.5px solid #14202b; border-radius:8px; padding:2mm 4mm}
+.wsheet .wspr .pr-eq{direction:ltr; text-align:center; font-size:12.5pt; font-weight:700; margin-top:1mm}
+.wsheet .wspr .pr-giv{border:1.5px solid #14202b; border-radius:8px; padding:2mm 4mm; margin-bottom:2mm; font-size:10.5pt; line-height:1.5}
+.wsheet .wspr .pr-two{display:flex; gap:6mm; align-items:flex-start; break-inside:avoid}
+.wsheet .wspr .pr-two .pr-a{flex:1; min-width:0}
+.wsheet .wspr .pr-two .pr-b{width:52mm; flex:none}
+.wsheet .wspr ul.pr-ap{list-style:none; margin:0; padding:0; font-size:10pt; line-height:1.45}
+.wsheet .wspr ul.pr-ap li{margin-bottom:.6mm}
+.wsheet .wspr ul.pr-ap li:before{content:"☐"; margin-inline-end:2mm}
+.wsheet .wspr ul.pr-sf{margin:0; padding-inline-start:6mm; font-size:10pt; line-height:1.45}
+.wsheet .wspr ol.pr-st{margin:0; padding:0; list-style:none; counter-reset:s; font-size:10pt; line-height:1.42}
+.wsheet .wspr ol.pr-st li{counter-increment:s; display:flex; gap:2.5mm; margin:.8mm 0; break-inside:avoid}
+.wsheet .wspr ol.pr-st li:before{content:counter(s); flex:none; width:6mm; height:6mm; line-height:6mm; text-align:center; border:1.5px solid #14202b; border-radius:50%; font-weight:800; font-size:9.5pt; margin-top:.6mm}
+.wsheet .wspr .pr-fig{border:1.5px solid #b9c4cb; border-radius:8px; padding:1.5mm; text-align:center}
+.wsheet .wspr .pr-fig svg{display:block; margin:0 auto; max-width:100%}
+.wsheet .wspr .pr-cap{font-size:9.5pt; font-weight:700; margin-top:.5mm}
+.wsheet .wspr .pr-nm{display:flex; gap:2mm; align-items:flex-end; font-size:9pt; font-weight:700; margin-top:1mm; min-height:5.5mm}
+.wsheet .wspr .pr-nm b{flex:none; width:5mm; height:5mm; line-height:4.4mm; text-align:center; border:1.5px solid #14202b; border-radius:50%; font-size:8.5pt}
+.wsheet .wspr .pr-nm span{flex:1; border-bottom:1.5px dotted #6b7780; min-height:5.5mm; line-height:1.25}
+.wsheet .wspr .pr-ln{border-bottom:1.5px dotted #6b7780; min-height:6.6mm; font-size:10pt; line-height:1.4; padding-top:.4mm; break-inside:avoid}
+.wsheet .wspr .pr-ln.kl{min-height:0}
+.wsheet .wspr table.pr-rs{width:100%; border-collapse:collapse; font-size:10.5pt; font-weight:700; break-inside:avoid}
+.wsheet .wspr table.pr-rs th,.wsheet .wspr table.pr-rs td{border:1.5px solid #14202b; padding:1mm 2mm; text-align:center}
+.wsheet .wspr table.pr-rs th{background:#e8f1f6; font-weight:800}
+.wsheet .wspr table.pr-rs td{height:10.5mm}
+.wsheet .wspr table.pr-rs td.l{background:#f6f9fb; font-weight:800}
+.wsheet .wspr table.pr-rs,.wsheet .wspr table.pr-rs *{color:#14202b!important}   /* the lesson's own table colours are for the dark screen */
+.wsheet .wspr table.pr-rs .pr-key,.wsheet .wspr table.pr-rs .pr-key *{color:#0a6b2c!important}
+.wsheet .wspr .pr-row{display:flex; gap:3mm; align-items:flex-end; margin:2mm 0; font-weight:700; font-size:10.5pt; flex-wrap:wrap}
+.wsheet .wspr .pr-f{flex:1; min-width:24mm; border-bottom:1.5px dotted #6b7780; min-height:6mm; text-align:center}
+.wsheet .wspr .pr-f.sm{flex:.5}
+.wsheet .wspr .pr-q{margin:2.2mm 0 1mm; font-size:11pt; font-weight:800; display:flex; gap:2.5mm; break-after:avoid}
+.wsheet .wspr .pr-q i{font-style:normal; flex:none; min-width:6.5mm; height:6.5mm; line-height:6.5mm; padding:0 1.2mm; text-align:center; border:1.5px solid #14202b; border-radius:3.3mm; font-size:9.5pt}
+.wsheet .wspr .pr-work{border:1.5px solid #14202b; border-radius:8px; min-height:80mm; padding:1.5mm 3mm; font-size:10pt; font-weight:600; color:#6b7780}
+.wsheet .wspr .pr-work.sm{min-height:40mm}
+.wsheet .wspr .pr-ans{display:flex; align-items:flex-end; gap:3mm; margin-top:2mm; font-weight:800; font-size:11pt}
+.wsheet .wspr .pr-ans .pr-f{flex:none; width:46mm; border-bottom:2px solid #14202b; min-height:7mm}
+.wsheet .wspr .pr-note{margin:1mm 0; font-size:9.5pt}
+.wsheet .wspr .pr-key,.wsheet .wspr .pr-key *{color:#0a6b2c; font-weight:700}
+.wsheet .wspr .pr-fl{direction:ltr; text-align:center; font-size:10.5pt}
+.wsheet .wspr .pr-sq{margin:1.2mm 0 .6mm; padding-inline-start:9mm; font-size:10.5pt; font-weight:700; break-after:avoid}
+.wsheet .wspr .pr-sub{margin:.6mm 0 0; padding-inline-start:3mm; font-size:9.5pt; line-height:1.35}
+.wsheet .wspr .pr-tn{margin:2mm 0; padding:1.5mm 3mm; border:1.5px solid #0a6b2c; border-radius:8px; background:#f1faf4; font-size:9.5pt; line-height:1.45; color:#0a6b2c; font-weight:600; break-inside:avoid}
+.wsheet .wspr .pr-tn *{color:#0a6b2c}
+.wsheet .wspr .pr-sk{margin:0; padding-inline-start:6mm; font-size:9.5pt; line-height:1.4; color:#1b6a8a; font-weight:600}
+.wsheet .wspr .pr-struct{border:1.5px solid #14202b; border-radius:8px; min-height:42mm; padding:1.5mm 3mm}
+.wsheet .wspr .pr-struct svg{display:block; width:100%; height:auto}
+.wsheet .wspr table.pr-rs.tx td{height:auto; min-height:9mm; font-weight:600; font-size:10pt; padding:1.2mm 2mm}
+.wsheet .wspr table.pr-rs.tx td.l{font-weight:800}
+@media print{
+  .wsheet .wspr .pr-pg{margin:0; padding:0; border:0; break-after:page}
+  .wsheet .wspr .pr-pg:last-child{break-after:auto}
+}
 
 /* ===== teacher tools (u4/tools.js): dock, drawing layer, laser pointer, timer, blank screen ===== */
 .view{position:relative}
@@ -2328,7 +2407,15 @@ var BG=(function(){
   function hx(s){return [parseInt(s.substr(1,2),16)/255,parseInt(s.substr(3,2),16)/255,parseInt(s.substr(5,2),16)/255]}
   /* shader shape per scene, colours per palette */
   var SCN={atomic:[2.0,.040,1.7],reactions:[2.4,.055,2.0],periodic:[1.7,.030,1.2],bonds:[2.2,.045,1.8],organic:[2.0,.038,1.5],bubbles:[2.2,.050,1.9],doodles:[1.5,.028,1.1],waves:[2.0,.040,1.6],hexes:[1.8,.035,1.3]};
-  var PAL={
+  /* the light look (a lesson built with light=True sets data-look="light" on <html>): same five palettes, pale grounds, deep strokes */
+  var LIGHT=document.documentElement.getAttribute('data-look')==='light';
+  var PAL=LIGHT?{
+    emerald:{a:'#eaf7f1',b:'#d3efe3',c:'#b4e3cf',m:'14,120,90',s:'20,110,86',s2:'18,130,120'},
+    navy:   {a:'#ebf3fd',b:'#d6e6fa',c:'#b6d2f3',m:'30,90,180',s:'40,90,170',s2:'30,120,190'},
+    ember:  {a:'#fdf1e6',b:'#fbe0c9',c:'#f5c49d',m:'190,90,20',s:'176,86,24',s2:'190,120,30'},
+    gold:   {a:'#f6f4ea',b:'#ece8d6',c:'#ddd5b2',m:'110,100,60',s:'100,96,70',s2:'150,110,20'},
+    violet: {a:'#f1ecfc',b:'#e2d8f8',c:'#c9b8f0',m:'100,60,190',s:'96,60,170',s2:'110,70,200'}
+  }:{
     emerald:{a:'#032419',b:'#08563f',c:'#1bab82',m:'90,240,190',s:'190,255,230',s2:'120,235,225'},
     navy:   {a:'#030c20',b:'#0a2a5c',c:'#1d62bd',m:'96,190,255',s:'190,225,255',s2:'130,210,255'},
     ember:  {a:'#0d0603',b:'#3a1606',c:'#b95a1b',m:'255,150,70',s:'255,214,180',s2:'255,190,110'},
@@ -2741,7 +2828,7 @@ var BG=(function(){
   ' vec3 c=mix(uA,uB,smoothstep(.15,.7,f));\n'+
   ' c=mix(c,uC,pow(smoothstep(.35,.9,f),2.)*.7);\n'+
   ' float g=smoothstep(.60,.64,f)*smoothstep(.70,.64,f);c+=vec3(.9,.72,.28)*g*.07;\n'+
-  ' float r=length((v-.5)*vec2(asp*.55,1.));c*=1.-.42*smoothstep(.3,.95,r);\n'+
+  ' float r=length((v-.5)*vec2(asp*.55,1.));c*=1.-'+(LIGHT?'.08':'.42')+'*smoothstep(.3,.95,r);\n'+
   ' c+=(h(gl_FragCoord.xy+uT)-.5)/255.*1.6;gl_FragColor=vec4(c,1.);}';
   function initGL(){
     try{gl=glc.getContext('webgl',{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'low-power'})}catch(e){gl=null}
@@ -2773,7 +2860,7 @@ var BG=(function(){
 
   /* ---- 2D layer ---- */
   function draw2D(dt,m){
-    ctx.setTransform(S,0,0,S,0,0);ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+    ctx.setTransform(S,0,0,S,0,0);ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation=LIGHT?'source-over':'lighter';
     if(prev){sa=1-m;PC=PAL[prevPal];SC[prev].step(dt);SC[prev].draw()}
     sa=prev?m:1;PC=PAL[curPal];SC[cur].step(dt);SC[cur].draw();
     ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;sa=1;
@@ -2851,7 +2938,7 @@ var BG=(function(){
     if(tier>0)vx=(dir||1)*-240;
   }
   /* extension point: other files add their own scenes (for example the 3D molecule scenes in mol3d.js) */
-  var API={ctx:function(){return ctx},W:function(){return W},H:function(){return H},U:function(){return U},T:function(){return T},ox:function(){return ox},oy:function(){return oy},sa:function(){return sa},pal:function(){return PC},tier:function(){return tier},rng:rng,glow:glow,mkDust:mkDust,redraw:function(){if(tier===0||!raf)still()}};
+  var API={light:LIGHT,ctx:function(){return ctx},W:function(){return W},H:function(){return H},U:function(){return U},T:function(){return T},ox:function(){return ox},oy:function(){return oy},sa:function(){return sa},pal:function(){return PC},tier:function(){return tier},rng:rng,glow:glow,mkDust:mkDust,redraw:function(){if(tier===0||!raf)still()}};
   function register(name,mk,shape){SCN[name]=shape||SCN.organic;SC[name]=mk(API)}
   return {mount:mount,go:go,register:register,setTier:function(t){setTier(t,false)},cycle:function(){setTier(tier===0?2:tier-1,false)},
           tier:function(){return tier},stats:function(){return {ema:st.ema,frames:st.frames,gl:st.gl,tier:tier,W:W,H:H,S:S}},
@@ -2867,6 +2954,7 @@ var BGIMG={};
    x, y are fractions of the stage; s scales the model; spin is radians per second. */
 var MOL3D=(function(){
   var EL={C:{r:.60,c:[118,132,158]},H:{r:.36,c:[244,247,252]},O:{r:.56,c:[240,72,64]},Br:{r:.76,c:[196,96,38]},N:{r:.56,c:[84,126,245]},Cl:{r:.68,c:[70,204,104]},M:{r:.62,c:[205,176,122]},E:{r:.17,c:[110,205,255]}};   /* M: a metal cation (bronze), E: a free electron */
+  if(document.documentElement.getAttribute('data-look')==='light') EL.H.c=[84,160,232];   /* light look: hydrogen a clear sky blue (it was a pale steel blue that melted into the pale ground, Dec 2026) */
   function add(a,b){return[a[0]+b[0],a[1]+b[1],a[2]+b[2]]}
   function sub(a,b){return[a[0]-b[0],a[1]-b[1],a[2]-b[2]]}
   function mul(a,k){return[a[0]*k,a[1]*k,a[2]*k]}
@@ -3035,7 +3123,13 @@ var MOL3D=(function(){
     var px=(W-iw)/2+ox*.1+Math.sin(T*.045+(spec.ph||0))*W*.011, py=(H-ih)/2+oy*.05+Math.cos(T*.037)*H*.009;
     px=Math.max(W-iw,Math.min(0,px)); py=Math.max(H-ih,Math.min(0,py));
     ctx.globalAlpha=sa; ctx.drawImage(im,px,py,iw,ih);
-    ctx.fillStyle='rgba(2,9,16,'+(spec.dim==null?.4:spec.dim)+')'; ctx.fillRect(0,0,W,H);
+    var dim=spec.dim==null?.4:spec.dim;
+    if(A.light){   /* light look: the photograph is veiled in white instead of dark, so it reads as a pastel picture */
+      ctx.fillStyle='rgba(248,251,255,'+Math.min(.86,.46+dim*.8).toFixed(3)+')'; ctx.fillRect(0,0,W,H);
+      var gl2=ctx.createRadialGradient(W/2,H/2,H*.34,W/2,H/2,W*.66); gl2.addColorStop(0,'rgba(255,255,255,0)'); gl2.addColorStop(1,'rgba(226,236,248,.34)'); ctx.fillStyle=gl2; ctx.fillRect(0,0,W,H);
+      return;
+    }
+    ctx.fillStyle='rgba(2,9,16,'+dim+')'; ctx.fillRect(0,0,W,H);
     var g=ctx.createRadialGradient(W/2,H/2,H*.34,W/2,H/2,W*.66); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,.36)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
   }
   function scene(spec){
@@ -3055,11 +3149,11 @@ var MOL3D=(function(){
         for(i=0;i<dust.length;i++){
           var d=dust[i],px=(d.x*1.1-.05)*W+ox*(.25/d.z)*.3,py=d.y*H+oy*.04,rad=(d.z<.5?46:d.z<1?26:14)*U*(.6+.5/d.z);
           ctx.globalAlpha=sa*(d.z<.5?.09:d.z<1?.14:.24)*(.6+.4*Math.sin(T*.6+d.ph));
-          ctx.drawImage(A.glow(d.g?'255,214,150':PC.s),px-rad,py-rad,rad*2,rad*2);
+          ctx.drawImage(A.glow(A.light?'255,255,255':(d.g?'255,214,150':PC.s)),px-rad,py-rad,rad*2,rad*2);
         }
         /* a soft halo under the models so they sit in the light */
-        ctx.globalCompositeOperation='lighter';
-        for(k=0;k<MV.length;k++){var m2=MV[k].m,hr=(MV[k].b.R*(m2.px||DEFPX[m2.m]||90)*(m2.s||1)*U)*1.15;ctx.globalAlpha=sa*.16;ctx.drawImage(A.glow(PC.m),(m2.x==null?.5:m2.x)*W+ox*.12-hr,(m2.y==null?.5:m2.y)*H-hr,hr*2,hr*2)}
+        ctx.globalCompositeOperation=A.light?'source-over':'lighter';
+        for(k=0;k<MV.length;k++){var m2=MV[k].m,hr=(MV[k].b.R*(m2.px||DEFPX[m2.m]||90)*(m2.s||1)*U)*1.15;ctx.globalAlpha=sa*(A.light?.55:.16);ctx.drawImage(A.glow(A.light?'255,255,255':PC.m),(m2.x==null?.5:m2.x)*W+ox*.12-hr,(m2.y==null?.5:m2.y)*H-hr,hr*2,hr*2)}
         ctx.globalCompositeOperation='source-over';
         items.length=0;
         for(k=0;k<MV.length;k++){
@@ -4244,9 +4338,18 @@ function remHTML(o){ return cardHTML('rem',o) }
 
   function cards(){ return typeof WSCARDS!=='undefined'&&WSCARDS }   /* (read when needed: the lesson's src/pages.js is loaded after this file) */
   /* a lesson that has question cards (press a card to show its answer) and true/false rows sets  var WSCARDS=true  in src/pages.js: they print too, and the lead-in questions and the enrichment get their own groups */
-  var GROUPS=[['intro','أسئلة التمهيد'],['act','الأنشطة'],['ask','التدريبات والتمارين'],['eou','أسئلة نهاية الوحدة'],['exam','أسئلة الامتحانات'],['exit','تذاكر الخروج'],['extra','إثراء (لا يدخل الاختبار)'],['hw','الواجب']];
+  var GROUPS=[['intro','أسئلة التمهيد'],['act','الأنشطة'],['ask','التدريبات والتمارين'],['eou','أسئلة نهاية الوحدة'],['exam','أسئلة الامتحانات'],['exit','تذاكر الخروج'],['extra','إثراء (لا يدخل الاختبار)'],['hw','الواجب'],['prac','النشاط العملي (ورقة جاهزة للطباعة)']];
   var MODE='s', SEL=null, LIST=null;   /* s = student's copy, t = teacher's copy */
   var CREDIT='إعداد: أ. علي الهنداسي  ©  جميع الحقوق محفوظة';
+
+  /* the practical sheets of a lesson (WSEXTRA) can be edited in the preview, and the edit stays in this browser (localStorage) until «استرجاع الأصل».
+     Typing in a sheet must not trigger the lesson's one-key shortcuts (space and arrows turn slides, P H E L T B C are the teacher's tools, W S open pages), so keys typed in a sheet stop here, in the first listener of the page. */
+  function edKey(id,m){ return 'wsedit:'+String((typeof LESSON!=='undefined'&&(LESSON.short||LESSON.brand))||document.title)+':'+id+':'+m }
+  function edGet(id,m){ try{ return localStorage.getItem(edKey(id,m)) }catch(e){ return null } }
+  function edSet(id,m,v){ try{ if(v==null) localStorage.removeItem(edKey(id,m)); else localStorage.setItem(edKey(id,m),v) }catch(e){} }
+  ['keydown','keyup','keypress'].forEach(function(ev){ window.addEventListener(ev,function(e){
+    var t=e.target; if(t&&t.isContentEditable&&t.closest&&t.closest('.wspr')&&e.key!=='Escape') e.stopImmediatePropagation()
+  },true) });
 
   function plain(h){ return String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim() }
   function groupOf(s){
@@ -4274,6 +4377,8 @@ function remHTML(o){ return cardHTML('rem',o) }
       }
       LIST.push({i:i,id:s.id,g:g,title:plain(s.title)});
     });
+    /* a lesson with printed practical sheets lists them in  var WSEXTRA=[{id,title,s:'<html>',t:'<html>'}]  (s = student's copy, t = teacher's copy): A4 pages of their own, off by default */
+    if(typeof WSEXTRA!=='undefined') WSEXTRA.forEach(function(x){ LIST.push({i:-1,id:x.id,g:'prac',title:x.title,x:x}) });
     return LIST;
   }
   function fmtAns(a){ var n=+Number(a).toPrecision(6); return String(n) }
@@ -4323,6 +4428,11 @@ function remHTML(o){ return cardHTML('rem',o) }
     if(!teacher) [].slice.call(c.querySelectorAll('.dfc.rem')).forEach(function(e){ e.parentNode&&e.parentNode.removeChild(e) });   /* the reminder cards check the working: not on the student's copy */
     [].slice.call(c.querySelectorAll('.hide')).forEach(function(e){ if(e.querySelector('.wsa,.wsl,.wso,.wsc')) e.classList.remove('hide'); else e.parentNode&&e.parentNode.removeChild(e) });
     [].slice.call(c.querySelectorAll('.pt-h,.ptn,.lock,.cur,.fx')).forEach(function(e){ e.classList.remove('pt-h','ptn','lock','cur','fx') });
+    /* the on-screen instruction of the book-question slides («…ثم اضغط على السؤال لتظهر الإجابة النموذجية») means nothing on paper */
+    [].slice.call(c.querySelectorAll('div,p,span,b')).forEach(function(e){
+      if(e.children.length===0&&/أجب في دفترك ثم اضغط على السؤال لتظهر الإجابة النموذجية/.test(e.textContent))
+        e.textContent=e.textContent.replace(/أجب في دفترك ثم اضغط على السؤال لتظهر الإجابة النموذجية/,teacher?'الإجابات النموذجية بالأخضر':'أجب في الأسطر الفارغة تحت كل سؤال');
+    });
     var pg=(typeof BOOKPG!=='undefined'&&BOOKPG[s.id])?'<span class="wspg">'+plain(BOOKPG[s.id])+'</span>':'';
     var d=document.createElement('section'); d.className='wsq'; d.setAttribute('data-id',s.id);
     d.innerHTML='<h3><span>'+plain(s.title)+'</span>'+pg+'</h3><div class="wsbody"></div>';
@@ -4337,15 +4447,21 @@ function remHTML(o){ return cardHTML('rem',o) }
   function sheetHTML(){
     var L=collect(), teacher=(MODE==='t'), box=document.createElement('div'), n=0;
     box.className='wsbox';
+    var onlyPrac=L.some(function(x){return SEL[x.id]})&&L.every(function(x){return !SEL[x.id]||x.g==='prac'});   /* the practical sheets carry their own title and name line */
     var head=document.createElement('header');
     head.innerHTML='<div class="wsh1">'+(teacher?'نسخة المعلم (بالإجابات)':'ورقة عمل')+'</div><div class="wsh2">'+(LESSON.brand||LESSON.short||'')+'</div>'+
       (teacher?'':'<div class="wsname">الاسم: ................................................ الصف / الشعبة: ................ التاريخ: ................</div>');
-    box.appendChild(head);
+    if(!onlyPrac) box.appendChild(head);
     GROUPS.forEach(function(G){
       var items=L.filter(function(x){return x.g===G[0]&&SEL[x.id]});
       if(!items.length) return;
-      var h=document.createElement('h2'); h.className='wsg'; h.textContent=G[1]; box.appendChild(h);
+      if(G[0]!=='prac'){ var h=document.createElement('h2'); h.className='wsg'; h.textContent=G[1]; box.appendChild(h) }
       items.forEach(function(x){
+        if(x.g==='prac'){ var pr=document.createElement('section'); pr.className='wspr'; pr.setAttribute('data-id',x.id); pr.setAttribute('data-m',MODE);
+          var bar=document.createElement('div'); bar.className='wsedbar'; bar.setAttribute('contenteditable','false');
+          bar.innerHTML='<span>✎ اضغط على أي نص في الورقة لتعدّله قبل الطباعة (يُحفظ التعديل في هذا المتصفح)</span><button type="button" class="wsrst">استرجاع الأصل</button>';
+          var bd=document.createElement('div'); bd.className='pr-body'; bd.setAttribute('contenteditable','true'); bd.setAttribute('spellcheck','false'); bd.innerHTML=edGet(x.id,MODE)||(teacher?x.x.t:x.x.s);
+          pr.appendChild(bar); pr.appendChild(bd); box.appendChild(pr); n++; return }
         if(x.g==='hw'){
           var el=build(x.i), pl=el.querySelectorAll('.panel'), t=document.createElement('section'); t.className='wsq';
           var li=[].slice.call(el.querySelectorAll('.stp')).map(function(p){ var sp=p.querySelectorAll('span'); return '<li>'+(sp[sp.length-1]||p).innerHTML+'</li>' }).join('');
@@ -4383,7 +4499,7 @@ function remHTML(o){ return cardHTML('rem',o) }
   }
   function open(){
     var L=collect();
-    if(!SEL){ SEL={}; L.forEach(function(x){ SEL[x.id]=(x.g!=='hw'&&x.g!=='extra') }) }
+    if(!SEL){ SEL={}; L.forEach(function(x){ SEL[x.id]=(x.g!=='hw'&&x.g!=='extra'&&x.g!=='prac') }) }
     var ov=document.getElementById('wsov');
     if(!ov){
       ov=document.createElement('div'); ov.id='wsov'; ov.className='wsov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','أوراق الطلاب للطباعة');
@@ -4399,6 +4515,10 @@ function remHTML(o){ return cardHTML('rem',o) }
         '<span class="wscount"></span><button type="button" class="wsprint">طباعة</button><button type="button" class="wsclose">إغلاق</button></div>'+
         '<div class="wsrow wsgroups">'+gb+'</div><details class="wsdet"><summary>اختيار شرائح بعينها</summary><div class="wsones">'+one+'</div></details></div><div class="wsheet"></div>';
       document.body.appendChild(ov);
+      var shEl=ov.querySelector('.wsheet');
+      shEl.addEventListener('input',function(e){ var b=e.target.closest&&e.target.closest('.pr-body'); if(b){ var w=b.closest('.wspr'); edSet(w.getAttribute('data-id'),w.getAttribute('data-m'),b.innerHTML) } });
+      shEl.addEventListener('click',function(e){ var r=e.target.closest&&e.target.closest('.wsrst'); if(r){ var w=r.closest('.wspr'); edSet(w.getAttribute('data-id'),w.getAttribute('data-m'),null); refresh() } });
+      shEl.addEventListener('paste',function(e){ if(e.target.closest&&e.target.closest('.pr-body')){ e.preventDefault(); var t=(e.clipboardData||window.clipboardData).getData('text/plain'); document.execCommand('insertText',false,t) } });
       ov.querySelector('.wsclose').addEventListener('click',close);
       ov.querySelector('.wsprint').addEventListener('click',function(){ try{ window.print() }catch(e){} });
       ov.addEventListener('click',function(e){ if(e.target===ov) close() });
@@ -4428,6 +4548,62 @@ function remHTML(o){ return cardHTML('rem',o) }
     });
   };
   window.WORKSHEET={open:open,close:close,collect:collect,block:block,sheet:sheetHTML,setMode:function(m){MODE=m},select:function(f){ SEL={}; collect().forEach(function(x){ SEL[x.id]=!!f(x) }) }};
+})();
+
+/* ---------- u4/pracsheet.js: building blocks of the printable PRACTICAL sheets (December 2026).
+   A lesson's src/practical.js calls  PRAC.kit({unit,unitName,lesson,lessonName[,grade,subject]})  and composes its sheets from the returned helpers; the sheets are handed to
+   u4/worksheet.js through  var WSEXTRA=[{id,title,s,t}]  (the «النشاط العملي» group of «أوراق الطلاب للطباعة»), student's copy (s) and teacher's copy (t, answers in green).
+   Every helper takes T (true = teacher's copy) where an answer may appear. The styles are in u4/pracsheet.css (everything under .wsheet .wspr).
+   Used by the lessons 3-5 (activity 3-4), 4-2 and 4-3 (activities 4-1 to 4-3) and the environmental-science lesson e4-1 (grade and subject are passed to the kit; the defaults are grade 10 chemistry). ---------- */
+var PRAC=(function(){
+  var INK='#14202b', GL='#eef4f8', ST='#8a96a0';
+  function L(t){ return '<span class="pr-l">'+t+'</span>' }                 /* a left-to-right run: numbers, units, formulas */
+  function key(T,txt){ return T?'<span class="pr-key">'+txt+'</span>':'' }   /* an answer: only on the teacher's copy */
+  function tag(c,cx,cy,x1,y1,x2,y2){                                          /* a circled letter with its leader line, for labelling a drawing */
+    return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+INK+'" stroke-width="2"/><circle cx="'+cx+'" cy="'+cy+'" r="15" fill="#fff" stroke="'+INK+'" stroke-width="2.4"/><text x="'+cx+'" y="'+(cy+6)+'" text-anchor="middle" font-size="18" font-weight="800" fill="'+INK+'">'+c+'</text>';
+  }
+  /* a glass tube drawn along a path (a white core inside a dark wall) */
+  function glass(d,w){ w=w||8; return '<path d="'+d+'" fill="none" stroke="'+INK+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d+'" fill="none" stroke="#fff" stroke-width="'+(w-4)+'" stroke-linecap="round" stroke-linejoin="round"/>' }
+
+  function kit(M){
+    function ln(T,txt){ return '<div class="pr-ln'+(T&&txt?' kl':'')+'">'+(T&&txt?'<span class="pr-key">'+txt+'</span>':'')+'</div>' }   /* a writing line; the teacher's copy writes the answer on it */
+    function lines(T,arr,n){ var h='',i; if(T&&arr) n=arr.length; for(i=0;i<n;i++) h+=ln(T,arr&&arr[i]); return h }   /* n blank lines; the teacher's copy has just the lines of the answer */
+    function fl(t){ return '<div class="pr-fl">'+t+'</div>' }                  /* a centred left-to-right line (an equation, a calculation) */
+    function inl(T,txt){ return '<span class="pr-f">'+key(T,txt)+'</span>' }   /* an inline blank */
+    function h2(t){ return '<h4 class="pr-h">'+t+'</h4>' }
+    function q(n,t){ return '<div class="pr-q"><i>'+n+'</i><span>'+t+'</span></div>' }
+    function sub(t){ return '<div class="pr-sq">'+t+'</div>' }                  /* a lettered part of a question */
+    function head(T,t1,t2){
+      return '<div class="pr-top"><div><div class="pr-t1">'+t1+'</div><div class="pr-t2">'+t2+'</div></div>'+
+        '<div class="pr-meta">'+(M.grade||'الصف العاشر')+' · '+(M.subject||'الكيمياء')+'<br>الوحدة '+L(M.unit)+': '+M.unitName+'<br>الدرس '+L(M.lesson)+': '+M.lessonName+'</div></div>'+
+        (T?'<div class="pr-badge">نسخة المعلم: الإجابات النموذجية بالأخضر</div>':'');
+    }
+    function fields(){ return '<div class="pr-fields"><span>الاسم: </span><span class="s">الصف / الشعبة: </span><span class="s">التاريخ: </span><span class="s">الدرجة: &nbsp;&nbsp;&nbsp;&nbsp;/</span></div>' }
+    function pg(h){ return '<div class="pr-pg">'+h+'</div>' }
+    function ul(cls,arr){ return '<ul class="'+cls+'">'+arr.map(function(a){ return '<li>'+a+'</li>' }).join('')+'</ul>' }
+    function ol(arr){ return '<ol class="pr-st">'+arr.map(function(a){ return '<li><span>'+a+'</span></li>' }).join('')+'</ol>' }
+    function two(a,b,w){ return '<div class="pr-two"><div class="pr-a">'+a+'</div><div class="pr-b"'+(w?' style="width:'+w+'mm"':'')+'>'+b+'</div></div>' }
+    function fig(svg,cap){ return '<div class="pr-fig">'+svg+(cap?'<div class="pr-cap">'+cap+'</div>':'')+'</div>' }
+    /* naming lines under a labelled drawing: tags = ['A','B',...], names = the teacher's answers */
+    function nm(T,tags,names){ return tags.map(function(c,i){ return '<div class="pr-nm"><b>'+c+'</b><span>'+key(T,names[i])+'</span></div>' }).join('') }
+    /* a results table. heads: column titles; rows: arrays of cells. A cell is a string (printed on both copies), {k:'..'} (an answer: teacher's copy only) or {} (an empty cell).
+       The first column is the row label (grey). */
+    function tbl(T,heads,rows,cls){
+      return '<table class="pr-rs'+(cls?' '+cls:'')+'"><thead><tr>'+heads.map(function(h){ return '<th>'+h+'</th>' }).join('')+'</tr></thead><tbody>'+
+        rows.map(function(r){ return '<tr>'+r.map(function(c,i){
+          var v=(c&&typeof c==='object')?(c.k!=null?key(T,c.k):''):c;
+          return '<td'+(i===0?' class="l"':'')+'>'+v+'</td>' }).join('')+'</tr>' }).join('')+'</tbody></table>';
+    }
+    function given(t){ return '<div class="pr-giv">'+t+'</div>' }              /* the box that introduces the given results of an exam sheet */
+    function aim(t){ return '<div class="pr-aim">'+t+'</div>' }
+    function row(){ return '<div class="pr-row">'+[].slice.call(arguments).join('')+'</div>' }
+    function ans(T,label,k,unit){ return '<div class="pr-ans"><span>'+label+'</span><span class="pr-f">'+key(T,k)+'</span>'+(unit||'')+'</div>' }
+    function work(T,keyHTML,cls,empty){ return '<div class="pr-work'+(cls?' '+cls:'')+'">'+(T?'<div class="pr-key">'+keyHTML+'</div>':(empty||'')) +'</div>' }
+    function note(T,t){ return T?'<div class="pr-note"><span class="pr-key">'+t+'</span></div>':'' }       /* a note to the teacher */
+    function tnote(T,t){ return T?'<div class="pr-tn">'+t+'</div>':'' }                                      /* a boxed note to the teacher (for example how to prepare a material) */
+    return {L:L,key:key,ln:ln,lines:lines,fl:fl,inl:inl,h2:h2,q:q,sub:sub,head:head,fields:fields,pg:pg,ul:ul,ol:ol,two:two,fig:fig,nm:nm,tbl:tbl,given:given,aim:aim,row:row,ans:ans,work:work,note:note,tnote:tnote};
+  }
+  return {INK:INK,GL:GL,ST:ST,L:L,key:key,tag:tag,glass:glass,kit:kit};
 })();
 
 /* ---------- teacher tools in the player (teacher's request, November 2026): pen, highlighter, eraser, laser pointer, timer, blank screen.
@@ -5258,6 +5434,181 @@ slide({id:'inv2',ch:6,title:'الطريقة وجدول المفتاح والتح
  },
  init:function(el){ bindCards(el,function(){}) },
  note:'<ul><li>كتاب النشاط ص١٥٥–١٥٦: الطريقة (١–٥)، والجدول ٦-٤ لتصميم المفتاح، والتحليل والاستنتاج والتقويم (١ التسمية الثنائية، ٢ هل تُستخدم المفاتيح على أي مستوى تصنيفي، ٣ أي طريقة أفضل لإنشاء المفتاح). عُرض السؤالان ١ و٢؛ والسؤال ٣ تأمل شخصي للنقاش.</li><li>يمكن طباعة الجدول ٦-٤ من الكتاب للتعبئة.</li><li>فصل الإثراء لا يدخل الاختبار.</li></ul>'});
+
+/* ---------- Printable practical sheets for practical investigation 4-1 «تصميم مفتاح تشعيب ثنائي» (designing a dichotomous key), teacher's request, December 2026.
+   Not slides: they are listed by u4/worksheet.js (the «النشاط العملي» group of «أوراق الطلاب للطباعة») through  var WSEXTRA  and printed as A4 pages, student's copy and teacher's copy (answers in green).
+   Built with the shared helpers of u4/pracsheet.js (PRAC.kit; this lesson is built with prac=True; grade and subject are passed to the kit). Two sheets:
+     prace41a  ورقة التنفيذ: everything is written for the student (aims, introduction, materials, safety, the three questions before the investigation, the five steps, the figure, Table 4-6 and the questions after it);
+               the student studies his own shells, designs his own key in Table 4-6 and answers the questions.
+     prace41b  الاختبار العملي: like a practical exam. The student writes the materials, the safety precaution and the steps himself and names the parts of the shell in the figure; the observations are given
+               (five species with their traits) and he builds the key from them in Table 4-6, then answers the questions after the investigation.
+   Wording: the aims, the introduction, the materials, the safety point, the questions before the investigation (أ-ج), the five steps, the two «مهم» boxes, the figure's caption and labels, Table 4-6's frame and the
+   questions 1-3 are the practical activity book's own (grade 11 environmental science, semester 1, pp. 154-156: «استقصاء عملي 4-1: تصميم مفتاح تشعيب ثنائي»).
+   The book prints no model answers. The teacher's copy's answers are OURS (not from the book): the ideas on the lesson's slides inv1 / inv2 (part_f.js), the given species and the sample key below.
+   The book's figure (4-5) is redrawn here (not copied). In the book, step 1 says «الشكل 4-1» while the printed figure is 4-5: kept as printed.
+   Added by this sheet, not in the book: the exam sheet's given species and their traits (invented, not measured: five species of gastropods, أ-هـ, four traits) and the key built from them.
+   Styles: _core/u4/pracsheet.css (the key table is styled inline here). ---------- */
+var WSEXTRA=(function(){
+  var K=PRAC.kit({grade:'الصف الحادي عشر',subject:'العلوم البيئية',unit:'4',unitName:'التصنيف',lesson:'4-1',lessonName:'تصنيف الكائنات الحية البحرية'});
+  var L=K.L, INK=PRAC.INK, GL=PRAC.GL, key=K.key;
+  var T0='استقصاء عملي '+L('4-1'), TT='تصميم مفتاح تشعيب ثنائي', T1=T0+': '+TT;
+
+  /* ---- the printed text of the book (practical activity book pp. 154-156) ---- */
+  var AIMS='جمع الملاحظات والقياسات والتقديرات وتسجيلها وتقديمها.';
+  var INTRO='تتنوّع الكائنات الحية تنوّعًا مذهلاً، مع وجود تشابهات واختلافات عديدة بينها. قد يكون التصنيف مفيدًا لمساعدتنا في تحديد نوع بيولوجي غير مألوف عند إجراء عمل ميداني. يتضمن هذا النشاط تصميم مفتاح تشعيب ثنائي، وهو أداة تساعد في تحديد عيّنة من خلال سلسلة من الأسئلة التي تفصل الأنواع بحسب سماتها وخصائصها. على الرغم من أن هذا النشاط يصف رخويات بطنية القدم، إلا أنه يمكن إجراؤه لتعرّف أي مجموعة أخرى من الكائنات الحية، ويمكن إكماله في الميدان (حقل العمل) أو في الداخل (غرفة الصف أو المختبر).';
+  var APP=['مجموعة أصداف لأنواع مختلفة من الرخويات بطنية القدم (على سبيل المثال، خمسة أنواع)','عدسة مكبّرة يدوية'];
+  var SAFE=['لا توجد مخاطر مرتبطة بهذا الاستقصاء العملي.'];
+  var PRE=[['أ','لماذا من المهم أن تكون المصطلحات العلمية المستخدمة للسمات والخصائص محددة بوضوح؟'],
+    ['ب','لماذا تُعدّ الحجوم الفعلية للكائنات الحية وأطوالها غالبًا خيارات غير جيدة لمفاتيح التصنيف؟'],
+    ['ج','كيف يمكنك اختبار مفتاحك للتحقق من أنه يعمل بشكل جيد ويؤدي الغرض؟']];
+  var STEPS=['ادرس مجموعة الأصداف التي أُعطيت لك بدقة، باستخدام الشكل '+L('4-1')+' كدليل مرشد، محاولاً تحديد السمات التي يمكنك استخدامها لفصل الأصداف إلى مجموعات.',
+    'اختر إحدى السمات والصفات الظاهرة في الشكل، ثم سجّلها في مفتاح تشعيب ثنائي (انظر الجدول '+L('4-6')+' لمعرفة كيفية تصميم هذا المفتاح). قسم المجموعة إلى قسمَين: مجموعة لها هذه السمة (نعم)، ومجموعة ليس لها هذه السمة (لا).',
+    'كرّر هذه العملية بتحديد سمة لتقسيم كل مجموعة فرعية إلى أن يتم فصل كل نوع على حدة. وعندما تصل إلى هذه المرحلة حدد النوع في العمود الأخير عوضًا من تدوين السمة التالية للانتقال إليها.',
+    'تبادل مفتاح التشعيب الثنائي الذي صممته ومجموعة الأصداف التي عملت عليها مع مجموعة أخرى. هل بإمكان أفراد هذه المجموعة استخدام مفتاحك لتحديد كل نوع على نحوٍ صحيح؟ إذا لم يكن كذلك، فحاول تحسين مفتاحك لجعله أسهل استخدامًا من قبل الآخرين.',
+    'إحدى الطرائق البديلة لعرض المفتاح هي أن تقوم بإنشاء مخطط تدفق، مع طرح أسئلة في مربعات متبوعة بأسهم تشير إلى أزواج الأسئلة التي تلي، إلى أن يتم في النهاية تحديد كل نوع. أعد رسم مفتاحك باستخدام هذه الطريقة.'];
+  var IMP1='حاول تقسيم المجموعة بالتساوي قدر الإمكان في كل مرة، بدلاً من انتقاء ميزات فريدة وفصل كل نوع على حدة.';
+  var IMP2='لإكمال نسخة منقولة لهذا الجدول، اكتب السمة التي تستخدمها لفصل الكائنات إلى مجموعتَين في المربع / الصندوق الرئيسي. أكمل العمود الأخير لتوجيه الشخص الذي يستخدم المفتاح إلى السمة التي يجب عليه النظر إليها بعد ذلك. لاحظ أنه قد تم صنع ذلك في الجدول للسمة '+L('1')+'. عندما تفصل السمة نوعًا واحدًا، يجب أن يحدد العمود الأخير اسم هذا النوع.';
+  var CAP='<b>الشكل '+L('4-5')+':</b> رسم تخطيطي مع المسميات لصدفة رخويّ بطنيّ القدم.';
+  var TCAP='<b>الجدول '+L('4-6')+':</b> تصميم مفتاح تشعيبي ثنائي.';
+  var AN1='التسمية الثنائية هي اتفاقية دولية لتسمية الأنواع. اقترح: لماذا من المهم أن يتم استخدام الأسماء العلمية (التسمية الثنائية) للأنواع في مفاتيح التصنيف المعدّة؟';
+  var AN2='لقد استَخدمتَ في هذا النشاط مفاتيح تشعيب ثنائية لتصنيف أنواع مختلفة من الكائنات الحية. هل تعتقد أن هذه المفاتيح يمكن استخدامها لتصنيف الكائنات الحية على أي مستوى من مستويات التصنيف (أي لتحديد المملكة، والشعبة، والطائفة، والرتبة، إلخ...)؟';
+  var AN3='باعتقادك، أي طريقة تعتمدها لإنشاء مفتاح تصنيفي أفضل للاستخدام؟ هل ستكون الطريقة التي اخترتها هي ذاتها المفضّلة لدى الجميع؟';
+
+  /* ---- the teacher's copy: OUR ideas (the book prints no answers; they are the ideas of the lesson's slides inv1 / inv2) ---- */
+  var A_PRE=['ليفهمها كل مستخدم للمفتاح بالمعنى نفسه فلا يخطئ في الاختيار، مثل «قمّة الصدفة» و«الشفة الخارجية».',
+    'حجم الفرد يتغيّر مع العمر والبيئة، فقد يقع الصغير والكبير من النوع نفسه في فرعين مختلفين.',
+    'نتبادل المفتاح والأصداف مع مجموعة أخرى لتحدّد الأنواع به، فإن أخطأت حسّنّاه.'];
+  var A_AN=['التسمية الثنائية اتفاقية دولية، فيفهم الاسم الباحثون في كل اللغات ولا يلتبس نوع بآخر.',
+    'نعم؛ فكل مستوى تصنيفي مجموعات تختلف في سمات يمكن فصلها بسلسلة أسئلة (نعم / لا)، مثل مفتاح يبدأ بالحيوان وغير الحيوان ثم الحبليات ثم الطائفة والرتبة.',
+    'رأي شخصي: يُقبل ما يبرّره الطالب (الجدول مرتّب وسهل الكتابة، ومخطط التدفق أوضح بصريًّا)؛ وقد لا تكون الطريقة ذاتها مفضّلة لدى الجميع.'];
+  var NOTE_A='لا يعطي كتاب النشاط إجابات نموذجية. الإجابات الخضراء أفكار مقترحة من إعدادنا (مأخوذة من شريحتَي الدرس inv1 و inv2). المفتاح يصمّمه الطالب بحسب الأصداف التي بين يديه، ويُقبل أي مفتاح يفصل كل نوع بسمات واضحة ظاهرة (لا الأحجام الفعلية)، ويفضّل التقسيم المتوازن؛ والصف الأول مثال من الكتاب (نعم ← الرقم ٢، لا ← الرقم ٣).';
+
+  /* ---- the figure: the book's figure 4-5 redrawn (a gastropod shell). mode 'lab': the book's labels in print; mode 'tag': circled letters A-H for the student to name ---- */
+  var PARTS=[ /* name, tag, target (x,y) on the shell, label anchor (x,y), side of the label ('r' = text to the right of the anchor, 'l' = to the left) */
+    ['حوية الجسم','A',250,112,210,26,'t'],
+    ['رأس القوقعة','B',459,54,459,22,'t'],
+    ['قمّة','C',525,166,572,166,'r'],
+    ['حواف لولية','D',441,184,572,234,'r'],
+    ['حواف طولية','E',425,214,572,288,'r'],
+    ['فتحة','F',212,222,52,232,'l'],
+    ['شفة خارجية','G',140,244,52,296,'l'],
+    ['ارتفاع القوقعة','H',314,326,314,356,'t']];
+  var NAMES=PARTS.map(function(p){ return p[0] });
+  function shell(mode){
+    var s='<svg viewBox="-70 0 780 372" style="direction:ltr; width:168mm" aria-hidden="true">',i;
+    /* the spire (head): whorls cut by sutures */
+    s+='<path d="M395 90C445 98 495 128 526 158Q532 166 526 174C496 200 446 224 395 238Z" fill="#fff" stroke="'+INK+'" stroke-width="2.6" stroke-linejoin="round"/>';
+    ['M442 98Q454 165 440 228','M472 111Q482 166 470 214','M494 126Q502 166 492 200','M510 142Q516 166 508 188'].forEach(function(d){ s+='<path d="'+d+'" fill="none" stroke="'+INK+'" stroke-width="2"/>' });
+    /* the ridge grid on the first whorl: spiral ridges (along the whorl) and longitudinal ridges (across it) */
+    for(i=0;i<5;i++) s+='<path d="M399 '+(158+i*15)+'Q420 '+(163+i*15)+' 440 '+(160+i*15)+'" fill="none" stroke="'+INK+'" stroke-width="1.6"/>';
+    for(i=0;i<5;i++) s+='<path d="M'+(403+i*9)+' '+(150)+'Q'+(407+i*9)+' 190 '+(402+i*9)+' 226" fill="none" stroke="'+INK+'" stroke-width="1.6"/>';
+    /* the body whorl */
+    s+='<path d="M395 90C330 48 228 52 168 108C140 134 122 166 126 196C130 232 176 262 232 268C300 276 360 262 396 238C406 200 410 130 395 90Z" fill="#fff" stroke="'+INK+'" stroke-width="2.6" stroke-linejoin="round"/>';
+    /* the aperture and its outer lip (a double line) */
+    s+='<path d="M146 204C158 178 210 178 242 196C266 210 304 214 340 240C304 258 252 262 208 254C168 246 138 230 146 204Z" fill="'+GL+'" stroke="'+INK+'" stroke-width="2.2"/>';
+    s+='<path d="M128 200C126 238 178 268 236 272C300 278 350 262 372 242" fill="none" stroke="'+INK+'" stroke-width="2.4" stroke-linecap="round"/>';
+    s+='<path d="M137 202C136 234 184 262 236 264C292 268 338 254 356 240" fill="none" stroke="'+INK+'" stroke-width="2" stroke-linecap="round"/>';
+    /* the two brackets: the head (spire) above and the height of the shell below */
+    s+='<path d="M398 74V64H455L459 55L463 64H520V74" fill="none" stroke="'+INK+'" stroke-width="2.4" stroke-linejoin="round"/>';
+    s+='<path d="M120 308V318H310L314 327L318 318H512V308" fill="none" stroke="'+INK+'" stroke-width="2.4" stroke-linejoin="round"/>';
+    /* the labels */
+    PARTS.forEach(function(p){
+      var tx=p[2],ty=p[3],ax=p[4],ay=p[5],side=p[6];
+      if(mode==='tag'){
+        var dx=tx-ax,dy=ty-ay,d=Math.sqrt(dx*dx+dy*dy)||1,ex=ax+dx/d*15,ey=ay+dy/d*15;
+        s+=PRAC.tag(p[1],ax,ay,ex.toFixed(1),ey.toFixed(1),tx,ty);
+      }else{
+        var anchor=side==='l'?'end':(side==='r'?'start':'middle'), lx=side==='l'?ax+4:(side==='r'?ax-4:ax), tyl=side==='t'?ay-2:ay+6;
+        if(side==='t'){ if(p[0]==='ارتفاع القوقعة'){ s+='<text x="'+ax+'" y="'+(ay+4)+'" text-anchor="middle" font-size="21" font-weight="700" fill="'+INK+'">'+p[0]+'</text>' }
+          else{ s+='<line x1="'+ax+'" y1="'+(ay+8)+'" x2="'+tx+'" y2="'+ty+'" stroke="'+INK+'" stroke-width="1.8"/><text x="'+ax+'" y="'+(ay+4)+'" text-anchor="middle" font-size="21" font-weight="700" fill="'+INK+'">'+p[0]+'</text>' } }
+        else{ s+='<line x1="'+(side==='l'?ax+6:ax-6)+'" y1="'+ay+'" x2="'+tx+'" y2="'+ty+'" stroke="'+INK+'" stroke-width="1.8"/><text x="'+(side==='l'?ax:ax)+'" y="'+tyl+'" text-anchor="'+anchor+'" font-size="21" font-weight="700" fill="'+INK+'">'+p[0]+'</text>' }
+      }
+    });
+    return s+'</svg>';
+  }
+  function naming(T){ return '<div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(4,auto); grid-auto-flow:column; gap:0 6mm">'+PARTS.map(function(p,i){ return K.nm(T,[p[1]],[NAMES[i]]) }).join('')+'</div>' }
+
+  /* ---- small pieces ---- */
+  function imp(t){ return '<div style="flex:1; min-width:0; border:1.5px solid #14202b; border-radius:6px; font-size:9.5pt; line-height:1.4; break-inside:avoid"><div style="background:#37464f; color:#fff; font-weight:800; padding:.3mm 3mm; border-radius:4px 4px 0 0">مهم</div><div style="padding:1.5mm 3mm">'+t+'</div></div>' }
+  function two2(a,b){ return '<div style="display:flex; gap:4mm; margin-top:2mm; align-items:stretch">'+a+b+'</div>' }
+  /* Table 4-6 (dichotomous key): rows = [trait, go-to for «نعم», go-to for «لا»]; a string is printed on both copies, {k:..} is an answer (teacher's copy only), null is an empty cell */
+  function keyTbl(T,rows){
+    function c(v){ return v==null?'':(typeof v==='object'?key(T,v.k):v) }
+    var td='style="border:1.5px solid #14202b; padding:1mm 2mm; text-align:center; height:7.6mm; font-weight:700; font-size:10pt"',h='<table class="pr-rs" style="width:100%; border-collapse:collapse"><colgroup><col style="width:48%"><col style="width:12%"><col style="width:40%"></colgroup><tbody>';
+    rows.forEach(function(r,i){
+      h+='<tr><td rowspan="2" style="border:1.5px solid #14202b; padding:1mm 3mm; text-align:start; vertical-align:top; background:#f6f9fb; font-weight:800; font-size:10pt"><span>'+L(i+1)+'.</span> السمة: '+c(r[0])+'</td><td '+td+'>نعم</td><td '+td+'>'+c(r[1])+'</td></tr><tr><td '+td+'>لا</td><td '+td+'>'+c(r[2])+'</td></tr>';
+    });
+    return h+'</tbody></table>';
+  }
+  /* the book's Table 4-6: five rows, the first row's «اذهب إلى» cells filled in as the example (printed on both copies); ans = the teacher's rows [trait, go-to «نعم», go-to «لا»] */
+  function keyBlank(T,ans){
+    var rows=[],i,a;
+    for(i=0;i<5;i++){
+      a=ans&&ans[i];
+      if(i===0) rows.push([a?{k:a[0]}:null,'اذهب إلى الرقم '+L('2'),'اذهب إلى الرقم '+L('3')]);
+      else rows.push(a?[{k:a[0]},{k:a[1]},{k:a[2]}]:[null,null,null]);
+    }
+    return keyTbl(T,rows);
+  }
+
+  /* ---- the exam's given species (INVENTED for the exam, not from the book) and the sample key built from them ---- */
+  var SPEC=[['النوع أ','طويل','موجودة','موجودة','ضيقة'],['النوع ب','طويل','موجودة','غير موجودة','ضيقة'],['النوع ج','طويل','غير موجودة','غير موجودة','ضيقة'],['النوع د','قصير','غير موجودة','غير موجودة','واسعة'],['النوع هـ','قصير','غير موجودة','غير موجودة','ضيقة']];
+  var KEY=[['رأس القوقعة طويل'],
+    ['الحواف اللولبية موجودة','اذهب إلى الرقم '+L('4'),'النوع ج'],
+    ['الفتحة واسعة','النوع د','النوع هـ'],
+    ['الحواف الطولية موجودة','النوع أ','النوع ب']];
+
+  /* ===== A: the performing sheet ===== */
+  function sheetA(T){
+    var p1=K.head(T,T0,TT)+K.fields()+
+      K.h2('أهداف الاستقصاء العملي')+K.aim(AIMS)+
+      K.h2('مقدمة')+K.aim(INTRO)+
+      K.two(K.h2('ستحتاج إلى: المواد والأدوات')+K.ul('pr-ap',APP),K.h2('احتياطات الأمان والسلامة')+K.ul('pr-sf',SAFE),70)+
+      K.h2('التمهيد للاستقصاء')+PRE.map(function(x,i){ return K.q(x[0],x[1])+K.lines(T,[A_PRE[i]],2) }).join('');
+    var p2=K.head(T,'الطريقة',T1)+
+      K.h2('الطريقة')+K.ol(STEPS)+
+      two2(imp(IMP1),imp(IMP2))+
+      K.fig(shell('lab'),CAP);
+    var p3=K.head(T,'النتائج والتحليل',T1)+
+      K.h2('النتائج')+
+      keyBlank(T)+'<div class="pr-cap" style="text-align:center; margin-top:1mm">'+TCAP+'</div>'+
+      K.note(T,NOTE_A)+
+      K.h2('التحليل والاستنتاج والتقويم')+
+      K.q(1,AN1)+K.lines(T,[A_AN[0]],2)+
+      K.q(2,AN2)+K.lines(T,[A_AN[1]],3)+
+      K.h2('تأمّل')+
+      K.q(3,AN3)+K.lines(T,[A_AN[2]],3);
+    return K.pg(p1)+K.pg(p2)+K.pg(p3);
+  }
+
+  /* ===== B: the practical exam ===== */
+  function sheetB(T){
+    var p1=K.head(T,T0+' (اختبار عملي)',TT)+K.fields()+
+      K.h2('عن الاستقصاء')+K.aim(INTRO)+
+      K.h2('اكتب المواد والأدوات')+K.lines(T,APP,3)+
+      K.h2('اكتب احتياطات الأمان والسلامة')+K.lines(T,SAFE,2)+
+      K.h2('الرسم: سمِّ الأجزاء '+L('A')+' – '+L('H')+' من صدفة الرخويّ بطنيّ القدم')+K.fig(shell('tag'))+naming(T);
+    var p2=K.head(T,'الطريقة',T1+' (اختبار عملي)')+
+      K.h2('اكتب خطوات تنفيذ الاستقصاء')+K.lines(T,STEPS,10)+
+      K.h2('التمهيد للاستقصاء')+PRE.map(function(x,i){ return K.q(x[0],x[1])+K.lines(T,[A_PRE[i]],2) }).join('');
+    var p3=K.head(T,'النتائج والتحليل',T1+' (اختبار عملي)')+
+      K.h2('نتائج الدراسة (معطاة)')+
+      K.given('درس طالب خمسة أنواع من الرخويات بطنية القدم (أ، ب، ج، د، هـ) بالعدسة المكبّرة، وسجّل سماتها الظاهرة في الجدول الآتي:')+
+      K.tbl(T,['','رأس القوقعة','الحواف اللولبية','الحواف الطولية','الفتحة'],SPEC,'tx')+
+      K.q(1,'استخدم هذه السمات لتصميم مفتاح تشعيب ثنائي في الجدول أدناه، كما في الخطوتين '+L('2')+' و'+L('3')+' من الطريقة: اكتب السمة في كل خطوة وإلى أين يذهب مستخدم المفتاح عند «نعم» وعند «لا»، واكتب اسم النوع عندما يُفصل.')+
+      keyBlank(T,KEY)+
+      '<div class="pr-cap" style="text-align:center; margin-top:1mm">'+TCAP+'</div>'+
+      K.note(T,'السمات المعطاة من إعدادنا لغرض الاختبار (ليست من الكتاب)، وهذا مفتاح نموذجي واحد: يُقبل أي مفتاح آخر يفصل الأنواع الخمسة كلها بسمات من الجدول، ويحدّد كل نوع بوضوح. الصف الأول (اذهب إلى الرقم '+L('2')+' / '+L('3')+') مطبوع كما في الكتاب، فيكون الصف '+L('2')+' للمجموعة ذات القمّة الطويلة (أ، ب، ج) والصف '+L('3')+' للقصيرة (د، هـ).')+
+      K.h2('التحليل والاستنتاج والتقويم')+
+      K.q(2,AN1)+K.lines(T,[A_AN[0]],2)+
+      K.q(3,AN2)+K.lines(T,[A_AN[1]],2);
+    return K.pg(p1)+K.pg(p2)+K.pg(p3);
+  }
+  return [
+    {id:'prace41a', title:'الاستقصاء العملي ٤-١: ورقة التنفيذ (مفتاح التشعيب الثنائي)', s:sheetA(false), t:sheetA(true)},
+    {id:'prace41b', title:'الاستقصاء العملي ٤-١: اختبار عملي (الأدوات والخطوات يكتبها الطالب، والنتائج معطاة)', s:sheetB(false), t:sheetB(true)}
+  ];
+})();
 
 /* ---------- start ---------- */
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();

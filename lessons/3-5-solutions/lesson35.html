@@ -2936,7 +2936,7 @@ var BGIMG={"s_atom_bubbles": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD
    x, y are fractions of the stage; s scales the model; spin is radians per second. */
 var MOL3D=(function(){
   var EL={C:{r:.60,c:[118,132,158]},H:{r:.36,c:[244,247,252]},O:{r:.56,c:[240,72,64]},Br:{r:.76,c:[196,96,38]},N:{r:.56,c:[84,126,245]},Cl:{r:.68,c:[70,204,104]},M:{r:.62,c:[205,176,122]},E:{r:.17,c:[110,205,255]}};   /* M: a metal cation (bronze), E: a free electron */
-  if(document.documentElement.getAttribute('data-look')==='light') EL.H.c=[168,188,220];   /* light look: hydrogen a pale steel blue, so it does not melt into the pale ground */
+  if(document.documentElement.getAttribute('data-look')==='light') EL.H.c=[84,160,232];   /* light look: hydrogen a clear sky blue (it was a pale steel blue that melted into the pale ground, Dec 2026) */
   function add(a,b){return[a[0]+b[0],a[1]+b[1],a[2]+b[2]]}
   function sub(a,b){return[a[0]-b[0],a[1]-b[1],a[2]-b[2]]}
   function mul(a,k){return[a[0]*k,a[1]*k,a[2]*k]}
@@ -4589,10 +4589,10 @@ function remHTML(o){ return cardHTML('rem',o) }
 })();
 
 /* ---------- u4/pracsheet.js: building blocks of the printable PRACTICAL sheets (December 2026).
-   A lesson's src/practical.js calls  PRAC.kit({unit,unitName,lesson,lessonName})  and composes its sheets from the returned helpers; the sheets are handed to
+   A lesson's src/practical.js calls  PRAC.kit({unit,unitName,lesson,lessonName[,grade,subject]})  and composes its sheets from the returned helpers; the sheets are handed to
    u4/worksheet.js through  var WSEXTRA=[{id,title,s,t}]  (the «النشاط العملي» group of «أوراق الطلاب للطباعة»), student's copy (s) and teacher's copy (t, answers in green).
    Every helper takes T (true = teacher's copy) where an answer may appear. The styles are in u4/pracsheet.css (everything under .wsheet .wspr).
-   Lesson 3-5 has its own earlier copy of the same helpers (src/practical.js + practical.css); the look is the same. ---------- */
+   Used by the lessons 3-5 (activity 3-4), 4-2 and 4-3 (activities 4-1 to 4-3) and the environmental-science lesson e4-1 (grade and subject are passed to the kit; the defaults are grade 10 chemistry). ---------- */
 var PRAC=(function(){
   var INK='#14202b', GL='#eef4f8', ST='#8a96a0';
   function L(t){ return '<span class="pr-l">'+t+'</span>' }                 /* a left-to-right run: numbers, units, formulas */
@@ -4613,7 +4613,7 @@ var PRAC=(function(){
     function sub(t){ return '<div class="pr-sq">'+t+'</div>' }                  /* a lettered part of a question */
     function head(T,t1,t2){
       return '<div class="pr-top"><div><div class="pr-t1">'+t1+'</div><div class="pr-t2">'+t2+'</div></div>'+
-        '<div class="pr-meta">الصف العاشر · الكيمياء<br>الوحدة '+L(M.unit)+': '+M.unitName+'<br>الدرس '+L(M.lesson)+': '+M.lessonName+'</div></div>'+
+        '<div class="pr-meta">'+(M.grade||'الصف العاشر')+' · '+(M.subject||'الكيمياء')+'<br>الوحدة '+L(M.unit)+': '+M.unitName+'<br>الدرس '+L(M.lesson)+': '+M.lessonName+'</div></div>'+
         (T?'<div class="pr-badge">نسخة المعلم: الإجابات النموذجية بالأخضر</div>':'');
     }
     function fields(){ return '<div class="pr-fields"><span>الاسم: </span><span class="s">الصف / الشعبة: </span><span class="s">التاريخ: </span><span class="s">الدرجة: &nbsp;&nbsp;&nbsp;&nbsp;/</span></div>' }
