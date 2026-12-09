@@ -64,6 +64,11 @@
 .wsheet .wspr .pr-struct svg{display:block; width:100%; height:auto}
 .wsheet .wspr table.pr-rs.tx td{height:auto; min-height:9mm; font-weight:600; font-size:10pt; padding:1.2mm 2mm}
 .wsheet .wspr table.pr-rs.tx td.l{font-weight:800}
+/* the mark of a question on an exam sheet (the sheet itself is marked out of 10): a small pill at the end of the heading / question line */
+.wsheet .wspr .pr-mk{float:left; margin-inline-start:3mm; padding:0 3mm; border:1.5px solid #14202b; border-radius:10px; background:#fff; font-size:9pt; font-weight:800; line-height:5.2mm; white-space:nowrap}
+.wsheet .wspr .pr-q .pr-mk{float:none; margin-inline-start:auto; flex:none; align-self:flex-start; margin-top:.4mm}
+.wsheet .wspr .pr-gr{border:1.5px solid #14202b; border-radius:6px; padding:1mm; break-inside:avoid}
+.wsheet .wspr .pr-gr svg{display:block; width:100%; height:auto}
 @media print{
   .wsheet .wspr .pr-pg{margin:0; padding:0; border:0; break-after:page}
   .wsheet .wspr .pr-pg:last-child{break-after:auto}
