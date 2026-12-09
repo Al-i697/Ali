@@ -1665,6 +1665,77 @@ button.bot b{font-size:30px;font-family:var(--font-display);color:var(--gold)} b
 /* the page has NO margin of its own: with a margin the browser prints its own header and footer in it (the file's address, the date, the page number: the teacher's computer path ended up on the students' sheets). The margin is padding inside the sheet instead. */
 @page{size:A4; margin:0}
 
+/* printable practical sheets (u4/pracsheet.js; a lesson's src/practical.js lists them in u4/worksheet.js through WSEXTRA). Everything is scoped under .wspr so no other sheet changes. */
+.wsheet .wspr{font-family:Cairo,Tajawal,sans-serif; color:#14202b; font-size:11pt; line-height:1.5; direction:rtl; text-align:right}
+.wsheet .wspr *{box-sizing:border-box}
+.wsheet .wspr:not(:first-child){break-before:page}
+.wsheet .wspr .pr-pg{margin:0 0 18px; padding-bottom:14px; border-bottom:1.5px dashed #b9c4cb}
+.wsheet .wspr .pr-pg:last-child{border-bottom:0}
+.wsheet .wspr .pr-l{direction:ltr; unicode-bidi:isolate; display:inline-block}
+.wsheet .wspr .pr-ltr{direction:ltr; unicode-bidi:isolate; display:inline-block}
+.wsheet .wspr .pr-top{display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid #1b6a8a; padding-bottom:2mm}
+.wsheet .wspr .pr-t1{font-size:20pt; font-weight:800; color:#1b6a8a; line-height:1.25}
+.wsheet .wspr .pr-t2{font-size:12pt; font-weight:700}
+.wsheet .wspr .pr-meta{font-size:9.5pt; font-weight:600; color:#37464f; text-align:left; line-height:1.4}
+.wsheet .wspr .pr-badge{margin-top:1.5mm; font-size:10pt; font-weight:800; color:#0a6b2c}
+.wsheet .wspr .pr-fields{display:flex; gap:6mm; margin:3mm 0 1mm; font-weight:700; font-size:10.5pt}
+.wsheet .wspr .pr-fields span{flex:1; border-bottom:1.5px dotted #6b7780; white-space:nowrap}
+.wsheet .wspr .pr-fields span.s{flex:.6}
+.wsheet .wspr .pr-h{margin:2.6mm 0 1.2mm; padding:.4mm 3mm; background:#e8f1f6; border-inline-start:5px solid #1b6a8a; font-size:12pt; font-weight:800; break-after:avoid}
+.wsheet .wspr .pr-aim{border:1.5px solid #14202b; border-radius:8px; padding:2mm 4mm}
+.wsheet .wspr .pr-eq{direction:ltr; text-align:center; font-size:12.5pt; font-weight:700; margin-top:1mm}
+.wsheet .wspr .pr-giv{border:1.5px solid #14202b; border-radius:8px; padding:2mm 4mm; margin-bottom:2mm; font-size:10.5pt; line-height:1.5}
+.wsheet .wspr .pr-two{display:flex; gap:6mm; align-items:flex-start; break-inside:avoid}
+.wsheet .wspr .pr-two .pr-a{flex:1; min-width:0}
+.wsheet .wspr .pr-two .pr-b{width:52mm; flex:none}
+.wsheet .wspr ul.pr-ap{list-style:none; margin:0; padding:0; font-size:10pt; line-height:1.45}
+.wsheet .wspr ul.pr-ap li{margin-bottom:.6mm}
+.wsheet .wspr ul.pr-ap li:before{content:"☐"; margin-inline-end:2mm}
+.wsheet .wspr ul.pr-sf{margin:0; padding-inline-start:6mm; font-size:10pt; line-height:1.45}
+.wsheet .wspr ol.pr-st{margin:0; padding:0; list-style:none; counter-reset:s; font-size:10pt; line-height:1.42}
+.wsheet .wspr ol.pr-st li{counter-increment:s; display:flex; gap:2.5mm; margin:.8mm 0; break-inside:avoid}
+.wsheet .wspr ol.pr-st li:before{content:counter(s); flex:none; width:6mm; height:6mm; line-height:6mm; text-align:center; border:1.5px solid #14202b; border-radius:50%; font-weight:800; font-size:9.5pt; margin-top:.6mm}
+.wsheet .wspr .pr-fig{border:1.5px solid #b9c4cb; border-radius:8px; padding:1.5mm; text-align:center}
+.wsheet .wspr .pr-fig svg{display:block; margin:0 auto; max-width:100%}
+.wsheet .wspr .pr-cap{font-size:9.5pt; font-weight:700; margin-top:.5mm}
+.wsheet .wspr .pr-nm{display:flex; gap:2mm; align-items:flex-end; font-size:9pt; font-weight:700; margin-top:1mm; min-height:5.5mm}
+.wsheet .wspr .pr-nm b{flex:none; width:5mm; height:5mm; line-height:4.4mm; text-align:center; border:1.5px solid #14202b; border-radius:50%; font-size:8.5pt}
+.wsheet .wspr .pr-nm span{flex:1; border-bottom:1.5px dotted #6b7780; min-height:5.5mm; line-height:1.25}
+.wsheet .wspr .pr-ln{border-bottom:1.5px dotted #6b7780; min-height:6.6mm; font-size:10pt; line-height:1.4; padding-top:.4mm; break-inside:avoid}
+.wsheet .wspr .pr-ln.kl{min-height:0}
+.wsheet .wspr table.pr-rs{width:100%; border-collapse:collapse; font-size:10.5pt; font-weight:700; break-inside:avoid}
+.wsheet .wspr table.pr-rs th,.wsheet .wspr table.pr-rs td{border:1.5px solid #14202b; padding:1mm 2mm; text-align:center}
+.wsheet .wspr table.pr-rs th{background:#e8f1f6; font-weight:800}
+.wsheet .wspr table.pr-rs td{height:10.5mm}
+.wsheet .wspr table.pr-rs td.l{background:#f6f9fb; font-weight:800}
+.wsheet .wspr table.pr-rs,.wsheet .wspr table.pr-rs *{color:#14202b!important}   /* the lesson's own table colours are for the dark screen */
+.wsheet .wspr table.pr-rs .pr-key,.wsheet .wspr table.pr-rs .pr-key *{color:#0a6b2c!important}
+.wsheet .wspr .pr-row{display:flex; gap:3mm; align-items:flex-end; margin:2mm 0; font-weight:700; font-size:10.5pt; flex-wrap:wrap}
+.wsheet .wspr .pr-f{flex:1; min-width:24mm; border-bottom:1.5px dotted #6b7780; min-height:6mm; text-align:center}
+.wsheet .wspr .pr-f.sm{flex:.5}
+.wsheet .wspr .pr-q{margin:2.2mm 0 1mm; font-size:11pt; font-weight:800; display:flex; gap:2.5mm; break-after:avoid}
+.wsheet .wspr .pr-q i{font-style:normal; flex:none; min-width:6.5mm; height:6.5mm; line-height:6.5mm; padding:0 1.2mm; text-align:center; border:1.5px solid #14202b; border-radius:3.3mm; font-size:9.5pt}
+.wsheet .wspr .pr-work{border:1.5px solid #14202b; border-radius:8px; min-height:80mm; padding:1.5mm 3mm; font-size:10pt; font-weight:600; color:#6b7780}
+.wsheet .wspr .pr-work.sm{min-height:40mm}
+.wsheet .wspr .pr-ans{display:flex; align-items:flex-end; gap:3mm; margin-top:2mm; font-weight:800; font-size:11pt}
+.wsheet .wspr .pr-ans .pr-f{flex:none; width:46mm; border-bottom:2px solid #14202b; min-height:7mm}
+.wsheet .wspr .pr-note{margin:1mm 0; font-size:9.5pt}
+.wsheet .wspr .pr-key,.wsheet .wspr .pr-key *{color:#0a6b2c; font-weight:700}
+.wsheet .wspr .pr-fl{direction:ltr; text-align:center; font-size:10.5pt}
+.wsheet .wspr .pr-sq{margin:1.2mm 0 .6mm; padding-inline-start:9mm; font-size:10.5pt; font-weight:700; break-after:avoid}
+.wsheet .wspr .pr-sub{margin:.6mm 0 0; padding-inline-start:3mm; font-size:9.5pt; line-height:1.35}
+.wsheet .wspr .pr-tn{margin:2mm 0; padding:1.5mm 3mm; border:1.5px solid #0a6b2c; border-radius:8px; background:#f1faf4; font-size:9.5pt; line-height:1.45; color:#0a6b2c; font-weight:600; break-inside:avoid}
+.wsheet .wspr .pr-tn *{color:#0a6b2c}
+.wsheet .wspr .pr-sk{margin:0; padding-inline-start:6mm; font-size:9.5pt; line-height:1.4; color:#1b6a8a; font-weight:600}
+.wsheet .wspr .pr-struct{border:1.5px solid #14202b; border-radius:8px; min-height:42mm; padding:1.5mm 3mm}
+.wsheet .wspr .pr-struct svg{display:block; width:100%; height:auto}
+.wsheet .wspr table.pr-rs.tx td{height:auto; min-height:9mm; font-weight:600; font-size:10pt; padding:1.2mm 2mm}
+.wsheet .wspr table.pr-rs.tx td.l{font-weight:800}
+@media print{
+  .wsheet .wspr .pr-pg{margin:0; padding:0; border:0; break-after:page}
+  .wsheet .wspr .pr-pg:last-child{break-after:auto}
+}
+
 /* ===== teacher tools (u4/tools.js): dock, drawing layer, laser pointer, timer, blank screen ===== */
 .view{position:relative}
 .tcv{position:absolute; left:0; top:0; width:1280px; height:720px; z-index:50; pointer-events:none; touch-action:none}
@@ -4230,6 +4301,62 @@ function remHTML(o){ return cardHTML('rem',o) }
   window.WORKSHEET={open:open,close:close,collect:collect,block:block,sheet:sheetHTML,setMode:function(m){MODE=m},select:function(f){ SEL={}; collect().forEach(function(x){ SEL[x.id]=!!f(x) }) }};
 })();
 
+/* ---------- u4/pracsheet.js: building blocks of the printable PRACTICAL sheets (December 2026).
+   A lesson's src/practical.js calls  PRAC.kit({unit,unitName,lesson,lessonName})  and composes its sheets from the returned helpers; the sheets are handed to
+   u4/worksheet.js through  var WSEXTRA=[{id,title,s,t}]  (the «النشاط العملي» group of «أوراق الطلاب للطباعة»), student's copy (s) and teacher's copy (t, answers in green).
+   Every helper takes T (true = teacher's copy) where an answer may appear. The styles are in u4/pracsheet.css (everything under .wsheet .wspr).
+   Lesson 3-5 has its own earlier copy of the same helpers (src/practical.js + practical.css); the look is the same. ---------- */
+var PRAC=(function(){
+  var INK='#14202b', GL='#eef4f8', ST='#8a96a0';
+  function L(t){ return '<span class="pr-l">'+t+'</span>' }                 /* a left-to-right run: numbers, units, formulas */
+  function key(T,txt){ return T?'<span class="pr-key">'+txt+'</span>':'' }   /* an answer: only on the teacher's copy */
+  function tag(c,cx,cy,x1,y1,x2,y2){                                          /* a circled letter with its leader line, for labelling a drawing */
+    return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+INK+'" stroke-width="2"/><circle cx="'+cx+'" cy="'+cy+'" r="15" fill="#fff" stroke="'+INK+'" stroke-width="2.4"/><text x="'+cx+'" y="'+(cy+6)+'" text-anchor="middle" font-size="18" font-weight="800" fill="'+INK+'">'+c+'</text>';
+  }
+  /* a glass tube drawn along a path (a white core inside a dark wall) */
+  function glass(d,w){ w=w||8; return '<path d="'+d+'" fill="none" stroke="'+INK+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d+'" fill="none" stroke="#fff" stroke-width="'+(w-4)+'" stroke-linecap="round" stroke-linejoin="round"/>' }
+
+  function kit(M){
+    function ln(T,txt){ return '<div class="pr-ln'+(T&&txt?' kl':'')+'">'+(T&&txt?'<span class="pr-key">'+txt+'</span>':'')+'</div>' }   /* a writing line; the teacher's copy writes the answer on it */
+    function lines(T,arr,n){ var h='',i; if(T&&arr) n=arr.length; for(i=0;i<n;i++) h+=ln(T,arr&&arr[i]); return h }   /* n blank lines; the teacher's copy has just the lines of the answer */
+    function fl(t){ return '<div class="pr-fl">'+t+'</div>' }                  /* a centred left-to-right line (an equation, a calculation) */
+    function inl(T,txt){ return '<span class="pr-f">'+key(T,txt)+'</span>' }   /* an inline blank */
+    function h2(t){ return '<h4 class="pr-h">'+t+'</h4>' }
+    function q(n,t){ return '<div class="pr-q"><i>'+n+'</i><span>'+t+'</span></div>' }
+    function sub(t){ return '<div class="pr-sq">'+t+'</div>' }                  /* a lettered part of a question */
+    function head(T,t1,t2){
+      return '<div class="pr-top"><div><div class="pr-t1">'+t1+'</div><div class="pr-t2">'+t2+'</div></div>'+
+        '<div class="pr-meta">الصف العاشر · الكيمياء<br>الوحدة '+L(M.unit)+': '+M.unitName+'<br>الدرس '+L(M.lesson)+': '+M.lessonName+'</div></div>'+
+        (T?'<div class="pr-badge">نسخة المعلم: الإجابات النموذجية بالأخضر</div>':'');
+    }
+    function fields(){ return '<div class="pr-fields"><span>الاسم: </span><span class="s">الصف / الشعبة: </span><span class="s">التاريخ: </span><span class="s">الدرجة: &nbsp;&nbsp;&nbsp;&nbsp;/</span></div>' }
+    function pg(h){ return '<div class="pr-pg">'+h+'</div>' }
+    function ul(cls,arr){ return '<ul class="'+cls+'">'+arr.map(function(a){ return '<li>'+a+'</li>' }).join('')+'</ul>' }
+    function ol(arr){ return '<ol class="pr-st">'+arr.map(function(a){ return '<li><span>'+a+'</span></li>' }).join('')+'</ol>' }
+    function two(a,b,w){ return '<div class="pr-two"><div class="pr-a">'+a+'</div><div class="pr-b"'+(w?' style="width:'+w+'mm"':'')+'>'+b+'</div></div>' }
+    function fig(svg,cap){ return '<div class="pr-fig">'+svg+(cap?'<div class="pr-cap">'+cap+'</div>':'')+'</div>' }
+    /* naming lines under a labelled drawing: tags = ['A','B',...], names = the teacher's answers */
+    function nm(T,tags,names){ return tags.map(function(c,i){ return '<div class="pr-nm"><b>'+c+'</b><span>'+key(T,names[i])+'</span></div>' }).join('') }
+    /* a results table. heads: column titles; rows: arrays of cells. A cell is a string (printed on both copies), {k:'..'} (an answer: teacher's copy only) or {} (an empty cell).
+       The first column is the row label (grey). */
+    function tbl(T,heads,rows,cls){
+      return '<table class="pr-rs'+(cls?' '+cls:'')+'"><thead><tr>'+heads.map(function(h){ return '<th>'+h+'</th>' }).join('')+'</tr></thead><tbody>'+
+        rows.map(function(r){ return '<tr>'+r.map(function(c,i){
+          var v=(c&&typeof c==='object')?(c.k!=null?key(T,c.k):''):c;
+          return '<td'+(i===0?' class="l"':'')+'>'+v+'</td>' }).join('')+'</tr>' }).join('')+'</tbody></table>';
+    }
+    function given(t){ return '<div class="pr-giv">'+t+'</div>' }              /* the box that introduces the given results of an exam sheet */
+    function aim(t){ return '<div class="pr-aim">'+t+'</div>' }
+    function row(){ return '<div class="pr-row">'+[].slice.call(arguments).join('')+'</div>' }
+    function ans(T,label,k,unit){ return '<div class="pr-ans"><span>'+label+'</span><span class="pr-f">'+key(T,k)+'</span>'+(unit||'')+'</div>' }
+    function work(T,keyHTML,cls,empty){ return '<div class="pr-work'+(cls?' '+cls:'')+'">'+(T?'<div class="pr-key">'+keyHTML+'</div>':(empty||'')) +'</div>' }
+    function note(T,t){ return T?'<div class="pr-note"><span class="pr-key">'+t+'</span></div>':'' }       /* a note to the teacher */
+    function tnote(T,t){ return T?'<div class="pr-tn">'+t+'</div>':'' }                                      /* a boxed note to the teacher (for example how to prepare a material) */
+    return {L:L,key:key,ln:ln,lines:lines,fl:fl,inl:inl,h2:h2,q:q,sub:sub,head:head,fields:fields,pg:pg,ul:ul,ol:ol,two:two,fig:fig,nm:nm,tbl:tbl,given:given,aim:aim,row:row,ans:ans,work:work,note:note,tnote:tnote};
+  }
+  return {INK:INK,GL:GL,ST:ST,L:L,key:key,tag:tag,glass:glass,kit:kit};
+})();
+
 /* ---------- teacher tools in the player (teacher's request, November 2026): pen, highlighter, eraser, laser pointer, timer, blank screen.
    The «أدوات» button in the top bar opens a small dock on the left edge of the slide; every tool also has a key (physical keys, so the Arabic layout works too):
      P pen · H highlighter · E eraser · L laser · T timer · B blank screen · C clear the slide's drawing · Ctrl+Z undo · Esc leave the tool
@@ -5078,6 +5205,135 @@ ticketSlide({id:'ex43',ch:7,title:'تمرين ٤-٣: الهيدروكربونا�
   ];
   ticketSlide({cls:'tightq',id:'past2',ch:7,title:'أسئلة امتحانات: الألكينات',tag:'امتحانات سابقة',items:q,
    note:'<ul><li>٢٠٢٢/٢٠٢٣ الدور الأول (المسائية) س١٥ و١٦: إيثين وصيغته؛ لأنه يحتوي على رابطة ثنائية ويمكن أن تنكسر؛ إماهة (C₂H₄ + H₂O)، هدرجة (C₂H₄ + H₂).</li><li>٢٠٢٢/٢٠٢٣ الدور الثاني س١٦ (أ): العبارة التي لا تنطبق «يحتوي على روابط تساهمية أحادية فقط»؛ ٢٠٢٣/٢٠٢٤ الدور الثاني س٣٣ (٢ درجة): (أ) برتقالي ← بيوتان، (ب) عديم اللون ← بيوتين.</li><li>أعدت صياغة الخيارات للتفاعل الصفي؛ الأسئلة منسوبة إلى سنة الامتحان والدور فقط.</li></ul>'});
+})();
+
+/* ---------- Printable practical sheets for activity 4-1 (the bromine-water test for unsaturation), teacher's request, December 2026.
+   Not slides: they are listed by u4/worksheet.js (the «النشاط العملي» group of «أوراق الطلاب للطباعة») through  var WSEXTRA  and printed as A4 pages, student's copy and teacher's copy (answers in green).
+   Built with the shared helpers of u4/pracsheet.js (PRAC.kit). Two sheets:
+     prac41a  ورقة التنفيذ: everything is written for the student (about the activity, apparatus, safety, steps); the student labels the apparatus, records his own observations and answers the book's questions.
+     prac41b  الاختبار العملي: like a practical exam. The student writes the apparatus, the safety precautions and the steps himself; the observations are given and he answers the book's questions from them.
+   Wording: the activity text, the materials, the safety points, the steps and the questions are the student book's own (unit 4, p89); the answers are the teacher's guide's (p82-83).
+   The book does not say which liquid is sample A, B, C or D: the exam sheet takes the order of the book's list of materials (A cyclohexane, B cyclohexene, C hexane, D hexene) - an assumption of this sheet, written on it.
+   The given observations of the exam sheet are the textbook outcome (alkanes leave the colour, alkenes remove it), not measurements.
+   Styles: _core/u4/pracsheet.css. ---------- */
+var WSEXTRA=(function(){
+  var K=PRAC.kit({unit:'4',unitName:'مدخل إلى الكيمياء العضوية',lesson:'4-2',lessonName:'الألكينات وتفاعلات الإضافة'});
+  var L=K.L, INK=PRAC.INK, GL=PRAC.GL, ST=PRAC.ST, key=K.key;
+  var T0='النشاط العملي '+L('4-1'), TT='اختبار تحديد الهيدروكربونات غير المُشبَعة', T1=T0+': '+TT;
+
+  /* ---- the printed text of the book (student book p89) ---- */
+  var INTRO='يقارن هذا النشاط تفاعُل عدة ألكانات وألكينات سائلة مع ماء البروم. ويتمّ إثبات اختبار تحديد الهيدروكربونات غير المُشبَعة (اختبار اللاتشبُّع للهيدروكربونات).';
+  var APP=['أنابيب اختبار وحامل أنابيب اختبار','سدادات مطاطية تناسب أنابيب الاختبار','هكسان حلقي','هكسين حلقي','هكسان','هكسين','محلول ماء البروم ('+L('0.002 mol/L')+')'];
+  var SAFE=['ضع النظّارة الواقية لحماية عينَيك.','ارتدِ معطف المُختبر.','البسِ القفّازَين الواقيَين عند الضرورة، أثناء إجراء هذه التجربة.','اغسل يدَيك جيدًا عند انتهاء التجربة.','الهيدروكربونات قابلة للاشتعال، تجنَّب اللهب المكشوف.','ماء البروم مادة ضارّة ومُهيِّجة. لذا، تجنّب ملامسته للجلد ولا تتنشّق البخار. وإذا انسكب منه على يدَيك، اغسلهما على الفور.','الهكسان الحلقي، الهكسين الحلقي، الهكسان، الهكسين، كلّها مواد سريعة الاشتعال.'];
+  var STEPS=['أنشئ جدول بيانات مناسبًا لتسجِّل فيه ملاحظاتك بدقّة.',
+    'ضع عنوانًا لكل عيّنة من عيّنات الهيدروكربونات السائلة الأربع على النحو الآتي: '+L('A، B، C، D')+'.',
+    'ضع حوالي '+L('4 mL')+' من ماء البروم في أنبوبة اختبار، وأضف إليه '+L('1 mL')+' من أحد الهيدروكربونات السائلة. أغلق أنبوبة الاختبار بسدادة مطاطية، ورجّها بلطف لمدة دقيقة تقريبًا. لاحظ أي تغيير يحدث وسجّل ملاحظاتك في جدولك.'];
+  var Q1='استخلص النتائج من جدول بياناتك واشرح الاختلافات التي لاحظتها في النشاط الكيميائي.';
+  var Q2='حدِّد السلسلتَين المُتجانِستَين المختلفتَين اللتَين ينتمي إليهما كلا الهكسان والهكسين.';
+  var Q3='يحتوي كل من الهكسان والهكسين على ستّ ذرّات من الكربون. توقَّع الصيغة الجُزيئية لكلا الهيدروكربونين.';
+  var Q4='بالنسبة لتفاعُل الهكسين مع البروم:', Q4A='اكتب المعادلة اللفظية.', Q4B='اكتب المعادلة الرمزية الموزونة، مستخدمًا الصيَغ الجُزيئية.', Q4C='ارسم الصيغة البنائية للمادة الناتجة.';
+
+  /* ---- the teacher's guide's answers (p82-83) ---- */
+  var A1='الهكسان والهكسان الحلقي لا يغيّران لون ماء البروم؛ ممّا يعني أنهما من الهيدروكربونات المُشبَعة؛ بينما يغيّر الهكسين والهكسين الحلقي لون ماء البروم ممّا يعني أنهما من الهيدروكربونات غير المُشبَعة. يحتوي كلّ من الهكسين والهكسين الحلقي على رابطة ثنائية تسمح بإضافة ذرّات البروم إلى تركيبهما البنائي، في حين أن الهكسان والهكسان الحلقي يمتلكان فقط روابط أحادية، وبالتالي لا يمكنهما إضافة أي ذرّات أخرى إلى تركيبهما البنائي.';
+  var A2='ينتمي الهكسان إلى عائلة الألكانات، والهكسين إلى عائلة الألكينات.';
+  var A4A='هكسين + بروم ← '+L('1،2')+'-ثنائي برومو هكسان';
+  var A4B=L('C<sub>6</sub>H<sub>12</sub> + Br<sub>2</sub> → C<sub>6</sub>H<sub>12</sub>Br<sub>2</sub>');
+  var ORDER='A هكسان حلقي، B هكسين حلقي، C هكسان، D هكسين';
+
+  /* ---- drawings ---- */
+  /* one stoppered test tube with bromine water and the liquid hydrocarbon on top, in a rack; tags 1-4 (numbers, because A-D are the samples) */
+  var TUBE='<svg viewBox="0 0 300 330" width="100%" style="max-height:60mm" aria-hidden="true"><defs><clipPath id="p41c"><path d="M122 62V250a28 28 0 0 0 56 0V62Z"/></clipPath></defs>'+
+    '<rect x="40" y="300" width="220" height="12" rx="4" fill="'+ST+'"/><rect x="48" y="176" width="12" height="126" rx="3" fill="'+ST+'"/><rect x="240" y="176" width="12" height="126" rx="3" fill="'+ST+'"/><rect x="48" y="170" width="204" height="12" rx="3" fill="'+ST+'"/>'+
+    '<g clip-path="url(#p41c)"><rect x="118" y="132" width="64" height="170" fill="#E8751A"/><rect x="118" y="100" width="64" height="32" fill="#f6e9a6"/><rect x="118" y="62" width="64" height="38" fill="'+GL+'"/></g>'+
+    '<path d="M120 60V250a30 30 0 0 0 60 0V60" fill="none" stroke="'+INK+'" stroke-width="3.2" stroke-linecap="round"/>'+
+    '<path d="M112 42H188L182 70H118Z" fill="#8a5a3a" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>'+
+    PRAC.tag('1',48,120,63,120,119,120)+PRAC.tag('2',252,44,237,46,190,52)+PRAC.tag('3',252,226,237,226,176,226)+PRAC.tag('4',252,116,237,116,178,116)+'</svg>';
+  var TUBEN=['أنبوبة اختبار','سدادة مطاطية','ماء البروم','الهيدروكربون السائل (طبقة فوق ماء البروم)'];
+  /* the four tubes after shaking: A and C keep the orange colour, B and D are colourless (given on the exam sheet) */
+  function rack(){
+    var xs=[56,160,264,368], cols=['#E8751A','#f3f8fb','#E8751A','#f3f8fb'], nmz=['A','B','C','D'], h='<svg viewBox="0 0 424 196" width="100%" style="max-height:34mm" aria-hidden="true">';
+    xs.forEach(function(x,i){
+      h+='<defs><clipPath id="r41'+i+'"><path d="M'+(x-22)+' 34V132a22 22 0 0 0 44 0V34Z"/></clipPath></defs>'+
+        '<g clip-path="url(#r41'+i+')"><rect x="'+(x-24)+'" y="78" width="48" height="90" fill="'+cols[i]+'"/><rect x="'+(x-24)+'" y="58" width="48" height="20" fill="#f6e9a6"/></g>'+
+        '<path d="M'+(x-24)+' 32V132a24 24 0 0 0 48 0V32" fill="none" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/>'+
+        '<path d="M'+(x-28)+' 16H'+(x+28)+'L'+(x+24)+' 38H'+(x-24)+'Z" fill="#8a5a3a" stroke="'+INK+'" stroke-width="2.6" stroke-linejoin="round"/>'+
+        '<text x="'+x+'" y="188" text-anchor="middle" font-size="22" font-weight="800" fill="'+INK+'">'+nmz[i]+'</text>';
+    });
+    return h+'</svg>';
+  }
+  /* the answer to question 4(c): the structural formulae of hexene + bromine -> 1,2-dibromohexane (as in the teacher's guide p83) */
+  function struct(){
+    var S=38, Y=62, o='';
+    function C(x,y){ return '<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="16" font-weight="700" fill="'+INK+'">C</text>' }
+    function A(x,y,t){ return '<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="15" font-weight="700" fill="'+INK+'">'+t+'</text>' }
+    function bd(x1,y1,x2,y2){ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+INK+'" stroke-width="1.8"/>' }
+    function mol(x0,topX,dbl){
+      var s='', i, x;
+      for(i=0;i<6;i++){ x=x0+i*S; s+=C(x,Y);
+        if(i<5){ if(i===4&&dbl){ s+=bd(x+11,Y-2.6,x+S-11,Y-2.6)+bd(x+11,Y+2.6,x+S-11,Y+2.6) } else s+=bd(x+11,Y,x+S-11,Y) }
+        var t=topX[i]; if(t){ s+=bd(x,Y-11,x,Y-26)+A(x,Y-34,t) }
+        s+=bd(x,Y+11,x,Y+26)+A(x,Y+36,'H'); }
+      s+=bd(x0-11,Y,x0-23,Y)+A(x0-31,Y,'H')+bd(x0+5*S+11,Y,x0+5*S+23,Y)+A(x0+5*S+31,Y,'H');
+      return s;
+    }
+    o+=mol(40,['H','H','H','H',0,0],true);
+    o+='<text x="288" y="'+(Y+6)+'" text-anchor="middle" font-size="22" font-weight="800" fill="'+INK+'">+</text>'+A(322,Y,'Br')+bd(335,Y,357,Y)+A(370,Y,'Br');
+    o+='<line x1="396" y1="'+Y+'" x2="452" y2="'+Y+'" stroke="'+INK+'" stroke-width="2.4"/><path d="M452 '+(Y-6)+'L464 '+Y+'L452 '+(Y+6)+'Z" fill="'+INK+'"/>';
+    o+=mol(520,['H','H','H','H','Br','Br'],false);
+    return '<svg viewBox="0 0 775 118" aria-hidden="true">'+o+'</svg>';
+  }
+
+  /* ===== A: the performing sheet ===== */
+  function sheetA(T){
+    var p1=K.head(T,T0,TT)+K.fields()+
+      K.h2('عن النشاط')+K.aim(INTRO)+
+      K.two(K.h2('المواد والأدوات والأجهزة')+K.ul('pr-ap',APP),K.fig(TUBE,'أنبوبة الاختبار بعد إضافة الهيدروكربون')+K.nm(T,['1','2','3','4'],TUBEN),58)+
+      K.h2('احتياطات الأمن والسلامة')+K.ul('pr-sf',SAFE)+
+      K.h2('الطريقة')+K.ol(STEPS);
+    var names=['هكسان حلقي','هكسين حلقي','هكسان','هكسين'], res=['لم يتغيّر (برتقالي–بني)','زال اللون (عديم اللون)','لم يتغيّر (برتقالي–بني)','زال اللون (عديم اللون)'], cls=['مشبع','غير مشبع','مشبع','غير مشبع'];
+    var p2=K.head(T,'الملاحظات والأسئلة',T1)+
+      K.h2('جدول البيانات')+
+      K.tbl(T,['العيّنة','الهيدروكربون','لون ماء البروم قبل إضافة العيّنة','لون ماء البروم بعد الرجّ','التصنيف (مشبع / غير مشبع)'],
+        ['A','B','C','D'].map(function(c,i){ return [c,{k:names[i]},{k:'برتقالي–بني'},{k:res[i]},{k:cls[i]}] }),'tx')+
+      K.note(T,'الجدول يملؤه الطالب بما يلاحظه. الأجوبة المكتوبة تفترض ترتيب العيّنات كما في قائمة المواد في الكتاب ('+ORDER+')؛ وإن رتّبتها بغير ذلك فبدّل الحروف.')+
+      K.h2('الأسئلة')+
+      K.q(1,Q1)+K.lines(T,[A1],4)+
+      K.q(2,Q2)+K.lines(T,[A2],2)+
+      K.q(3,Q3)+K.row('<span>الهكسان:</span>',K.inl(T,L('C<sub>6</sub>H<sub>14</sub>')),'<span>والهكسين:</span>',K.inl(T,L('C<sub>6</sub>H<sub>12</sub>')))+
+      K.q(4,Q4)+
+      K.sub('<b>أ.</b> '+Q4A)+K.lines(T,[A4A],1)+
+      K.sub('<b>ب.</b> '+Q4B)+K.lines(T,[A4B],1)+
+      K.sub('<b>ج.</b> '+Q4C)+'<div class="pr-struct">'+(T?'<div class="pr-key">'+struct()+'</div>':'')+'</div>';
+    return K.pg(p1)+K.pg(p2);
+  }
+
+  /* ===== B: the practical exam ===== */
+  function sheetB(T){
+    var p1=K.head(T,T0+' (اختبار عملي)',TT)+K.fields()+
+      K.h2('عن النشاط')+K.aim(INTRO)+
+      K.two(K.h2('اكتب المواد والأدوات والأجهزة')+K.lines(T,APP,8),K.fig(TUBE,'سمِّ الأجزاء: '+L('1')+' – '+L('4'))+K.nm(T,['1','2','3','4'],TUBEN),58)+
+      K.h2('اكتب احتياطات الأمن والسلامة')+K.lines(T,SAFE,7)+
+      K.h2('اكتب خطوات تنفيذ التجربة')+K.lines(T,STEPS,6);
+    var names=['هكسان حلقي','هكسين حلقي','هكسان','هكسين'], res=['برتقالي–بني (لم يتغيّر)','عديم اللون','برتقالي–بني (لم يتغيّر)','عديم اللون'];
+    var p2=K.head(T,'النتائج والتحليل',T1)+
+      K.h2('نتائج الاستقصاء (معطاة)')+
+      K.given('أُضيف '+L('1 mL')+' من كلٍّ من الهيدروكربونات السائلة الأربعة ('+L('A، B، C، D')+') إلى '+L('4 mL')+' من ماء البروم ('+L('0.002 mol/L')+') لونه برتقالي–بني، وأُغلقت الأنبوبة بسدادة مطاطية ورُجّت بلطف لمدة دقيقة تقريبًا. هذه هي الأنابيب الأربعة بعد الرجّ، وهذه ملاحظاتها:')+
+      K.two(K.tbl(T,['العيّنة','الهيدروكربون','لون ماء البروم بعد الرجّ'],['A','B','C','D'].map(function(c,i){ return [c,names[i],res[i]] }),'tx')+
+        '<div class="pr-note">ترتيب العيّنات ('+L('A–D')+') في هذه الورقة حسب قائمة المواد في الكتاب.</div>',K.fig(rack()),78)+
+      K.h2('الأسئلة')+
+      K.q(1,Q1)+K.lines(T,[A1],3)+
+      K.q(2,Q2)+K.lines(T,[A2],2)+
+      K.q(3,Q3)+K.row('<span>الهكسان:</span>',K.inl(T,L('C<sub>6</sub>H<sub>14</sub>')),'<span>والهكسين:</span>',K.inl(T,L('C<sub>6</sub>H<sub>12</sub>')))+
+      K.q(4,Q4)+
+      K.sub('<b>أ.</b> '+Q4A)+K.lines(T,[A4A],1)+
+      K.sub('<b>ب.</b> '+Q4B)+K.lines(T,[A4B],1)+
+      K.sub('<b>ج.</b> '+Q4C)+'<div class="pr-struct">'+(T?'<div class="pr-key">'+struct()+'</div>':'')+'</div>';
+    return K.pg(p1)+K.pg(p2);
+  }
+  return [
+    {id:'prac41a', title:'النشاط العملي ٤-١: ورقة التنفيذ (التجربة والنتائج)', s:sheetA(false), t:sheetA(true)},
+    {id:'prac41b', title:'النشاط العملي ٤-١: اختبار عملي (الأدوات والخطوات يكتبها الطالب، والنتائج معطاة)', s:sheetB(false), t:sheetB(true)}
+  ];
 })();
 
 /* ---------- final ticket, summary and homework, then start ---------- */

@@ -1640,6 +1640,12 @@ button.bot b{font-size:30px;font-family:var(--font-display);color:var(--gold)} b
 .wsheet .wsbody .wsc.ok{color:#0a6b2c!important}
 /* the teacher's credit: the last line of the sheet on the screen */
 .wsheet .wscr{margin-top:18px; padding-top:7px; border-top:1.5px solid #9aa7b0; text-align:center; white-space:pre; font:700 14px Cairo,Tajawal,sans-serif; color:#37464f}
+/* an editable practical sheet (WSEXTRA): a bar above it on the screen only */
+.wsheet .wsedbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 8px; padding:6px 10px; border:1.5px dashed #1b6a8a; border-radius:8px; background:#f2f8fb; font:600 14px Cairo,Tajawal,sans-serif; color:#1b6a8a}
+.wsheet .wsedbar .wsrst{margin-inline-start:auto; height:30px; padding:0 14px; border-radius:15px; border:1.5px solid #1b6a8a; background:#fff; color:#1b6a8a; font:700 14px Cairo,Tajawal,sans-serif; cursor:pointer}
+.wsheet .wspr .pr-body{outline:none; border-radius:4px}
+.wsheet .wspr .pr-body:hover{box-shadow:0 0 0 2px #cfe3ec}
+.wsheet .wspr .pr-body:focus{box-shadow:0 0 0 2px #7fb5cc}
 @media (max-width:760px){ .wsheet .wsbox{padding:16px 14px} }
 @media print{
   /* on paper the credit sits at the foot of every page */
@@ -1650,10 +1656,83 @@ button.bot b{font-size:30px;font-family:var(--font-display);color:var(--gold)} b
   html.ws-open .wsov .wsbar{display:none}
   html.ws-open .wsheet{width:100%; box-shadow:none; border-radius:0}
   html.ws-open .wsheet .wsbox{padding:10mm 10mm 17mm; -webkit-box-decoration-break:clone; box-decoration-break:clone}   /* the page margin lives here (the padding repeats on every page; the foot band is kept free for the credit) */
+  .wsheet .wsedbar{display:none}
+  .wsheet .wspr .pr-body{box-shadow:none!important}
   .wsheet *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
 }
 /* the page has NO margin of its own: with a margin the browser prints its own header and footer in it (the file's address, the date, the page number: the teacher's computer path ended up on the students' sheets). The margin is padding inside the sheet instead. */
 @page{size:A4; margin:0}
+
+/* printable practical sheets (u4/pracsheet.js; a lesson's src/practical.js lists them in u4/worksheet.js through WSEXTRA). Everything is scoped under .wspr so no other sheet changes. */
+.wsheet .wspr{font-family:Cairo,Tajawal,sans-serif; color:#14202b; font-size:11pt; line-height:1.5; direction:rtl; text-align:right}
+.wsheet .wspr *{box-sizing:border-box}
+.wsheet .wspr:not(:first-child){break-before:page}
+.wsheet .wspr .pr-pg{margin:0 0 18px; padding-bottom:14px; border-bottom:1.5px dashed #b9c4cb}
+.wsheet .wspr .pr-pg:last-child{border-bottom:0}
+.wsheet .wspr .pr-l{direction:ltr; unicode-bidi:isolate; display:inline-block}
+.wsheet .wspr .pr-ltr{direction:ltr; unicode-bidi:isolate; display:inline-block}
+.wsheet .wspr .pr-top{display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid #1b6a8a; padding-bottom:2mm}
+.wsheet .wspr .pr-t1{font-size:20pt; font-weight:800; color:#1b6a8a; line-height:1.25}
+.wsheet .wspr .pr-t2{font-size:12pt; font-weight:700}
+.wsheet .wspr .pr-meta{font-size:9.5pt; font-weight:600; color:#37464f; text-align:left; line-height:1.4}
+.wsheet .wspr .pr-badge{margin-top:1.5mm; font-size:10pt; font-weight:800; color:#0a6b2c}
+.wsheet .wspr .pr-fields{display:flex; gap:6mm; margin:3mm 0 1mm; font-weight:700; font-size:10.5pt}
+.wsheet .wspr .pr-fields span{flex:1; border-bottom:1.5px dotted #6b7780; white-space:nowrap}
+.wsheet .wspr .pr-fields span.s{flex:.6}
+.wsheet .wspr .pr-h{margin:2.6mm 0 1.2mm; padding:.4mm 3mm; background:#e8f1f6; border-inline-start:5px solid #1b6a8a; font-size:12pt; font-weight:800; break-after:avoid}
+.wsheet .wspr .pr-aim{border:1.5px solid #14202b; border-radius:8px; padding:2mm 4mm}
+.wsheet .wspr .pr-eq{direction:ltr; text-align:center; font-size:12.5pt; font-weight:700; margin-top:1mm}
+.wsheet .wspr .pr-giv{border:1.5px solid #14202b; border-radius:8px; padding:2mm 4mm; margin-bottom:2mm; font-size:10.5pt; line-height:1.5}
+.wsheet .wspr .pr-two{display:flex; gap:6mm; align-items:flex-start; break-inside:avoid}
+.wsheet .wspr .pr-two .pr-a{flex:1; min-width:0}
+.wsheet .wspr .pr-two .pr-b{width:52mm; flex:none}
+.wsheet .wspr ul.pr-ap{list-style:none; margin:0; padding:0; font-size:10pt; line-height:1.45}
+.wsheet .wspr ul.pr-ap li{margin-bottom:.6mm}
+.wsheet .wspr ul.pr-ap li:before{content:"☐"; margin-inline-end:2mm}
+.wsheet .wspr ul.pr-sf{margin:0; padding-inline-start:6mm; font-size:10pt; line-height:1.45}
+.wsheet .wspr ol.pr-st{margin:0; padding:0; list-style:none; counter-reset:s; font-size:10pt; line-height:1.42}
+.wsheet .wspr ol.pr-st li{counter-increment:s; display:flex; gap:2.5mm; margin:.8mm 0; break-inside:avoid}
+.wsheet .wspr ol.pr-st li:before{content:counter(s); flex:none; width:6mm; height:6mm; line-height:6mm; text-align:center; border:1.5px solid #14202b; border-radius:50%; font-weight:800; font-size:9.5pt; margin-top:.6mm}
+.wsheet .wspr .pr-fig{border:1.5px solid #b9c4cb; border-radius:8px; padding:1.5mm; text-align:center}
+.wsheet .wspr .pr-fig svg{display:block; margin:0 auto; max-width:100%}
+.wsheet .wspr .pr-cap{font-size:9.5pt; font-weight:700; margin-top:.5mm}
+.wsheet .wspr .pr-nm{display:flex; gap:2mm; align-items:flex-end; font-size:9pt; font-weight:700; margin-top:1mm; min-height:5.5mm}
+.wsheet .wspr .pr-nm b{flex:none; width:5mm; height:5mm; line-height:4.4mm; text-align:center; border:1.5px solid #14202b; border-radius:50%; font-size:8.5pt}
+.wsheet .wspr .pr-nm span{flex:1; border-bottom:1.5px dotted #6b7780; min-height:5.5mm; line-height:1.25}
+.wsheet .wspr .pr-ln{border-bottom:1.5px dotted #6b7780; min-height:6.6mm; font-size:10pt; line-height:1.4; padding-top:.4mm; break-inside:avoid}
+.wsheet .wspr .pr-ln.kl{min-height:0}
+.wsheet .wspr table.pr-rs{width:100%; border-collapse:collapse; font-size:10.5pt; font-weight:700; break-inside:avoid}
+.wsheet .wspr table.pr-rs th,.wsheet .wspr table.pr-rs td{border:1.5px solid #14202b; padding:1mm 2mm; text-align:center}
+.wsheet .wspr table.pr-rs th{background:#e8f1f6; font-weight:800}
+.wsheet .wspr table.pr-rs td{height:10.5mm}
+.wsheet .wspr table.pr-rs td.l{background:#f6f9fb; font-weight:800}
+.wsheet .wspr table.pr-rs,.wsheet .wspr table.pr-rs *{color:#14202b!important}   /* the lesson's own table colours are for the dark screen */
+.wsheet .wspr table.pr-rs .pr-key,.wsheet .wspr table.pr-rs .pr-key *{color:#0a6b2c!important}
+.wsheet .wspr .pr-row{display:flex; gap:3mm; align-items:flex-end; margin:2mm 0; font-weight:700; font-size:10.5pt; flex-wrap:wrap}
+.wsheet .wspr .pr-f{flex:1; min-width:24mm; border-bottom:1.5px dotted #6b7780; min-height:6mm; text-align:center}
+.wsheet .wspr .pr-f.sm{flex:.5}
+.wsheet .wspr .pr-q{margin:2.2mm 0 1mm; font-size:11pt; font-weight:800; display:flex; gap:2.5mm; break-after:avoid}
+.wsheet .wspr .pr-q i{font-style:normal; flex:none; min-width:6.5mm; height:6.5mm; line-height:6.5mm; padding:0 1.2mm; text-align:center; border:1.5px solid #14202b; border-radius:3.3mm; font-size:9.5pt}
+.wsheet .wspr .pr-work{border:1.5px solid #14202b; border-radius:8px; min-height:80mm; padding:1.5mm 3mm; font-size:10pt; font-weight:600; color:#6b7780}
+.wsheet .wspr .pr-work.sm{min-height:40mm}
+.wsheet .wspr .pr-ans{display:flex; align-items:flex-end; gap:3mm; margin-top:2mm; font-weight:800; font-size:11pt}
+.wsheet .wspr .pr-ans .pr-f{flex:none; width:46mm; border-bottom:2px solid #14202b; min-height:7mm}
+.wsheet .wspr .pr-note{margin:1mm 0; font-size:9.5pt}
+.wsheet .wspr .pr-key,.wsheet .wspr .pr-key *{color:#0a6b2c; font-weight:700}
+.wsheet .wspr .pr-fl{direction:ltr; text-align:center; font-size:10.5pt}
+.wsheet .wspr .pr-sq{margin:1.2mm 0 .6mm; padding-inline-start:9mm; font-size:10.5pt; font-weight:700; break-after:avoid}
+.wsheet .wspr .pr-sub{margin:.6mm 0 0; padding-inline-start:3mm; font-size:9.5pt; line-height:1.35}
+.wsheet .wspr .pr-tn{margin:2mm 0; padding:1.5mm 3mm; border:1.5px solid #0a6b2c; border-radius:8px; background:#f1faf4; font-size:9.5pt; line-height:1.45; color:#0a6b2c; font-weight:600; break-inside:avoid}
+.wsheet .wspr .pr-tn *{color:#0a6b2c}
+.wsheet .wspr .pr-sk{margin:0; padding-inline-start:6mm; font-size:9.5pt; line-height:1.4; color:#1b6a8a; font-weight:600}
+.wsheet .wspr .pr-struct{border:1.5px solid #14202b; border-radius:8px; min-height:42mm; padding:1.5mm 3mm}
+.wsheet .wspr .pr-struct svg{display:block; width:100%; height:auto}
+.wsheet .wspr table.pr-rs.tx td{height:auto; min-height:9mm; font-weight:600; font-size:10pt; padding:1.2mm 2mm}
+.wsheet .wspr table.pr-rs.tx td.l{font-weight:800}
+@media print{
+  .wsheet .wspr .pr-pg{margin:0; padding:0; border:0; break-after:page}
+  .wsheet .wspr .pr-pg:last-child{break-after:auto}
+}
 
 /* ===== teacher tools (u4/tools.js): dock, drawing layer, laser pointer, timer, blank screen ===== */
 .view{position:relative}
@@ -4012,9 +4091,18 @@ function remHTML(o){ return cardHTML('rem',o) }
 
   function cards(){ return typeof WSCARDS!=='undefined'&&WSCARDS }   /* (read when needed: the lesson's src/pages.js is loaded after this file) */
   /* a lesson that has question cards (press a card to show its answer) and true/false rows sets  var WSCARDS=true  in src/pages.js: they print too, and the lead-in questions and the enrichment get their own groups */
-  var GROUPS=[['intro','أسئلة التمهيد'],['act','الأنشطة'],['ask','التدريبات والتمارين'],['eou','أسئلة نهاية الوحدة'],['exam','أسئلة الامتحانات'],['exit','تذاكر الخروج'],['extra','إثراء (لا يدخل الاختبار)'],['hw','الواجب']];
+  var GROUPS=[['intro','أسئلة التمهيد'],['act','الأنشطة'],['ask','التدريبات والتمارين'],['eou','أسئلة نهاية الوحدة'],['exam','أسئلة الامتحانات'],['exit','تذاكر الخروج'],['extra','إثراء (لا يدخل الاختبار)'],['hw','الواجب'],['prac','النشاط العملي (ورقة جاهزة للطباعة)']];
   var MODE='s', SEL=null, LIST=null;   /* s = student's copy, t = teacher's copy */
   var CREDIT='إعداد: أ. علي الهنداسي  ©  جميع الحقوق محفوظة';
+
+  /* the practical sheets of a lesson (WSEXTRA) can be edited in the preview, and the edit stays in this browser (localStorage) until «استرجاع الأصل».
+     Typing in a sheet must not trigger the lesson's one-key shortcuts (space and arrows turn slides, P H E L T B C are the teacher's tools, W S open pages), so keys typed in a sheet stop here, in the first listener of the page. */
+  function edKey(id,m){ return 'wsedit:'+String((typeof LESSON!=='undefined'&&(LESSON.short||LESSON.brand))||document.title)+':'+id+':'+m }
+  function edGet(id,m){ try{ return localStorage.getItem(edKey(id,m)) }catch(e){ return null } }
+  function edSet(id,m,v){ try{ if(v==null) localStorage.removeItem(edKey(id,m)); else localStorage.setItem(edKey(id,m),v) }catch(e){} }
+  ['keydown','keyup','keypress'].forEach(function(ev){ window.addEventListener(ev,function(e){
+    var t=e.target; if(t&&t.isContentEditable&&t.closest&&t.closest('.wspr')&&e.key!=='Escape') e.stopImmediatePropagation()
+  },true) });
 
   function plain(h){ return String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim() }
   function groupOf(s){
@@ -4042,6 +4130,8 @@ function remHTML(o){ return cardHTML('rem',o) }
       }
       LIST.push({i:i,id:s.id,g:g,title:plain(s.title)});
     });
+    /* a lesson with printed practical sheets lists them in  var WSEXTRA=[{id,title,s:'<html>',t:'<html>'}]  (s = student's copy, t = teacher's copy): A4 pages of their own, off by default */
+    if(typeof WSEXTRA!=='undefined') WSEXTRA.forEach(function(x){ LIST.push({i:-1,id:x.id,g:'prac',title:x.title,x:x}) });
     return LIST;
   }
   function fmtAns(a){ var n=+Number(a).toPrecision(6); return String(n) }
@@ -4091,6 +4181,11 @@ function remHTML(o){ return cardHTML('rem',o) }
     if(!teacher) [].slice.call(c.querySelectorAll('.dfc.rem')).forEach(function(e){ e.parentNode&&e.parentNode.removeChild(e) });   /* the reminder cards check the working: not on the student's copy */
     [].slice.call(c.querySelectorAll('.hide')).forEach(function(e){ if(e.querySelector('.wsa,.wsl,.wso,.wsc')) e.classList.remove('hide'); else e.parentNode&&e.parentNode.removeChild(e) });
     [].slice.call(c.querySelectorAll('.pt-h,.ptn,.lock,.cur,.fx')).forEach(function(e){ e.classList.remove('pt-h','ptn','lock','cur','fx') });
+    /* the on-screen instruction of the book-question slides («…ثم اضغط على السؤال لتظهر الإجابة النموذجية») means nothing on paper */
+    [].slice.call(c.querySelectorAll('div,p,span,b')).forEach(function(e){
+      if(e.children.length===0&&/أجب في دفترك ثم اضغط على السؤال لتظهر الإجابة النموذجية/.test(e.textContent))
+        e.textContent=e.textContent.replace(/أجب في دفترك ثم اضغط على السؤال لتظهر الإجابة النموذجية/,teacher?'الإجابات النموذجية بالأخضر':'أجب في الأسطر الفارغة تحت كل سؤال');
+    });
     var pg=(typeof BOOKPG!=='undefined'&&BOOKPG[s.id])?'<span class="wspg">'+plain(BOOKPG[s.id])+'</span>':'';
     var d=document.createElement('section'); d.className='wsq'; d.setAttribute('data-id',s.id);
     d.innerHTML='<h3><span>'+plain(s.title)+'</span>'+pg+'</h3><div class="wsbody"></div>';
@@ -4105,15 +4200,21 @@ function remHTML(o){ return cardHTML('rem',o) }
   function sheetHTML(){
     var L=collect(), teacher=(MODE==='t'), box=document.createElement('div'), n=0;
     box.className='wsbox';
+    var onlyPrac=L.some(function(x){return SEL[x.id]})&&L.every(function(x){return !SEL[x.id]||x.g==='prac'});   /* the practical sheets carry their own title and name line */
     var head=document.createElement('header');
     head.innerHTML='<div class="wsh1">'+(teacher?'نسخة المعلم (بالإجابات)':'ورقة عمل')+'</div><div class="wsh2">'+(LESSON.brand||LESSON.short||'')+'</div>'+
       (teacher?'':'<div class="wsname">الاسم: ................................................ الصف / الشعبة: ................ التاريخ: ................</div>');
-    box.appendChild(head);
+    if(!onlyPrac) box.appendChild(head);
     GROUPS.forEach(function(G){
       var items=L.filter(function(x){return x.g===G[0]&&SEL[x.id]});
       if(!items.length) return;
-      var h=document.createElement('h2'); h.className='wsg'; h.textContent=G[1]; box.appendChild(h);
+      if(G[0]!=='prac'){ var h=document.createElement('h2'); h.className='wsg'; h.textContent=G[1]; box.appendChild(h) }
       items.forEach(function(x){
+        if(x.g==='prac'){ var pr=document.createElement('section'); pr.className='wspr'; pr.setAttribute('data-id',x.id); pr.setAttribute('data-m',MODE);
+          var bar=document.createElement('div'); bar.className='wsedbar'; bar.setAttribute('contenteditable','false');
+          bar.innerHTML='<span>✎ اضغط على أي نص في الورقة لتعدّله قبل الطباعة (يُحفظ التعديل في هذا المتصفح)</span><button type="button" class="wsrst">استرجاع الأصل</button>';
+          var bd=document.createElement('div'); bd.className='pr-body'; bd.setAttribute('contenteditable','true'); bd.setAttribute('spellcheck','false'); bd.innerHTML=edGet(x.id,MODE)||(teacher?x.x.t:x.x.s);
+          pr.appendChild(bar); pr.appendChild(bd); box.appendChild(pr); n++; return }
         if(x.g==='hw'){
           var el=build(x.i), pl=el.querySelectorAll('.panel'), t=document.createElement('section'); t.className='wsq';
           var li=[].slice.call(el.querySelectorAll('.stp')).map(function(p){ var sp=p.querySelectorAll('span'); return '<li>'+(sp[sp.length-1]||p).innerHTML+'</li>' }).join('');
@@ -4151,7 +4252,7 @@ function remHTML(o){ return cardHTML('rem',o) }
   }
   function open(){
     var L=collect();
-    if(!SEL){ SEL={}; L.forEach(function(x){ SEL[x.id]=(x.g!=='hw'&&x.g!=='extra') }) }
+    if(!SEL){ SEL={}; L.forEach(function(x){ SEL[x.id]=(x.g!=='hw'&&x.g!=='extra'&&x.g!=='prac') }) }
     var ov=document.getElementById('wsov');
     if(!ov){
       ov=document.createElement('div'); ov.id='wsov'; ov.className='wsov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','أوراق الطلاب للطباعة');
@@ -4167,6 +4268,10 @@ function remHTML(o){ return cardHTML('rem',o) }
         '<span class="wscount"></span><button type="button" class="wsprint">طباعة</button><button type="button" class="wsclose">إغلاق</button></div>'+
         '<div class="wsrow wsgroups">'+gb+'</div><details class="wsdet"><summary>اختيار شرائح بعينها</summary><div class="wsones">'+one+'</div></details></div><div class="wsheet"></div>';
       document.body.appendChild(ov);
+      var shEl=ov.querySelector('.wsheet');
+      shEl.addEventListener('input',function(e){ var b=e.target.closest&&e.target.closest('.pr-body'); if(b){ var w=b.closest('.wspr'); edSet(w.getAttribute('data-id'),w.getAttribute('data-m'),b.innerHTML) } });
+      shEl.addEventListener('click',function(e){ var r=e.target.closest&&e.target.closest('.wsrst'); if(r){ var w=r.closest('.wspr'); edSet(w.getAttribute('data-id'),w.getAttribute('data-m'),null); refresh() } });
+      shEl.addEventListener('paste',function(e){ if(e.target.closest&&e.target.closest('.pr-body')){ e.preventDefault(); var t=(e.clipboardData||window.clipboardData).getData('text/plain'); document.execCommand('insertText',false,t) } });
       ov.querySelector('.wsclose').addEventListener('click',close);
       ov.querySelector('.wsprint').addEventListener('click',function(){ try{ window.print() }catch(e){} });
       ov.addEventListener('click',function(e){ if(e.target===ov) close() });
@@ -4196,6 +4301,62 @@ function remHTML(o){ return cardHTML('rem',o) }
     });
   };
   window.WORKSHEET={open:open,close:close,collect:collect,block:block,sheet:sheetHTML,setMode:function(m){MODE=m},select:function(f){ SEL={}; collect().forEach(function(x){ SEL[x.id]=!!f(x) }) }};
+})();
+
+/* ---------- u4/pracsheet.js: building blocks of the printable PRACTICAL sheets (December 2026).
+   A lesson's src/practical.js calls  PRAC.kit({unit,unitName,lesson,lessonName})  and composes its sheets from the returned helpers; the sheets are handed to
+   u4/worksheet.js through  var WSEXTRA=[{id,title,s,t}]  (the «النشاط العملي» group of «أوراق الطلاب للطباعة»), student's copy (s) and teacher's copy (t, answers in green).
+   Every helper takes T (true = teacher's copy) where an answer may appear. The styles are in u4/pracsheet.css (everything under .wsheet .wspr).
+   Lesson 3-5 has its own earlier copy of the same helpers (src/practical.js + practical.css); the look is the same. ---------- */
+var PRAC=(function(){
+  var INK='#14202b', GL='#eef4f8', ST='#8a96a0';
+  function L(t){ return '<span class="pr-l">'+t+'</span>' }                 /* a left-to-right run: numbers, units, formulas */
+  function key(T,txt){ return T?'<span class="pr-key">'+txt+'</span>':'' }   /* an answer: only on the teacher's copy */
+  function tag(c,cx,cy,x1,y1,x2,y2){                                          /* a circled letter with its leader line, for labelling a drawing */
+    return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+INK+'" stroke-width="2"/><circle cx="'+cx+'" cy="'+cy+'" r="15" fill="#fff" stroke="'+INK+'" stroke-width="2.4"/><text x="'+cx+'" y="'+(cy+6)+'" text-anchor="middle" font-size="18" font-weight="800" fill="'+INK+'">'+c+'</text>';
+  }
+  /* a glass tube drawn along a path (a white core inside a dark wall) */
+  function glass(d,w){ w=w||8; return '<path d="'+d+'" fill="none" stroke="'+INK+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d+'" fill="none" stroke="#fff" stroke-width="'+(w-4)+'" stroke-linecap="round" stroke-linejoin="round"/>' }
+
+  function kit(M){
+    function ln(T,txt){ return '<div class="pr-ln'+(T&&txt?' kl':'')+'">'+(T&&txt?'<span class="pr-key">'+txt+'</span>':'')+'</div>' }   /* a writing line; the teacher's copy writes the answer on it */
+    function lines(T,arr,n){ var h='',i; if(T&&arr) n=arr.length; for(i=0;i<n;i++) h+=ln(T,arr&&arr[i]); return h }   /* n blank lines; the teacher's copy has just the lines of the answer */
+    function fl(t){ return '<div class="pr-fl">'+t+'</div>' }                  /* a centred left-to-right line (an equation, a calculation) */
+    function inl(T,txt){ return '<span class="pr-f">'+key(T,txt)+'</span>' }   /* an inline blank */
+    function h2(t){ return '<h4 class="pr-h">'+t+'</h4>' }
+    function q(n,t){ return '<div class="pr-q"><i>'+n+'</i><span>'+t+'</span></div>' }
+    function sub(t){ return '<div class="pr-sq">'+t+'</div>' }                  /* a lettered part of a question */
+    function head(T,t1,t2){
+      return '<div class="pr-top"><div><div class="pr-t1">'+t1+'</div><div class="pr-t2">'+t2+'</div></div>'+
+        '<div class="pr-meta">الصف العاشر · الكيمياء<br>الوحدة '+L(M.unit)+': '+M.unitName+'<br>الدرس '+L(M.lesson)+': '+M.lessonName+'</div></div>'+
+        (T?'<div class="pr-badge">نسخة المعلم: الإجابات النموذجية بالأخضر</div>':'');
+    }
+    function fields(){ return '<div class="pr-fields"><span>الاسم: </span><span class="s">الصف / الشعبة: </span><span class="s">التاريخ: </span><span class="s">الدرجة: &nbsp;&nbsp;&nbsp;&nbsp;/</span></div>' }
+    function pg(h){ return '<div class="pr-pg">'+h+'</div>' }
+    function ul(cls,arr){ return '<ul class="'+cls+'">'+arr.map(function(a){ return '<li>'+a+'</li>' }).join('')+'</ul>' }
+    function ol(arr){ return '<ol class="pr-st">'+arr.map(function(a){ return '<li><span>'+a+'</span></li>' }).join('')+'</ol>' }
+    function two(a,b,w){ return '<div class="pr-two"><div class="pr-a">'+a+'</div><div class="pr-b"'+(w?' style="width:'+w+'mm"':'')+'>'+b+'</div></div>' }
+    function fig(svg,cap){ return '<div class="pr-fig">'+svg+(cap?'<div class="pr-cap">'+cap+'</div>':'')+'</div>' }
+    /* naming lines under a labelled drawing: tags = ['A','B',...], names = the teacher's answers */
+    function nm(T,tags,names){ return tags.map(function(c,i){ return '<div class="pr-nm"><b>'+c+'</b><span>'+key(T,names[i])+'</span></div>' }).join('') }
+    /* a results table. heads: column titles; rows: arrays of cells. A cell is a string (printed on both copies), {k:'..'} (an answer: teacher's copy only) or {} (an empty cell).
+       The first column is the row label (grey). */
+    function tbl(T,heads,rows,cls){
+      return '<table class="pr-rs'+(cls?' '+cls:'')+'"><thead><tr>'+heads.map(function(h){ return '<th>'+h+'</th>' }).join('')+'</tr></thead><tbody>'+
+        rows.map(function(r){ return '<tr>'+r.map(function(c,i){
+          var v=(c&&typeof c==='object')?(c.k!=null?key(T,c.k):''):c;
+          return '<td'+(i===0?' class="l"':'')+'>'+v+'</td>' }).join('')+'</tr>' }).join('')+'</tbody></table>';
+    }
+    function given(t){ return '<div class="pr-giv">'+t+'</div>' }              /* the box that introduces the given results of an exam sheet */
+    function aim(t){ return '<div class="pr-aim">'+t+'</div>' }
+    function row(){ return '<div class="pr-row">'+[].slice.call(arguments).join('')+'</div>' }
+    function ans(T,label,k,unit){ return '<div class="pr-ans"><span>'+label+'</span><span class="pr-f">'+key(T,k)+'</span>'+(unit||'')+'</div>' }
+    function work(T,keyHTML,cls,empty){ return '<div class="pr-work'+(cls?' '+cls:'')+'">'+(T?'<div class="pr-key">'+keyHTML+'</div>':(empty||'')) +'</div>' }
+    function note(T,t){ return T?'<div class="pr-note"><span class="pr-key">'+t+'</span></div>':'' }       /* a note to the teacher */
+    function tnote(T,t){ return T?'<div class="pr-tn">'+t+'</div>':'' }                                      /* a boxed note to the teacher (for example how to prepare a material) */
+    return {L:L,key:key,ln:ln,lines:lines,fl:fl,inl:inl,h2:h2,q:q,sub:sub,head:head,fields:fields,pg:pg,ul:ul,ol:ol,two:two,fig:fig,nm:nm,tbl:tbl,given:given,aim:aim,row:row,ans:ans,work:work,note:note,tnote:tnote};
+  }
+  return {INK:INK,GL:GL,ST:ST,L:L,key:key,tag:tag,glass:glass,kit:kit};
 })();
 
 /* ---------- teacher tools in the player (teacher's request, November 2026): pen, highlighter, eraser, laser pointer, timer, blank screen.
@@ -5071,6 +5232,198 @@ slide({cls:'tightq',id:'pastD',ch:5,title:'سؤال امتحان: استهلاك
   bindTicket(el,q,'pastD');
  },
  note:'<ul><li>٢٠٢٢/٢٠٢٣ الدور الثاني، س١٨: الجدول: طلب (بالألف برميل يومياً) على المشتقات في أربع سنوات. أ) الأثر على الغازات المسالة: انخفاض الطلب؛ ب) الأكثر طلباً في 2018: الديزل؛ ج) زيادة الطلب على الكيروسين: ارتفاع الرحلات الجوية، وانخفاض الطلب على زيت الوقود: انخفاض حركة السفن؛ د) الجازولين.</li><li>أرقام الجدول من الامتحان (أعيد رسمه هنا). أُعيدت صياغة الأسئلة للتفاعل الصفي.</li></ul>'});
+
+/* ---------- Printable practical sheets for activities 4-2 (fractional distillation of petroleum) and 4-3 (thermal cracking), teacher's request, December 2026.
+   Not slides: they are listed by u4/worksheet.js (the «النشاط العملي» group of «أوراق الطلاب للطباعة») through  var WSEXTRA  and printed as A4 pages, student's copy and teacher's copy (answers in green).
+   Built with the shared helpers of u4/pracsheet.js (PRAC.kit). Two sheets for each activity:
+     prac42a / prac43a  ورقة التنفيذ: everything is written for the student (about the activity, apparatus, safety, steps); the student labels the apparatus, records his own observations and answers the questions.
+     prac42b / prac43b  الاختبار العملي: like a practical exam. The student writes the apparatus, the safety precautions and the steps himself; the observations are given and he answers the questions from them.
+   Wording (see README «أوراق النشاط العملي»):
+     4-2: the student book's own text (unit 4, p93-94): materials, safety, steps and questions 1-8; answers from the teacher's guide p85-86.
+     4-3: the student book (p97) gives only the aim, the figure and the glossary; the materials, safety and steps are the teacher's guide's «طريقة بديلة» (p87-89: heating tube, which is the apparatus of the book's Figure 4-4),
+          the questions are student book 4-24 and the activity book's exercise 4-4 (p64-66, the parts of «و» and «ز»), the answers the teacher's guide's. The ethanol micro-burner point of the guide's safety box is left out (a Bunsen burner is used).
+   Given observations of the exam sheets (the four fractions' colour, viscosity and flammability; the bromine-water results) are INVENTED to show the trends the teacher's guide states (colour darker, viscosity higher, flammability lower with the boiling range; the cracked gas decolourises bromine water, the paraffin does not): they are not measurements.
+   Styles: _core/u4/pracsheet.css. ---------- */
+var WSEXTRA=(function(){
+  var K=PRAC.kit({unit:'4',unitName:'مدخل إلى الكيمياء العضوية',lesson:'4-3',lessonName:'البترول والوقود الأحفوري'});
+  var L=K.L, INK=PRAC.INK, GL=PRAC.GL, ST=PRAC.ST, key=K.key, tag=PRAC.tag, glass=PRAC.glass;
+  var BR='برتقالي–بني';
+
+  /* ============================ activity 4-2: fractional distillation ============================ */
+  var T0a='النشاط العملي '+L('4-2'), TTa='تقطير تجزيئي للبترول (النفط الخام)';
+  var INTROa='يحاكي هذا النشاط العملي في المختبر التقطير التجزيئي الصناعي للبترول.';
+  var APPa=['شاشة واقية','موقد بنزن','حصيرة مُقاوِمة للحرارة','أنبوبة اختبار ذات ذراعٍ جانبي','حامل أنابيب وماسك','أنبوبة توصيل معوجّة مع رباط مطاطي',
+    'أنبوبة عيّنات صغيرة (عدد '+L('4')+'، قياس '+L('20 mm × 5 mm')+' كحدّ أدنى أو أنبوبة اختبار صغيرة)','ميزان حرارة (ثرمومتر) '+L('0 – 360 °C')+'، مع سدادة من الفلين لأنبوبة اختبار ذات ذراع جانبي','ماصّة قطّارة',
+    'كأس زجاجية سعة '+L('100 mL'),'زجاج ساعة صلد ('+L('borosilicat')+')','ألياف (أو قطع) خزفية أو معدنية','أعواد ثقاب','(بديل) البترول (النفط الخام)'];
+  var SAFEa=['ضع النظّارة الواقية لحماية عينَيك.','ارتدِ معطف المُختبر.','البسِ القفّازَين الواقيَين عند الضرورة، أثناء إجراء هذه التجربة.','اغسل يدَيك جيدًا عند انتهاء التجربة.',
+    'البترول و(بديل البترول) النفط الخام مواد ضارّة وقابلة للاشتعال بشدّة. لذا تجنّب ملامستها للجلد ولا تتنشّق أبخرتها.','نفّذ هذا النشاط العملي في قاعة جيدة التهوئة.'];
+  var STa=['ضع حوالي '+L('4-5 mL')+' من الألياف الخزفية في قاع أنبوبة اختبار ذات ذراع جانبي. ثم أضف إليها حوالي '+L('6 mL')+' من البترول مُستخدمًا ماصّة قطّارة.',
+    'حضّر الجهاز كما هو مبيّن في المُخطّط. وضع شاشة واقية بينه وبين الطلاب. ينبغي أن يكون خزّان ميزان الحرارة (الثرمومتر) على مستوى الذراع الجانبي لأنبوبة الاختبار أو أدنى منه بقليل. سخّن أسفل أنبوبة الاختبار بلطف، مُستخدمًا أخفّ لهب لموقد بنزن. راقب ميزان الحرارة بعناية.',
+    'عندما تبلغ درجة الحرارة '+L('100 °C')+'، استبدل أنبوبة الجمع بأخرى فارغة، وهنا لا تعود كأس الماء ضرورية ويمكن استبعادها.',
+    'اجمع ثلاثة مشتقّات أخرى، لتحصل على المشتقّات على النحو الآتي:<div class="pr-sub"><b>أ.</b> من درجة حرارة الغرفة إلى '+L('100 °C')+'<br><b>ب.</b> من '+L('100 °C')+' إلى '+L('150 °C')+'<br><b>ج.</b> من '+L('150 °C')+' إلى '+L('200 °C')+'<br><b>د.</b> من '+L('200 °C')+' إلى '+L('250 °C')+'</div>',
+    'ستبقى فضلات سوداء اللون في أنبوبة الاختبار ذات الذراع الجانبي. اختبر المشتقّات الأربعة من حيث اللون واللّزوجة (لاحظ مدى سهولة صبّها) وقابلية اشتعالها.<br>لاختبار قابلية الاشتعال، اسكب كمّية قليلة من السائل على زجاجة ساعة (من الزجاج الصلد) وأشعلها بوساطة عود ثقاب مشتعل.',
+    'احتفظ بمجموعة من المشتقّات، ولاحظ أنها تندمج معًا لتكوين مخلوط يشبه إلى حدّ بعيد العيّنة الأصلية.'];
+  var QA=[ /* [stem, parts?] the student book's questions (p94), word for word */
+    {q:'وضّح الهدف من استخدام كل من الأدوات الآتية في التجربة:',p:['الألياف (أو القطع) الخزفية .','ميزان الحرارة وموقعه في أنبوبة الاختبار.','استخدام كأس الماء البارد لجمع المشتقّ الأول.']},
+    {q:'حدّد المخاطر، ووضّح احتياطات الأمن والسلامة الواجب اتّخاذها خلال إجراء هذا النشاط العملي.'},
+    {q:'أجرِ بحثًا واقترح جهازًا بديلًا يمكن استخدامه لإجراء عملية التقطير التجزيئي في هذا النشاط العملي.'},
+    {q:'ما النمط الذي تلاحظه في ألوان المشتقّات التي جُمعت؟'},
+    {q:'ما الاختلافات التي لاحظتها في لزوجة المشتقّات؟ وما الخاصّية الجُزيئية التي تقترحها كسبب يؤدّي إلى هذه الاختلافات؟'},
+    {q:'ما الاختلافات التي لاحظتها في قابلية الاشتعال بين هذه المشتقّات؟'},
+    {q:'ما الاستنتاجات التي يمكنك التوصُّل إليها حول اللّزوجة وقابلية الاشتعال ودرجة الغليان المحتملة للبقايا السوداء التي بقيت في أنبوبة الاختبار ذات الذراع الجانبي؟'},
+    {q:'أجرِ بحثًا عن نطاقات درجات الغليان لمشتقّات النفط الفعلية وعدد ذرّات الكربون التي تحتوي عليها جُزيئاتها. أي مشتقّات نفطية فعلية تتطابق بشكل وثيق مع المشتقّات الناتجة في هذا النشاط العملي؟'}];
+  /* the teacher's guide's answers (p85-86) */
+  var AA=[ ['تمتصّ البترول أو بديله، وتسمح بالتسخين المنتظم وتمنع تكوّن الرذاذ.','يسجّل ميزان الحرارة درجة غليان ناتج التقطير الذي يتكثّف. يُوضع خزّان ميزان الحرارة بمحاذاة مدخل أنبوبة التوصيل ليتمّ قياس درجة الغليان بشكل دقيق.','يُستخدم الماء البارد لتكثيف ناتج التقطير.'],
+    'تُعدّ بدائل البترول ومشتقّاتها قابلة للاشتعال، لذا يجب فحص الجهاز للتأكّد من عدم وجود فجوات قد تتسرّب منها الغازات القابلة للاشتعال. يجب إجراء التجربة في مُختبَر جيّد التهوئة لتفادي استنشاق الأبخرة، وعدم وضع أي مصدر للهب بالقرب من النواتج.',
+    'المعدّات النموذجية لعملية التقطير التجزيئي في المُختبَر هي: الدورق الكروي، وعمود التجزئة، والمكثّف.',
+    'يصبح لون المُشتقّات أكثر قتامة (غامقًا).',
+    'تزداد لزوجة المُشتقّات مع ارتفاع درجات الغليان. يرتبط ذلك بازدياد طول السلسلة الكربونية للجُزيئات الموجودة في المُشتقّات ذات درجات الغليان الأعلى، فكلّما ازداد طول الجُزيئات، تشابكت أكثر وازدادت لزوجتها.',
+    'تقلّ قابلية المُشتقّات للاشتعال كلّما ازداد الحجم الجُزيئي ودرجات الغليان.',
+    'من المتوقّع أن تكون الرواسب السوداء هي المُشتقّات الأكثر لزوجة بين المُشتقّات، والأقلّ قابلية للاشتعال والأعلى درجات غليان، لأنها تحتوي على الجُزيئات ذات السلاسل الكربونية الأطول.',
+    'من درجة حرارة الغرفة إلى '+L('100 °C')+': الجازولين؛ '+L('100 °C – 150 °C')+': النفثا؛ '+L('150 °C – 200 °C')+': الكيروسين؛ '+L('200 °C – 250 °C')+': زيت الديزل / زيت الغاز.' ];
+  var SUBST='<b>تحضير بديل البترول (يُجهَّز قبل الحصة):</b> تكفي الكمّيات الآتية لصنع '+L('10 g')+' من بديل البترول: بارافين سائل (طبّي) '+L('5 g')+'، زيت البارافين '+L('2 g')+'، روح بيضاء (أو روح نقي) '+L('1 g')+'، أثير البترول '+L('0.5 g')+' من كلٍّ من نطاقات '+L('40–60 °C')+' و'+L('60–80 °C')+' و'+L('80–100 °C')+' و'+L('100–120 °C')+'. أضف بضع قطرات من طلاء زيتي أسود لمظهر البترول واخلط المزيج جيّدًا. يُستخدم حوالي '+L('6 mL')+' منه في التجربة. (دليل المعلم ص٨٤–٨٥)';
+
+  /* the distillation set-up (the book's drawing, p94): side-arm test tube with the oil on ceramic fibres, thermometer, clamp, delivery tube to a small tube in a beaker of cold water */
+  function disSVG(){
+    var s='<svg viewBox="0 0 420 380" width="100%" aria-hidden="true">';
+    s+='<line x1="8" y1="366" x2="412" y2="366" stroke="'+ST+'" stroke-width="3"/><rect x="14" y="358" width="92" height="8" rx="3" fill="'+ST+'"/><rect x="36" y="30" width="10" height="330" rx="3" fill="'+ST+'"/><rect x="44" y="96" width="76" height="9" rx="3" fill="'+ST+'"/>';
+    s+='<path d="M285 250V358Q285 366 293 366H387Q395 366 395 358V250" fill="'+GL+'" stroke="'+INK+'" stroke-width="3.2" stroke-linejoin="round"/><path d="M287 285H393V358Q393 364 387 364H293Q287 364 287 358Z" fill="#cfe6f5" opacity=".9"/>';
+    s+='<path d="M318 262V334a17 17 0 0 0 34 0V262" fill="#fff" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/>';
+    s+='<path d="M131 70V270a29 29 0 0 0 58 0V70Z" fill="'+GL+'"/><path d="M132 262Q132 232 160 228Q188 232 188 262V270a28 28 0 0 1-56 0Z" fill="#c9b38a"/><path d="M138 262q10-10 22 0t22 0M136 248q12-8 24 0t22 0M140 276q10 8 20 0t20 0" fill="none" stroke="#6b5636" stroke-width="2"/>';
+    s+=glass('M189 132H280Q326 132 335 178V270',8);
+    s+='<path d="M130 70V270a30 30 0 0 0 60 0V70" fill="none" stroke="'+INK+'" stroke-width="3.2" stroke-linecap="round"/>';
+    s+='<rect x="124" y="58" width="72" height="22" rx="4" fill="#d9b98a" stroke="'+INK+'" stroke-width="3"/><rect x="156" y="12" width="8" height="134" rx="3" fill="#fff" stroke="'+INK+'" stroke-width="2.4"/><circle cx="160" cy="152" r="8" fill="#d6452b" stroke="'+INK+'" stroke-width="2"/><line x1="160" y1="146" x2="160" y2="40" stroke="#d6452b" stroke-width="3"/>';
+    s+='<rect x="118" y="90" width="84" height="14" rx="3" fill="'+ST+'" stroke="'+INK+'" stroke-width="2.4"/>';
+    s+='<rect x="152" y="322" width="16" height="34" fill="'+ST+'"/><rect x="134" y="356" width="52" height="10" rx="3" fill="'+ST+'"/><path d="M160 298q-12 10 0 24q12-14 0-24Z" fill="#f2b134" stroke="#d6452b" stroke-width="2"/><text x="212" y="346" font-size="17" font-weight="800" fill="'+INK+'">تسخين</text>';
+    s+=tag('A',252,36,237,38,166,40)+tag('B',72,60,82,72,119,95)+tag('C',72,242,87,242,136,248)+tag('D',252,100,237,102,190,102)+tag('E',402,206,396,219,350,292)+tag('F',402,320,387,320,360,320);
+    return s+'</svg>';
+  }
+  var DISN=['ميزان الحرارة (ثرمومتر)','ماسك (حامل أنابيب وماسك)','ألياف خزفية مشبعة بالنفط الخام','أنبوبة اختبار ذات ذراع جانبي','أنبوبة عيّنات لجمع المشتقّ','كأس ماء بارد'];
+  var DISTAGS=['A','B','C','D','E','F'];
+
+  function qsA(T,list,start){   /* the questions list -> html; answers on the teacher's copy */
+    var h='', n=start||1;
+    list.forEach(function(it){
+      var i=it.i, a=AA[i], ln=it.n||2;
+      h+=K.q(n++,QA[i].q);
+      if(QA[i].p){ QA[i].p.forEach(function(p,j){ h+=K.sub('<b>'+'أبج'[j]+'.</b> '+p)+K.lines(T,[a[j]],j===1?2:1) }) }
+      else h+=K.lines(T,[a],ln);
+    });
+    return h;
+  }
+  function tableA(T,given){
+    var rows=[['من درجة حرارة الغرفة إلى '+L('100 °C'),'شبه عديم اللون','منخفضة جدًا (يُصبّ بسهولة كبيرة)','يشتعل بسهولة وبسرعة'],
+              [L('100 °C')+' إلى '+L('150 °C'),'أصفر باهت','منخفضة (يُصبّ بسهولة)','يشتعل بسهولة'],
+              [L('150 °C')+' إلى '+L('200 °C'),'أصفر مائل إلى البني','متوسطة','يشتعل بصعوبة'],
+              [L('200 °C')+' إلى '+L('250 °C'),'بني غامق','عالية (يُصبّ ببطء)','يشتعل بصعوبة كبيرة']];
+    return K.tbl(T,['المشتقّ','مدى درجات حرارة الغليان','اللون','اللزوجة (سهولة الصبّ)','قابلية الاشتعال'],
+      rows.map(function(r,i){ return [(i+1)+'', given?r[0]:r[0], given?r[1]:{k:r[1]}, given?r[2]:{k:r[2]}, given?r[3]:{k:r[3]}] }),'tx');
+  }
+  function sheet42A(T){
+    var p1=K.head(T,T0a,TTa)+K.fields()+K.h2('عن النشاط')+K.aim(INTROa)+
+      K.two(K.h2('المواد والأدوات والأجهزة')+K.ul('pr-ap',APPa),K.fig(disSVG(),'جهاز التقطير')+K.nm(T,DISTAGS,DISN),76)+
+      K.h2('احتياطات الأمن والسلامة')+K.ul('pr-sf',SAFEa)+K.tnote(T,SUBST);
+    var p2=K.head(T,'الطريقة والنتائج',T0a+': '+TTa)+K.h2('الطريقة')+K.ol(STa)+
+      K.h2('النتائج')+tableA(T,false)+
+      K.note(T,'يسجّل الطالب مدى درجات الغليان ولون كل مشتقّ ولزوجته وقابليته للاشتعال كما يلاحظها؛ المكتوب هنا هو الاتجاه المتوقّع (يصبح اللون أغمق، وتزداد اللزوجة، وتقلّ قابلية الاشتعال مع ارتفاع مدى الغليان).');
+    var p3=K.head(T,'الأسئلة',T0a+': '+TTa)+qsA(T,[{i:0},{i:1,n:3},{i:2,n:2},{i:3,n:1},{i:4,n:3},{i:5,n:2},{i:6,n:3},{i:7,n:2}]);
+    return K.pg(p1)+K.pg(p2)+K.pg(p3);
+  }
+  function sheet42B(T){
+    var p1=K.head(T,T0a+' (اختبار عملي)',TTa)+K.fields()+K.h2('عن النشاط')+K.aim(INTROa)+
+      K.two(K.h2('اكتب المواد والأدوات والأجهزة')+K.lines(T,APPa,14),K.fig(disSVG(),'سمِّ الأجزاء: '+L('A')+' – '+L('F'))+K.nm(T,DISTAGS,DISN),76)+
+      K.h2('اكتب احتياطات الأمن والسلامة')+K.lines(T,SAFEa,6);
+    var p2=K.head(T,'الطريقة والنتائج',T0a+': '+TTa)+K.h2('اكتب خطوات تنفيذ التجربة')+(T?K.ol(STa):K.lines(false,null,12))+
+      K.h2('نتائج الاستقصاء (معطاة)')+
+      K.given('سُخّن بديل البترول في جهاز التقطير كما في الطريقة، وجُمعت أربعة مشتقّات في المدى الحراري المبيّن في الجدول، وبقيت فضلات سوداء اللون في أنبوبة الاختبار ذات الذراع الجانبي. اختُبر كل مشتقّ من حيث اللون واللّزوجة (مدى سهولة صبّه) وقابلية الاشتعال، وهذه هي النتائج:')+
+      tableA(false,true)+'<div class="pr-note">النتائج معطاة للتدريب (غير مقيسة) وتوضّح الاتجاه ذاته الذي ورد في دليل المعلم.</div>';
+    var p3=K.head(T,'الأسئلة',T0a+': '+TTa)+qsA(T,[{i:0},{i:1,n:3},{i:3,n:1},{i:4,n:3},{i:5,n:2},{i:6,n:3}]);
+    return K.pg(p1)+K.pg(p2)+K.pg(p3);
+  }
+
+  /* ============================ activity 4-3: thermal cracking ============================ */
+  var T0b='النشاط العملي '+L('4-3'), TTb='التكسير الحراري للهيدروكربونات';
+  var INTROb='يرتبط التركيب الدقيق للنفط بمصدره، إلاّ أن معظم النفط يحتوي على جُزيئات هيدروكربونية كبيرة أكثر من الجُزيئات الصغيرة، والتي تُعدّ أكثر مردودًا، وبالتالي تكون أكثر أهمّية من الناحية الاقتصادية. لما لها دور في زيادة القيمة الاقتصادية لبرميل النفط. يتمّ تكسير الهيدروكربونات الكبيرة إلى هيدروكربونات أصغر. يتضمّن هذا النشاط تجربة على مقياس صغير لعملية التحويل هذه، التي يتمّ تنفيذها في الصناعة يوميًّا.';
+  var APPb=['أنابيب تسخين','إناء زجاجي كبير أو حوض صغير','كأس زجاجية كبيرة','أنابيب توصيل','موقد بنزن','أكسيد الألومنيوم أو فتات من وعاء مسامي (خزف مكسور)','بارافين سائل','ماء البروم','صوف معدني','مشبك'];
+  var SAFEb=['ضع النظّارة الواقية لحماية عينَيك.','ارتدِ معطف المختبر، حتى عند تركيب الجهاز وتفكيكه.','البسِ القفّازَين الواقيَين عند الضرورة، أثناء إجراء هذه التجربة.','اغسل يدَيك بعد انتهاء التجربة.','ماء البروم مادة ضارّة ومُهيّجة. تجنّب ملامسته للجلد، أو استنشاق أي أبخرة صادرة منه. إذا وقع ماء البروم على يدَيك، اغسلهما على الفور.'];
+  var STb=['ضع سدادة من الصوف المعدني في قاع أنبوبة التسخين، ثم اضغط عليها برفق لتثبيتها في مكانها بوساطة ساق زجاجية. أدخل البارافين السائل على الصوف باستخدام ماصّة قطّارة. استخدم فقط كمّية كافية من البارافين لتبليل الصوف المعدني كليًّا. لا تضف الكثير من البارافين لكي يتمكّن الصوف المعدني من امتصاصه بالكامل.',
+    'ثبّت أنبوبة التسخين من طرفها القريب من المنفذ، بحيث تكون مائلة ميلانًا خفيفًا إلى أعلى، كما هو مُبيّن في الرسم التوضيحي. ضع كمّية من العامل الحفّاز (أكسيد الألومنيوم أو حُبيبات الخزف) في وسط الأنبوبة، ثم ركّب أنبوبة التوصيل.',
+    'أكمل باقي الجهاز وركّب الأنابيب لتجميع الغاز.',
+    'سخّن العامل الحفّاز بشدة عند منتصف الأنبوبة لبضع دقائق، حتى يتحوّل لون الزجاج إلى اللون الأحمر الباهت. تجنّب تسخين الأنبوبة قريبًا جدًّا من السدادة المطّاطية.',
+    'مع إبقاء العامل الحفّاز ساخنًا، حرّك اللهب من وقت إلى آخر نحو طرف الأنبوبة لأجل تبخير بعض البارافين السائل. حاول الحصول على تيّار منتظم من الفقاعات من أنبوبة التوصيل. تجنّب تسخين البارافين السائل بشدّة بالغة، أو ترك العامل الحفّاز يبرد. لا تُوقِف تسخين الأنبوبة ما دامت عملية تجميع الغاز مستمرّة.',
+    'عند الحصول على تيّار منتظم من فقاعات الغاز، اجمع الأنابيب الممتلئة بالغاز، بتثبيتها عند طرف أنبوبة التوصيل.',
+    'عند الانتهاء من تجميع الغاز، أخرج أوّلاً أنبوبة التوصيل من الماء، عن طريق إمالة حامل المشبك أو رفعه. عندها فقط أوقف التسخين.',
+    'اختبر الغاز مع ماء البروم.','قم بإجراء اختبار الخطوة '+L('8')+' نفسها على البارافين.'];
+  /* questions: student book 4-24, then the activity book's exercise 4-4 («و» 3-7 and «ز») */
+  var QB=[
+    {q:'اشرح المقصود بعملية «التكسير الحراري». اكتب المعادلة اللفظية والمعادلة الرمزية الموزونة لتوضّح كيف يمكن أن يتكوّن الإيثين ومادة ناتجة أخرى من تكسير الهكسان ('+L('C<sub>6</sub>H<sub>14</sub>')+').'},
+    {q:'ما الغرض من استخدام أكسيد الألومنيوم؟'},
+    {q:'لحظة توقُّف التسخين، تُزال أنبوبة التوصيل من جزء الشكل الذي رسمته لتجميع الغاز. لماذا يتمّ ذلك؟'},
+    {q:'أكمل مُعادَلة تكسير الديكان، وسمّ الغاز الناتج.'},
+    {q:'تمّ اختبار الغاز الناتج في الجُزئيّة (٥) مع ماء البروم الذي تحوَّل إلى عديم اللون. إلى ماذا يُشير هذا الاختبار؟'},
+    {q:'ما نوع التفاعُل الذي يحدث خلال اختبار هذا الغاز؟'},
+    {q:'يمكن تكسير الهيدروكربون '+L('C<sub>15</sub>H<sub>32</sub>')+' لصنع الإيثين والبروبين والبيوتين وهيدروكربون آخر. اكتب المُعادَلة الرمزية الموزونة لهذا التفاعُل، مُستخدمًا الصيَغ الجُزيئيّة.'}];
+  var EQ6=L('C<sub>6</sub>H<sub>14</sub> → C<sub>2</sub>H<sub>4</sub> + C<sub>4</sub>H<sub>10</sub>');
+  var AB=['التكسير الحراري: تفكّك هيدروكربونات ذات سلاسل طويلة إلى ألكانات وألكينات ذات سلاسل أقصر (أو هيدروجين).<br>المعادلة اللفظية: هكسان ← إيثين + بيوتان<br>'+EQ6,
+    'عامل حفّاز: يخفض درجة الحرارة اللازمة للتكسير الحراري.',
+    'لمنع «الإرجاع»: فقد يُسحب الماء البارد إلى داخل الجهاز الساخن عند توقّف التسخين.',
+    L('C<sub>10</sub>H<sub>22</sub> → C<sub>8</sub>H<sub>18</sub> + C<sub>2</sub>H<sub>4</sub>')+'<br>ديكان ← أوكتان + إيثين (غاز الإيثين)',
+    'أن الغاز ألكين (هيدروكربون غير مشبع): هذا اختبار إيجابي لعدم التشبّع.',
+    'تفاعل إضافة.',
+    L('C<sub>15</sub>H<sub>32</sub> → C<sub>2</sub>H<sub>4</sub> + C<sub>3</sub>H<sub>6</sub> + C<sub>4</sub>H<sub>8</sub> + C<sub>6</sub>H<sub>14</sub>')];
+  /* the cracking apparatus (the book's Figure 4-4): heating tube with paraffin-soaked wool and aluminium oxide, safety trap in a cold bath, gas collected over water */
+  function crackSVG(){
+    var s='<svg viewBox="0 0 600 316" width="100%" aria-hidden="true">';
+    s+='<path d="M335 172V284Q335 290 341 290H409Q415 290 415 284V172" fill="'+GL+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><path d="M337 197H413V284Q413 288 409 288H341Q337 288 337 284Z" fill="#cfe6f5" opacity=".9"/>';
+    s+='<path d="M446 232V296H590V232" fill="#cfe6f5" fill-opacity=".5" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><path d="M448 242H588V294H448Z" fill="#cfe6f5" opacity=".95"/>';
+    s+='<path d="M346 118V250a26 26 0 0 0 52 0V118Z" fill="#fff" stroke="'+INK+'" stroke-width="3"/><path d="M347 215H397V250a25 25 0 0 1-50 0Z" fill="#cfe6f5"/><rect x="338" y="100" width="68" height="20" rx="4" fill="#d9b98a" stroke="'+INK+'" stroke-width="3"/>';
+    s+='<path d="M486 128V252H524V128a19 19 0 0 0-38 0Z" fill="#fff" stroke="'+INK+'" stroke-width="3"/><path d="M487 206H523V252H487Z" fill="#cfe6f5"/>';
+    s+=glass('M281 181H320V92H368V152',8)+glass('M388 128V68H505V254',8);
+    s+='<circle cx="500" cy="240" r="3.5" fill="#fff" stroke="'+INK+'" stroke-width="1.6"/><circle cx="510" cy="228" r="3" fill="#fff" stroke="'+INK+'" stroke-width="1.6"/><circle cx="502" cy="214" r="3.5" fill="#fff" stroke="'+INK+'" stroke-width="1.6"/>';
+    s+='<g transform="rotate(-10 170 200)"><path d="M262 180H60A20 20 0 0 0 60 220H262" fill="#fff" stroke="'+INK+'" stroke-width="3.2"/><ellipse cx="80" cy="200" rx="17" ry="15" fill="#e3d9bf" stroke="'+ST+'" stroke-width="2"/><path d="M70 196q8-6 16 0M68 204q10 6 20 0" fill="none" stroke="'+ST+'" stroke-width="1.6"/>';
+    [0,1,2,3,4].forEach(function(i){ s+='<circle cx="'+(138+i*9)+'" cy="'+(212+(i%2?-3:0))+'" r="4.2" fill="#8aa0b0" stroke="'+INK+'" stroke-width="1"/>' });
+    s+='<rect x="212" y="172" width="14" height="56" rx="3" fill="'+ST+'" stroke="'+INK+'" stroke-width="2.2"/><rect x="262" y="176" width="22" height="48" rx="3" fill="#b3541f" stroke="'+INK+'" stroke-width="2.6"/></g>';
+    s+='<path d="M60 266V248" stroke="#f2b134" stroke-width="12"/><path d="M48 250L60 232L72 250Z" fill="#f2b134"/><path d="M167 266V248" stroke="#d6452b" stroke-width="12"/><path d="M155 250L167 232L179 250Z" fill="#d6452b"/>';
+    s+='<text x="60" y="292" text-anchor="middle" font-size="17" font-weight="800" fill="'+INK+'">تسخين</text><text x="167" y="292" text-anchor="middle" font-size="17" font-weight="800" fill="'+INK+'">تسخين قوي</text>';
+    s+=tag('A',34,150,40,164,64,208)+tag('B',146,120,148,135,160,196)+tag('C',452,120,437,124,399,138)+tag('D',452,196,437,198,415,206)+tag('E',296,48,302,62,320,112)+tag('F',560,130,545,134,525,150);
+    return s+'</svg>';
+  }
+  var CRN=['صوف ماصّ مبلّل بالبارافين','أكسيد الألومنيوم (العامل الحفّاز)','فخّ الأمان','حمّام ماء بارد','أنبوبة التوصيل','أنبوبة اختبار لجمع الغاز فوق الماء'];
+  var QBL=['4-24','3','4','5','6','7','ز'];   /* student book 4-24, then activity book exercise 4-4: «و» 3-7 and «ز» (the printed numbers, because question 6 refers to part 5) */
+  function qsB(T){ var h='';
+    QB.forEach(function(it,i){ h+=K.q(QBL[i],it.q)+(i===3?K.fl(L('C<sub>10</sub>H<sub>22</sub> → C<sub>8</sub>H<sub>18</sub> + ..........'))+K.fl('ديكان ← أوكتان + ..........')+K.lines(T,[AB[i]],1):K.lines(T,[AB[i]],i===0?4:(i===6?2:2))) });
+    return h;
+  }
+  function sheet43A(T){
+    var p1=K.head(T,T0b,TTb)+K.fields()+K.h2('عن النشاط')+K.aim(INTROb)+
+      K.two(K.h2('المواد والأدوات والأجهزة')+K.ul('pr-ap',APPb),K.fig(crackSVG(),'الشكل ٤-٤: التكسير الحراري للبارافين')+K.nm(T,['A','B','C','D','E','F'],CRN),96)+
+      K.h2('احتياطات الأمن والسلامة')+K.ul('pr-sf',SAFEb);
+    var p2=K.head(T,'الطريقة والنتائج',T0b+': '+TTb)+K.h2('الطريقة')+K.ol(STb)+
+      K.h2('النتائج: اختبار ماء البروم')+
+      K.tbl(T,['المادة المختبَرة','لون ماء البروم قبل الاختبار','لون ماء البروم بعد الاختبار','الاستنتاج'],
+        [['الغاز الناتج',{k:BR},{k:'عديم اللون'},{k:'غير مشبع (ألكين)'}],['البارافين السائل',{k:BR},{k:'لم يتغيّر ('+BR+')'},{k:'مشبع'}]],'tx');
+    var p3=K.head(T,'الأسئلة',T0b+': '+TTb)+qsB(T);
+    return K.pg(p1)+K.pg(p2)+K.pg(p3);
+  }
+  function sheet43B(T){
+    var p1=K.head(T,T0b+' (اختبار عملي)',TTb)+K.fields()+K.h2('عن النشاط')+K.aim(INTROb)+
+      K.two(K.h2('اكتب المواد والأدوات والأجهزة')+K.lines(T,APPb,10),K.fig(crackSVG(),'سمِّ الأجزاء: '+L('A')+' – '+L('F'))+K.nm(T,['A','B','C','D','E','F'],CRN),96)+
+      K.h2('اكتب احتياطات الأمن والسلامة')+K.lines(T,SAFEb,5);
+    var p2=K.head(T,'الطريقة والنتائج',T0b+': '+TTb)+K.h2('اكتب خطوات تنفيذ التجربة')+(T?K.ol(STb):K.lines(false,null,14))+
+      K.h2('نتائج الاستقصاء (معطاة)')+
+      K.given('سُخّن أكسيد الألومنيوم بشدة، ثم حُرّك اللهب نحو الصوف المعدني المبلّل بالبارافين السائل، فجُمع غاز في أنابيب فوق الماء. اختُبر الغاز الناتج وكذلك البارافين السائل بماء البروم (لونه '+BR+')، وهذه هي النتائج:')+
+      K.tbl(T,['المادة المختبَرة','لون ماء البروم بعد الاختبار'],[['الغاز الناتج','عديم اللون'],['البارافين السائل','لم يتغيّر ('+BR+')']],'tx')+
+      '<div class="pr-note">النتائج معطاة للتدريب (غير مقيسة).</div>';
+    var p3=K.head(T,'الأسئلة',T0b+': '+TTb)+qsB(T);
+    return K.pg(p1)+K.pg(p2)+K.pg(p3);
+  }
+  return [
+    {id:'prac42a', title:'النشاط العملي ٤-٢: ورقة التنفيذ (التقطير التجزيئي للبترول)', s:sheet42A(false), t:sheet42A(true)},
+    {id:'prac42b', title:'النشاط العملي ٤-٢: اختبار عملي (الأدوات والخطوات يكتبها الطالب، والنتائج معطاة)', s:sheet42B(false), t:sheet42B(true)},
+    {id:'prac43a', title:'النشاط العملي ٤-٣: ورقة التنفيذ (التكسير الحراري)', s:sheet43A(false), t:sheet43A(true)},
+    {id:'prac43b', title:'النشاط العملي ٤-٣: اختبار عملي (الأدوات والخطوات يكتبها الطالب، والنتائج معطاة)', s:sheet43B(false), t:sheet43B(true)}
+  ];
+})();
 
 /* ---------- final ticket, summary and homework, then start ---------- */
 ticketSlide({id:'final',ch:5,title:'تذكرة الخروج النهائية',tag:'تذكرة خروج',items:[
