@@ -1640,6 +1640,12 @@ button.bot b{font-size:30px;font-family:var(--font-display);color:var(--gold)} b
 .wsheet .wsbody .wsc.ok{color:#0a6b2c!important}
 /* the teacher's credit: the last line of the sheet on the screen */
 .wsheet .wscr{margin-top:18px; padding-top:7px; border-top:1.5px solid #9aa7b0; text-align:center; white-space:pre; font:700 14px Cairo,Tajawal,sans-serif; color:#37464f}
+/* an editable practical sheet (WSEXTRA): a bar above it on the screen only */
+.wsheet .wsedbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 8px; padding:6px 10px; border:1.5px dashed #1b6a8a; border-radius:8px; background:#f2f8fb; font:600 14px Cairo,Tajawal,sans-serif; color:#1b6a8a}
+.wsheet .wsedbar .wsrst{margin-inline-start:auto; height:30px; padding:0 14px; border-radius:15px; border:1.5px solid #1b6a8a; background:#fff; color:#1b6a8a; font:700 14px Cairo,Tajawal,sans-serif; cursor:pointer}
+.wsheet .wspr .pr-body{outline:none; border-radius:4px}
+.wsheet .wspr .pr-body:hover{box-shadow:0 0 0 2px #cfe3ec}
+.wsheet .wspr .pr-body:focus{box-shadow:0 0 0 2px #7fb5cc}
 @media (max-width:760px){ .wsheet .wsbox{padding:16px 14px} }
 @media print{
   /* on paper the credit sits at the foot of every page */
@@ -1650,6 +1656,8 @@ button.bot b{font-size:30px;font-family:var(--font-display);color:var(--gold)} b
   html.ws-open .wsov .wsbar{display:none}
   html.ws-open .wsheet{width:100%; box-shadow:none; border-radius:0}
   html.ws-open .wsheet .wsbox{padding:10mm 10mm 17mm; -webkit-box-decoration-break:clone; box-decoration-break:clone}   /* the page margin lives here (the padding repeats on every page; the foot band is kept free for the credit) */
+  .wsheet .wsedbar{display:none}
+  .wsheet .wspr .pr-body{box-shadow:none!important}
   .wsheet *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
 }
 /* the page has NO margin of its own: with a margin the browser prints its own header and footer in it (the file's address, the date, the page number: the teacher's computer path ended up on the students' sheets). The margin is padding inside the sheet instead. */
@@ -2811,7 +2819,7 @@ var BGIMG={"nb_leaf": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA
    x, y are fractions of the stage; s scales the model; spin is radians per second. */
 var MOL3D=(function(){
   var EL={C:{r:.60,c:[118,132,158]},H:{r:.36,c:[244,247,252]},O:{r:.56,c:[240,72,64]},Br:{r:.76,c:[196,96,38]},N:{r:.56,c:[84,126,245]},Cl:{r:.68,c:[70,204,104]},M:{r:.62,c:[205,176,122]},E:{r:.17,c:[110,205,255]}};   /* M: a metal cation (bronze), E: a free electron */
-  if(document.documentElement.getAttribute('data-look')==='light') EL.H.c=[168,188,220];   /* light look: hydrogen a pale steel blue, so it does not melt into the pale ground */
+  if(document.documentElement.getAttribute('data-look')==='light') EL.H.c=[84,160,232];   /* light look: hydrogen a clear sky blue (it was a pale steel blue that melted into the pale ground, Dec 2026) */
   function add(a,b){return[a[0]+b[0],a[1]+b[1],a[2]+b[2]]}
   function sub(a,b){return[a[0]-b[0],a[1]-b[1],a[2]-b[2]]}
   function mul(a,k){return[a[0]*k,a[1]*k,a[2]*k]}
@@ -4111,9 +4119,18 @@ function remHTML(o){ return cardHTML('rem',o) }
 
   function cards(){ return typeof WSCARDS!=='undefined'&&WSCARDS }   /* (read when needed: the lesson's src/pages.js is loaded after this file) */
   /* a lesson that has question cards (press a card to show its answer) and true/false rows sets  var WSCARDS=true  in src/pages.js: they print too, and the lead-in questions and the enrichment get their own groups */
-  var GROUPS=[['intro','أسئلة التمهيد'],['act','الأنشطة'],['ask','التدريبات والتمارين'],['eou','أسئلة نهاية الوحدة'],['exam','أسئلة الامتحانات'],['exit','تذاكر الخروج'],['extra','إثراء (لا يدخل الاختبار)'],['hw','الواجب']];
+  var GROUPS=[['intro','أسئلة التمهيد'],['act','الأنشطة'],['ask','التدريبات والتمارين'],['eou','أسئلة نهاية الوحدة'],['exam','أسئلة الامتحانات'],['exit','تذاكر الخروج'],['extra','إثراء (لا يدخل الاختبار)'],['hw','الواجب'],['prac','النشاط العملي (ورقة جاهزة للطباعة)']];
   var MODE='s', SEL=null, LIST=null;   /* s = student's copy, t = teacher's copy */
   var CREDIT='إعداد: أ. علي الهنداسي  ©  جميع الحقوق محفوظة';
+
+  /* the practical sheets of a lesson (WSEXTRA) can be edited in the preview, and the edit stays in this browser (localStorage) until «استرجاع الأصل».
+     Typing in a sheet must not trigger the lesson's one-key shortcuts (space and arrows turn slides, P H E L T B C are the teacher's tools, W S open pages), so keys typed in a sheet stop here, in the first listener of the page. */
+  function edKey(id,m){ return 'wsedit:'+String((typeof LESSON!=='undefined'&&(LESSON.short||LESSON.brand))||document.title)+':'+id+':'+m }
+  function edGet(id,m){ try{ return localStorage.getItem(edKey(id,m)) }catch(e){ return null } }
+  function edSet(id,m,v){ try{ if(v==null) localStorage.removeItem(edKey(id,m)); else localStorage.setItem(edKey(id,m),v) }catch(e){} }
+  ['keydown','keyup','keypress'].forEach(function(ev){ window.addEventListener(ev,function(e){
+    var t=e.target; if(t&&t.isContentEditable&&t.closest&&t.closest('.wspr')&&e.key!=='Escape') e.stopImmediatePropagation()
+  },true) });
 
   function plain(h){ return String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim() }
   function groupOf(s){
@@ -4141,6 +4158,8 @@ function remHTML(o){ return cardHTML('rem',o) }
       }
       LIST.push({i:i,id:s.id,g:g,title:plain(s.title)});
     });
+    /* a lesson with printed practical sheets lists them in  var WSEXTRA=[{id,title,s:'<html>',t:'<html>'}]  (s = student's copy, t = teacher's copy): A4 pages of their own, off by default */
+    if(typeof WSEXTRA!=='undefined') WSEXTRA.forEach(function(x){ LIST.push({i:-1,id:x.id,g:'prac',title:x.title,x:x}) });
     return LIST;
   }
   function fmtAns(a){ var n=+Number(a).toPrecision(6); return String(n) }
@@ -4209,15 +4228,21 @@ function remHTML(o){ return cardHTML('rem',o) }
   function sheetHTML(){
     var L=collect(), teacher=(MODE==='t'), box=document.createElement('div'), n=0;
     box.className='wsbox';
+    var onlyPrac=L.some(function(x){return SEL[x.id]})&&L.every(function(x){return !SEL[x.id]||x.g==='prac'});   /* the practical sheets carry their own title and name line */
     var head=document.createElement('header');
     head.innerHTML='<div class="wsh1">'+(teacher?'نسخة المعلم (بالإجابات)':'ورقة عمل')+'</div><div class="wsh2">'+(LESSON.brand||LESSON.short||'')+'</div>'+
       (teacher?'':'<div class="wsname">الاسم: ................................................ الصف / الشعبة: ................ التاريخ: ................</div>');
-    box.appendChild(head);
+    if(!onlyPrac) box.appendChild(head);
     GROUPS.forEach(function(G){
       var items=L.filter(function(x){return x.g===G[0]&&SEL[x.id]});
       if(!items.length) return;
-      var h=document.createElement('h2'); h.className='wsg'; h.textContent=G[1]; box.appendChild(h);
+      if(G[0]!=='prac'){ var h=document.createElement('h2'); h.className='wsg'; h.textContent=G[1]; box.appendChild(h) }
       items.forEach(function(x){
+        if(x.g==='prac'){ var pr=document.createElement('section'); pr.className='wspr'; pr.setAttribute('data-id',x.id); pr.setAttribute('data-m',MODE);
+          var bar=document.createElement('div'); bar.className='wsedbar'; bar.setAttribute('contenteditable','false');
+          bar.innerHTML='<span>✎ اضغط على أي نص في الورقة لتعدّله قبل الطباعة (يُحفظ التعديل في هذا المتصفح)</span><button type="button" class="wsrst">استرجاع الأصل</button>';
+          var bd=document.createElement('div'); bd.className='pr-body'; bd.setAttribute('contenteditable','true'); bd.setAttribute('spellcheck','false'); bd.innerHTML=edGet(x.id,MODE)||(teacher?x.x.t:x.x.s);
+          pr.appendChild(bar); pr.appendChild(bd); box.appendChild(pr); n++; return }
         if(x.g==='hw'){
           var el=build(x.i), pl=el.querySelectorAll('.panel'), t=document.createElement('section'); t.className='wsq';
           var li=[].slice.call(el.querySelectorAll('.stp')).map(function(p){ var sp=p.querySelectorAll('span'); return '<li>'+(sp[sp.length-1]||p).innerHTML+'</li>' }).join('');
@@ -4255,7 +4280,7 @@ function remHTML(o){ return cardHTML('rem',o) }
   }
   function open(){
     var L=collect();
-    if(!SEL){ SEL={}; L.forEach(function(x){ SEL[x.id]=(x.g!=='hw'&&x.g!=='extra') }) }
+    if(!SEL){ SEL={}; L.forEach(function(x){ SEL[x.id]=(x.g!=='hw'&&x.g!=='extra'&&x.g!=='prac') }) }
     var ov=document.getElementById('wsov');
     if(!ov){
       ov=document.createElement('div'); ov.id='wsov'; ov.className='wsov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','أوراق الطلاب للطباعة');
@@ -4271,6 +4296,10 @@ function remHTML(o){ return cardHTML('rem',o) }
         '<span class="wscount"></span><button type="button" class="wsprint">طباعة</button><button type="button" class="wsclose">إغلاق</button></div>'+
         '<div class="wsrow wsgroups">'+gb+'</div><details class="wsdet"><summary>اختيار شرائح بعينها</summary><div class="wsones">'+one+'</div></details></div><div class="wsheet"></div>';
       document.body.appendChild(ov);
+      var shEl=ov.querySelector('.wsheet');
+      shEl.addEventListener('input',function(e){ var b=e.target.closest&&e.target.closest('.pr-body'); if(b){ var w=b.closest('.wspr'); edSet(w.getAttribute('data-id'),w.getAttribute('data-m'),b.innerHTML) } });
+      shEl.addEventListener('click',function(e){ var r=e.target.closest&&e.target.closest('.wsrst'); if(r){ var w=r.closest('.wspr'); edSet(w.getAttribute('data-id'),w.getAttribute('data-m'),null); refresh() } });
+      shEl.addEventListener('paste',function(e){ if(e.target.closest&&e.target.closest('.pr-body')){ e.preventDefault(); var t=(e.clipboardData||window.clipboardData).getData('text/plain'); document.execCommand('insertText',false,t) } });
       ov.querySelector('.wsclose').addEventListener('click',close);
       ov.querySelector('.wsprint').addEventListener('click',function(){ try{ window.print() }catch(e){} });
       ov.addEventListener('click',function(e){ if(e.target===ov) close() });
