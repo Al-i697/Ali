@@ -207,11 +207,24 @@ var WSEXTRA=(function(){
   function mk(v){ TOT+=v; return v }                          /* adds a mark to the running total of the exam sheet and returns it (checked to be 10 at the end of sheetB) */
 
   /* ===== A: the performing sheet ===== */
+  /* the place of the QR code of the interactive lab (photosynthesis-lab.html), under the figure of the materials on page 1 of the performing sheet (both copies).
+     By default an EMPTY frame (QR_SLOT): the teacher pastes his own code into it (click inside the frame, then paste the picture; the frame's CSS is in build.py).
+     LAB_URL = a published address: then the code itself is printed instead (src/qr.js, checked by tools/qr_check.py); the frame is not shown when both are off. */
+  var LAB_URL='', QR_SLOT=true;
+  function qrBox(){
+    var code=LAB_URL?QR.svg(LAB_URL,20):(QR_SLOT?'<div class="pr-qrslot" style="width:20mm; height:20mm; flex:none; box-sizing:border-box; border:1.5px dashed #9aa7b0; border-radius:3px; display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden"></div>':'');
+    if(!code) return '';
+    var shown=LAB_URL.replace(/^https?:\/\//,'');
+    return '<div style="display:flex; gap:2mm; align-items:center; margin-top:2mm; border:1.5px solid '+INK+'; border-radius:6px; padding:1mm 2mm; break-inside:avoid">'+code+
+      '<div style="flex:1; min-width:0; line-height:1.3"><b style="font-size:9.5pt">جرّب التجربة افتراضياً</b><div style="font-size:8pt">امسح الرمز بكاميرا الجوال.</div>'+
+      (LAB_URL?'<div style="font-size:5.5pt; direction:ltr; text-align:left; word-break:break-all; margin-top:.8mm; color:#52626d">'+shown+'</div>':'')+'</div></div>';
+  }
+
   function sheetA(T){
     var p1=K.head(T,T0,TT)+K.fields()+
       K.h2('أهداف الاستقصاء العملي')+K.aim(AIMS.join('<br>'))+
       K.h2('مقدمة')+K.aim(INTRO)+
-      K.two(K.h2('المواد والأدوات')+K.ul('pr-ap',MATS),K.fig(cutFig(),CAP11),56)+
+      K.two(K.h2('المواد والأدوات')+K.ul('pr-ap',MATS),K.fig(cutFig(),CAP11)+qrBox(),56)+
       K.h2('التمهيد للاستقصاء')+K.ul('pr-sf',PREP)+
       K.ul('pr-sf',[PQ1])+K.lines(T,[A_PQ[0]],2)+K.ul('pr-sf',[PQ2])+K.lines(T,[A_PQ[1]],2)+K.ul('pr-sf',[PQ3])+K.lines(T,[A_PQ[2]],2)+
       K.note(T,'لا يعطي الملف إجابات نموذجية لأسئلة التمهيد؛ الأجوبة الخضراء فيها من إعدادنا، ويُقبل ما يبرّره الطالب.');

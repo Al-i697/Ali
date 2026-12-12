@@ -5,8 +5,14 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
 CORE = HERE + '../_core/'
 rd = lambda p: open(p, encoding='utf8').read()
-css = rd(CORE + 'u4/worksheet.css') + '\n' + rd(CORE + 'u4/pracsheet.css')
-js = rd(CORE + 'u4/pracsheet.js') + '\n' + rd(HERE + 'src/practical.js')
+css = rd(CORE + 'u4/worksheet.css') + '\n' + rd(CORE + 'u4/pracsheet.css') + '''
+/* the empty frame where the teacher pastes the QR code (page 1 of the performing sheet) */
+.wsheet .wspr .pr-qrslot:empty::before{content:"الصق الباركود هنا"; font-size:7.5pt; color:#7d8b94; padding:0 1mm}
+.wsheet .wspr .pr-qrslot:not(:empty){border-color:transparent !important}
+.wsheet .wspr .pr-qrslot img{max-width:100%; max-height:100%; object-fit:contain; display:block}
+@media print{.wsheet .wspr .pr-qrslot:empty::before{content:""}}
+'''
+js = rd(CORE + 'u4/pracsheet.js') + '\n' + rd(HERE + 'src/qr.js') + '\n' + rd(HERE + 'src/practical.js')
 page_js = r'''
 (function(){
   var CREDIT='إعداد: أ. علي الهنداسي  ©  جميع الحقوق محفوظة', SEL=WSEXTRA[0].id, MODE='s';
